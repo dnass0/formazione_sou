@@ -1,0 +1,517 @@
+# Glossario
+
+Tutti i termini incontrati nelle sessioni: le parole di cui abbiamo visto l'origine e i nomi tecnici dei meccanismi (per esempio *parameter expansion*).
+Si aggiorna a ogni sessione. I termini sono in ordine alfabetico; i simboli stanno in fondo.
+
+Ogni voce ha tre parti:
+
+- **Nome:** cosa significa la parola e da dove viene (sigle sciolte).
+- **Cosa indica:** la cosa concreta e cosa fa.
+- **Incontrato:** quando e dove l'abbiamo visto, con i link ai file in cui compare (lezioni, capitoli del libro, resoconti), per studiarlo nel suo contesto. Se il termine ricompare altrove, il link si aggiunge qui.
+
+## A
+
+**a capo** (*newline*, `\n`, LF)
+
+- **Nome:** *newline*, «nuova riga»; LF = *Line Feed*, «avanzamento di riga», dalle telescriventi che facevano salire la carta di una riga.
+- **Cosa indica:** il byte numero 10 (esadecimale `0A`), scritto `\n`, che nei file di testo Linux chiude ogni riga. È un carattere vero, che occupa un byte e si conta: `/etc/hostname` che contiene solo `\n` dà `wc -c` = 1. `wc -l` conta proprio i `\n`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**alias**
+
+- **Nome:** dal latino *alias*, «altrimenti, in altro modo»: un altro nome per la stessa cosa.
+- **Cosa indica:** un nome breve che bash sostituisce con un comando più lungo (per esempio `ll` per `ls -l`; su Rocky `ls` è l'alias di `ls --color=auto`, definito in `/etc/profile.d/colorls.sh`). È il primo posto in cui bash cerca il nome di un comando: alias, parole chiave, funzioni, comandi interni, programmi nelle cartelle di `PATH`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**ambiente** (*environment*)
+
+- **Nome:** dall'inglese *environment*, dal francese antico *environner*, «circondare», da *environ*, «intorno» (*en* + *viron*, «giro», da *virer*, «girare»; l'origine latina di *virer* è incerta). È ciò che circonda un programma quando parte.
+- **Cosa indica:** la lista di stringhe `NOME=valore` che il kernel consegna a ogni processo all'avvio, insieme ad `argv`. Il programma può leggerla (per esempio `HOME`). Con `x=5 comando` bash mette `x=5` nell'ambiente di quel solo comando, per quella sola volta; nella shell `x` non viene creata. Per questo `x=5 echo "[$x]"` stampa `[]`: `"[$x]"` viene espanso dalla shell, dove `x` non esiste.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**append** (opzione `-a`)
+
+- **Nome:** inglese, dal latino *appendere*, «appendere, attaccare a».
+- **Cosa indica:** aggiungere in fondo a un file invece di sovrascriverlo. `script -f -q -a ~/lab.log` riprende la registrazione nello stesso log.
+- **Incontrato:** 27/11/2026, ripresa del log dopo `exec` · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md). 30/11/2026: con `-a` il kernel scrive sempre alla fine *attuale* del file, per questo dopo il troncamento di `lab.log` `script` ha ripreso dal byte 0 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+
+**argomento** (*argument*)
+
+- **Nome:** dal latino *argumentum*, «ciò che chiarisce». In matematica è il valore dato a una funzione.
+- **Cosa indica:** ognuna delle parole che seguono il nome del comando sulla riga, dopo che bash l'ha divisa. Il comando riceve gli argomenti già separati, in una lista.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**argv** (*argument vector*)
+
+- **Nome:** «vettore degli argomenti». Viene dal linguaggio C, in cui sono scritti bash e quasi tutti i comandi: il programma principale riceve `argc` (*argument count*, quanti sono) e `argv` (la lista).
+- **Cosa indica:** la lista di stringhe che il kernel consegna al programma lanciato. `argv[0]` è il nome del comando, `argv[1]` il primo argomento, e così via. Per `echo ciao mondo` è `["echo", "ciao", "mondo"]`. In bash: `$0` = `argv[0]`, `$1` = `argv[1]`…, `$#` = `argc - 1`. `argv[0]` è una **convenzione**: lo sceglie chi lancia il programma (al login la shell riceve `-bash`; con `bash -c 'echo "$0"' echo` la nuova shell si chiama `echo`).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**array**
+
+- **Nome:** inglese, «schieramento, fila ordinata», dal francese antico *areer*, «mettere in ordine» (dal latino volgare *arredare*; l'origine più antica è incerta).
+- **Cosa indica:** una lista di elementi numerati a partire da **0**. `argv[0]` è l'elemento in posizione 0.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**ASCII**
+
+- **Nome:** sigla di *American Standard Code for Information Interchange*, «codice standard americano per lo scambio di informazioni» (1963).
+- **Cosa indica:** la tabella che associa i numeri da 0 a 127 a caratteri: `a` = 97, la cifra `0` = 48, `\n` = 10, NUL = 0. Un file contiene solo numeri; il «carattere» è l'interpretazione secondo questa tabella. Documentazione locale: `man ascii` (sezione 7), colonne `Dec` e `Char`.
+- **Incontrato:** 30/11/2026, `echo a0 | od -c -t u1` → 97 48 10 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+**assegnamento** (*assignment*)
+
+- **Nome:** dal latino *assignare*, «attribuire, segnare a qualcuno».
+- **Cosa indica:** l'istruzione che dà un valore a una variabile: `nome=mario`. Se la variabile non esiste la crea. Bash la riconosce solo se **una sola parola** ha la forma `nome=valore`, senza spazi intorno all'`=`: con `nome = mario` le parole sono tre, `nome` viene preso per un comando e si ottiene `bash: nome: comando non trovato`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**attributo** (di una variabile)
+
+- **Nome:** dal latino *attribuere*, «assegnare a qualcuno».
+- **Cosa indica:** una proprietà che bash associa a una variabile, oltre al valore. Per esempio l'attributo *export* (la variabile va nell'ambiente dei processi lanciati) o *readonly* (non si può modificare).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+## B
+
+**bash -c**
+
+- **Nome:** `-c` sta per *command*, dal latino *commendare*, «affidare».
+- **Cosa indica:** `bash -c 'STRINGA' [nome [arg…]]` avvia una nuova bash che esegue la stringa e termina. Se dopo la stringa ci sono parole, la prima diventa `$0` della nuova shell, le altre `$1`, `$2`… Le virgolette singole servono perché sia la nuova shell, non quella esterna, a espandere `$0`. Manuale: `man bash`, OPTIONS.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+**bash**
+
+- **Nome:** *Bourne-Again SHell*. È un gioco di parole fra *born again*, «rinato», e il nome di Stephen Bourne, che nel 1979 ai Bell Labs scrisse la shell `sh`. Bash l'ha scritta Brian Fox per il progetto GNU nel 1989.
+- **Cosa indica:** la shell predefinita su Rocky Linux, cioè il programma che legge le righe che scrivi, le divide in parole, applica le espansioni e lancia i comandi.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**bit / byte**
+
+- **Nome:** *bit* = *binary digit*, «cifra binaria»; *byte* è una parola inventata in IBM (1956), deformazione voluta di *bite*, «morso», per non confonderla con *bit*.
+- **Cosa indica:** un bit vale 0 o 1. Un byte sono 8 bit: può assumere 256 valori, da 0 a 255. Ogni byte di un file è sempre un numero in questo intervallo.
+- **Incontrato:** 30/11/2026, `head -c 5 /dev/zero | od -c` · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+**builtin** (comando interno)
+
+- **Nome:** inglese *built in*, «costruito dentro» (parole germaniche).
+- **Cosa indica:** un comando che fa parte del programma bash stesso, senza un file su disco (es. `echo`, `cd`, `export`, `help`). Non ha una pagina `man` propria, quindi `apropos` non lo trova: si documenta con `help NOME` e in `man bash`, sezione SHELL BUILTIN COMMANDS. `help -d '*'` dà una riga di descrizione per ogni builtin; il modello di `help` si confronta con il **nome**, non con la descrizione, quindi per cercare nelle descrizioni si filtra con `grep`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+
+## C
+
+**cartella di lavoro** (*working directory*, *cwd*)
+
+- **Nome:** *current working directory*, «cartella di lavoro corrente»; *directory* dal latino *dirigere*, «dirigere, ordinare».
+- **Cosa indica:** la cartella da cui partono i percorsi relativi. È una proprietà di **ogni processo**, conservata dal kernel; il figlio ne riceve una copia alla nascita. Per questo `cd` deve essere un builtin: `/usr/bin/cd /tmp` cambia la cartella del processo figlio, che poi termina, e la shell resta dov'era. `/usr/bin/cd` esiste solo perché POSIX lo richiede.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**codice di uscita** (*exit status*)
+
+- **Nome:** *exit* dal latino *exitus*, «uscita», da *exire*, «andare fuori»; *status* dal latino *status*, «condizione, modo di stare».
+- **Cosa indica:** il numero (0–255) che un processo restituisce al kernel quando termina; bash lo mette in `$?`. `0` = successo, diverso da 0 = problema; il significato dei singoli numeri lo decide chi ha scritto il comando ed è nella sua pagina `man` (sezione *Exit status*). Esempio: `ls` restituisce 1 per problemi minori (una sottodirectory illeggibile) e 2 per problemi seri (un argomento della riga di comando inaccessibile, come `ls /nessuno`).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**comando**
+
+- **Nome:** dal latino *mandare*, «affidare un incarico».
+- **Cosa indica:** la prima parola della riga, cioè il programma (o la funzione interna di bash) a cui affidi il lavoro.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## D
+
+**/dev/null**
+
+- **Nome:** `/dev` = *devices*, «dispositivi»; *null* dal latino *nullus*, «nessuno» (*ne* + *ullus*, «non uno»).
+- **Cosa indica:** un file di dispositivo a caratteri (`c`, major 1 = driver `mem`, minor 3). Quello che ci si scrive viene scartato dal driver; chi lo legge riceve subito «fine del file» (`read` restituisce 0). Non contiene dati da nessuna parte. Si usa per buttare via l'output: `echo due > /dev/null`. Documentazione: `man 4 null`.
+- **Incontrato:** 30/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 13 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+
+**devtmpfs**
+
+- **Nome:** *dev* (*devices*) + *tmpfs* (*temporary file system*, file system temporaneo).
+- **Cosa indica:** il file system in RAM montato su `/dev`, riempito dal kernel all'avvio con i file di dispositivo. Per questo `/dev/null` e `/dev/sda` hanno come data l'orario dell'ultimo avvio.
+- **Incontrato:** 30/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 13 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+
+**df** (*disk free*)
+
+- **Nome:** sigla di *disk free*, «disco libero».
+- **Cosa indica:** il comando che mostra, per ogni file system montato, dimensione, spazio usato e disponibile. Con `-h` (*human-readable*) i numeri sono in K, M, G. `df -h ~` mostra solo il file system su cui sta la tua home.
+- **Incontrato:** 30/11/2026, svuotamento di `~/lab.log` (da 6,7G a 3,8G usati) · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+**dispositivo a blocchi / a caratteri** (`b` / `c` in `ls -l`)
+
+- **Nome:** *block device* e *character device*.
+- **Cosa indica:** i due tipi di file di dispositivo. **A blocchi** (`b`): si legge e scrive a blocchi di dimensione fissa, in qualsiasi punto, passando dalla cache del kernel (dischi, partizioni, volumi logici). **A caratteri** (`c`): un flusso di byte, uno dopo l'altro, senza blocchi né posizioni (terminali, `/dev/null`, `/dev/zero`). Al posto della dimensione `ls -l` mostra `major, minor`: vedi [Capitolo 14](14-storage-dischi-partizioni-lvm.md).
+- **Incontrato:** 30/11/2026, `ls -l /tmp/prova /dev/sda /dev/null` · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+## E
+
+**echo**
+
+- **Nome:** dal greco *ēchṓ*, «eco»: ripete ciò che riceve.
+- **Cosa indica:** il comando che stampa i suoi argomenti separati da **un solo spazio**, seguiti da un a capo. Non vede gli spazi o le virgolette della riga originale: riceve solo la lista degli argomenti già preparata da bash. Documentazione: `help echo`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**espansione dei parametri** (*parameter expansion*)
+
+- **Nome:** *espandere*, dal latino *expandere*, «distendere»: un nome breve viene «disteso» nel suo valore. *Parametro*, dal greco *para* + *métron*, «misura accanto»: in bash è qualsiasi entità che contiene un valore, come le variabili.
+- **Cosa indica:** la sostituzione di `$NOME` con il valore della variabile, fatta da bash **prima** di lanciare il comando. Avviene fuori dalle virgolette e dentro le doppie, non dentro le singole. Manuale: `man bash`, sezione EXPANSION, sottosezione *Parameter Expansion*.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (`echo 'ciao $HOME' "ciao $HOME"`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**export**
+
+- **Nome:** dal latino *exportare*, *ex* «fuori» + *portare* «portare»: portare fuori.
+- **Cosa indica:** il builtin che dà a una variabile di shell l'attributo *export*: da quel momento bash la copia nell'ambiente di ogni comando che lancia. `help export` la descrive come «Set export attribute for shell variables».
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**exec**
+
+- **Nome:** dal latino *exsequi*, «portare a termine, eseguire».
+- **Cosa indica:** builtin che **sostituisce** il processo della shell con il comando indicato, senza crearne uno nuovo (stesso PID, programma diverso). Quando il comando finisce, la shell non c'è più: `exec echo $0` dentro `script` ha chiuso la registrazione.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## F
+
+**file aperto** (da un processo)
+
+- **Nome:** «aperto» perché il processo ha chiesto al kernel di aprirlo (*open*) e lo tiene aperto finché non lo chiude o termina.
+- **Cosa indica:** finché un processo tiene aperto un file, il kernel non ne libera inode e blocchi, anche se `rm` ha tolto l'ultimo nome (link count 0). Il processo continua a scriverci, ma nessuno può più aprirlo per nome. Vedi [Capitolo 04](04-file-system-inode-link.md).
+- **Incontrato:** 30/11/2026, perché non cancellare `~/lab.log` mentre `script` è attivo · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+**flush** (opzione `-f` di `script`)
+
+- **Nome:** inglese, «sciacquare, svuotare di colpo».
+- **Cosa indica:** scrivere subito nel file i dati accumulati in memoria (nel *buffer*), invece di aspettare di averne raccolti abbastanza. Con `script -f` il log è aggiornato in tempo reale.
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## H
+
+**HOME** (variabile)
+
+- **Nome:** inglese, «casa».
+- **Cosa indica:** la variabile che contiene il percorso assoluto della tua cartella personale (sulla VM `/home/dnasso`). La imposta il sistema al login.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## I
+
+**identificatore** (*identifier*, nel manuale anche *name*)
+
+- **Nome:** dal latino *idem*, «lo stesso», da cui *identificare*, riconoscere una cosa come sé stessa.
+- **Cosa indica:** il nome di una variabile o di una funzione. In bash è formato da lettere (senza accenti), cifre e `_`, e non può iniziare con una cifra. Dopo un `$`, bash legge il nome finché i caratteri sono validi e si ferma al primo che non lo è: `$nome.txt` è `$nome` seguito da `.txt`, mentre `$nomeX` è la variabile `nomeX`. Manuale: `man bash`, sezione DEFINITIONS, voce *name*.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**interattiva** (shell)
+
+- **Nome:** dal latino *inter*, «fra», e *agere*, «agire»: c'è uno scambio continuo fra te e il programma.
+- **Cosa indica:** una shell che legge i comandi dal terminale, uno alla volta, e mostra il prompt. Il contrario è una shell che esegue uno script da un file.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## M
+
+**metacarattere** (*metacharacter*)
+
+- **Nome:** dal greco *metá*, «oltre, sopra», più *carattere*. È un carattere che non fa parte del testo, ma dice qualcosa sulla struttura della riga.
+- **Cosa indica:** per bash, i caratteri che separano le parole: spazio, tab, a capo, e anche `|`, `&`, `;`, `(`, `)`, `<`, `>`. Fuori dalle virgolette, una sequenza di spazi vale come un solo separatore e viene scartata.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (`echo ciao      mondo`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## N
+
+**NUL** (`\0`)
+
+- **Nome:** abbreviazione di *null*, dal latino *nullus*, «nessuno».
+- **Cosa indica:** il byte che vale 0. Non ha un disegno, per questo `od -c` lo scrive `\0`. Non è la cifra `0` (che vale 48) e non è un byte mancante: è un byte vero, con valore zero. `/dev/zero` restituisce solo byte NUL.
+- **Incontrato:** 30/11/2026, `head -c 5 /dev/zero | od -c` · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+## O
+
+**O_TRUNC** (troncare)
+
+- **Nome:** `O_` = opzione di *open*, la richiesta al kernel per aprire un file; *TRUNC* da *truncate*, «troncare», dal latino *truncare*, «mozzare».
+- **Cosa indica:** aprendo un file in scrittura con questa opzione, se il file esiste il kernel ne porta la lunghezza a 0 e libera i blocchi; **inode e nome restano gli stessi**. È quello che fa bash con `>`. Scritto da solo (`> file`, senza comando) apre, tronca e richiude: è il modo per svuotare un file che un altro processo tiene aperto.
+- **Incontrato:** 30/11/2026, svuotamento di `~/lab.log` con `> ~/lab.log` (inode 16926142 prima e dopo) · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+## P
+
+**pipe** `|`
+
+- **Nome:** inglese, «tubo» (dal latino tardo *pipa*, da *pipare*, «pigolare»: in origine un flauto, poi qualsiasi tubo).
+- **Cosa indica:** collega lo standard output di un comando allo standard input del successivo: `help -d '*' | grep 'var'`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**POSIX** (*Portable Operating System Interface*)
+
+- **Nome:** «interfaccia portabile per sistemi operativi»; *portable* dal latino *portare*. La *X* richiama Unix.
+- **Cosa indica:** lo standard che descrive comandi e comportamenti comuni ai sistemi di tipo Unix, perché programmi e script funzionino su sistemi diversi. Richiede, per esempio, che anche `cd` esista come file eseguibile (`/usr/bin/cd`).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**PID** (*Process IDentifier*)
+
+- **Nome:** «identificatore del processo»; *identifier* dal latino *idem*, «lo stesso».
+- **Cosa indica:** il numero che il kernel assegna a ogni processo quando lo crea, unico fra i processi in esecuzione. `$$` contiene il PID della shell; una nuova `bash` lanciata dentro la shell ha un PID diverso (es. 3667 → 3736), perché è un nuovo processo.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**od**
+
+- **Nome:** *octal dump*, «scarico in ottale»: in origine mostrava i byte in base 8 (*octal*, dal latino *octo*, «otto»).
+- **Cosa indica:** mostra il contenuto di un file byte per byte, anche i caratteri invisibili. `od -c` li mostra come caratteri (`\n` per l'a capo). Ogni riga inizia con un **offset** (posizione del primo byte della riga, in ottale) seguito da al massimo 16 byte; l'ultima riga contiene solo l'offset finale, cioè la dimensione del file (stesso valore di `wc -c`, in ottale). Il numero di righe di `od` non coincide né con i byte né con le righe del file.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**offset**
+
+- **Nome:** inglese, «spostamento, compensazione» (*off* + *set*, germanico).
+- **Cosa indica:** la posizione di un byte contata dall'inizio del file, a partire da 0.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**ottale** (*octal*)
+
+- **Nome:** dal latino *octo*, «otto».
+- **Cosa indica:** la numerazione in base 8 (cifre 0–7): `20` ottale = 16 decimale. La usa `od` per gli offset.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**padre** e **figlio** (processi; *parent*, *child*)
+
+- **Nome:** *parent* dal latino *parens*, «genitore», da *parere*, «generare»; *child* è germanico.
+- **Cosa indica:** il processo che ne crea un altro è il padre, quello creato è il figlio. Il figlio riceve una **copia** di ambiente e cartella di lavoro: le modifiche scendono dal padre al figlio, mai al contrario. La variabile `PPID` (*Parent PID*) contiene il PID del padre.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**PAM** (*Pluggable Authentication Modules*)
+
+- **Nome:** «moduli di autenticazione collegabili». *Pluggable* da *plug*, «spina» (germanico); *authentication* dal greco *authentikós*, «autentico, che viene dall'autore stesso».
+- **Cosa indica:** il sistema che gestisce login e autenticazione su Linux, a moduli. `pam_env` (sezione 8, file `pam_env.so`) imposta le variabili d'ambiente al login leggendo `/etc/environment`: non è un comando della shell.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (trovato con `apropos "environment variable"`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**parametri posizionali** (*positional parameters*)
+
+- **Nome:** *posizionale* perché si riconoscono dalla posizione, cioè dal numero d'ordine.
+- **Cosa indica:** `$1`, `$2`, … sono il primo, il secondo, … argomento passato a uno script (la lista `argv` vista dall'interno). Per questo i nomi di variabile non possono iniziare con una cifra. Attenzione: `$10` è `$1` seguito da `0`; il decimo argomento si scrive `${10}`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (annunciati; si usano nel problema 2) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**parola** (*word*, anche *token*)
+
+- **Nome:** *token* in inglese vuol dire «gettone, segno»: un pezzo che vale come unità.
+- **Cosa indica:** ognuno dei pezzi in cui bash divide la riga. La prima parola è il comando, le altre diventano argomenti.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**parser**
+
+- **Nome:** dall'inglese *to parse*, «analizzare grammaticalmente», che viene dal latino *pars orationis*, «parte del discorso».
+- **Cosa indica:** la parte di bash che legge la riga, decide dove finisce ogni parola e quali caratteri sono speciali (virgolette, `$`, `\`, metacaratteri).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**percorso assoluto** (*absolute path*)
+
+- **Nome:** *assoluto*, dal latino *absolutus*, «sciolto, che non dipende da altro».
+- **Cosa indica:** un percorso che parte dalla radice `/` e quindi vale da qualunque cartella ti trovi, per esempio `/home/dnasso`. Il contrario è il percorso relativo, che parte dalla cartella corrente.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (valore di `$HOME`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**pwd**
+
+- **Nome:** *print working directory*, «stampa la cartella di lavoro».
+- **Cosa indica:** stampa la cartella di lavoro della shell.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**printenv**
+
+- **Nome:** *print environment*, «stampa l'ambiente». *Print* viene dal francese antico *preinte*, «impronta», dal latino *premere*, «premere» (la stampa preme i caratteri sulla carta).
+- **Cosa indica:** il comando che stampa l'ambiente che ha ricevuto; `printenv NOME` stampa solo quella variabile, oppure niente se non c'è.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**processo**
+
+- **Nome:** dal latino *processus*, «avanzamento», da *procedere*, «andare avanti».
+- **Cosa indica:** un programma in esecuzione. Quando bash lancia un programma su disco (es. `/usr/bin/printenv`), il kernel crea un nuovo processo e gli consegna `argv` e l'ambiente. Il processo non vede le variabili di shell di bash, solo quelle esportate.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**prompt**
+
+- **Nome:** dall'inglese *to prompt*, «sollecitare, suggerire», come il suggeritore a teatro (*prompter*). Risale al latino *promptus*, «pronto, messo a disposizione», participio di *promere*, «tirare fuori»: il prompt ti dice che la shell è pronta.
+- **Cosa indica:** il testo che la shell stampa quando è pronta a ricevere un comando, per esempio `[dnasso@localhost ~]$`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**pseudo-terminale** (*pty*, *pseudo-terminal*)
+
+- **Nome:** dal greco *pseudḗs*, «falso». *pty* sta per *pseudo-teletype*: i primi terminali erano telescriventi (*teletype*, da cui la sigla `tty`).
+- **Cosa indica:** un terminale finto creato dal kernel, che un programma può usare come se fosse uno vero. `script`, `ssh` e le finestre del terminale lo usano per far girare la shell. Si vede come `/dev/pts/0`, `/dev/pts/1`…
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+## Q
+
+**quiet** (opzione `-q`)
+
+- **Nome:** inglese, «silenzioso», dal latino *quietus*, «tranquillo, a riposo».
+- **Cosa indica:** un'opzione comune a molti comandi, che sopprime i messaggi non essenziali. In `script -q` toglie i messaggi di avvio e di chiusura.
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**quote removal** (rimozione delle virgolette)
+
+- **Nome:** inglese *quote*, «virgoletta», e *removal*, «rimozione». *Quote* viene dal latino medievale *quotare*, «numerare» (i capitoli di un testo, per citarli), da *quot*, «quanti»: da «citare un passo» è passato ai segni che racchiudono una citazione. *Removal* viene dal latino *removere*, «spostare via».
+- **Cosa indica:** l'ultimo passo con cui bash prepara una riga: toglie le virgolette e i `\` che hanno fatto il loro lavoro, prima di lanciare il comando. Per questo `echo "ciao"` stampa `ciao` senza virgolette: `echo` non le riceve mai. Manuale: `man bash`, sezione EXPANSION, sottosezione *Quote Removal*.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## R
+
+**radix** (`od --address-radix`, `-A`)
+
+- **Nome:** latino *radix*, «radice». In matematica è la **base** di un sistema di numerazione: il numero di cifre disponibili (8 in ottale, 10 in decimale, 16 in esadecimale).
+- **Cosa indica:** in `od`, `--address-radix=RADIX` (forma breve `-A`) sceglie in che base scrivere la colonna degli offset: una sola lettera fra `d` (decimale), `o` (ottale, predefinito), `x` (esadecimale), `n` (nessun offset). Non cambia come vengono mostrati i byte: quello lo decidono opzioni come `-c` o `-i`.
+- **Incontrato:** 30/11/2026, `od -c --address-radix=d /tmp/prova` → offset 0000000, 0000016, 0000020 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
+
+## S
+
+**script** (file)
+
+- **Nome:** dal latino *scriptum*, «scritto». Poi è diventato il copione degli attori.
+- **Cosa indica:** un file di testo con una lista di comandi, che la shell esegue in ordine.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**script** (comando)
+
+- **Nome:** stessa parola, nel senso di «copione»: il comando registra il copione della sessione.
+- **Cosa indica:** apre una nuova shell dentro uno pseudo-terminale e scrive in un file tutto ciò che compare a schermo. Si chiude con `exit` o `Ctrl-D`. Uso nel lab: `script -f -q ~/lab.log`. Fa parte di `util-linux`. Manuale: `man script`.
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**shell**
+
+- **Nome:** inglese, «guscio» (parola germanica): avvolge il nucleo del sistema (il kernel) come un guscio.
+- **Cosa indica:** il programma che legge ciò che scrivi e lancia i comandi. Su Rocky quella predefinita è bash.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**ssh**
+
+- **Nome:** *Secure SHell*, «shell sicura». Creato nel 1995 da Tatu Ylönen per sostituire `rsh` e `telnet`, che facevano viaggiare password e comandi in chiaro.
+- **Cosa indica:** il programma e il protocollo per aprire una shell su un'altra macchina attraverso una connessione cifrata. Lo usiamo per leggere il log del lab dal Mac (VM su `127.0.0.1`, porta `2222`).
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+## T
+
+**true** e **false**
+
+- **Nome:** *true*, «vero» (germanico); *false* dal latino *falsus*, participio di *fallere*, «ingannare».
+- **Cosa indica:** comandi che non fanno niente se non uscire con un codice fisso: `true` con 0, `false` con 1. Servono perché `if` e `while` decidono in base al codice di uscita di un comando (0 = vero). `while true` è il ciclo infinito classico.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**type**
+
+- **Nome:** inglese, «tipo», dal greco *týpos*, «impronta, modello».
+- **Cosa indica:** builtin che dice che cosa eseguirebbe bash per un nome: alias, parola chiave, funzione, builtin o file. Si ferma alla prima cosa trovata; `type -a` le mostra tutte (es. `ls` è l'alias `ls --color=auto` e anche `/usr/bin/ls`; `cd` è builtin e anche `/usr/bin/cd`).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**typescript**
+
+- **Nome:** inglese, «testo battuto a macchina» (da *typewriter*, macchina da scrivere). *Type* viene dal greco *týpos*, «impronta, colpo», *script* dal latino *scriptum*, «scritto».
+- **Cosa indica:** il file prodotto dal comando `script`. Se non indichi un nome, si chiama proprio `typescript`.
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## U
+
+**util-linux**
+
+- **Nome:** *utilities for Linux*, «strumenti di utilità per Linux». *Utility* viene dal latino *utilitas*, «utilità», da *uti*, «usare».
+- **Cosa indica:** il pacchetto con molti comandi di base del sistema, come `script`, `mount`, `lsblk`, `fdisk` e `su`. Su Rocky è sempre installato.
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## V
+
+**variabile**
+
+- **Nome:** dal latino *variabilis*, «che può cambiare».
+- **Cosa indica:** un nome a cui la shell associa un valore, che è sempre una stringa di testo. Si legge con `$NOME`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**variabile d'ambiente** e **variabile di shell**
+
+- **Cosa indica:** una *variabile di shell* vive solo nella memoria di bash (`x=5`): bash la espande, ma i processi lanciati non la vedono (`printenv x` non stampa niente). Una *variabile d'ambiente* ha l'attributo *export*: bash la copia nell'ambiente di ogni comando lanciato (es. `HOME`, ricevuta già esportata al login).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**variabile non impostata** (*unset*)
+
+- **Nome:** inglese *unset*, «non impostata».
+- **Cosa indica:** una variabile che non è mai stata creata (o è stata cancellata con `unset`). Se la espandi, bash la sostituisce con una **stringa vuota**, senza errori né avvisi: `echo "[ciao $nomeX]"` stampa `[ciao ]`. Un errore di battitura in un nome passa quindi inosservato.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**virgolette doppie** `"…"`
+
+- **Cosa indica:** raggruppano il testo in una sola parola e conservano gli spazi, ma lasciano attivi `$` (e quindi le espansioni) e `\`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**virgolette singole** `'…'`
+
+- **Cosa indica:** raggruppano il testo in una sola parola e rendono **tutto** letterale: dentro, nessun carattere è speciale, nemmeno `$`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+## W
+
+**wc**
+
+- **Nome:** *word count*, «conteggio delle parole»; *count* dal latino *computare*, «calcolare».
+- **Cosa indica:** conta righe (`-l`, cioè i `\n`), parole (`-w`) e byte (`-c`; senza opzioni stampa tutti e tre, in quest'ordine, da *character*, greco *charaktḗr*, «segno inciso»: nome di quando un carattere era sempre un byte; per i caratteri veri c'è `-m`).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+## Simboli
+
+**`$`** (dollaro)
+
+- **Cosa indica:** davanti al nome di una variabile chiede a bash il suo valore (`$HOME` diventa `/home/dnasso`). È speciale fuori dalle virgolette e dentro le doppie, non dentro le singole.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`;`** (punto e virgola)
+
+- **Cosa indica:** separa due comandi sulla stessa riga. Bash esegue il primo, aspetta che finisca e poi passa al successivo, come se andassi a capo.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`${…}`** (dollaro con graffe)
+
+- **Cosa indica:** la forma completa dell'espansione di una variabile. Le graffe dicono a bash dove finisce il nome: `${nome}X` è il valore di `nome` seguito da `X`. Servono anche per i parametri posizionali oltre il 9 (`${10}`).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`/etc/hostname`**
+
+- **Cosa indica:** il file in cui il sistema conserva il nome della macchina (*hostname*: *host* dal latino *hospes*, «ospite, chi ospita»). Sulla VM contiene solo `\n`: il nome `localhost.localdomain` è quello predefinito usato quando il file è vuoto. Si gestisce con `hostnamectl` (argomento d'esame EX200).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`$?`**
+
+- **Cosa indica:** parametro speciale di bash (si legge soltanto, lo aggiorna bash): il codice di uscita dell'**ultimo** comando eseguito.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`$0`**, **`$$`**, **`$#`**
+
+- **Cosa indica:** parametri speciali. `$0`: il nome con cui è stato avviato il processo (shell o script) in cui lo scrivi, cioè il suo `argv[0]`. `$$`: il PID della shell. `$#`: quanti parametri posizionali ci sono (il `#` si legge *number*). Li espande la shell **prima** di lanciare il comando: `echo $0` stampa il nome della shell, non `echo`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`\`** (backslash, «barra rovesciata»)
+
+- **Nome:** *back*, «all'indietro», più *slash*, «barra» (entrambe parole germaniche, nessuna radice latina).
+- **Cosa indica:** il carattere di *escape* (inglese, «fuga»; probabilmente dal latino tardo *excappare*, «uscire dalla cappa», sfilarsi il mantello per sfuggire a chi ti trattiene): fa «sfuggire» il carattere successivo al suo significato speciale e lo rende un carattere normale. Con `echo \"ciao      mondo\"` le virgolette arrivano a `echo` come testo, non raggruppano più, e gli argomenti diventano due: `"ciao` e `mondo"`.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`!`** (punto esclamativo)
+
+- **Cosa indica:** nella shell interattiva è un carattere speciale; per scriverlo come testo si usa `\!`. Il perché lo vedremo più avanti.
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+## Cronologia
+
+- 2026-11-30: aggiunti df, file aperto, O_TRUNC, radix, /dev/null, devtmpfs, dispositivo a blocchi/caratteri, ASCII, bit/byte, NUL; append aggiornato.
+- 2026-11-27: aggiunti offset, ottale; formato di `od`; opzioni di `wc`.
+- 2026-11-27: aggiunti a capo, od, /etc/hostname, wc.
+- 2026-11-27: aggiunti cartella di lavoro, padre/figlio, POSIX, pwd, type.
+- 2026-11-27: aggiunti append, array, bash -c, exec, PID, true/false, `$0` `$$` `$#`; argv[0] come convenzione.
+- 2026-11-27: aggiunti codice di uscita e `$?`.
+- 2026-11-27: aggiunti attributo, builtin, export, PAM, pipe, processo, variabile di shell/d'ambiente.
+- 2026-11-27: aggiunti ambiente e printenv; etimologie più profonde (latino, greco) dove attestate.
+- 2026-11-27: aggiunto alias; ordine di ricerca dei comandi; assegnamento senza spazi.
+- 2026-11-27: aggiunti assegnamento, identificatore, parametri posizionali, variabile non impostata, `;`, `${…}`.
+- 2026-11-27: aggiunti a ogni voce i link ai file in cui compare il termine (per Obsidian).
+- 2026-11-27: creato il glossario con i termini della lezione 01 (problema 0) e del log della sessione con `script`.

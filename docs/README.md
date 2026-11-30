@@ -7,6 +7,7 @@ Tutto il materiale prodotto durante lo studio.
 | Percorso | Cosa contiene |
 |---|---|
 | [`libro/`](libro/README.md) | Libro di testo: lezioni teoriche per argomento |
+| [`libro/glossario.md`](libro/glossario.md) | Glossario dei termini incontrati, aggiornato a ogni sessione ([PDF](libro/pdf/glossario.pdf)) |
 | [`resoconti-chat/`](resoconti-chat/) | Resoconto di ogni chat con Claude |
 | [`resoconti/`](resoconti/) | I miei report settimanali per l'Academy |
 | [`test/`](test/) | Test, quiz e simulazioni, con l'esito delle risposte |
@@ -14,7 +15,7 @@ Tutto il materiale prodotto durante lo studio.
 
 Fuori da `docs/`:
 - il piano di studio è in [`PIANO_STUDIO.md`](../PIANO_STUDIO.md);
-- le lezioni di scripting a problemi e il loro laboratorio sono in [`studio/`](../studio/README.md);
+- le lezioni di scripting a problemi e il loro laboratorio sono in [`studio/`](../studio/README.md), insieme al lab veloce di comandi [AdminLinux](../studio/AdminLinux/lezioni/00-percorso.md);
 - gli esercizi svolti sono in [`esercizi/`](../esercizi/);
 - la presentazione del repository è nel [`README.md`](../README.md) principale.
 
@@ -30,3 +31,6 @@ Fuori da `docs/`:
 | 25/11/2026 | [Lezione sui file system: dal campo `Device:` alle partizioni](resoconti-chat/2026-11-25-partizioni.md) |
 | 26/11/2026 | [Confronto con la Rocky Linux Admin Guide (cap. 8)](resoconti-chat/2026-11-26-confronto-admin-guide.md) |
 | 26/11/2026 | [Integrazione delle lezioni di scripting a problemi](resoconti-chat/2026-11-26-lezioni-scripting.md) |
+| 27/11/2026 | [Lab di scripting: lezione 01](resoconti-chat/2026-11-27-lab-scripting-01.md) |
+| 30/11/2026 | [Creazione del lab AdminLinux](resoconti-chat/2026-11-30-lab-adminlinux.md) |
+| 30/11/2026 | [Lab di scripting: lezione 01 (seguito)](resoconti-chat/2026-11-30-lab-scripting-01-2.md) |

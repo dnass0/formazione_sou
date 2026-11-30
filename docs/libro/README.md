@@ -5,6 +5,8 @@ Ogni capitolo cresce nel tempo: le aggiunte sono annotate nella sua sezione "Cro
 
 **Versione PDF:** [`pdf/libro-devops-academy.pdf`](pdf/libro-devops-academy.pdf), con tutti i capitoli uniti, solo scale di grigi. Si rigenera con `sh docs/libro/pdf/genera-pdf.sh` (servono `pandoc` e `typst`).
 
+**Glossario:** [`glossario.md`](glossario.md) ([PDF](pdf/glossario.pdf)), tutti i termini incontrati nelle sessioni, con il nome, cosa indicano e dove li abbiamo visti. Si aggiorna a ogni sessione e il PDF si rigenera con lo stesso script.
+
 Stato: ⬜ da scrivere · 🟨 in corso · ✅ completo
 
 ## Parte I – Track 1: Linux System Administration & Networking

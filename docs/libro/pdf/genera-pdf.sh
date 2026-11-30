@@ -23,3 +23,16 @@ pandoc "$LIBRO"/[0-9][0-9]-*.md \
   -o "$DIR/libro-devops-academy.pdf"
 
 echo "Creato: $DIR/libro-devops-academy.pdf"
+
+# Glossario: PDF separato, stesso stile.
+pandoc "$LIBRO/glossario.md" \
+  --from=gfm \
+  --pdf-engine=typst \
+  --lua-filter="$DIR/link-come-testo.lua" \
+  --include-in-header="$DIR/stile.typ" \
+  -V papersize=a4 \
+  -V margin.x=2.2cm -V margin.y=2.5cm \
+  -M lang=it \
+  -o "$DIR/glossario.pdf"
+
+echo "Creato: $DIR/glossario.pdf"

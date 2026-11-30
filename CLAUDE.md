@@ -147,6 +147,15 @@ Le lezioni in `studio/lezioni/scripting/` (riprese dal repo di un collega, [DMGi
 7. **La teoria va nel libro**: i link `[[nome|Titolo]]` delle lezioni puntano ad appunti del repo originale che qui non esistono. Quando ne incontriamo uno, il concetto va nel capitolo giusto di `docs/libro/` (dopo che l'ho scoperto io) e il link si sostituisce con quello al capitolo, in formato Markdown con percorso relativo (es. `[Capitolo 03](../../../docs/libro/03-shell-strumenti-essenziali.md#sezione)`), non `[[...]]`: così funziona in Obsidian, su GitHub e nel PDF del libro.
 8. **Nuovi problemi**: stessa struttura (Situazione, riquadro «Il contesto», Compito con argomenti e codici di uscita, Verifica, indizi in riquadri chiusi, Dopo), aggiunti al correttore e collaudati fuori dal repo con una soluzione giusta (deve passare) e una ingenua (deve essere bocciata).
 
+### Lab AdminLinux (`studio/AdminLinux/`)
+
+Ripasso veloce (1–2 giorni) di comandi e concetti della *Rocky Linux Admin Guide*, una lezione per capitolo più una prova finale. Lezioni in `studio/AdminLinux/lezioni/`, kit in `studio/AdminLinux/lab/` (stesso uso di quello di scripting). Valgono **tutte** le regole delle lezioni di scripting qui sopra, con queste differenze:
+
+1. Si allenano **comandi**, non script: nei problemi «Riga» il file `pN.sh` contiene una sola riga di comando; nei problemi «Risposte» le risposte vanno in `risposte.txt` (il correttore ne conosce solo le impronte sha256); nei problemi «Sistema» si cambia la VM con `sudo` e il correttore (`sudo ../../verifica.sh NN`) guarda lo stato del sistema, come all'EX200.
+2. **Ritmo veloce**: niente lezioni lunghe. Le spiegazioni restano complete (Regola n. 1), ma brevi e mirate al punto debole emerso; se un approfondimento si allunga, proponi di rimandarlo al libro.
+3. Le soluzioni dei problemi «Sistema» non si scrivono da nessuna parte del repo: nel Diario vanno solo errori, domande e cosa me li ha fatti capire.
+4. La prova finale (lezione 15) si fa senza indizi e senza Claude; dopo il riavvio si guardano insieme i compiti bocciati, facendomi prevedere perché.
+
 ## Contesto del percorso
 
 - Piano di studio: `PIANO_STUDIO.md`.
