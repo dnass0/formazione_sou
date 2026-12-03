@@ -81,6 +81,12 @@ Ogni voce ha tre parti:
 
 ## B
 
+**backtick** (`` `…` ``)
+
+- **Nome:** inglese, «spunta all'indietro»: l'accento grave, inclinato al contrario dell'apice. Sulla tastiera italiana del Mac: ⌥ + 9.
+- **Cosa indica:** la forma antica (Bourne shell) della sostituzione di comando: `` `date +%Y` `` equivale a `$(date +%Y)`. **Non** è una virgoletta e non blocca le espansioni come l'apice singolo `'`. Oggi si preferisce `$( … )`: più leggibile e annidabile.
+- **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 14 · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
+
 **bash -c**
 
 - **Nome:** `-c` sta per *command*, dal latino *commendare*, «affidare».
@@ -135,6 +141,12 @@ Ogni voce ha tre parti:
 - **Cosa indica:** un file di dispositivo a caratteri (`c`, major 1 = driver `mem`, minor 3). Quello che ci si scrive viene scartato dal driver; chi lo legge riceve subito «fine del file» (`read` restituisce 0). Non contiene dati da nessuna parte. Si usa per buttare via l'output: `echo due > /dev/null`. Documentazione: `man 4 null`.
 - **Incontrato:** 30/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 13 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
 
+
+**date**
+
+- **Nome:** inglese *date*, «data», dal latino *data* (*littera*), «(lettera) consegnata»: la formula con cui i Romani datavano i documenti.
+- **Cosa indica:** programma che legge l'orologio di sistema e stampa data e ora. Senza argomenti usa il formato predefinito (`gio 3 dic 2026, 17:28:42, CET`); con un argomento che inizia con `+` stampa il **formato** indicato, dove `%lettera` viene sostituito da un pezzo della data (`%Y` = anno a quattro cifre). Manuale: `man date`, sezione FORMAT.
+- **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 14 · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
 
 **devtmpfs**
 
@@ -387,11 +399,29 @@ Ogni voce ha tre parti:
 - **Cosa indica:** il programma che legge ciò che scrivi e lancia i comandi. Su Rocky quella predefinita è bash.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+**sostituzione di comando** (*command substitution*)
+
+- **Nome:** *substitution* dal latino *substituere*, «mettere al posto di».
+- **Cosa indica:** l'espansione `$( comando )` (o `` `comando` ``): bash esegue il comando in una subshell, ne cattura lo standard output, toglie gli a capo finali e mette il testo al posto dell'espressione; solo dopo lancia il comando della riga. Dentro gli apici singoli non avviene. Manuale: `man bash`, EXPANSION, *Command Substitution*.
+- **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 14 · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
+
 **ssh**
 
 - **Nome:** *Secure SHell*, «shell sicura». Creato nel 1995 da Tatu Ylönen per sostituire `rsh` e `telnet`, che facevano viaggiare password e comandi in chiaro.
 - **Cosa indica:** il programma e il protocollo per aprire una shell su un'altra macchina attraverso una connessione cifrata. Lo usiamo per leggere il log del lab dal Mac (VM su `127.0.0.1`, porta `2222`).
 - **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**stringa** (*string*)
+
+- **Nome:** inglese *string*, «filo, spago»: una fila di caratteri infilati uno dopo l'altro.
+- **Cosa indica:** una sequenza di caratteri. In shell il valore di ogni variabile è una stringa.
+- **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, domande «Dopo» · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
+
+**subshell**
+
+- **Nome:** latino *sub*, «sotto», più *shell*: una shell figlia.
+- **Cosa indica:** un processo figlio che è una copia della shell corrente. Bash la crea, per esempio, per eseguire il comando di una sostituzione di comando `$( … )`.
+- **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 14 · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
 
 ## T
 
@@ -503,6 +533,7 @@ Ogni voce ha tre parti:
 
 ## Cronologia
 
+- 2026-12-03: aggiunti backtick, date, sostituzione di comando, stringa, subshell.
 - 2026-11-30: aggiunti df, file aperto, O_TRUNC, radix, /dev/null, devtmpfs, dispositivo a blocchi/caratteri, ASCII, bit/byte, NUL; append aggiornato.
 - 2026-11-27: aggiunti offset, ottale; formato di `od`; opzioni di `wc`.
 - 2026-11-27: aggiunti a capo, od, /etc/hostname, wc.

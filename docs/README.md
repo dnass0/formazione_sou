@@ -34,3 +34,6 @@ Fuori da `docs/`:
 | 27/11/2026 | [Lab di scripting: lezione 01](resoconti-chat/2026-11-27-lab-scripting-01.md) |
 | 30/11/2026 | [Creazione del lab AdminLinux](resoconti-chat/2026-11-30-lab-adminlinux.md) |
 | 30/11/2026 | [Lab di scripting: lezione 01 (seguito)](resoconti-chat/2026-11-30-lab-scripting-01-2.md) |
+| 01/12/2026 | [Esercitazioni Step 5–7: due VM, utenti, permessi](resoconti-chat/2026-12-01-esercitazioni-step5-7.md) |
+| 03/12/2026 | [Ripasso generale sulla Rocky Admin Guide (interrogazione)](resoconti-chat/2026-12-03-ripasso-admin-guide.md) |
+| 03/12/2026 | [Lab di scripting: lezione 01, riga 14](resoconti-chat/2026-12-03-lab-scripting-01.md) |

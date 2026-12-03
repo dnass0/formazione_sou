@@ -11,3 +11,6 @@ studio/AdminLinux/lab/palestra/.processi-*
 
 # Obsidian: configurazione locale del vault
 .obsidian/
+
+# Review del PDF di TCOS: contiene dati del cliente, non va mai su GitHub
+test_pdf/
