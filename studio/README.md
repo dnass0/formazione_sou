@@ -1,23 +1,39 @@
-# Studio – lezioni a problemi e laboratorio
+# Studio – lab a problemi
 
-| Percorso | Cosa contiene |
+Ogni problema descrive una situazione da sistemista e il risultato atteso, non i comandi per ottenerlo. Lo script o il comando si scrive sulla VM; un correttore lo prova dall'esterno, come all'esame EX200.
+
+| Lab | Lezioni | Kit |
+|---|---|---|
+| Scripting (24 lezioni) | [`lezioni/scripting/`](lezioni/scripting/00-percorso.md), più gli [allenamenti](lezioni/scripting/allenamenti.md) | [`lab/scripting/`](lab/scripting/) |
+| AdminLinux (15 lezioni, comandi sulla *Rocky Linux Admin Guide*) | [`lezioni/AdminLinux/`](lezioni/AdminLinux/00-percorso.md) | [`lab/AdminLinux/`](lab/AdminLinux/) |
+
+Si parte dal `00-percorso.md` di ciascun lab: mappa, ordine delle lezioni e stato.
+
+## Il kit
+
+| File | A cosa serve |
 |---|---|
-| [`lezioni/scripting/`](lezioni/scripting/00-percorso.md) | 24 lezioni di scripting bash a problemi e gli [allenamenti](lezioni/scripting/allenamenti.md). Si parte da `00-percorso.md` |
-| [`lab/scripting/`](lab/scripting/) | Il kit: `prepara.sh` genera i dati della palestra, `verifica.sh` corregge gli script |
-| `lab/scripting/palestra/` | Creata da `prepara.sh`: qui scrivo i miei script (`dati/` si rigenera e non va su git) |
-| [`lezioni/AdminLinux/`](lezioni/AdminLinux/00-percorso.md) | Lab veloce di **comandi** (1–2 giorni): ripasso pratico di tutta la *Rocky Linux Admin Guide* in 15 lezioni a problemi. Si parte da `00-percorso.md` |
-| [`lab/AdminLinux/`](lab/AdminLinux/) | Il suo kit: `prepara.sh` e `verifica.sh`, con correttore che controlla l'uscita dei comandi e lo stato del sistema; la palestra è in `lab/AdminLinux/palestra/` |
+| `prepara.sh NN` | crea i dati di prova della lezione in `palestra/lNN/dati/` (rilanciabile) |
+| `verifica.sh NN [problema]` | prova script e comandi e dice cosa passa |
+| `verifica.sh stato` | riepilogo di ciò che è già preparato |
+| `palestra/` | i miei script e le mie risposte; `dati/` non va su git |
 
-Come si usa (sulla VM Rocky, non sul Mac):
+## Uso (sulla VM)
 
 ```sh
-cd formazione_sou/studio/lab/scripting
-./prepara.sh 01              # prepara la lezione 01
-cd palestra/l01
-../../verifica.sh 01 1       # lezione 01, problema 1
-../../verifica.sh stato      # riepilogo di tutto
+cd ~/formazione_sou && git pull
+script -f -q -a ~/lab.log              # registra la sessione
+
+cd studio/lab/scripting
+./prepara.sh 01 && cd palestra/l01
+../../verifica.sh 01 1                 # lezione 01, problema 1
 ```
 
-Le regole per lavorarci con Claude sono in `CLAUDE.md`, sezione «Lezioni di scripting a problemi» (valgono anche per AdminLinux, con le aggiunte della sezione «Lab AdminLinux»).
+AdminLinux si usa allo stesso modo da `studio/lab/AdminLinux`; i problemi «Sistema» cambiano la VM e si correggono con `sudo ../../verifica.sh NN P`.
 
-**Origine.** Lezioni e kit vengono dal repository di un collega dell'Academy, [DMGiulioRomano/formazione_sou](https://github.com/DMGiulioRomano/formazione_sou) (copiati il 26/11/2026), con i diari svuotati e gli stati azzerati per ripartire da zero. Le parti derivate dalle guide Rocky restano sotto CC BY-SA 4.0 (vedi le fonti in `00-percorso.md`).
+## Regole
+
+- Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../CLAUDE.md), sezioni «Lezioni di scripting a problemi» e «Lab AdminLinux».
+- Le soluzioni non stanno nel repository, tranne i miei file in `palestra/`.
+- La teoria va nel [libro](../docs/libro/README.md), gli errori nel [registro del ripasso](../docs/ripasso/argomenti.md).
+- Le parti derivate dalle guide Rocky Linux sono sotto licenza CC BY-SA 4.0 (fonti in ciascun `00-percorso.md`).

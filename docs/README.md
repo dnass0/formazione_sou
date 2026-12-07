@@ -8,15 +8,15 @@ Tutto il materiale prodotto durante lo studio.
 |---|---|
 | [`libro/`](libro/README.md) | Libro di testo: lezioni teoriche per argomento |
 | [`libro/glossario.md`](libro/glossario.md) | Glossario dei termini incontrati, aggiornato a ogni sessione ([PDF](libro/pdf/glossario.pdf)) |
-| [`resoconti-chat/`](resoconti-chat/) | Resoconto di ogni chat con Claude |
-| [`resoconti/`](resoconti/) | I miei report settimanali per l'Academy |
+| [`resoconti-chat/`](resoconti-chat/) | Resoconto di ogni chat con Claude, in ordine di data (elenco qui sotto): cosa abbiamo fatto, concetti, decisioni, domande aperte |
+| [`resoconti/`](resoconti/) | I miei report settimanali per l'Academy (scritti da me: Claude li rilegge soltanto) |
 | [`ripasso/`](ripasso/README.md) | Ripasso a intervalli: metodo, registro degli argomenti ([argomenti.md](ripasso/argomenti.md)) e diario del mese |
 | [`test/`](test/) | Test, quiz e simulazioni, con l'esito delle risposte |
 | [`glossario/`](glossario/inglese-tecnico-man.md) | Glossario dell'inglese tecnico delle pagine `man` |
 
 Fuori da `docs/`:
 - il piano di studio è in [`PIANO_STUDIO.md`](../PIANO_STUDIO.md);
-- le lezioni di scripting a problemi e il loro laboratorio sono in [`studio/`](../studio/README.md), insieme al lab veloce di comandi [AdminLinux](../studio/lezioni/AdminLinux/00-percorso.md);
+- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) e il lab veloce di comandi [AdminLinux](../studio/lezioni/AdminLinux/00-percorso.md) (15 lezioni), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
 - gli esercizi svolti sono in [`esercizi/`](../esercizi/);
 - la presentazione del repository è nel [`README.md`](../README.md) principale.
 

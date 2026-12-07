@@ -15,28 +15,28 @@
 Ogni giorno:
 - 15 minuti di Vim (niente altri editor nel laboratorio)
 - prima `man`/`--help`/`/usr/share/doc`, poi la rete, LLM il meno possibile
-- annotare in `diario-errori.md` ogni errore fatto e come l'ho risolto (utile anche per i report)
+- gli errori finiscono nel registro del ripasso, [`docs/ripasso/argomenti.md`](docs/ripasso/argomenti.md), che decide cosa ripassare e quando (utile anche per i report)
 - commit delle note nel repo (`formazione_sou`)
 
 ## Attività una tantum
 
-- [ ] Creare il repo GitHub `formazione_sou` e comunicare l'URL agli istruttori
+- [~] Creare il repo GitHub `formazione_sou` e comunicare l'URL agli istruttori — repo creato e collegato; URL comunicato?
 - [x] Accesso a Rocket Chat (canale Academy DevOps)
 - [x] Impostare la firma email
 - [x] Seguire CNCF, antirez, FSF, Apache, Linux Foundation
 - [x] Guardare la presentazione di Giosuè Manzo (Academy #2)
 - [ ] Iniziare IT Crowd 🙂
 - [ ] Scaricare gli obiettivi ufficiali EX200 dal sito Red Hat e confrontarli con questo piano
-- [ ] Preparare il laboratorio (vedi sotto)
+- [~] Preparare il laboratorio (vedi sotto)
 
 ## Laboratorio
 
 Hypervisor: VirtualBox (già installato sul Mac: Intel x86_64, 16 GB di RAM).
 
 - [x] Verificare da terminale l'architettura del Mac e scaricare l'ISO di Rocky Linux corrispondente
-- [~] Creare 2 VM, `server1` e `server2` (circa 2 GB di RAM, 2 CPU, disco da 20 GB ciascuna) — esistono già una VM Rocky Linux e una Debian (20/10)
-- [ ] Installazione minimale, senza interfaccia grafica
-- [ ] Creare un utente normale con permessi da amministratore, oltre a root
+- [~] Creare 2 VM, `server1` e `server2` (circa 2 GB di RAM, 2 CPU, disco da 20 GB ciascuna) — esistono già una VM Rocky Linux e una Debian (20/10); il 01/12 nuove VM da ISO per lo Step 5: Rocky (`rocky`) installata, Debian in corso
+- [~] Installazione minimale, senza interfaccia grafica — Rocky fatta (01/12), Debian in corso
+- [~] Creare un utente normale con permessi da amministratore, oltre a root — Rocky: `drocky` nel gruppo `wheel` (01/12); Debian in corso
 - [ ] Aggiungere a ogni VM un secondo disco da circa 5 GB, lasciato vuoto (serve nella settimana 9)
 - [ ] Configurare la rete: le VM comunicano tra loro **e** escono su internet (scegliere il tipo di rete VirtualBox giusto)
 - [ ] Verifica: da `server1` raggiungere `server2` e un sito internet
@@ -84,8 +84,16 @@ Hypervisor: VirtualBox (già installato sul Mac: Intel x86_64, 16 GB di RAM).
 - [x] Partizioni e volumi logici (LVM) da terminale su VM (09/11)
 - [x] Accesso SSH alla VM con chiavi (`ssh-keygen`) (10/11)
 
+### Lab, esercitazioni e materiale nostro
+- [~] **Lab di scripting** ([percorso](studio/lezioni/scripting/00-percorso.md)): lezione 01 in corso, problemi 0 e 1 ✅ (07/12)
+- [ ] **Lab AdminLinux** ([percorso](studio/lezioni/AdminLinux/00-percorso.md)): 15 lezioni di comandi sulla *Admin Guide*, non iniziato
+- [~] **Esercitazioni Step 5–7** dell'Academy: Step 5 (due VM da ISO) fatto per Rocky, Debian in corso; Step 6 (utenti, scadenze, chiavi) e Step 7 (permessi, gruppo `foobar`) da fare
+- [x] Libro di testo ([`docs/libro/`](docs/libro/README.md)) e glossario, aggiornati a ogni sessione
+- [x] Ripasso a intervalli ([`docs/ripasso/`](docs/ripasso/README.md)), attivo dall'08/12
+
 ### Report settimanali
 - [x] Settimana 1 · [x] Settimana 2 · [x] Settimana 3 · [x] Settimana 4 · [x] Settimana 5
+- [x] Settimana 6 (`11-23-26-REPORT_6`) · [x] Settimana 7 (`11-30-26-REPORT_4`: numero da controllare) · [ ] Settimana 8 · [ ] Settimana 9
 
 ## B. Programma settimanale (verso l'esame)
 
@@ -93,23 +101,23 @@ Hypervisor: VirtualBox (già installato sul Mac: Intel x86_64, 16 GB di RAM).
 (La settimana 1 comprende solo i due giorni iniziali: 15/10 – 16/10)
 Materiale dell'Academy (sezione A): spunta quello che hai già fatto.
 
-### Settimana 6 · 16/11 – 20/11 ← siamo qui
-- [ ] Spuntare nel piano le attività già fatte
+### Settimana 6 · 16/11 – 20/11
+- [x] Spuntare nel piano le attività già fatte (aggiornato il 07/12)
 - [ ] Recuperare il materiale dell'Academy rimasto indietro (sezione A)
-- [ ] Preparare il laboratorio (vedi sezione **Laboratorio**)
-- [ ] Test d'ingresso sugli strumenti essenziali (5 domande, senza cercare)
-- [ ] **Strumenti essenziali:** shell, redirezioni (`>`, `>>`, `2>`, `|`), `grep` ed espressioni regolari
-- [ ] File: creare, copiare, spostare, cancellare; hard link e link simbolici
-- [ ] Archivi e compressione: `tar`, `gzip`, `bzip2`, `xz`
-- [ ] Trovare la documentazione: `man` (sezioni, `man -k`), `info`, `/usr/share/doc`
-- [ ] Pacchetti: `dnf` (install, remove, search, provides, history), configurare un repository
+- [~] Preparare il laboratorio (vedi sezione **Laboratorio**)
+- [x] Test d'ingresso sugli strumenti essenziali (16/11, [esito](docs/test/2026-11-16-test-ingresso-settimana-6.md))
+- [~] **Strumenti essenziali:** shell, redirezioni (`>`, `>>`, `2>`, `|`), `grep` ed espressioni regolari — test d'ingresso, `awk` e `sed` (19/11), lab di scripting
+- [x] File: creare, copiare, spostare, cancellare; hard link e link simbolici — esercizi del cap. 04 (17–18/11)
+- [~] Archivi e compressione: `tar`, `gzip`, `bzip2`, `xz` — solo teoria (test d'ingresso)
+- [~] Trovare la documentazione: `man` (sezioni, `man -k`), `info`, `/usr/share/doc` — sezioni, `apropos`, `less` sì; poco `info` e `/usr/share/doc`
+- [~] Pacchetti: `dnf` (install, remove, search, provides, history), configurare un repository — solo `dnf provides`
 
 ### Settimana 7 · 23/11 – 27/11
 - [ ] **Utenti e gruppi:** creare, modificare ed eliminare utenti e gruppi; `/etc/passwd`, `/etc/shadow`, `/etc/group`
 - [ ] Password e scadenza (`chage`), configurare `sudo` (`visudo`, `/etc/sudoers.d/`)
 - [ ] **Permessi:** rwx, ugo, notazione ottale, `umask`, SUID/SGID/sticky, directory condivise con SGID
 - [ ] Diagnosticare problemi di permessi
-- [ ] **Script shell:** variabili, argomenti (`$1`, `$@`, `$#`), exit code, `if`/`test`, cicli `for`/`while`, catturare l'output dei comandi
+- [~] **Script shell:** variabili, argomenti (`$1`, `$@`, `$#`), exit code, `if`/`test`, cicli `for`/`while`, catturare l'output dei comandi — variabili, `$#`, `$?`, `$( )` sì (lab scripting 01); `if`, `test`, cicli no
 
 ### Settimana 8 · 30/11 – 04/12
 - [ ] **Processi:** `ps`, `top`, segnali e `kill`, `nice`/`renice`, job in background
@@ -118,9 +126,9 @@ Materiale dell'Academy (sezione A): spunta quello che hai già fatto.
 - [ ] **Log:** `journalctl`, journal persistente, `/var/log`
 - [ ] `tuned`: profili e profilo raccomandato
 
-### Settimana 9 · 07/12 – 11/12 (08/12 festivo)
-- [ ] **Storage:** dischi, MBR e GPT, partizioni (`fdisk`, `gdisk`, `parted`)
-- [ ] **LVM:** PV, VG, LV; creare, estendere, ridimensionare
+### Settimana 9 · 07/12 – 11/12 (08/12 festivo) ← siamo qui
+- [~] **Storage:** dischi, MBR e GPT, partizioni (`fdisk`, `gdisk`, `parted`) — teoria (25–26/11) e installer (01/12); niente `fdisk`/`gdisk`/`parted` da terminale
+- [~] **LVM:** PV, VG, LV; creare, estendere, ridimensionare — da terminale (09/11) e negli installer (01/12); estendere e ridimensionare no
 - [ ] **File system:** creare e montare ext4, xfs, vfat; `/etc/fstab` con UUID ed etichette
 - [ ] Swap: aggiungere swap senza toccare quello esistente
 - [ ] Estendere un LV e il suo file system
@@ -150,7 +158,7 @@ Materiale dell'Academy (sezione A): spunta quello che hai già fatto.
 - [ ] Seconda simulazione d'esame
 
 ### Settimana 14 · 11/01 – 15/01 — Esame
-- [ ] Simulazioni d'esame e ripasso dei punti deboli (dal `diario-errori.md`)
+- [ ] Simulazioni d'esame e ripasso dei punti deboli (dal registro del ripasso, `docs/ripasso/argomenti.md`)
 - [ ] **Esame Track 1**
 
 ---

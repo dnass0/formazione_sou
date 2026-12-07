@@ -17,10 +17,21 @@ formazione_sou/
 ├── docs/
 │   ├── README.md          ← indice della documentazione
 │   ├── libro/             ← libro di testo, un capitolo per argomento
+│   │   ├── glossario.md   ← tutti i termini incontrati, aggiornato a ogni sessione
+│   │   └── pdf/           ← PDF del libro e del glossario, con lo script che li genera
+│   ├── ripasso/           ← ripasso a intervalli: metodo, registro degli argomenti, diario del mese
 │   ├── resoconti/         ← i miei report settimanali per l'Academy
 │   ├── resoconti-chat/    ← resoconto di ogni sessione di studio con Claude
 │   ├── test/              ← test d'ingresso, quiz e simulazioni, con l'esito
 │   └── glossario/         ← inglese tecnico delle pagine man
+├── studio/
+│   ├── README.md          ← come si usano lezioni e kit
+│   ├── lezioni/
+│   │   ├── scripting/     ← 24 lezioni di scripting bash a problemi, più gli allenamenti
+│   │   └── AdminLinux/    ← 15 lezioni veloci di comandi sulla Rocky Linux Admin Guide
+│   └── lab/
+│       ├── scripting/     ← kit: prepara.sh, verifica.sh e palestra/ con i miei script
+│       └── AdminLinux/    ← kit dello stesso tipo, con correttore anche sullo stato del sistema
 └── esercizi/
     ├── esercizio_bonus_Paolo.md   ← awk, grep e sed in pipe su un CSV
     ├── rubrica.csv                ← dati di prova dell'esercizio bonus
@@ -32,10 +43,13 @@ formazione_sou/
 | [`PIANO_STUDIO.md`](PIANO_STUDIO.md) | Routine settimanale, argomenti delle track, checklist dei progressi |
 | [`docs/README.md`](docs/README.md) | Indice di tutta la documentazione e cronologia delle sessioni |
 | [`docs/libro/`](docs/libro/README.md) | Lezioni teoriche in stile libro di testo, dal basso livello (kernel, file system, processi) fino ai comandi |
+| [`docs/libro/glossario.md`](docs/libro/glossario.md) | Glossario di tutti i termini incontrati: origine del nome, cosa indica, dove l'ho incontrato ([PDF](docs/libro/pdf/glossario.pdf)) |
+| [`docs/ripasso/`](docs/ripasso/README.md) | Ripasso a intervalli: registro degli errori per area (Linux, Scripting) e per argomento, con livelli e scadenze |
 | [`docs/resoconti/`](docs/resoconti/) | Report settimanali inviati all'Academy |
 | [`docs/resoconti-chat/`](docs/resoconti-chat/) | Cosa è stato fatto in ogni sessione: concetti, esercizi, errori, cose in sospeso |
 | [`docs/test/`](docs/test/) | Test con le mie risposte e la valutazione di ciascuna |
 | [`docs/glossario/`](docs/glossario/inglese-tecnico-man.md) | Parole inglesi frequenti nelle pagine `man` e metodo per leggerle |
+| [`studio/`](studio/README.md) | I due lab a problemi (scripting e AdminLinux): lezioni, kit e palestra |
 | [`esercizi/`](esercizi/) | Esercizi svolti e materiale extra |
 
 ---

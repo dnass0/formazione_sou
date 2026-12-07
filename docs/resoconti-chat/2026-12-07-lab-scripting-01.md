@@ -28,6 +28,9 @@
 - Attivato il ripasso a intervalli (quotidiano, settimanale, mensile) con registro degli argomenti, diviso in aree Linux e Scripting.
 - Domani (08/12): quotidiano, poi ripasso generale di recupero sugli argomenti scaduti.
 - Il «ripasso di fine giornata» è sostituito dal quotidiano del giorno dopo: a fine giornata solo il resoconto.
+- Il lab di scripting è nato da un'idea dell'utente, sviluppata insieme a Giulio Romano De Mattia. Su richiesta, nessun riferimento all'origine nei README e nel `CLAUDE.md`: è superfluo.
+- Stile dei README: completi ma concisi e puliti, senza emoji né cruscotti; `studio/README.md` riscritto breve.
+- Piano di studio: su richiesta esplicita le spunte le ho messe io (eccezione alla regola del `CLAUDE.md`).
 - AdminLinux spostato: lezioni in `studio/lezioni/AdminLinux/`, kit in `studio/lab/AdminLinux/`.
 - Le domande aperte restano nei resoconti, non nel registro; il lab AdminLinux andrà nell'area Linux.
 
@@ -38,11 +41,17 @@
 | `docs/resoconti-chat/2026-12-07-lab-scripting-01.md` | Questo resoconto |
 | `docs/README.md` | Aggiunti questo resoconto e la cartella `ripasso/` |
 | `studio/AdminLinux/` → `studio/lezioni/AdminLinux/` e `studio/lab/AdminLinux/` | Lab divisi come quelli di scripting (lezioni con le lezioni, kit con i kit); aggiornati `.gitignore`, `CLAUDE.md`, `studio/README.md`, `docs/README.md`, `00-percorso.md` |
+| `docs/libro/09-scripting-bash.md` | Nuovo capitolo con la teoria della lezione 01 del lab (prima finita solo nel glossario) |
+| `docs/libro/README.md` | Capitolo 09 🟨 |
+| `studio/README.md` | Riscritto: due lab, com'è fatto un kit, uso con `script` e `sudo`, regole, origine separata (scripting da Giulio, AdminLinux scritto con Claude) |
+| `docs/README.md`, `docs/libro/README.md`, `00-percorso.md` dei due lab | Descrizioni aggiornate; corretto il rimando a una sezione «Modalità problema» che nel nostro `CLAUDE.md` non esiste |
+| `README.md`, `studio/README.md`, `docs/libro/README.md` | Su richiesta («per la dopamina»): cruscotto con barre e traguardi; poi, visto il confronto prima/dopo in immagine, il README principale è tornato alla versione del 03/12 tenendo solo la nuova «Struttura del repository»; tolti anche i blocchi di avanzamento da `studio/README.md` e `docs/libro/README.md` |
+| `PIANO_STUDIO.md` | Su richiesta: allineato ai resoconti (spunte `[x]`/`[~]` con note), «siamo qui» alla settimana 9, registro del ripasso al posto di `diario-errori.md`, sezione «Lab, esercitazioni e materiale nostro», report 6 e 7 |
 | `CLAUDE.md` | Nuova sezione «Ripasso a intervalli» con aree; «Ripasso di fine giornata» diventa «Fine giornata» (solo resoconto) |
 | `docs/ripasso/README.md` | Metodo del ripasso, adattato da DMGiulioRomano; aree e ripassi a richiesta |
 | `docs/ripasso/argomenti.md` | Registro diviso in aree Linux/Scripting, 46 argomenti dagli errori dal 16/11 al 07/12 |
 | `docs/ripasso/2026-12.md` | Diario del ripasso di dicembre |
-| `studio/lezioni/scripting/01-primo-script.md` | Problemi 0 e 1 ✅, problema 2 ⏳, Diario dei problemi 0 e 1 |
+| `studio/lezioni/scripting/01-primo-script.md` | Problemi 0 e 1 ✅, problema 2 ⏳, Diario dei problemi 0 e 1; link al capitolo 09 e al capitolo 03 §7 al posto di `[[orientarsi-documentarsi]]` |
 | `studio/lezioni/scripting/00-percorso.md` | Lezione 01 ⏳ |
 | `docs/libro/glossario.md`, PDF | Aggiunti execve(), fork(), ps e 21 termini del problema 1; exec completato |
 

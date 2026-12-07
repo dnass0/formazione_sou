@@ -9,6 +9,8 @@ aliases:
 
 Prima di programmare serve capire cosa la shell fa di ciò che scrivi: dove finisce un argomento, quando una variabile si spezza, cosa significa «eseguibile».
 
+La teoria scoperta in questa lezione è nel [Capitolo 09 – Scripting Bash](../../../docs/libro/09-scripting-bash.md).
+
 ```sh
 ./prepara.sh 01 && cd palestra/l01
 ```
@@ -88,7 +90,7 @@ disco_root_libero: <spazio libero su />, come 12G
 **Verifica.** `../../verifica.sh 01 1`
 
 > [!question]- Indizio 1
-> Riesci a farlo prima a mano, un dato alla volta? Quale comando ti ha già risposto a domande simili negli appunti di [[orientarsi-documentarsi|Orientarsi e documentarsi]]?
+> Riesci a farlo prima a mano, un dato alla volta? Quale comando ti ha già risposto a domande simili negli appunti di [Capitolo 03 §7, La documentazione locale](../../../docs/libro/03-shell-strumenti-essenziali.md#7-la-documentazione-locale)?
 
 > [!question]- Indizio 2
 > Ti manca il nome di un comando. Come chiedi al sistema «quale comando parla di memoria»? Cosa cerca `apropos`, e dove?

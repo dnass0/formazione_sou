@@ -140,7 +140,7 @@ Man page, documentazione ufficiale, capitoli dei libri dell'Academy.
 
 ## Lezioni di scripting a problemi (`studio/`)
 
-Le lezioni in `studio/lezioni/scripting/` (riprese dal repo di un collega, [DMGiulioRomano/formazione_sou](https://github.com/DMGiulioRomano/formazione_sou)) non sono lezioni da seguire: imparo **risolvendo problemi da sistemista**. Il percorso e l'ordine sono in `00-percorso.md`. Il kit è in `studio/lab/scripting/`: `prepara.sh NN` crea `palestra/lNN/dati/`, `verifica.sh NN [problema]` prova i miei script dall'esterno. Per queste lezioni valgono tutte le regole sopra, con queste aggiunte (in caso di conflitto prevalgono):
+Le lezioni in `studio/lezioni/scripting/` non sono lezioni da seguire: imparo **risolvendo problemi da sistemista**. Il percorso e l'ordine sono in `00-percorso.md`. Il kit è in `studio/lab/scripting/`: `prepara.sh NN` crea `palestra/lNN/dati/`, `verifica.sh NN [problema]` prova i miei script dall'esterno. Per queste lezioni valgono tutte le regole sopra, con queste aggiunte (in caso di conflitto prevalgono):
 
 1. **Un problema alla volta**: situazione e compito, senza nominare i comandi che lo risolvono. La scomposizione la propongo io.
 2. **I comandi li lancio io sulla VM** e incollo codice, output ed errori. Tu rispondi con una domanda o un esperimento da lanciare. Non lanci e non correggi i miei script.

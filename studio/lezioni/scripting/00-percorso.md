@@ -7,7 +7,7 @@ aliases:
 ---
 # Scripting — Il percorso
 
-L'informatica si impara programmando: qui i comandi Linux si incontrano perché servono a risolvere un problema da sistemista. Ogni problema descrive una situazione e il comportamento atteso, non come ottenerlo. Il metodo per le sessioni con Claude è nella sezione «Modalità problema» di `CLAUDE.md`.
+L'informatica si impara programmando: qui i comandi Linux si incontrano perché servono a risolvere un problema da sistemista. Ogni problema descrive una situazione e il comportamento atteso, non come ottenerlo. Il metodo per le sessioni con Claude è nella sezione «Lezioni di scripting a problemi» di [`CLAUDE.md`](../../../CLAUDE.md); la teoria che scopri risolvendo i problemi finisce nel [Capitolo 09 – Scripting Bash](../../../docs/libro/09-scripting-bash.md).
 
 ## La mappa
 

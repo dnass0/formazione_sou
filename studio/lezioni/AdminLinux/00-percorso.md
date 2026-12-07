@@ -71,7 +71,7 @@ Se una tua prova a mano ha rovinato `dati/`, `../../prepara.sh 03` la rigenera. 
 5. **Verifica:** il correttore, oppure Claude.
 6. **Dopo:** le domande finali, a cui rispondi spiegando ciò che hai fatto.
 
-Le regole per lavorarci con Claude sono in `CLAUDE.md`: le stesse del lab di scripting.
+Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../../../CLAUDE.md): le stesse del lab di scripting (sezione «Lezioni di scripting a problemi»), con le aggiunte della sezione «Lab AdminLinux».
 
 ## Preparare la macchina
 
@@ -143,7 +143,7 @@ Argomenti d'esame che la guida non tratta e che questo lab tocca comunque: GPT, 
 |---|---|---|
 | *Rocky Linux Admin Guide* (it, ed. 2023) | Rocky Documentation Team, CC BY-SA 4.0 | La sequenza dei capitoli, i comandi, le funzioni `mcd` e l'alias `cmount` (4.8.3), il servizio di esempio (11.3.2) |
 | [Obiettivi dell'esame EX200](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam) | Red Hat | La forma dei problemi «Sistema» e della prova finale |
-| [Lab di scripting](../../lezioni/scripting/00-percorso.md) | Repository di un collega dell'Academy | Struttura dei problemi, kit `prepara.sh` / `verifica.sh` |
+| [Lab di scripting](../../lezioni/scripting/00-percorso.md) | Questo repository | Struttura dei problemi, kit `prepara.sh` / `verifica.sh` |
 
 I dati sono generati da `prepara.sh`; gli indirizzi IP appartengono ai blocchi riservati alla documentazione, più `10.0.0.5` che è privato.
 
