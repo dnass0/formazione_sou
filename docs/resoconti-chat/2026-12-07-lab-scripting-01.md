@@ -16,6 +16,7 @@
 12. «Dopo» del problema 1: D1 shebang letto dal kernel ✅; D2 `./` contro `bash`: senza `x` funziona solo `bash` ✅, catena env/bash ❌ → esperimento `ps -o pid,ppid,args` → «env fa execve e diventa bash» ✅; D3 `./` perché bash cerca solo in `PATH` ✅. **Problema 1 concluso.**
 13. Su richiesta: presa dal repo di DMGiulioRomano la sezione «Ripasso» del `CLAUDE.md`, aggiunta come «Ripasso a intervalli» (percorsi in `docs/ripasso/`). Poi, su conferma, portato anche il metodo e creati registro e diario del mese.
 14. Registro del ripasso esteso a tutte le sessioni dal 16/11 (46 argomenti) e diviso in aree Linux e Scripting, con ripassi a richiesta per area e generale.
+- **Problema 2 `argomenti.sh` risolto (2/2).** Scomposizione: righe 1–3 dai parametri posizionali, il conteggio da `$#` (parametro speciale), il nome da `$0` (contiene il percorso come scritto). Ultimo campo con `awk -F"/"`: prima `awk` senza input (aspettava il terminale), poi `{ $NF }` senza `print`.
 
 ## Concetti spiegati
 

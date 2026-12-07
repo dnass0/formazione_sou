@@ -21,7 +21,7 @@ La teoria scoperta in questa lezione è nel [Capitolo 09 – Scripting Bash](../
 | --- | -------------------------------------------- | ----- |
 | 0   | Previsioni — carta e penna, poi la prova     | ✅ |
 | 1   | `scheda.sh` — inquadrare una macchina        | ✅ |
-| 2   | `argomenti.sh` — cosa riceve uno script      | ⏳ |
+| 2   | `argomenti.sh` — cosa riceve uno script      | ✅ |
 | 3   | `salva-conf.sh` — copia prima di toccare     | — |
 | 4   | `conta-righe.sh` — riparare uno script rotto | — |
 
@@ -273,6 +273,18 @@ Errori di metodo: tre sessioni di `script` annidate sullo stesso log (07/12); un
 > **D28.** Perché `./`? / **R.** «comando non trovato, perché cerca solo nel PATH» ✅.
 
 Errori di metodo: previsioni saltate (`chmod`, `od`), correttore lanciato più volte prima di guardare l'output dello script.
+
+### Problema 2 — `argomenti.sh` (07/12/2026)
+
+> **D29.** Da dove arriva l'informazione di ogni riga? / **R.** «dai parametri posizionali» 🟨: giusto per le righe 1–3; il numero è `$#`, che è un **parametro speciale** (conta i posizionali, non è uno di loro) ✅ dopo la domanda «in quale `$N` c'è scritto 4?».
+
+> **D30.** Da `palestra/`, cosa stampa `echo "$0"` lanciando `l01/argomenti.sh uno`? / **R.** «l01/argomenti.sh, il percorso con cui l'ho lanciato; uso `/` come separatore e prendo l'ultimo campo» ✅.
+
+> **D31.** `awk -F"/" '{ $NF }'` da solo al prompt: cosa succede? / **R.** «resta in attesa perché legge dallo standard input, la tastiera» ✅ → nello script `$0` non arrivava ad `awk`: corretto con una pipe.
+
+> **D32.** Nome vuoto (`script: `) con l'input ormai giusto → confronto con `awk 'NR == 2 { print $4 }'` di D24 → trovato da me cosa mancava fra le graffe ✅. Correttore 2/2 ✅.
+
+Errori di metodo: sessione di `script` chiusa senza accorgersene (log fermo per due ore); script scritto e lanciato prima della previsione.
 
 ## Sintesi
 

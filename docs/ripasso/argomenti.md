@@ -247,8 +247,8 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 #### Parametri speciali `$0`, `$$`, `$#`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D9
 - **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione
-- **Forme usate:** previsione, `echo $0 $$ $#` (2026-11-27)
+- **Esiti:** 2026-11-27 ❌ lezione; 2026-12-07 ◐ lezione (P2 D29: `$#` chiamato «parametro posizionale»)
+- **Forme usate:** previsione, `echo $0 $$ $#` (2026-11-27); scomposizione dell'output di `argomenti.sh` (2026-12-07)
 
 #### Sostituzione di comando `$( )`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D13
@@ -301,6 +301,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-11-26
 - **Esiti:** 2026-11-19 ❌ lezione (`$1` come prima riga, pattern `/bin/bash`, `[1-3]` invece di `NR <= 3`, `F:` senza trattino)
 - **Forme usate:** esercizi su `/etc/passwd` 1–4 (2026-11-19)
+- **Esiti (segue):** 2026-12-07 ❌ lezione (P2 D31–D32: `awk` senza input nello script, resta sul terminale; `{ $NF }` senza `print` non stampa niente)
 
 #### `grep` distingue maiuscole e minuscole
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D23
