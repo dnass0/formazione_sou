@@ -5,7 +5,8 @@
 | [`lezioni/scripting/`](lezioni/scripting/00-percorso.md) | 24 lezioni di scripting bash a problemi e gli [allenamenti](lezioni/scripting/allenamenti.md). Si parte da `00-percorso.md` |
 | [`lab/scripting/`](lab/scripting/) | Il kit: `prepara.sh` genera i dati della palestra, `verifica.sh` corregge gli script |
 | `lab/scripting/palestra/` | Creata da `prepara.sh`: qui scrivo i miei script (`dati/` si rigenera e non va su git) |
-| [`AdminLinux/`](AdminLinux/lezioni/00-percorso.md) | Lab veloce di **comandi** (1–2 giorni): ripasso pratico di tutta la *Rocky Linux Admin Guide* in 15 lezioni a problemi, con correttore che controlla l'uscita dei comandi e lo stato del sistema. Si parte da `AdminLinux/lezioni/00-percorso.md` |
+| [`lezioni/AdminLinux/`](lezioni/AdminLinux/00-percorso.md) | Lab veloce di **comandi** (1–2 giorni): ripasso pratico di tutta la *Rocky Linux Admin Guide* in 15 lezioni a problemi. Si parte da `00-percorso.md` |
+| [`lab/AdminLinux/`](lab/AdminLinux/) | Il suo kit: `prepara.sh` e `verifica.sh`, con correttore che controlla l'uscita dei comandi e lo stato del sistema; la palestra è in `lab/AdminLinux/palestra/` |
 
 Come si usa (sulla VM Rocky, non sul Mac):
 

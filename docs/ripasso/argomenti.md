@@ -1,0 +1,321 @@
+---
+tags:
+  - ripasso
+aliases:
+  - Registro del ripasso
+---
+# Registro degli argomenti
+
+Il metodo è in [README](README.md). Esiti: ✅ al primo colpo, ◐ giusta dopo uno o più indizi, ❌ risposta chiesta o lasciata. La fonte `lezione` indica un errore registrato durante una lezione, un problema, un esercizio, un test o un'interrogazione.
+
+Il registro è diviso in **aree** (`## Linux`, `## Scripting`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
+
+Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 07/12. Gli altri argomenti entrano man mano.
+
+## Schemi ricorrenti
+
+| Schema | Area | Volte | Dove |
+|---|---|---|---|
+| Attribuire al comando un lavoro che fa la shell (virgolette, espansioni, redirezioni) | Scripting | 4 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13 |
+| Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
+| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione) | Entrambe | 6 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime |
+| Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
+| Hard link tra file system diversi | Linux | 2 | 18/11; 03/12 D2 |
+
+## Linux
+
+### Shell: redirezioni, pipe, grep
+
+#### `sort f > f` svuota il file (bash apre e tronca prima di lanciare il comando)
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D1 · [resoconto 16/11](../resoconti-chat/2026-11-16-test-ingresso-2.md)
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ❌ lezione
+- **Forme usate:** aperta, `sort elenco.txt > elenco.txt` (2026-11-16)
+
+#### Cosa fa la pipe e cosa conta `cat /etc/passwd | grep bash | wc -l`
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D3
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ◐ lezione
+- **Forme usate:** aperta, utente `bashful` (2026-11-16)
+
+#### Ancore di `grep` (`^`, `$`)
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D4
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ◐ lezione
+- **Forme usate:** solo gli utenti con shell bash, `grep 'bash$'` (attenzione a `rbash`) (2026-11-16)
+
+### File, inode, link e directory
+
+#### Cos'è un inode (struttura contro numero; cosa contiene; blocchi, non settori)
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D6 · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D1
+- **Livello:** 0 · **Prossima:** 2026-12-10
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-03 ◐ lezione
+- **Forme usate:** aperta (2026-11-16), aperta orale (2026-12-03)
+
+#### Date dell'inode (atime, mtime, ctime, btime) e `relatime`
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D6 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md)
+- **Livello:** 0 · **Prossima:** 2026-12-10
+- **Esiti:** 2026-11-16 ❌ lezione (`>>` e atime) · 2026-11-18 ❌ lezione (`relatime` confronta anche la ctime) · 2026-12-03 ❌ lezione (ctime letta come creazione)
+- **Forme usate:** esercizio 04-5 con `stat`, `chmod`, `cat`, `>>` (2026-11-18)
+
+#### Hard link e contatore dei link
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D5 · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
+- **Livello:** 1 · **Prossima:** 2026-12-01
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-11-17 ✅ lezione
+- **Forme usate:** aperta (2026-11-16), esercizio 04-1 con `ls -li` (2026-11-17)
+
+#### Hard link tra file system diversi (`EXDEV`)
+- **Fonte:** [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D2
+- **Livello:** 0 · **Prossima:** 2026-12-10
+- **Esiti:** 2026-11-18 ❌ lezione · 2026-12-03 ❌ lezione
+- **Forme usate:** esercizio 04-6 con `stat` e `Device:` (2026-11-18), previsione `ln` da `/home` a `/tmp` (2026-12-03)
+
+#### Link simbolico: contiene esattamente il percorso scritto; il relativo si risolve dalla cartella del link; il percorso sta nell'inode del link
+- **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md)
+- **Livello:** 0 · **Prossima:** 2026-11-25
+- **Esiti:** 2026-11-17 ❌ lezione · 2026-11-18 ❌ lezione
+- **Forme usate:** esercizio 04-3 (2026-11-17), `stat` e `Blocchi: 0` (2026-11-18)
+
+#### Directory: i nomi stanno nel contenuto; creare o cancellare un nome cambia mtime e ctime
+- **Fonte:** [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md)
+- **Livello:** 0 · **Prossima:** 2026-11-25
+- **Esiti:** 2026-11-18 ❌ lezione
+- **Forme usate:** `touch link/1`, `rm link/1` e dimensione della cartella (2026-11-18)
+
+#### Tabella degli inode: caselle fisse, riusate, non scorrono
+- **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
+- **Livello:** 0 · **Prossima:** 2026-11-24
+- **Esiti:** 2026-11-17 ❌ lezione
+- **Forme usate:** esercizio 04-4, inode riusato (2026-11-17)
+
+#### Cartella corrente ≠ file aperto
+- **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
+- **Livello:** 0 · **Prossima:** 2026-11-24
+- **Esiti:** 2026-11-17 ❌ lezione
+- **Forme usate:** esercizio 04-2 (2026-11-17)
+
+#### `df` contro `du` (file cancellato ma ancora aperto)
+- **Fonte:** [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D4
+- **Livello:** 0 · **Prossima:** 2026-12-10
+- **Esiti:** 2026-12-03 ◐ lezione
+- **Forme usate:** aperta, `df` 9 GiB e `du` 2 GiB dopo `rm` di un log aperto (2026-12-03)
+
+#### Superblocco in posizione fissa dentro la partizione
+- **Fonte:** [resoconto 26/11](../resoconti-chat/2026-11-26-confronto-admin-guide.md)
+- **Livello:** 0 · **Prossima:** 2026-12-03
+- **Esiti:** 2026-11-26 ◐ lezione
+- **Forme usate:** aperta (2026-11-26)
+
+#### File di dispositivo: `/dev/null` a caratteri, major e minor
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D12 · [resoconto 30/11](../resoconti-chat/2026-11-30-lab-scripting-01-2.md)
+- **Livello:** 0 · **Prossima:** 2026-12-07
+- **Esiti:** 2026-11-30 ❌ lezione
+- **Forme usate:** previsione, `ls -l /dev/null` (2026-11-30)
+
+### Dischi, partizioni, LVM
+
+#### Campo `Device:` di `stat`: major e minor in esadecimale e in decimale
+- **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
+- **Livello:** 0 · **Prossima:** 2026-12-02
+- **Esiti:** 2026-11-25 ❌ lezione (`802×256`)
+- **Forme usate:** calcolo per `sda2` 8:2 (2026-11-25)
+
+#### Dove sta la tabella delle partizioni (settore 0, non file system né `fstab`)
+- **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
+- **Livello:** 0 · **Prossima:** 2026-12-02
+- **Esiti:** 2026-11-25 ❌ lezione
+- **Forme usate:** aperta, poi a passi su `sda1` dal settore 0 (2026-11-25)
+
+#### Partizione: intervallo contiguo, inizio per tradurre e dimensione per i confini
+- **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
+- **Livello:** 0 · **Prossima:** 2026-12-02
+- **Esiti:** 2026-11-25 ◐ lezione
+- **Forme usate:** blocco 100 di `sda2` (2026-11-25)
+
+#### Allineamento a 1 MiB (inizio al settore 2048)
+- **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
+- **Livello:** 0 · **Prossima:** 2026-12-02
+- **Esiti:** 2026-11-25 ❌ lezione
+- **Forme usate:** verifica in `/sys` (2026-11-25)
+
+#### Dispositivo contro formato (`fdisk` contro `mkfs`, `mkswap`, `pvcreate`)
+- **Fonte:** [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-08
+- **Esiti:** 2026-12-01 ◐ lezione
+- **Forme usate:** riepilogo di Anaconda (2026-12-01)
+
+#### Partizioni primarie, estese e logiche (MBR) contro volumi logici (LVM)
+- **Fonte:** [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-08
+- **Esiti:** 2026-12-01 ❌ lezione
+- **Forme usate:** installer Debian (2026-12-01)
+
+#### Cosa contiene `/boot` (kernel, initramfs, GRUB) e cosa no (la tabella delle partizioni)
+- **Fonte:** [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-08
+- **Esiti:** 2026-12-01 ◐ lezione
+- **Forme usate:** scelta dei PV nell'installer Debian (2026-12-01)
+
+### Installazione, pacchetti, documentazione
+
+#### ISO minimal/netinst e scelta del software nell'installer
+- **Fonte:** [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-08
+- **Esiti:** 2026-12-01 ◐ lezione
+- **Forme usate:** scelta della ISO (2026-12-01)
+
+#### `dnf provides` (quale pacchetto fornisce un file)
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D10
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ◐ lezione
+- **Forme usate:** `/usr/share/man/man7/inode.7.gz` (2026-11-16)
+
+#### Sezioni del manuale; `-S`/`MANSECT` contro `-M`/`MANPATH`
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D9 · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ◐ lezione
+- **Forme usate:** aperta (2026-11-16); sezioni dei risultati di `apropos hostname` (2026-12-07)
+
+#### `apropos`: cerca nelle descrizioni, non vede i builtin, con più parole ne basta una
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D7 e P1 · [resoconto 27/11](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-07 ❌ lezione
+- **Forme usate:** ricerca di `export` (2026-11-27), `apropos cpu core | grep cpu` (2026-12-07)
+
+#### Ricerca in `less` (`/` in avanti, `?` all'indietro, `n`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D24
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** cercare `FIELD_LIST` in `man df` (2026-12-07)
+
+#### Archivi e compressione (compressione ≠ crittografia; `tar` copia i metadati, non gli inode)
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D7
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ❌ lezione
+- **Forme usate:** aperta su `backup.tar.gz` (2026-11-16)
+
+### Utenti e password
+
+#### `/etc/shadow` contiene hash, non password cifrate; `passwd` contro `chpasswd`
+- **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D8
+- **Livello:** 0 · **Prossima:** 2026-11-23
+- **Esiti:** 2026-11-16 ◐ lezione
+- **Forme usate:** aperta (2026-11-16)
+
+### Hardware e unità
+
+#### CPU logiche (socket × core × thread)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D21
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** aperta su `lscpu`; calcolo 2 × 12 × 2 (2026-12-07)
+
+#### Prefissi binari e decimali (KiB/MiB contro kB/MB)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D22
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** aperta «perché /1024 e non /1000» (2026-12-07)
+
+## Scripting
+
+### Variabili, virgolette ed espansioni
+
+#### Chi toglie le virgolette (*quote removal*)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D2
+- **Livello:** 0 · **Prossima:** 2026-12-04
+- **Esiti:** 2026-11-27 ❌ lezione
+- **Forme usate:** previsione, `echo \"ciao      mondo\"` (2026-11-27)
+
+#### Dove finisce il nome di una variabile; variabile non impostata
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D4
+- **Livello:** 0 · **Prossima:** 2026-12-04
+- **Esiti:** 2026-11-27 ❌ lezione
+- **Forme usate:** previsione, `"ciao $nomeX"`, `"[$nome.txt]"` (2026-11-27)
+
+#### Spazi nell'assegnazione (`nome = mario`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D5 e D15
+- **Livello:** 1 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ✅ lezione
+- **Forme usate:** previsione (2026-11-27), aperta «perché dà errore» (2026-12-03)
+
+#### Assegnazione davanti a un comando (`x=5 cmd`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D6
+- **Livello:** 0 · **Prossima:** 2026-12-04
+- **Esiti:** 2026-11-27 ❌ lezione
+- **Forme usate:** previsione, `x=5 echo "[$x]"`, `x=5 printenv x` (2026-11-27)
+
+#### Parametri speciali `$0`, `$$`, `$#`
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D9
+- **Livello:** 0 · **Prossima:** 2026-12-04
+- **Esiti:** 2026-11-27 ❌ lezione
+- **Forme usate:** previsione, `echo $0 $$ $#` (2026-11-27)
+
+#### Sostituzione di comando `$( )`
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D13
+- **Livello:** 0 · **Prossima:** 2026-12-10
+- **Esiti:** 2026-12-03 ❌ lezione
+- **Forme usate:** previsione, `echo "$(date +%Y)"` (2026-12-03)
+
+#### Backtick contro apice singolo
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D14
+- **Livello:** 0 · **Prossima:** 2026-12-10
+- **Esiti:** 2026-12-03 ❌ lezione
+- **Forme usate:** previsione, ``echo "$(date +%Y)" e `date +%Y` `` (2026-12-03)
+
+### Comandi, processi ed esecuzione
+
+#### `type`: alias, builtin, programma
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D10
+- **Livello:** 0 · **Prossima:** 2026-12-04
+- **Esiti:** 2026-11-27 ❌ lezione
+- **Forme usate:** previsione, `type echo cd ls` (2026-11-27)
+
+#### Builtin contro programma su disco (`fork`, `execve`, `exec`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D17
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** aperta; esperimento `bash`, `echo $$`, `exec ps -o pid,comm` (2026-12-07)
+
+#### Shebang ed `env`: chi diventa chi (`execve` senza nuovo processo)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D27
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07)
+
+### Testo e byte
+
+#### Formato di `od` (16 byte per riga, offset in ottale)
+- **Fonte:** [resoconto 30/11](../resoconti-chat/2026-11-30-lab-scripting-01-2.md)
+- **Livello:** 0 · **Prossima:** 2026-12-07
+- **Esiti:** 2026-11-30 ❌ lezione
+- **Forme usate:** previsione, `od -c` su 20 byte (2026-11-30)
+
+#### Byte di valore 0 (NUL) e righe in `od`
+- **Fonte:** [resoconto 30/11](../resoconti-chat/2026-11-30-lab-scripting-01-2.md)
+- **Livello:** 0 · **Prossima:** 2026-12-07
+- **Esiti:** 2026-11-30 ❌ lezione
+- **Forme usate:** previsione, `head -c 5 /dev/zero | od -c` (2026-11-30)
+
+#### `awk`: campi contro righe, `NR`, pattern, `-F`
+- **Fonte:** [resoconto 19/11](../resoconti-chat/2026-11-19-lezione-file-system.md)
+- **Livello:** 0 · **Prossima:** 2026-11-26
+- **Esiti:** 2026-11-19 ❌ lezione (`$1` come prima riga, pattern `/bin/bash`, `[1-3]` invece di `NR <= 3`, `F:` senza trattino)
+- **Forme usate:** esercizi su `/etc/passwd` 1–4 (2026-11-19)
+
+#### `grep` distingue maiuscole e minuscole
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D23
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** pipeline `free -m | grep mem | awk '{ print $2 }'` (2026-12-07)
+
+#### Spazi invisibili nell'output (allineamento di `df`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D24
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** previsione `df -h --output=avail / | tail -n 1` controllata con `od -c` (2026-12-07)
+
+#### `printf`: il formato si copia tale e quale (spazio in coda)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D25
+- **Livello:** 0 · **Prossima:** 2026-12-14
+- **Esiti:** 2026-12-07 ❌ lezione
+- **Forme usate:** `printf "%s \n" "host: $host" …` e correttore (2026-12-07)

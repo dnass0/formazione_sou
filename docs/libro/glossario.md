@@ -11,6 +11,18 @@ Ogni voce ha tre parti:
 
 ## A
 
+**awk**
+
+- **Nome:** iniziali degli autori: Alfred **A**ho, Peter **W**einberger, Brian **K**ernighan (Bell Labs, 1977).
+- **Cosa indica:** linguaggio per elaborare testo: legge una riga (*record*) alla volta, la divide in campi `$1`, `$2`… (separati da spazi e tab, più spazi contano come uno; `$0` è la riga intera) ed esegue il programma `condizione { azione }`. `NR` (*Number of Record*) è il numero della riga corrente, da 1. Esempio: `awk 'NR == 2 { print $4 }'`. Il programma va tra apici singoli perché bash non espanda `$2`. Manuale: `man awk`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**apropos**
+
+- **Nome:** dal greco *apropos* via francese *à propos*, «a proposito (di)».
+- **Cosa indica:** cerca una parola nei **nomi e nelle descrizioni brevi** delle pagine `man` e stampa le pagine trovate con la loro sezione. Con più parole basta che ne compaia **una** (`-a` le richiede tutte). Non vede i builtin, che non hanno pagina `man`. Manuale: `man apropos`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **a capo** (*newline*, `\n`, LF)
 
 - **Nome:** *newline*, «nuova riga»; LF = *Line Feed*, «avanzamento di riga», dalle telescriventi che facevano salire la carta di una riga.
@@ -115,6 +127,18 @@ Ogni voce ha tre parti:
 
 ## C
 
+**chmod**
+
+- **Nome:** *change mode*, «cambia modo»: il *mode* è l'insieme dei permessi del file.
+- **Cosa indica:** cambia i permessi. `chmod +x file` aggiunge l'esecuzione; senza `u`/`g`/`o` vale per tutti (meno quanto toglie la `umask`). Uno script lanciato come `./script` deve avere `x`, perché `execve()` lo controlla. Manuale: `man chmod`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**CPU logica, core, socket, thread**
+
+- **Nome:** *CPU* = *Central Processing Unit*; *core*, «nucleo»; *socket*, «presa, alloggiamento»; *thread*, «filo».
+- **Cosa indica:** il **socket** è lo zoccolo del chip sulla scheda madre; ogni chip ha più **core** (unità di calcolo complete); con l'hyper-threading ogni core porta avanti più **thread**. Il kernel assegna i processi alle **CPU logiche** = socket × core × thread, numerate da 0 (`lscpu`: `CPU(s)` e `On-line CPU(s) list`, per esempio `0-47`).
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **cartella di lavoro** (*working directory*, *cwd*)
 
 - **Nome:** *current working directory*, «cartella di lavoro corrente»; *directory* dal latino *dirigere*, «dirigere, ordinare».
@@ -169,6 +193,12 @@ Ogni voce ha tre parti:
 
 ## E
 
+**env**
+
+- **Nome:** *environment*, «ambiente».
+- **Cosa indica:** esegue un comando cercandolo in `$PATH` (eventualmente con un ambiente modificato). Nello shebang `#!/usr/bin/env bash` serve a trovare bash ovunque sia installata. Lancia il comando con `execve()`, quindi **diventa** quel comando con lo stesso PID: in `ps` non compare. Manuale: `man env`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **echo**
 
 - **Nome:** dal greco *ēchṓ*, «eco»: ripete ciò che riceve.
@@ -181,6 +211,12 @@ Ogni voce ha tre parti:
 - **Cosa indica:** la sostituzione di `$NOME` con il valore della variabile, fatta da bash **prima** di lanciare il comando. Avviene fuori dalle virgolette e dentro le doppie, non dentro le singole. Manuale: `man bash`, sezione EXPANSION, sottosezione *Parameter Expansion*.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (`echo 'ciao $HOME' "ciao $HOME"`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+**execve()**
+
+- **Nome:** *execute*, «eseguire» (latino *exsequi*), più *v* (gli argomenti arrivano come *vettore*, l'`argv`) ed *e* (*environment*, l'ambiente passato al nuovo programma).
+- **Cosa indica:** chiamata di sistema con cui un processo **sostituisce il proprio programma** con quello di un file su disco. PID, padre e file aperti restano gli stessi; codice e memoria vengono rimpiazzati. Non torna indietro: se riesce, il vecchio programma non c'è più. Manuale: `man 2 execve`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, «Dopo» · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **export**
 
 - **Nome:** dal latino *exportare*, *ex* «fuori» + *portare* «portare»: portare fuori.
@@ -190,10 +226,22 @@ Ogni voce ha tre parti:
 **exec**
 
 - **Nome:** dal latino *exsequi*, «portare a termine, eseguire».
-- **Cosa indica:** builtin che **sostituisce** il processo della shell con il comando indicato, senza crearne uno nuovo (stesso PID, programma diverso). Quando il comando finisce, la shell non c'è più: `exec echo $0` dentro `script` ha chiuso la registrazione.
-- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+- **Cosa indica:** builtin che **sostituisce** il processo della shell con il comando indicato, senza crearne uno nuovo (stesso PID, programma diverso). Quando il comando finisce, la shell non c'è più: `exec echo $0` dentro `script` ha chiuso la registrazione. Sotto, bash chiama direttamente `execve()` senza `fork()`: con `bash`, `echo $$` → 2445, `exec ps -o pid,comm` → `ps` ha PID 2445, e alla fine si torna alla shell padre (2395).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · 07/12/2026, [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 ## F
+
+**free**
+
+- **Nome:** inglese, «libero».
+- **Cosa indica:** mostra la memoria RAM e la swap: `total`, `used`, `free`, `shared`, `buff/cache`, `available`. `-m` = `--mebi` (MiB, 1024²), `--mega` = MB (1000²). Legge `/proc/meminfo`. `total` è la memoria utilizzabile, un po' meno di quella installata. Manuale: `man free`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**fork()**
+
+- **Nome:** inglese, «forchetta, biforcazione»: un processo si divide in due.
+- **Cosa indica:** chiamata di sistema con cui un processo crea un **figlio**, una sua copia quasi identica con un PID nuovo. Per lanciare un programma su disco bash fa `fork()`; il figlio fa `execve()` del programma e il padre aspetta che finisca (e ne raccoglie il codice di uscita, `$?`). Un builtin invece gira nel processo della shell, senza `fork()`. Manuale: `man 2 fork`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, «Dopo» · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **file aperto** (da un processo)
 
@@ -207,7 +255,21 @@ Ogni voce ha tre parti:
 - **Cosa indica:** scrivere subito nel file i dati accumulati in memoria (nel *buffer*), invece di aspettare di averne raccolti abbastanza. Con `script -f` il log è aggiornato in tempo reale.
 - **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+## G
+
+**grep -i**
+
+- **Nome:** `-i` = `--ignore-case`, «ignora le maiuscole/minuscole» (*case* dalle casse dei tipografi: *upper case* in alto, *lower case* in basso).
+- **Cosa indica:** senza `-i`, `grep` confronta i caratteri esattamente: `m` (109) e `M` (77) sono byte diversi, quindi `grep mem` non trova `Mem:`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 ## H
+
+**hostname**
+
+- **Nome:** *host*, dal latino *hospes*, «chi ospita»: la macchina che offre servizi; più *name*.
+- **Cosa indica:** stampa il nome della macchina (su questa VM `localhost.localdomain`). Si cambia in modo permanente con `hostnamectl`. Manuale: `man hostname`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **HOME** (variabile)
 
@@ -229,6 +291,34 @@ Ogni voce ha tre parti:
 - **Cosa indica:** una shell che legge i comandi dal terminale, uno alla volta, e mostra il prompt. Il contrario è una shell che esegue uno script da un file.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+## K
+
+**KiB, MiB, GiB (prefissi binari)**
+
+- **Nome:** *kibi*, *mebi*, *gibi* = *kilo/mega/giga binary*, introdotti dalla IEC nel 1998.
+- **Cosa indica:** 1 KiB = 1024 byte, 1 MiB = 1024² byte, 1 GiB = 1024³. I prefissi del Sistema Internazionale (k, M, G) valgono 1000, 1000², 1000³. La RAM si misura in potenze di 2 perché si indirizza in binario; i dischi si vendono in unità decimali (1 TB ≈ 931 GiB).
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+## L
+
+**lscpu**
+
+- **Nome:** *list CPU*.
+- **Cosa indica:** stampa le informazioni sul processore: architettura, `CPU(s)`, socket, core, thread, cache. Manuale: `man lscpu`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**locale**
+
+- **Nome:** inglese, «luogo»: le impostazioni legate alla lingua e al paese.
+- **Cosa indica:** decide lingua dei messaggi, formato di numeri e date: in italiano `df` scrive `3,9G` con la virgola e le intestazioni tradotte (`Dispon.`).
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**less (pager)**
+
+- **Nome:** *pager*, da *page*, «pagina»; *less* è un gioco di parole con il vecchio pager `more` («less is more»).
+- **Cosa indica:** mostra un testo una pagina alla volta: frecce/spazio per scorrere, `g` inizio, `G` fine, `/parola` cerca in avanti, `?parola` all'indietro, `n` occorrenza successiva (*Pattern not found* = non ce ne sono più in quella direzione), `q` esce. `man` lo usa per le pagine. Si usa con una pipe: `comando | less`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 ## M
 
 **metacarattere** (*metacharacter*)
@@ -238,6 +328,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (`echo ciao      mondo`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 ## N
+
+**nproc**
+
+- **Nome:** *number of processing units*.
+- **Cosa indica:** stampa il numero di CPU logiche disponibili al processo corrente (`--all`: tutte quelle installate). Manuale: `man nproc`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **NUL** (`\0`)
 
@@ -254,6 +350,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 30/11/2026, svuotamento di `~/lab.log` con `> ~/lab.log` (inode 16926142 prima e dopo) · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
 
 ## P
+
+**printf**
+
+- **Nome:** *print formatted*, dalla funzione `printf` del linguaggio C.
+- **Cosa indica:** stampa secondo un **formato**: `%s` è sostituito dall'argomento successivo, `\n` è l'a capo, il resto è copiato tale e quale (anche uno spazio in più). Non aggiunge a capo da solo. Se gli argomenti sono più dei segnaposto, **riusa il formato**: `printf '%s\n' a b c` stampa tre righe. Definito da POSIX, più prevedibile di `echo`. Manuale: `help printf`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **pipe** `|`
 
@@ -351,6 +453,12 @@ Ogni voce ha tre parti:
 - **Cosa indica:** il testo che la shell stampa quando è pronta a ricevere un comando, per esempio `[dnasso@localhost ~]$`.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
 
+**ps**
+
+- **Nome:** *process status*, «stato dei processi».
+- **Cosa indica:** stampa l'elenco dei processi. Senza opzioni solo quelli del terminale corrente; `-o` (*output*) sceglie le colonne (`pid`, `ppid`, `comm`…). Manuale: `man ps`, con la sezione EXAMPLES.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, «Dopo» · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **pseudo-terminale** (*pty*, *pseudo-terminal*)
 
 - **Nome:** dal greco *pseudḗs*, «falso». *pty* sta per *pseudo-teletype*: i primi terminali erano telescriventi (*teletype*, da cui la sigla `tty`).
@@ -380,6 +488,24 @@ Ogni voce ha tre parti:
 - **Incontrato:** 30/11/2026, `od -c --address-radix=d /tmp/prova` → offset 0000000, 0000016, 0000020 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
 
 ## S
+
+**shellcheck**
+
+- **Nome:** *shell* + *check*, «controllo».
+- **Cosa indica:** analizza uno script e segnala gli errori tipici (variabili senza virgolette, costrutti non portabili…). Il correttore del lab lo lancia se è installato.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**shebang (`#!`)**
+
+- **Nome:** *sharp* (`#`) + *bang* (`!`).
+- **Cosa indica:** prima riga di uno script: `#!/usr/bin/env bash`. La legge il **kernel** durante `execve()`: se il file comincia con i byte `#!` (35, 33), esegue l'interprete indicato passandogli il percorso dello script. Il percorso dev'essere assoluto (il kernel non usa `$PATH`). Con `bash script` lo shebang è ignorato (è un commento). Senza shebang `execve()` fallisce (`ENOEXEC`) e solo bash ripiega eseguendolo da sé.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**sezioni del manuale**
+
+- **Nome:** *section*, dal latino *sectio*, «taglio».
+- **Cosa indica:** le pagine `man` sono divise in sezioni, indicate tra parentesi: 1 comandi, 2 chiamate di sistema, 3 funzioni di libreria (`3ossl` = OpenSSL), 4 file speciali di `/dev`, 5 formati dei file, 7 concetti, 8 amministrazione. `man 2 fork` apre la sezione 2. Elenco in `man man`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **script** (file)
 
@@ -425,6 +551,12 @@ Ogni voce ha tre parti:
 
 ## T
 
+**tail**
+
+- **Nome:** inglese, «coda»: l'opposto di `head`, «testa».
+- **Cosa indica:** stampa le ultime righe di un testo; `-n N` quante (`tail -n 1` = l'ultima). Manuale: `man tail`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **true** e **false**
 
 - **Nome:** *true*, «vero» (germanico); *false* dal latino *falsus*, participio di *fallere*, «ingannare».
@@ -444,6 +576,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 ## U
+
+**uname**
+
+- **Nome:** *Unix name*.
+- **Cosa indica:** stampa informazioni sul kernel: `-s` il nome (`Linux`), `-r` il **rilascio**, cioè la versione (`5.14.0-…el9…`), `-v` la build (data di compilazione, non la versione), `-n` il nome della macchina. Manuale: `man uname`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **util-linux**
 
@@ -482,11 +620,25 @@ Ogni voce ha tre parti:
 
 ## W
 
+**whoami**
+
+- **Nome:** *who am I?*, «chi sono io?».
+- **Cosa indica:** stampa il nome dell'utente con cui gira il processo (l'utente *effettivo*). Equivale a `id -un`. Manuale: `man whoami`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **wc**
 
 - **Nome:** *word count*, «conteggio delle parole»; *count* dal latino *computare*, «calcolare».
 - **Cosa indica:** conta righe (`-l`, cioè i `\n`), parole (`-w`) e byte (`-c`; senza opzioni stampa tutti e tre, in quest'ordine, da *character*, greco *charaktḗr*, «segno inciso»: nome di quando un carattere era sempre un byte; per i caratteri veri c'è `-m`).
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+## X
+
+**xargs**
+
+- **Nome:** *execute with arguments*.
+- **Cosa indica:** legge lo standard input, lo divide in parole (spazi e a capo) e lancia un comando con quelle parole come argomenti; senza comando usa `echo`. Per questo `… | xargs` toglie gli spazi in testa. Interpreta virgolette e barre rovesciate. Manuale: `man xargs`.
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 ## Simboli
 
@@ -533,6 +685,8 @@ Ogni voce ha tre parti:
 
 ## Cronologia
 
+- 2026-12-07: aggiunti apropos, awk, chmod, CPU logica/core/socket/thread, env, free, grep -i, hostname, KiB/MiB, less, locale, lscpu, nproc, printf, sezioni del manuale, shebang, shellcheck, tail, uname, whoami, xargs.
+- 2026-12-07: aggiunti execve(), fork(), ps; exec completato con l'esperimento dei PID.
 - 2026-12-03: aggiunti backtick, date, sostituzione di comando, stringa, subshell.
 - 2026-11-30: aggiunti df, file aperto, O_TRUNC, radix, /dev/null, devtmpfs, dispositivo a blocchi/caratteri, ASCII, bit/byte, NUL; append aggiornato.
 - 2026-11-27: aggiunti offset, ottale; formato di `od`; opzioni di `wc`.

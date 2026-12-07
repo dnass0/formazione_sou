@@ -10,12 +10,13 @@ Tutto il materiale prodotto durante lo studio.
 | [`libro/glossario.md`](libro/glossario.md) | Glossario dei termini incontrati, aggiornato a ogni sessione ([PDF](libro/pdf/glossario.pdf)) |
 | [`resoconti-chat/`](resoconti-chat/) | Resoconto di ogni chat con Claude |
 | [`resoconti/`](resoconti/) | I miei report settimanali per l'Academy |
+| [`ripasso/`](ripasso/README.md) | Ripasso a intervalli: metodo, registro degli argomenti ([argomenti.md](ripasso/argomenti.md)) e diario del mese |
 | [`test/`](test/) | Test, quiz e simulazioni, con l'esito delle risposte |
 | [`glossario/`](glossario/inglese-tecnico-man.md) | Glossario dell'inglese tecnico delle pagine `man` |
 
 Fuori da `docs/`:
 - il piano di studio è in [`PIANO_STUDIO.md`](../PIANO_STUDIO.md);
-- le lezioni di scripting a problemi e il loro laboratorio sono in [`studio/`](../studio/README.md), insieme al lab veloce di comandi [AdminLinux](../studio/AdminLinux/lezioni/00-percorso.md);
+- le lezioni di scripting a problemi e il loro laboratorio sono in [`studio/`](../studio/README.md), insieme al lab veloce di comandi [AdminLinux](../studio/lezioni/AdminLinux/00-percorso.md);
 - gli esercizi svolti sono in [`esercizi/`](../esercizi/);
 - la presentazione del repository è nel [`README.md`](../README.md) principale.
 
@@ -37,3 +38,4 @@ Fuori da `docs/`:
 | 01/12/2026 | [Esercitazioni Step 5–7: due VM, utenti, permessi](resoconti-chat/2026-12-01-esercitazioni-step5-7.md) |
 | 03/12/2026 | [Ripasso generale sulla Rocky Admin Guide (interrogazione)](resoconti-chat/2026-12-03-ripasso-admin-guide.md) |
 | 03/12/2026 | [Lab di scripting: lezione 01, riga 14](resoconti-chat/2026-12-03-lab-scripting-01.md) |
+| 07/12/2026 | [Lab di scripting: lezione 01, domande «Dopo»](resoconti-chat/2026-12-07-lab-scripting-01.md) |

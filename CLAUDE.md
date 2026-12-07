@@ -19,17 +19,24 @@ Se mi accorgo di aver spiegato qualcosa a metà, lo dico apertamente e lo comple
 
 Prima di tutto leggi l'ultimo resoconto in `docs/resoconti-chat/` (e i test aperti in `docs/test/`), così sai dove eravamo rimasti. Poi riassumimi in poche righe da dove ripartiamo e cosa resta in sospeso.
 
-## Ripasso di fine giornata
+## Fine giornata
 
-Ogni giorno l'**ultima mezz'ora** è dedicata a:
-1. **ripasso** di tutto quello che abbiamo affrontato nella giornata (la parte più importante: domande, collegamenti, punti deboli), usando anche le domande «Dopo» dei problemi di scripting risolti in giornata;
-2. **resoconto** della chat, scritto molto velocemente.
+Quando ti dico che la giornata finisce (o quando te lo chiedo), fermati anche a metà di un argomento e aggiorna il **resoconto** della chat, molto velocemente. Il ripasso della giornata non si fa la sera: lo fa il ripasso quotidiano della conversazione successiva (vedi sotto).
 
-Quando ti dico che inizia l'ultima mezz'ora (o quando te lo chiedo), fermati e passa al ripasso, anche a metà di un argomento.
+## Ripasso a intervalli
+
+Ripreso dal `CLAUDE.md` del repo di un collega ([DMGiulioRomano/formazione_sou](https://github.com/DMGiulioRomano/formazione_sou)), con i percorsi adattati a `docs/`.
+
+Il metodo è in `docs/ripasso/README.md`: leggilo prima di ogni ripasso.
+
+- **Inizio conversazione:** controlla nel diario del mese (`docs/ripasso/AAAA-MM.md`) se il ripasso quotidiano di oggi è fatto. Se manca, proponilo prima di tutto il resto; se è la prima conversazione della settimana o del mese, poi il settimanale e il mensile. Con «salta» lo registri come saltato.
+- **Registro:** dopo ogni domanda aggiorna `docs/ripasso/argomenti.md` (esito, livello, prossima, forma usata) e il diario del mese.
+- **Durante lo studio:** in lezioni, problemi ed esercizi, ogni errore o «non so» che va nel diario della lezione entra anche in `argomenti.md`, senza che te lo chieda.
+- **Aree:** il registro è diviso in area Linux e area Scripting, e dentro per argomento. Su richiesta faccio «ripasso Linux», «ripasso Scripting» o «ripasso generale» (dettagli nel metodo).
 
 ## Domande lasciate indietro
 
-Tieni traccia delle domande che mi fai e a cui non ho ancora risposto (anche nel resoconto, in "Domande aperte"). **Ricordamele sempre**: prima di passare a un argomento nuovo e durante il ripasso di fine giornata.
+Tieni traccia delle domande che mi fai e a cui non ho ancora risposto (anche nel resoconto, in "Domande aperte"). **Ricordamele sempre**: prima di passare a un argomento nuovo e a fine giornata. Restano nei resoconti, non nel registro del ripasso: sono cose mai spiegate, non errori da ripassare.
 
 ## Il tuo ruolo: sei il mio professore, non il mio assistente
 
@@ -147,9 +154,9 @@ Le lezioni in `studio/lezioni/scripting/` (riprese dal repo di un collega, [DMGi
 7. **La teoria va nel libro**: i link `[[nome|Titolo]]` delle lezioni puntano ad appunti del repo originale che qui non esistono. Quando ne incontriamo uno, il concetto va nel capitolo giusto di `docs/libro/` (dopo che l'ho scoperto io) e il link si sostituisce con quello al capitolo, in formato Markdown con percorso relativo (es. `[Capitolo 03](../../../docs/libro/03-shell-strumenti-essenziali.md#sezione)`), non `[[...]]`: così funziona in Obsidian, su GitHub e nel PDF del libro.
 8. **Nuovi problemi**: stessa struttura (Situazione, riquadro «Il contesto», Compito con argomenti e codici di uscita, Verifica, indizi in riquadri chiusi, Dopo), aggiunti al correttore e collaudati fuori dal repo con una soluzione giusta (deve passare) e una ingenua (deve essere bocciata).
 
-### Lab AdminLinux (`studio/AdminLinux/`)
+### Lab AdminLinux (`studio/lezioni/AdminLinux/`, `studio/lab/AdminLinux/`)
 
-Ripasso veloce (1–2 giorni) di comandi e concetti della *Rocky Linux Admin Guide*, una lezione per capitolo più una prova finale. Lezioni in `studio/AdminLinux/lezioni/`, kit in `studio/AdminLinux/lab/` (stesso uso di quello di scripting). Valgono **tutte** le regole delle lezioni di scripting qui sopra, con queste differenze:
+Ripasso veloce (1–2 giorni) di comandi e concetti della *Rocky Linux Admin Guide*, una lezione per capitolo più una prova finale. Lezioni in `studio/lezioni/AdminLinux/`, kit in `studio/lab/AdminLinux/` (stesso uso di quello di scripting). Valgono **tutte** le regole delle lezioni di scripting qui sopra, con queste differenze:
 
 1. Si allenano **comandi**, non script: nei problemi «Riga» il file `pN.sh` contiene una sola riga di comando; nei problemi «Risposte» le risposte vanno in `risposte.txt` (il correttore ne conosce solo le impronte sha256); nei problemi «Sistema» si cambia la VM con `sudo` e il correttore (`sudo ../../verifica.sh NN`) guarda lo stato del sistema, come all'EX200.
 2. **Ritmo veloce**: niente lezioni lunghe. Le spiegazioni restano complete (Regola n. 1), ma brevi e mirate al punto debole emerso; se un approfondimento si allunga, proponi di rimandarlo al libro.

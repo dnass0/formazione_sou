@@ -17,9 +17,9 @@ Prima di programmare serve capire cosa la shell fa di ciò che scrivi: dove fini
 
 | #   | Problema                                     | Stato |
 | --- | -------------------------------------------- | ----- |
-| 0   | Previsioni — carta e penna, poi la prova     | — |
-| 1   | `scheda.sh` — inquadrare una macchina        | — |
-| 2   | `argomenti.sh` — cosa riceve uno script      | — |
+| 0   | Previsioni — carta e penna, poi la prova     | ✅ |
+| 1   | `scheda.sh` — inquadrare una macchina        | ✅ |
+| 2   | `argomenti.sh` — cosa riceve uno script      | ⏳ |
 | 3   | `salva-conf.sh` — copia prima di toccare     | — |
 | 4   | `conta-righe.sh` — riparare uno script rotto | — |
 
@@ -203,6 +203,74 @@ dati/nome con spazi.log: 12 righe
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 0 — Previsioni (27/11 – 07/12/2026)
+
+> **D1.** `echo ciao      mondo`: cosa stampa? / **R.** `ciao mondo` ✅ — è bash a dividere in parole, `echo` riceve due argomenti.
+
+> **D2.** Chi toglie le virgolette in `echo "ciao      mondo"`? / **R.** «echo» ❌ → con `echo \"ciao      mondo\"` ho visto che è bash (*quote removal*) ✅.
+
+> **D3.** `echo 'ciao $HOME' "ciao $HOME"` / **R.** singole letterali, doppie espandono ✅ (valore di `HOME` previsto `/dnasso` 🟨: è il percorso assoluto `/home/dnasso`).
+
+> **D4.** `echo "ciao $nomeX"` / **R.** previsto con due spazi ❌ → `[ciao ]`: variabile non impostata = stringa vuota ✅. Dove finisce il nome: «allo spazio» 🟨 → `man bash`, DEFINITIONS, *name* ✅.
+
+> **D5.** `nome = mario` / **R.** «non fa niente» ❌ → dal messaggio `nome: comando non trovato` ho ricostruito: `nome` comando, `=` e `mario` argomenti ✅.
+
+> **D6.** `x=5 echo "[$x]"` / **R.** previsto errore ❌ → `[]`: `$x` lo espande la shell prima, dove `x` non c'è ✅; `x=5 printenv x` → `5`.
+
+> **D7.** `x=5; echo "[$x]"` poi `printenv x` / **R.** `[5]` ✅, poi niente ✅ (variabile di shell, non d'ambiente). Cercando il builtin: `apropos` ❌, `help -d '*' | grep var` ✅ → `export`.
+
+> **D8.** `ls /nessuno; echo $?` / **R.** `2` ✅ (verificato in `man ls`, *Exit status*). `true`/`false` → `0 1` ✅; `$?` va salvato subito.
+
+> **D9.** `echo $0 $$ $#` / **R.** significati di `$$` e `$#` scambiati ❌ → corretti da solo guardando lo `0` ✅.
+
+> **D10.** `type echo cd ls` / **R.** «tutti builtin» ❌ → `ls` è un alias. `/usr/bin/cd /tmp; pwd` → resto dov'ero ✅: il figlio cambia la sua cartella e termina.
+
+> **D11.** `cat /etc/hostname | wc -c` / **R.** `1` ✅: il file contiene solo `\n`.
+
+> **D12.** `echo uno; echo due > /dev/null; echo tre` / **R.** `uno`, `tre` ✅. `ls -l /dev/null`: previsto `b` e dimensione 0 ❌ → `c`, `1, 3` (dispositivo a caratteri).
+
+> **D13.** `date +%Y` / **R.** «solo l'anno» ✅. `echo "$(date +%Y)"`: «prima risolve date» ✅, «poi espande la variabile 2026» ❌ → «ha messo l'output di date al suo posto» ✅.
+
+> **D14.** Riga 14 intera / **R.** `2026 date +%Y` ❌ → `2026 e 2026`: confondevo il backtick con l'apice singolo; mi era sfuggita anche la `e`. `echo '$(date +%Y)'` → letterale ✅.
+
+**Dopo.**
+
+> **D15.** Perché `nome = mario` dà errore? / **R.** «la prende come comando: `nome` comando, `=` e `mario` argomenti» ✅.
+
+> **D16.** Cosa contiene `x` dopo `x=5`? / **R.** «il carattere 5, cioè in ASCII» ✅ → `echo -n "$x" | od -t u1` → `53`. `echo $x+$y` → «5+3, sono caratteri» ✅; il `+` chiude il nome ma non divide le parole 🟨.
+
+> **D17.** Builtin contro programma su disco? / **R.** «il builtin dal padre, il programma dal figlio» 🟨 → il builtin gira *nel* processo della shell; per il programma `fork()` + `execve()`. «Si può ovviare con le variabili esportate» ❌ → esperimento `bash`, `echo $$`, `exec ps -o pid,comm`: `ps` ha lo stesso PID della bash → «ha sostituito bash con ps, perché abbiamo chiamato execve» ✅.
+
+Errori di metodo: tre sessioni di `script` annidate sullo stesso log (07/12); una verifica lanciata senza prima la previsione.
+
+### Problema 1 — `scheda.sh` (07/12/2026)
+
+> **D18.** Come ottieni a mano i sei dati? / **R.** utente `whoami`, RAM con `free`, disco con `df` ✅; host, kernel, core «non so».
+
+> **D19.** Come trovi un comando per il nome della macchina? / **R.** `apropos hostname` → `hostname` ✅ (le sezioni del manuale aiutano a scegliere).
+
+> **D20.** `uname -sr` o `-r`? / **R.** «-r è la versione, -s stampa solo Linux» ✅ (attenzione: `-v` non è la versione).
+
+> **D21.** I core: `apropos cpu core | grep cpu` → `lscpu`, «CPU(s) 1 = un processore, non i core» 🟨 → «dimmi tu» → CPU logiche = socket × core × thread. Verifica 2 × 12 × 2 = 48 ✅; `On-line CPU(s) list` numera da 0 ❌ → spiegato. Poi `apropos` con altre parole → `nproc` ✅.
+
+> **D22.** `free -m`: quante righe, dove sta il numero? / **R.** «due righe, total seconda colonna» 🟨: le righe sono tre (intestazione); il campo è il secondo della riga `Mem:` ✅. Domanda mia: «perché /1024?» → prefissi binari.
+
+> **D23.** `free -m | grep mem | awk '{ print $2 }'` non stampa niente → ridotto al secondo pezzo → `grep Mem` ✅, poi `grep -i` ✅.
+
+> **D24.** Spazio libero su `/`: `df --output` ✅, `FIELD_LIST` non trovato in `less` (cercavo in avanti stando sotto) → `/comma-separated` dall'inizio. `… | tail -n 1` previsto «13G» ❌ → con `od -c` visti gli spazi in testa → `xargs` ✅; poi `awk 'NR == 2 { print $5 }'` → `24%` → corretto in `$4` ✅.
+
+> **D25.** `scheda.sh` col correttore: non eseguibile → `chmod +x` ✅; campi vuoti → `./scheda.sh` stampava tutto su una riga: mancavano spazio dopo `:`, a capo, `:` sull'ultima voce (trovati da me). Previsto «passa» ❌ → spazio in coda: ipotesi «lo spazio dopo le variabili» ✅ confermata con `od -c`. 7/7 ✅.
+
+**Dopo.**
+
+> **D26.** Chi legge `#!`? / **R.** «il kernel, per capire che shell usare» ✅ (qualsiasi interprete; percorso assoluto; `env` per trovare bash).
+
+> **D27.** `./scheda.sh` contro `bash scheda.sh` / **R.** senza `x` funziona solo il secondo ✅; catena prevista «env → bash» e «bash → env → bash» ❌ → esperimento `ps -o pid,ppid,args` su `/tmp/p.sh`: output uguali, nessun `env` → «env fa execve e diventa bash, stesso PID» ✅.
+
+> **D28.** Perché `./`? / **R.** «comando non trovato, perché cerca solo nel PATH» ✅.
+
+Errori di metodo: previsioni saltate (`chmod`, `od`), correttore lanciato più volte prima di guardare l'output dello script.
 
 ## Sintesi
 

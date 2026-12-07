@@ -6,8 +6,8 @@ studio/lab/scripting/palestra/*/dati/
 studio/lab/scripting/palestra/*/uscita/
 
 # Palestra di AdminLinux: i dati si rigenerano con prepara.sh, i pN.sh e risposte.txt restano
-studio/AdminLinux/lab/palestra/*/dati/
-studio/AdminLinux/lab/palestra/.processi-*
+studio/lab/AdminLinux/palestra/*/dati/
+studio/lab/AdminLinux/palestra/.processi-*
 
 # Obsidian: configurazione locale del vault
 .obsidian/
