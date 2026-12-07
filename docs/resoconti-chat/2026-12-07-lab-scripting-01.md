@@ -29,9 +29,10 @@
 - Domani (08/12): quotidiano, poi ripasso generale di recupero sugli argomenti scaduti.
 - Il «ripasso di fine giornata» è sostituito dal quotidiano del giorno dopo: a fine giornata solo il resoconto.
 - Il lab di scripting è nato da un'idea dell'utente, sviluppata insieme a Giulio Romano De Mattia. Su richiesta, nessun riferimento all'origine nei README e nel `CLAUDE.md`: è superfluo.
+- Regola sui nomi: le cartelle dentro `studio/lezioni/` e `studio/lab/` cominciano con la minuscola, le parole successive possono avere la maiuscola (`adminLinux`). `AdminLinux` rinominato in `adminLinux`.
 - Stile dei README: completi ma concisi e puliti, senza emoji né cruscotti; `studio/README.md` riscritto breve.
 - Piano di studio: su richiesta esplicita le spunte le ho messe io (eccezione alla regola del `CLAUDE.md`).
-- AdminLinux spostato: lezioni in `studio/lezioni/AdminLinux/`, kit in `studio/lab/AdminLinux/`.
+- AdminLinux spostato: lezioni in `studio/lezioni/adminLinux/`, kit in `studio/lab/adminLinux/`.
 - Le domande aperte restano nei resoconti, non nel registro; il lab AdminLinux andrà nell'area Linux.
 
 ## File creati o modificati
@@ -40,7 +41,7 @@
 |---|---|
 | `docs/resoconti-chat/2026-12-07-lab-scripting-01.md` | Questo resoconto |
 | `docs/README.md` | Aggiunti questo resoconto e la cartella `ripasso/` |
-| `studio/AdminLinux/` → `studio/lezioni/AdminLinux/` e `studio/lab/AdminLinux/` | Lab divisi come quelli di scripting (lezioni con le lezioni, kit con i kit); aggiornati `.gitignore`, `CLAUDE.md`, `studio/README.md`, `docs/README.md`, `00-percorso.md` |
+| `studio/AdminLinux/` → `studio/lezioni/adminLinux/` e `studio/lab/adminLinux/` | Lab divisi come quelli di scripting (lezioni con le lezioni, kit con i kit); aggiornati `.gitignore`, `CLAUDE.md`, `studio/README.md`, `docs/README.md`, `00-percorso.md` |
 | `docs/libro/09-scripting-bash.md` | Nuovo capitolo con la teoria della lezione 01 del lab (prima finita solo nel glossario) |
 | `docs/libro/README.md` | Capitolo 09 🟨 |
 | `studio/README.md` | Riscritto: due lab, com'è fatto un kit, uso con `script` e `sudo`, regole, origine separata (scripting da Giulio, AdminLinux scritto con Claude) |

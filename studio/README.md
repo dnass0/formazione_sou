@@ -5,7 +5,7 @@ Ogni problema descrive una situazione da sistemista e il risultato atteso, non i
 | Lab | Lezioni | Kit |
 |---|---|---|
 | Scripting (24 lezioni) | [`lezioni/scripting/`](lezioni/scripting/00-percorso.md), più gli [allenamenti](lezioni/scripting/allenamenti.md) | [`lab/scripting/`](lab/scripting/) |
-| AdminLinux (15 lezioni, comandi sulla *Rocky Linux Admin Guide*) | [`lezioni/AdminLinux/`](lezioni/AdminLinux/00-percorso.md) | [`lab/AdminLinux/`](lab/AdminLinux/) |
+| AdminLinux (15 lezioni, comandi sulla *Rocky Linux Admin Guide*) | [`lezioni/adminLinux/`](lezioni/adminLinux/00-percorso.md) | [`lab/adminLinux/`](lab/adminLinux/) |
 
 Si parte dal `00-percorso.md` di ciascun lab: mappa, ordine delle lezioni e stato.
 
@@ -29,7 +29,7 @@ cd studio/lab/scripting
 ../../verifica.sh 01 1                 # lezione 01, problema 1
 ```
 
-AdminLinux si usa allo stesso modo da `studio/lab/AdminLinux`; i problemi «Sistema» cambiano la VM e si correggono con `sudo ../../verifica.sh NN P`.
+AdminLinux si usa allo stesso modo da `studio/lab/adminLinux`; i problemi «Sistema» cambiano la VM e si correggono con `sudo ../../verifica.sh NN P`.
 
 ## Regole
 

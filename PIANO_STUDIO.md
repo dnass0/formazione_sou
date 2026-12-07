@@ -86,7 +86,7 @@ Hypervisor: VirtualBox (già installato sul Mac: Intel x86_64, 16 GB di RAM).
 
 ### Lab, esercitazioni e materiale nostro
 - [~] **Lab di scripting** ([percorso](studio/lezioni/scripting/00-percorso.md)): lezione 01 in corso, problemi 0 e 1 ✅ (07/12)
-- [ ] **Lab AdminLinux** ([percorso](studio/lezioni/AdminLinux/00-percorso.md)): 15 lezioni di comandi sulla *Admin Guide*, non iniziato
+- [ ] **Lab AdminLinux** ([percorso](studio/lezioni/adminLinux/00-percorso.md)): 15 lezioni di comandi sulla *Admin Guide*, non iniziato
 - [~] **Esercitazioni Step 5–7** dell'Academy: Step 5 (due VM da ISO) fatto per Rocky, Debian in corso; Step 6 (utenti, scadenze, chiavi) e Step 7 (permessi, gruppo `foobar`) da fare
 - [x] Libro di testo ([`docs/libro/`](docs/libro/README.md)) e glossario, aggiornati a ogni sessione
 - [x] Ripasso a intervalli ([`docs/ripasso/`](docs/ripasso/README.md)), attivo dall'08/12

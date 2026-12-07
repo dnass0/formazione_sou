@@ -16,7 +16,7 @@ Tutto il materiale prodotto durante lo studio.
 
 Fuori da `docs/`:
 - il piano di studio è in [`PIANO_STUDIO.md`](../PIANO_STUDIO.md);
-- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) e il lab veloce di comandi [AdminLinux](../studio/lezioni/AdminLinux/00-percorso.md) (15 lezioni), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
+- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) e il lab veloce di comandi [AdminLinux](../studio/lezioni/adminLinux/00-percorso.md) (15 lezioni), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
 - gli esercizi svolti sono in [`esercizi/`](../esercizi/);
 - la presentazione del repository è nel [`README.md`](../README.md) principale.
 

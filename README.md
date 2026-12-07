@@ -28,10 +28,10 @@ formazione_sou/
 │   ├── README.md          ← come si usano lezioni e kit
 │   ├── lezioni/
 │   │   ├── scripting/     ← 24 lezioni di scripting bash a problemi, più gli allenamenti
-│   │   └── AdminLinux/    ← 15 lezioni veloci di comandi sulla Rocky Linux Admin Guide
+│   │   └── adminLinux/    ← 15 lezioni veloci di comandi sulla Rocky Linux Admin Guide
 │   └── lab/
 │       ├── scripting/     ← kit: prepara.sh, verifica.sh e palestra/ con i miei script
-│       └── AdminLinux/    ← kit dello stesso tipo, con correttore anche sullo stato del sistema
+│       └── adminLinux/    ← kit dello stesso tipo, con correttore anche sullo stato del sistema
 └── esercizi/
     ├── esercizio_bonus_Paolo.md   ← awk, grep e sed in pipe su un CSV
     ├── rubrica.csv                ← dati di prova dell'esercizio bonus

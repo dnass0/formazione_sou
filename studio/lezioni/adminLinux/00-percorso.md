@@ -47,7 +47,7 @@ Stati: ✅ fatto · ⏳ in corso · — da fare. Le durate sono solo un ordine d
 Una riga per volta, si prova prima a mano. Il file `pN.sh` usa percorsi relativi che partono da `dati/`, perché il correttore lo lancia dalla cartella della lezione:
 
 ```sh
-cd formazione_sou/studio/lab/AdminLinux
+cd formazione_sou/studio/lab/adminLinux
 ./prepara.sh 03          # crea palestra/l03/dati
 cd palestra/l03
 vim p1.sh                # una riga, per esempio: wc -l dati/accessi.log
@@ -106,7 +106,7 @@ Riaccesa la VM, il disco nuovo è quello senza partizioni nell'elenco di `lsblk`
 
 ```sh
 cd formazione_sou && git pull
-cd studio/lab/AdminLinux
+cd studio/lab/adminLinux
 ./prepara.sh 01
 ```
 

@@ -140,7 +140,7 @@ Man page, documentazione ufficiale, capitoli dei libri dell'Academy.
 
 ## Lezioni di scripting a problemi (`studio/`)
 
-Le lezioni in `studio/lezioni/scripting/` non sono lezioni da seguire: imparo **risolvendo problemi da sistemista**. Il percorso e l'ordine sono in `00-percorso.md`. Il kit è in `studio/lab/scripting/`: `prepara.sh NN` crea `palestra/lNN/dati/`, `verifica.sh NN [problema]` prova i miei script dall'esterno. Per queste lezioni valgono tutte le regole sopra, con queste aggiunte (in caso di conflitto prevalgono):
+Le lezioni in `studio/lezioni/scripting/` non sono lezioni da seguire: imparo **risolvendo problemi da sistemista**. Il percorso e l'ordine sono in `00-percorso.md`. Le cartelle dentro `studio/lezioni/` e `studio/lab/` cominciano sempre con la minuscola; le parole successive possono avere la maiuscola (es. `adminLinux`). Il kit è in `studio/lab/scripting/`: `prepara.sh NN` crea `palestra/lNN/dati/`, `verifica.sh NN [problema]` prova i miei script dall'esterno. Per queste lezioni valgono tutte le regole sopra, con queste aggiunte (in caso di conflitto prevalgono):
 
 1. **Un problema alla volta**: situazione e compito, senza nominare i comandi che lo risolvono. La scomposizione la propongo io.
 2. **I comandi li lancio io sulla VM** e incollo codice, output ed errori. Tu rispondi con una domanda o un esperimento da lanciare. Non lanci e non correggi i miei script.
@@ -154,9 +154,9 @@ Le lezioni in `studio/lezioni/scripting/` non sono lezioni da seguire: imparo **
 7. **La teoria va nel libro**: i link `[[nome|Titolo]]` delle lezioni puntano ad appunti del repo originale che qui non esistono. Quando ne incontriamo uno, il concetto va nel capitolo giusto di `docs/libro/` (dopo che l'ho scoperto io) e il link si sostituisce con quello al capitolo, in formato Markdown con percorso relativo (es. `[Capitolo 03](../../../docs/libro/03-shell-strumenti-essenziali.md#sezione)`), non `[[...]]`: così funziona in Obsidian, su GitHub e nel PDF del libro.
 8. **Nuovi problemi**: stessa struttura (Situazione, riquadro «Il contesto», Compito con argomenti e codici di uscita, Verifica, indizi in riquadri chiusi, Dopo), aggiunti al correttore e collaudati fuori dal repo con una soluzione giusta (deve passare) e una ingenua (deve essere bocciata).
 
-### Lab AdminLinux (`studio/lezioni/AdminLinux/`, `studio/lab/AdminLinux/`)
+### Lab AdminLinux (`studio/lezioni/adminLinux/`, `studio/lab/adminLinux/`)
 
-Ripasso veloce (1–2 giorni) di comandi e concetti della *Rocky Linux Admin Guide*, una lezione per capitolo più una prova finale. Lezioni in `studio/lezioni/AdminLinux/`, kit in `studio/lab/AdminLinux/` (stesso uso di quello di scripting). Valgono **tutte** le regole delle lezioni di scripting qui sopra, con queste differenze:
+Ripasso veloce (1–2 giorni) di comandi e concetti della *Rocky Linux Admin Guide*, una lezione per capitolo più una prova finale. Lezioni in `studio/lezioni/adminLinux/`, kit in `studio/lab/adminLinux/` (stesso uso di quello di scripting). Valgono **tutte** le regole delle lezioni di scripting qui sopra, con queste differenze:
 
 1. Si allenano **comandi**, non script: nei problemi «Riga» il file `pN.sh` contiene una sola riga di comando; nei problemi «Risposte» le risposte vanno in `risposte.txt` (il correttore ne conosce solo le impronte sha256); nei problemi «Sistema» si cambia la VM con `sudo` e il correttore (`sudo ../../verifica.sh NN`) guarda lo stato del sistema, come all'EX200.
 2. **Ritmo veloce**: niente lezioni lunghe. Le spiegazioni restano complete (Regola n. 1), ma brevi e mirate al punto debole emerso; se un approfondimento si allunga, proponi di rimandarlo al libro.
