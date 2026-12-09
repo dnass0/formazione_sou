@@ -155,9 +155,6 @@ sudo pvs; sudo vgs; sudo lvs
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

@@ -169,9 +169,6 @@ ip,data,metodo,percorso,stato,byte,agente
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

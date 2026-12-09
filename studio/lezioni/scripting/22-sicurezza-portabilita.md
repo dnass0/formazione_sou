@@ -122,9 +122,6 @@ Uno script che gira con `sudo`, o che riceve dati da altri, deve fidarsi il meno
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

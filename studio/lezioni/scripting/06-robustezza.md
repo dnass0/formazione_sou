@@ -233,9 +233,6 @@ versione: 1.2.3
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

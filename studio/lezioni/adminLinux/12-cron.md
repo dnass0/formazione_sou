@@ -145,9 +145,6 @@ Il correttore accetta tutte le scritture equivalenti (`1-5` o `mon-fri`, `@month
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

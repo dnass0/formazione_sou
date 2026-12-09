@@ -229,13 +229,13 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 #### Dove finisce il nome di una variabile; variabile non impostata
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D4
 - **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione
+- **Esiti:** 2026-11-27 ❌ lezione; 2026-12-09 ❌ lezione (P3 D43: `$nome_$data` previsto errore; `_` è valido nel nome, bash legge `nome_` vuota)
 - **Forme usate:** previsione, `"ciao $nomeX"`, `"[$nome.txt]"` (2026-11-27)
 
 #### Spazi nell'assegnazione (`nome = mario`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D5 e D15
 - **Livello:** 1 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ✅ lezione
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-03 ✅ lezione; 2026-12-09 ◐ lezione (P4 D49: visto subito il word splitting, l'assegnazione mancata solo con `bash -x`)
 - **Forme usate:** previsione (2026-11-27), aperta «perché dà errore» (2026-12-03)
 
 #### Assegnazione davanti a un comando (`x=5 cmd`)
@@ -262,6 +262,42 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-12-03 ❌ lezione
 - **Forme usate:** previsione, ``echo "$(date +%Y)" e `date +%Y` `` (2026-12-03)
 
+#### `"$*"` contro `"$@"`
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P2 Dopo D34
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (previsti uguali con IFS standard: `"$*"` invece è una parola sola; `$@` senza virgolette previsto come `"$@"`, invece subisce il word splitting)
+- **Forme usate:** previsione con `printf '[%s]\n'` dopo `set --` (2026-12-09)
+
+#### `cp -r` non crea le cartelle di destinazione
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D38
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (previsto che `-r` creasse le cartelle mancanti: agisce sulla sorgente)
+- **Forme usate:** previsione su `cp -r` verso un percorso inesistente (2026-12-09)
+
+#### Virgolette intorno a `$1` passato a un comando (`basename $1`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D39–D40
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (`basename $1` con spazi nel nome: «operando in più»; `{nome}` senza `$` resta testo)
+- **Forme usate:** lettura di un messaggio d'errore, conteggio degli argomenti (2026-12-09)
+
+#### I codici di uscita dipendono dal comando (`cp` 1, `ls` 2)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D45
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (previsto 2 per `cp` su file mancante, come `ls`: è 1)
+- **Forme usate:** previsione di `$?` dopo uno script fallito (2026-12-09)
+
+#### `&&` contro `||`; `\` a fine riga e `\n` fuori dalle virgolette
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D46
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (`||` scelto per «solo se riesce»; `\` finale unisce le righe; `\n` in shell è la lettera `n`)
+- **Forme usate:** prove con `true`/`false` al prompt (2026-12-09)
+
+#### Nessun word splitting nel valore di un'assegnazione (`file=$1`)
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D50
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (previsto che `file=$1` tenesse solo `dati/nome`)
+- **Forme usate:** previsione verificata con `bash -x` (2026-12-09)
+
 ### Comandi, processi ed esecuzione
 
 #### `type`: alias, builtin, programma
@@ -281,6 +317,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-14
 - **Esiti:** 2026-12-07 ❌ lezione
 - **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07)
+
+#### `bash -x`: livelli `+`, `++`, `+++` e ordine delle sostituzioni
+- **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D53–D54
+- **Livello:** 0 · **Prossima:** 2026-12-16
+- **Esiti:** 2026-12-09 ❌ lezione (`++` letto come «due espansioni»; annidate non previste; sostituzioni affiancate previste da destra)
+- **Forme usate:** traccia di `conta-righe.sh`, `bash -x -c` con sostituzioni annidate e affiancate (2026-12-09)
 
 ### Testo e byte
 

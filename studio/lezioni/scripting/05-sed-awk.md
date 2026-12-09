@@ -155,9 +155,6 @@ Lavora su una copia di `dati/sshd_config`.
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

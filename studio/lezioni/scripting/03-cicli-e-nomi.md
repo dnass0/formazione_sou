@@ -142,9 +142,6 @@ Per l'ordine usa `LC_ALL=C sort`. Prova su `dati/vecchi`, e con `--cancella` sol
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

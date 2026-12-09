@@ -161,9 +161,6 @@ rm -r /tmp/u1 /tmp/u2 /tmp/u3
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

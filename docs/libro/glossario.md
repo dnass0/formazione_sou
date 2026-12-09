@@ -99,12 +99,30 @@ Ogni voce ha tre parti:
 - **Cosa indica:** la forma antica (Bourne shell) della sostituzione di comando: `` `date +%Y` `` equivale a `$(date +%Y)`. **Non** è una virgoletta e non blocca le espansioni come l'apice singolo `'`. Oggi si preferisce `$( … )`: più leggibile e annidabile.
 - **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 14 · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
 
+**basename**
+
+- **Nome:** *base name*, «nome di base»: il nome del file senza le cartelle davanti.
+- **Cosa indica:** stampa l'ultimo pezzo di un percorso: `basename "dati/conf di prova.ini"` → `conf di prova.ini`. Accetta un percorso e, facoltativo, un suffisso da togliere; con più argomenti risponde «operando in più». Il percorso va fra virgolette se può contenere spazi. Manuale: `man basename`.
+- **Incontrato:** 07/12/2026 (alternativa ad `awk` nel problema 2), 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**brace expansion** (espansione delle graffe)
+
+- **Nome:** *brace*, «graffa»; *expansion*, «espansione».
+- **Cosa indica:** le graffe generano più parole solo se contengono una virgola o `..`: `file{1,2}` → `file1 file2`, `{1..3}` → `1 2 3`. Altrimenti restano testo: `{nome}` senza `$` arriva al comando tale e quale. Manuale: `man bash`, *Brace Expansion*.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **bash -c**
 
 - **Nome:** `-c` sta per *command*, dal latino *commendare*, «affidare».
 - **Cosa indica:** `bash -c 'STRINGA' [nome [arg…]]` avvia una nuova bash che esegue la stringa e termina. Se dopo la stringa ci sono parole, la prima diventa `$0` della nuova shell, le altre `$1`, `$2`… Le virgolette singole servono perché sia la nuova shell, non quella esterna, a espandere `$0`. Manuale: `man bash`, OPTIONS.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+
+**bash -x** (traccia)
+
+- **Nome:** `-x` = *xtrace*, «traccia dell'esecuzione».
+- **Cosa indica:** esegue lo script stampando su stderr ogni comando dopo le espansioni, preceduto da `PS4` (`+ `); il `+` si ripete per ogni livello di annidamento (`++` = subshell di `$( )`). Dentro uno script: `set -x`. Manuale: `man bash`, `set` e `PS4`.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 4 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **bash**
 
@@ -139,6 +157,12 @@ Ogni voce ha tre parti:
 - **Cosa indica:** il **socket** è lo zoccolo del chip sulla scheda madre; ogni chip ha più **core** (unità di calcolo complete); con l'hyper-threading ogni core porta avanti più **thread**. Il kernel assegna i processi alle **CPU logiche** = socket × core × thread, numerate da 0 (`lscpu`: `CPU(s)` e `On-line CPU(s) list`, per esempio `0-47`).
 - **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
+**cp**
+
+- **Nome:** *copy*, «copia».
+- **Cosa indica:** copia file. Sotto: `stat()` sulla sorgente, poi `open()` della destinazione con `O_CREAT` e `O_TRUNC` (un file con lo stesso nome viene **sovrascritto senza avviso**), poi la copia dei byte. Non crea le cartelle della destinazione. `-r` (*recursive*) copia una **cartella sorgente** con tutto il contenuto. Esce con 1 per qualsiasi errore. Su Rocky root ha `alias cp='cp -i'`, che negli script non vale. Manuale: `man cp` (`--no-clobber`, `--backup` per non sovrascrivere).
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **cartella di lavoro** (*working directory*, *cwd*)
 
 - **Nome:** *current working directory*, «cartella di lavoro corrente»; *directory* dal latino *dirigere*, «dirigere, ordinare».
@@ -148,7 +172,7 @@ Ogni voce ha tre parti:
 **codice di uscita** (*exit status*)
 
 - **Nome:** *exit* dal latino *exitus*, «uscita», da *exire*, «andare fuori»; *status* dal latino *status*, «condizione, modo di stare».
-- **Cosa indica:** il numero (0–255) che un processo restituisce al kernel quando termina; bash lo mette in `$?`. `0` = successo, diverso da 0 = problema; il significato dei singoli numeri lo decide chi ha scritto il comando ed è nella sua pagina `man` (sezione *Exit status*). Esempio: `ls` restituisce 1 per problemi minori (una sottodirectory illeggibile) e 2 per problemi seri (un argomento della riga di comando inaccessibile, come `ls /nessuno`).
+- **Cosa indica:** il numero (0–255) che un processo restituisce al kernel quando termina; bash lo mette in `$?`. `0` = successo, diverso da 0 = problema; il significato dei singoli numeri lo decide chi ha scritto il comando ed è nella sua pagina `man` (sezione *Exit status*). Esempio: `ls` restituisce 1 per problemi minori (una sottodirectory illeggibile) e 2 per problemi seri (un argomento della riga di comando inaccessibile, come `ls /nessuno`). `cp` invece usa 1 per qualsiasi errore. Uno script senza `exit` esce con il codice del suo ultimo comando; 0 vuol dire «riuscito», non «ha fatto quello che volevi».
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 **comando**
@@ -192,6 +216,24 @@ Ogni voce ha tre parti:
 - **Incontrato:** 30/11/2026, `ls -l /tmp/prova /dev/sda /dev/null` · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
 
 ## E
+
+**file** (comando)
+
+- **Nome:** inglese *file*, «archivio, pratica».
+- **Cosa indica:** apre un file e dice di che tipo è (testo, immagine, eseguibile…) guardandone il contenuto, non l'estensione. Comparso per sbaglio in `file = $1`: con gli spazi la riga lancia `/usr/bin/file` invece di assegnare. Manuale: `man file`.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 4 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**ENOENT**
+
+- **Nome:** *Error NO ENTry*, «errore: nessuna voce»: nella cartella non c'è una voce con quel nome.
+- **Cosa indica:** il codice d'errore che il kernel restituisce quando un percorso (o una cartella intermedia) non esiste; i programmi lo stampano come «File o directory non esistente». Manuale: `man 3 errno`.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**espressione condizionale** (*conditional expression*) e `[[ … ]]`
+
+- **Nome:** *condizionale*, dal latino *condicio*, «patto, condizione».
+- **Cosa indica:** `[[ … ]]` è una parola chiave di bash che valuta un'espressione ed esce con 0 (vera) o 1 (falsa), senza stampare. `[[ stringa ]]` è vera se la stringa non è vuota (guarda il testo); `-e` se il percorso esiste, `-f` se è un file regolare, `-d` se è una cartella (guardano il disco). Dentro `[[ ]]` non c'è word splitting; nel vecchio `[` (`test`) sì. Manuale: `help [[`, `man bash` CONDITIONAL EXPRESSIONS.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **env**
 
@@ -285,6 +327,12 @@ Ogni voce ha tre parti:
 - **Cosa indica:** il nome di una variabile o di una funzione. In bash è formato da lettere (senza accenti), cifre e `_`, e non può iniziare con una cifra. Dopo un `$`, bash legge il nome finché i caratteri sono validi e si ferma al primo che non lo è: `$nome.txt` è `$nome` seguito da `.txt`, mentre `$nomeX` è la variabile `nomeX`. Manuale: `man bash`, sezione DEFINITIONS, voce *name*.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+**IFS** (*Internal Field Separator*)
+
+- **Nome:** «separatore di campo interno»: i caratteri che bash usa per dividere il testo in campi.
+- **Cosa indica:** variabile di shell che di serie contiene spazio, tab e a capo. Serve al **word splitting** (spezza il risultato delle espansioni non fra virgolette) e a `"$*"`, che unisce i parametri con il suo **primo** carattere. Manuale: `man bash`, *Shell Variables* e *Word Splitting*.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 2 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **interattiva** (shell)
 
 - **Nome:** dal latino *inter*, «fra», e *agere*, «agire»: c'è uno scambio continuo fra te e il programma.
@@ -320,6 +368,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 ## M
+
+**mkdir**
+
+- **Nome:** *make directory*, «crea cartella».
+- **Cosa indica:** crea cartelle con la system call `mkdir()`, che crea solo l'ultimo pezzo del percorso. `-p` (*parents*, «genitori») crea anche tutti i livelli mancanti e non dà errore se la cartella esiste già. Manuale: `man mkdir`.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **metacarattere** (*metacharacter*)
 
@@ -409,7 +463,7 @@ Ogni voce ha tre parti:
 
 - **Nome:** *posizionale* perché si riconoscono dalla posizione, cioè dal numero d'ordine.
 - **Cosa indica:** `$1`, `$2`, … sono il primo, il secondo, … argomento passato a uno script (la lista `argv` vista dall'interno). Per questo i nomi di variabile non possono iniziare con una cifra. Attenzione: `$10` è `$1` seguito da `0`; il decimo argomento si scrive `${10}`.
-- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (annunciati; si usano nel problema 2) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+- **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (annunciati) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md); 07/12/2026, problema 2: `$#` li conta ma è un parametro **speciale**; `$0` (nome dello script) non è un posizionale.
 
 **parola** (*word*, anche *token*)
 
@@ -447,6 +501,12 @@ Ogni voce ha tre parti:
 - **Cosa indica:** un programma in esecuzione. Quando bash lancia un programma su disco (es. `/usr/bin/printenv`), il kernel crea un nuovo processo e gli consegna `argv` e l'ambiente. Il processo non vede le variabili di shell di bash, solo quelle esportate.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+**prompt secondario** (`PS2`)
+
+- **Nome:** *Prompt String 2*, «seconda stringa di invito».
+- **Cosa indica:** il `> ` che bash mostra quando il comando non è finito (una `\` a fine riga, virgolette aperte, `&&` in fondo) e aspetta il resto. Si esce con Ctrl+C.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **prompt**
 
 - **Nome:** dall'inglese *to prompt*, «sollecitare, suggerire», come il suggeritore a teatro (*prompter*). Risale al latino *promptus*, «pronto, messo a disposizione», participio di *promere*, «tirare fuori»: il prompt ti dice che la shell è pronta.
@@ -458,6 +518,12 @@ Ogni voce ha tre parti:
 - **Nome:** *process status*, «stato dei processi».
 - **Cosa indica:** stampa l'elenco dei processi. Senza opzioni solo quelli del terminale corrente; `-o` (*output*) sceglie le colonne (`pid`, `ppid`, `comm`…). Manuale: `man ps`, con la sezione EXAMPLES.
 - **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, «Dopo» · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**PS4**
+
+- **Nome:** *Prompt String 4*, «quarta stringa di invito».
+- **Cosa indica:** il prefisso delle righe di `bash -x`, di serie `+ `. Il primo carattere viene ripetuto per ogni livello di annidamento.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 4 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **pseudo-terminale** (*pty*, *pseudo-terminal*)
 
@@ -487,19 +553,30 @@ Ogni voce ha tre parti:
 - **Cosa indica:** in `od`, `--address-radix=RADIX` (forma breve `-A`) sceglie in che base scrivere la colonna degli offset: una sola lettera fra `d` (decimale), `o` (ottale, predefinito), `x` (esadecimale), `n` (nessun offset). Non cambia come vengono mostrati i byte: quello lo decidono opzioni come `-c` o `-i`.
 - **Incontrato:** 30/11/2026, `od -c --address-radix=d /tmp/prova` → offset 0000000, 0000016, 0000020 · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
 
+**redirezione ambigua** (*ambiguous redirect*)
+
+- **Cosa indica:** l'errore di bash quando la parola dopo `<` o `>` produce più parole (word splitting di una variabile con spazi senza virgolette) o nessuna: una redirezione apre un solo file. Rimedio: `< "$file"`. Manuale: `man bash`, REDIRECTION.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 4 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 ## S
 
 **shellcheck**
 
 - **Nome:** *shell* + *check*, «controllo».
 - **Cosa indica:** analizza uno script e segnala gli errori tipici (variabili senza virgolette, costrutti non portabili…). Il correttore del lab lo lancia se è installato.
-- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md). · 09/12/2026, problema 4: trova tutti gli errori di testo di `conta-righe.sh` (SC2283, SC2037, SC2086, SC2016), non il permesso `x` né gli errori di logica.
 
 **shebang (`#!`)**
 
 - **Nome:** *sharp* (`#`) + *bang* (`!`).
 - **Cosa indica:** prima riga di uno script: `#!/usr/bin/env bash`. La legge il **kernel** durante `execve()`: se il file comincia con i byte `#!` (35, 33), esegue l'interprete indicato passandogli il percorso dello script. Il percorso dev'essere assoluto (il kernel non usa `$PATH`). Con `bash script` lo shebang è ignorato (è un commento). Senza shebang `execve()` fallisce (`ENOEXEC`) e solo bash ripiega eseguendolo da sé.
 - **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**set** (builtin)
+
+- **Nome:** inglese *to set*, «impostare».
+- **Cosa indica:** builtin di bash con molti usi; `set -- a "b c" d` sostituisce i parametri posizionali della shell corrente con quelli scritti dopo `--` (il doppio trattino dice «da qui in poi niente opzioni»). Utile per provare `$1`, `$#`, `"$@"` al prompt, senza scrivere uno script. Manuale: `help set`.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 2 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **sezioni del manuale**
 
@@ -620,6 +697,12 @@ Ogni voce ha tre parti:
 
 ## W
 
+**word splitting** (divisione in parole del risultato)
+
+- **Nome:** *word*, «parola»; *splitting*, «divisione, spaccatura».
+- **Cosa indica:** il passo in cui bash spezza in più parole il risultato di un'espansione (`$var`, `$( )`, `$@`…) fatta **fuori dalle virgolette**, a ogni carattere di `IFS`. Avviene dopo le espansioni e prima della rimozione delle virgolette. Il testo fra virgolette doppie non viene diviso: per questo `"$var"` e `"$@"` proteggono gli spazi. Manuale: `man bash`, *Word Splitting*.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 2 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
 **whoami**
 
 - **Nome:** *who am I?*, «chi sono io?».
@@ -646,6 +729,18 @@ Ogni voce ha tre parti:
 
 - **Cosa indica:** davanti al nome di una variabile chiede a bash il suo valore (`$HOME` diventa `/home/dnasso`). È speciale fuori dalle virgolette e dentro le doppie, non dentro le singole.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**`$*`** e **`$@`**
+
+- **Nome:** `*` è il carattere che nella shell significa «tutto»; `@` (*at*) è solo un simbolo diverso per la seconda variante.
+- **Cosa indica:** tutti i parametri posizionali, da `$1` in poi. Fra virgolette: `"$*"` è **una** parola (parametri uniti dal primo carattere di `IFS`), `"$@"` è **una parola per parametro** (`"$1" "$2" …`). Senza virgolette sono uguali e subiscono il word splitting. Per passare gli argomenti a un altro comando: `"$@"`. Manuale: `man bash`, *Special Parameters*.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 2 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+
+**`&&`** e **`||`**
+
+- **Nome:** *AND list* e *OR list*, «lista E» e «lista O», dagli operatori logici del linguaggio C.
+- **Cosa indica:** `A && B` lancia `B` solo se `A` è uscito con 0; `A || B` solo se `A` è uscito con un valore diverso da 0. Il codice della lista è quello dell'ultimo comando eseguito. `true && echo A; false || echo D` stampa `A` e `D`. Manuale: `man bash`, *Lists*.
+- **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 3 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 **`;`** (punto e virgola)
 
@@ -675,7 +770,7 @@ Ogni voce ha tre parti:
 **`\`** (backslash, «barra rovesciata»)
 
 - **Nome:** *back*, «all'indietro», più *slash*, «barra» (entrambe parole germaniche, nessuna radice latina).
-- **Cosa indica:** il carattere di *escape* (inglese, «fuga»; probabilmente dal latino tardo *excappare*, «uscire dalla cappa», sfilarsi il mantello per sfuggire a chi ti trattiene): fa «sfuggire» il carattere successivo al suo significato speciale e lo rende un carattere normale. Con `echo \"ciao      mondo\"` le virgolette arrivano a `echo` come testo, non raggruppano più, e gli argomenti diventano due: `"ciao` e `mondo"`.
+- **Cosa indica:** il carattere di *escape* (inglese, «fuga»; probabilmente dal latino tardo *excappare*, «uscire dalla cappa», sfilarsi il mantello per sfuggire a chi ti trattiene): fa «sfuggire» il carattere successivo al suo significato speciale e lo rende un carattere normale. Con `echo \"ciao      mondo\"` le virgolette arrivano a `echo` come testo, non raggruppano più, e gli argomenti diventano due: `"ciao` e `mondo"`. Come **ultimo** carattere della riga unisce la riga alla successiva (prompt `> `). Fuori dalle virgolette `\n` è solo la lettera `n`.
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 **`!`** (punto esclamativo)
@@ -685,6 +780,9 @@ Ogni voce ha tre parti:
 
 ## Cronologia
 
+- 2026-12-09: aggiunti bash -x, file (comando), PS4, redirezione ambigua; shellcheck completato.
+- 2026-12-09: aggiunti basename, brace expansion, cp, ENOENT, espressione condizionale e `[[ ]]`, mkdir, prompt secondario, `&&` e `||`; `\` e codice di uscita completati.
+- 2026-12-09: aggiunti IFS, set, word splitting, `$*` e `$@`; parametri posizionali completati.
 - 2026-12-07: aggiunti apropos, awk, chmod, CPU logica/core/socket/thread, env, free, grep -i, hostname, KiB/MiB, less, locale, lscpu, nproc, printf, sezioni del manuale, shebang, shellcheck, tail, uname, whoami, xargs.
 - 2026-12-07: aggiunti execve(), fork(), ps; exec completato con l'esperimento dei PID.
 - 2026-12-03: aggiunti backtick, date, sostituzione di comando, stringa, subshell.

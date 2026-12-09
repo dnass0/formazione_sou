@@ -324,9 +324,6 @@ Il finto `VBoxManage` è volutamente scomodo: nomi con spazi, campi vuoti nelle 
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

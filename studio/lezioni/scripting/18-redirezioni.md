@@ -191,9 +191,6 @@ con i tuoi valori al posto di `sito.example`, `8080` e `/srv/www/sito uno`. `$ur
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

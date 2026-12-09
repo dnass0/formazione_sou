@@ -179,9 +179,6 @@ Codici: 1 numero di argomenti sbagliato, 2 formato non supportato, 3 archivio in
 
 Domande numerate, risposte e correzioni di questa lezione. Il concetto è in [[condizioni-modelli|Condizioni, modelli e trappole]]; le fonti degli utenti in [[nss-utenti|Da dove vengono gli utenti]].
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

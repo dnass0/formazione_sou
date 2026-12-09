@@ -17,6 +17,9 @@
 13. Su richiesta: presa dal repo di DMGiulioRomano la sezione «Ripasso» del `CLAUDE.md`, aggiunta come «Ripasso a intervalli» (percorsi in `docs/ripasso/`). Poi, su conferma, portato anche il metodo e creati registro e diario del mese.
 14. Registro del ripasso esteso a tutte le sessioni dal 16/11 (46 argomenti) e diviso in aree Linux e Scripting, con ripassi a richiesta per area e generale.
 - **Problema 2 `argomenti.sh` risolto (2/2).** Scomposizione: righe 1–3 dai parametri posizionali, il conteggio da `$#` (parametro speciale), il nome da `$0` (contiene il percorso come scritto). Ultimo campo con `awk -F"/"`: prima `awk` senza input (aspettava il terminale), poi `{ $NF }` senza `print`.
+- **09/12 – «Dopo» del problema 2.** Il passo del manuale su `"$@"` dentro una parola e senza parametri; `"$*"` contro `"$@"` provati con `set --` e `printf '[%s]\n'`; senza virgolette sono uguali (word splitting). Teoria nel [capitolo 09](../libro/09-scripting-bash.md) (§1 passo 3, §5), glossario: IFS, set, word splitting, `$*` e `$@`. Ammesso un errore mio: avevo rimandato al §1 per il word splitting, che lì non c'era; aggiunto.
+- **09/12 – Problema 3 `salva-conf.sh` risolto (4/4).** `cp -r` non crea la destinazione → `mkdir -p`; nome con `basename` (prima senza virgolette: «operando in più») e `{nome}` senza `$`. «Dopo»: due lanci nello stesso giorno sovrascrivono la copia (`O_TRUNC`) → ora, minuti e secondi. Variante `$nome_$data` (`_` valido nei nomi). Difetto non visto dal correttore: cartelle create anche con file mancante → corretto con `[[ -f … ]] &&` dopo aver scoperto `&&`/`||` (prove falsate da `\` a fine riga e `\n`) e la differenza fra `[[ stringa ]]` e `-f`. Teoria nel capitolo 09 (§2, §3.2, nuovi §10 e §11) e nel glossario.
+- **09/12 – Problema 4 `conta-righe.sh` riparato (2/2): lezione 01 finita.** Permesso `x` (l'errore fuori dal testo); `file = $1` lancia `/usr/bin/file`; nessun word splitting nel valore di un'assegnazione; `righe=wc -l` assegna nell'ambiente di `-l`; redirezione ambigua. «Dopo»: livelli `+`/`++`/`+++` di `bash -x`, sostituzioni annidate e affiancate; `shellcheck` trova tutto tranne il permesso. Su richiesta tolta la «Sintesi» di fine lezione da `CLAUDE.md` e da tutte le lezioni.
 
 ## Concetti spiegati
 
@@ -59,8 +62,11 @@
 
 ## Cose che devo fare io
 
-- [ ] Chiudere due delle tre sessioni di `script` annidate (`exit` due volte)
-- [ ] Problema 2: `argomenti.sh`
+- [x] Chiudere due delle tre sessioni di `script` annidate (`exit` due volte)
+- [x] Problema 2: `argomenti.sh` (e anche 3 e 4: lezione 01 finita il 09/12)
+- [ ] Ciclo git: commit e push delle modifiche del 07–09/12, poi `git pull` sulla VM
+- [ ] Sulla VM, se è rimasta: `mv conta-righe-riparato.sh conta-righe.sh` (in `palestra/l01`); cancellare `/tmp/le copie` e `/tmp/prova-cp`
+- [ ] Prossima volta: ripasso quotidiano e di recupero, poi lezione **13** «Espansioni e virgolette» (seconda nell'ordine del percorso, non la 02)
 
 ## Domande aperte / da riprendere
 

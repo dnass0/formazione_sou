@@ -79,9 +79,6 @@ Ti servono: gli utenti della lezione 06 (non i loro nomi: qui ne crei di nuovi),
 
 Ora di inizio e di fine, compiti passati e non passati, errori e cosa li ha fatti capire.
 
-## Sintesi
-
-Da scrivere a prova finita, con le tue parole.
 
 ---
 

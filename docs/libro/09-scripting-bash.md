@@ -30,8 +30,9 @@ Quando premi Invio, bash non lancia subito niente. Prima trasforma il testo che 
 
 1. **Divisione in parole.** Bash spezza la riga sui **metacaratteri**: spazio, tab, a capo, e i caratteri `|`, `&`, `;`, `(`, `)`, `<`, `>`. Spazi e tab servono solo a separare e vengono scartati: dieci spazi valgono quanto uno.
 2. **Espansioni.** Nelle parole bash cerca i costrutti che cominciano con `$` (e alcuni altri) e li sostituisce con un valore: `$HOME` diventa `/home/dnasso`, `$(date +%Y)` diventa `2026`.
-3. **Rimozione delle virgolette** (*quote removal*). Le virgolette che avevano un significato per bash vengono tolte: al comando non arrivano.
-4. **Esecuzione.** La prima parola è il **comando**, le altre sono i suoi **argomenti**. Il comando riceve un vettore di stringhe, `argv` (*argument vector*): `argv[0]` è il nome del comando, `argv[1]`, `argv[2]`… gli argomenti.
+3. **Divisione del risultato** (*word splitting*). Il risultato delle espansioni fatte **fuori dalle virgolette** viene spezzato di nuovo in parole, a ogni carattere della variabile `IFS` (*Internal Field Separator*, «separatore di campo interno»; di serie: spazio, tab, a capo). Il testo fra virgolette non viene toccato. Per questo `"$var"` resta una parola sola anche se contiene spazi, e `$var` no (§5).
+4. **Rimozione delle virgolette** (*quote removal*). Le virgolette che avevano un significato per bash vengono tolte: al comando non arrivano.
+5. **Esecuzione.** La prima parola è il **comando**, le altre sono i suoi **argomenti**. Il comando riceve un vettore di stringhe, `argv` (*argument vector*): `argv[0]` è il nome del comando, `argv[1]`, `argv[2]`… gli argomenti.
 
 Esempio scomposto:
 
@@ -64,7 +65,9 @@ La **barra rovesciata** (*backslash*) è il carattere di *escape*: toglie il sig
 
 Sono proprio le virgolette **non** protette a sparire al passo 3 (*quote removal*). La prova che le toglie bash, e non `echo`: con `\"` arrivano a `echo` e vengono stampate.
 
-Una barra rovesciata come **ultimo** carattere della riga vuol dire «la riga continua sotto»: bash mostra il prompt secondario `> ` e aspetta il resto.
+Una barra rovesciata come **ultimo** carattere della riga vuol dire «la riga continua sotto» (*line continuation*): bash toglie la coppia `\` + a capo, mostra il **prompt secondario** `> ` (la variabile `PS2`) e aspetta il resto. Le due righe diventano **un solo** comando: `true || echo A \` seguito da `false || echo B` è la riga `true || echo A false || echo B`.
+
+Fuori dalle virgolette `\n` **non** è un a capo: la barra rende normale la `n`, che resta la lettera `n` attaccata al resto. `\n` come a capo esiste solo nei formati di `printf` (ed `echo -e`), dove lo interpreta il comando, non la shell.
 
 ### 3. Le variabili
 
@@ -80,11 +83,14 @@ Con gli spazi, `nome = mario` non è più un'assegnazione: bash vede tre parole,
 
 Un nome non può cominciare con una cifra perché `$1`, `$2`… sono già occupati dai **parametri posizionali** (§5).
 
+**Nel valore di un'assegnazione non c'è word splitting.** `file=$1`, con `$1` uguale a `dati/nome con spazi.log`, mette in `file` tutto il percorso: bash fa le espansioni e toglie le virgolette, ma non divide in parole (`man bash`, PARAMETERS). È un'eccezione, come `[[ … ]]` (§10); le virgolette (`file="$1"`) restano l'abitudine sicura. Se gli spazi intorno all'`=` trasformano la riga in un comando, il messaggio dipende dal nome: `file = $1` non dà «comando non trovato», perché `/usr/bin/file` esiste e prova ad aprire gli argomenti.
+
 #### 3.2 Leggere: l'espansione dei parametri
 
 `$nome` viene sostituito dal valore **prima** di lanciare il comando (*parameter expansion*). Tre regole:
 
-- **Dove finisce il nome.** Al primo carattere che non può farne parte. `"[$nome.txt]"` → `[mario.txt]`; ma `"$nomeX"` cerca una variabile chiamata `nomeX`. Per attaccare del testo al nome si usano le graffe: `"${nome}X"` → `marioX`.
+- **Dove finisce il nome.** Al primo carattere che non può farne parte. `"[$nome.txt]"` → `[mario.txt]`; ma `"$nomeX"` cerca una variabile chiamata `nomeX`, e `"$nome_$data"` cerca `nome_`, perché anche `_` fa parte dei nomi (un nome può perfino cominciare con `_`). Per attaccare del testo al nome si usano le graffe: `"${nome}X"` → `marioX`, `"${nome}_${data}"`. I caratteri dopo il nome li scrive chi fa lo script: il **valore** della variabile non conta, perché bash lo espande una volta sola e non lo rilegge.
+- **Senza `$` non c'è espansione.** `{nome}` è testo normale: le graffe da sole hanno un significato (*brace expansion*) solo con una virgola o `..` dentro, come `{a,b}` o `{1..5}`. `cp "$1" "$2/{nome}"` crea un file chiamato letteralmente `{nome}`.
 - **Variabile non impostata.** Diventa una stringa **vuota**, senza errori: `echo "[ciao $nomeX]"` → `[ciao ]`.
 - **Un carattere che chiude il nome non divide le parole.** In `echo $x+$y` (con `x=5`, `y=3`) il `+` chiude il nome `x`, ma non è un metacarattere: `echo` riceve **un** argomento, `5+3`.
 
@@ -138,7 +144,25 @@ Sono variabili che si leggono soltanto: le aggiorna bash.
 | `$0` | il nome con cui è stato avviato il processo (shell o script), cioè il suo `argv[0]` | `bash` in una shell interattiva |
 | `$$` | il **PID** della shell | `2395` |
 | `$#` | quanti **parametri posizionali** ci sono | `0` in una shell interattiva |
-| `$1`, `$2`, … `${10}` | gli argomenti ricevuti da uno script | `$10` è `$1` seguito da `0` |
+| `$1`, `$2`, … `${10}` | gli argomenti ricevuti da uno script (**parametri posizionali**) | `$10` è `$1` seguito da `0` |
+| `$*`, `$@` | tutti i parametri posizionali, da `$1` in poi | si comportano diversamente fra virgolette (sotto) |
+
+I parametri posizionali `$1`, `$2`… non sono parametri speciali: sono gli argomenti, ciascuno nella sua posizione. `$#` invece è speciale: li **conta**, ma non è uno di loro. Il nome dello script **non** è un argomento: sta in `$0`, così come è stato scritto sulla riga (`l01/argomenti.sh`, `../l01/argomenti.sh`…), senza essere trasformato in percorso assoluto.
+
+**`"$*"` e `"$@"`.** Supponi `set -- uno "due tre" quattro` (il builtin `set` con `--` assegna i parametri posizionali della shell corrente: utile per fare prove al prompt). Con `IFS` di serie:
+
+| Scrittura | Parole prodotte | `printf '[%s]\n' …` stampa |
+|---|---|---|
+| `"$*"` | **una**: i parametri uniti dal primo carattere di `IFS` (lo spazio) | `[uno due tre quattro]` |
+| `"$@"` | **una per parametro**, ognuna protetta: come `"$1" "$2" "$3"` | `[uno]`, `[due tre]`, `[quattro]` |
+| `$*` o `$@` | le parole di prima, poi **spezzate** dal word splitting (§1, passo 3) | `[uno]`, `[due]`, `[tre]`, `[quattro]` |
+
+Senza virgolette i due si comportano allo stesso modo, e `due tre` diventa due argomenti: un nome di file con uno spazio diventerebbe due file che non esistono. La differenza la fanno le virgolette. Per **passare** gli argomenti a un altro comando senza rovinarli si usa `"$@"`; `"$*"` serve per **mostrarli** come un testo unico.
+
+Due casi limite di `"$@"`, dal manuale (`man bash`, *Special Parameters*):
+
+- se è attaccato ad altro testo nella stessa parola, il pezzo prima si unisce solo al primo parametro e il pezzo dopo solo all'ultimo: con `set -- a "b c" d`, `"x$@y"` dà `xa`, `b c`, `dy`;
+- se non ci sono parametri, `"$@"` sparisce del tutto (zero parole), mentre `"$1"` dà comunque una parola vuota.
 
 Il **codice di uscita** (*exit status*) è il numero da 0 a 255 che un processo restituisce al kernel quando termina. Il significato dei numeri diversi da 0 lo decide chi ha scritto il comando, ed è nella sua pagina `man` (sezione *Exit status*): per `ls`, 1 = problema minore, 2 = problema serio. `true` restituisce sempre 0, `false` sempre 1.
 
@@ -275,6 +299,64 @@ quattro
 ./script.sh | head -n 1 | od -c
 ```
 
+### 10. Collegare i comandi: `;`, `&&`, `||` e i test
+
+Un comando comunica com'è andato **solo** con il codice di uscita (§5). Bash lo usa per decidere se lanciare il comando successivo (`man bash`, sezione *Lists*):
+
+| Scrittura | Il comando `B` parte… | Si legge |
+|---|---|---|
+| `A ; B` | sempre, dopo che `A` è finito | «poi» |
+| `A && B` | solo se `A` è uscito con **0** (*AND list*) | «e, se è andato bene» |
+| `A \|\| B` | solo se `A` è uscito con un valore **diverso da 0** (*OR list*) | «oppure, se è fallito» |
+
+```sh
+true && echo A; false && echo B; true || echo C; false || echo D
+```
+
+stampa `A` e `D`. Il codice di uscita dell'intera lista è quello dell'**ultimo comando eseguito**; anche uno script senza `exit` esce con il codice del suo ultimo comando.
+
+**Ogni comando ha i suoi codici.** `ls` distingue 1 (problema minore) e 2 (argomento inaccessibile); `cp` usa 1 per qualsiasi fallimento. Si leggono nella sezione *Exit status* della pagina `man`. E un codice 0 vuol dire solo che il comando è riuscito, non che abbia fatto quello che volevi: `cp` che copia in `{nome}` esce con 0.
+
+**I test.** `[[ … ]]` è una **parola chiave** di bash (`type [[`): valuta un'**espressione condizionale** e esce con 0 se è vera, 1 se è falsa, senza stampare niente. Le espressioni sono in `man bash`, *CONDITIONAL EXPRESSIONS*, e in breve in `help [[`:
+
+| Espressione | Vera se… | Guarda |
+|---|---|---|
+| `[[ stringa ]]` | la stringa non è vuota | il testo |
+| `[[ -e percorso ]]` | qualcosa esiste a quel percorso | il disco (`stat()`) |
+| `[[ -f percorso ]]` | esiste ed è un **file regolare** | il disco |
+| `[[ -d percorso ]]` | esiste ed è una **cartella** | il disco |
+
+`[[ "dati/non esiste.ini" ]]` è **vero**: controlla solo che la stringa non sia vuota. Per sapere se un file c'è serve `-f` (o `-e`), che chiede al kernel. Dentro `[[ … ]]` bash non fa il word splitting, quindi `[[ -f $1 ]]` funziona anche con gli spazi; il vecchio comando `[` (cioè `test`) invece è un comando normale e senza virgolette si rompe. Le virgolette conviene metterle sempre.
+
+Insieme, test e `&&` fanno partire un comando solo a una condizione, senza `if` (che arriva nella lezione 02): `[[ -f "$1" ]] && mkdir -p "$2"` crea la cartella solo se il file da copiare esiste.
+
+### 11. Copiare e creare cartelle: cosa succede sotto
+
+- **`cp SORGENTE DESTINAZIONE`** (*copy*): fa `stat()` sulla sorgente (se manca: «impossibile eseguire stat», codice 1), poi apre la destinazione con `open()` e i flag `O_CREAT` (crea se manca) e `O_TRUNC` (svuota se esiste), e ci copia i byte. Un file con lo stesso nome viene **sovrascritto senza avviso**. Il kernel crea solo l'**ultimo** pezzo del percorso: se manca una cartella intermedia risponde `ENOENT` (*Error NO ENTry*), che diventa «File o directory non esistente».
+- **`cp -r`** (*recursive*): la ricorsione riguarda la **sorgente**, cioè copia una cartella con tutto quello che contiene. Non crea le cartelle della destinazione.
+- **`mkdir -p`** (*make directory*, *parents*): crea ogni cartella che manca lungo il percorso, una `mkdir()` per livello, e non dà errore se esiste già.
+- **`basename PERCORSO`**: stampa l'ultimo pezzo di un percorso (`basename "dati/conf di prova.ini"` → `conf di prova.ini`). Il percorso è **un** argomento: senza virgolette un nome con spazi diventa più operandi («operando in più»).
+- **Alias e script.** Su Rocky il `.bashrc` di root contiene `alias cp='cp -i'` (*interactive*, chiede prima di sovrascrivere): negli script gli alias **non valgono**, quindi lì `cp` sovrascrive in silenzio. Si controlla con `type cp`.
+
+**Copie datate.** Con il formato `date +%Y%m%d` due lanci nello stesso giorno producono lo stesso nome e la seconda copia cancella la prima: per una copia di sicurezza è un guasto. Si aggiungono ora, minuti e secondi (`+%Y%m%d%H%M%S`: l'ordine alfabetico coincide con quello cronologico) oppure si evita di sovrascrivere (`man cp`: `--no-clobber`, `--backup`).
+
+### 12. Trovare gli errori: `bash -x` e `shellcheck`
+
+**`bash -x script ARGOMENTI`** (*xtrace*, «traccia dell'esecuzione»; anche `set -x` dentro lo script) stampa su **stderr**, prima di eseguirlo, ogni comando come lo vede bash **dopo le espansioni**, preceduto dal contenuto di `PS4` (di serie `+ `). Le virgolette singole nella traccia le aggiunge bash per mostrare i confini delle parole; le redirezioni non compaiono.
+
+Il primo carattere di `PS4` si ripete per ogni **livello di annidamento**: `+` è la shell dello script, `++` la subshell di una `$( )`, `+++` una `$( )` dentro un'altra.
+
+```sh
+bash -x -c 'x=$(echo $(echo ciao))'     # +++ echo ciao   ++ echo ciao   + x=ciao
+bash -x -c 'y=$(echo a)$(echo b)'       # ++ echo a   ++ echo b   + y=ab
+```
+
+Le sostituzioni **annidate** escono dalla più interna (ogni livello aspetta il risultato di quello sotto); quelle **affiancate** si eseguono da sinistra a destra, e i risultati attaccati nella stessa parola si incollano senza spazio.
+
+La traccia di uno script rotto mostra subito il tipo di errore: `+ file = dati/nome con spazi.log` (cinque parole: comando `file`); `+ righe=wc` seguito da `+ -l` (un'assegnazione nell'ambiente del comando `-l`); `redirezione ambigua` quando la parola dopo `<` diventa più parole.
+
+**`shellcheck script`** legge il **testo** e segnala schemi rischiosi, con un codice (`SC2086`…) e un livello (*error*, *warning*, *info*). Sullo script rotto della lezione 01 trova spazi intorno all'`=` (SC2283), output di un comando assegnato senza `$( )` (SC2037), variabili senza virgolette (SC2086), espansioni dentro apici singoli (SC2016). Non vede ciò che non sta nel testo (il permesso `x` è nell'inode) né gli errori di logica (le cartelle create prima di controllare il file). Il livello non dice la gravità reale: un *info* sulle virgolette può bloccare lo script.
+
 ---
 
 ## Comandi e file di riferimento
@@ -294,7 +376,15 @@ quattro
 | `ps -o pid,ppid,args` | processi con PID, PID del padre e riga di comando completa | `man ps` |
 | `od -c` | mostra i byte di un testo, caratteri invisibili compresi | `man od` |
 | `fork()`, `execve()` | creare un processo, sostituirne il programma | `man 2 fork`, `man 2 execve` |
-| `man bash` | sezioni DEFINITIONS, EXPANSION (*Parameter Expansion*, *Command Substitution*), QUOTING, SHELL BUILTIN COMMANDS | — |
+| `set -- a b c` | imposta i parametri posizionali della shell corrente | `help set` |
+| `[[ … ]]` | valuta un'espressione condizionale (`-f`, `-e`, `-d`…) | `help [[`, `man bash` CONDITIONAL EXPRESSIONS |
+| `&&`, `\|\|`, `;` | collegano i comandi secondo il codice di uscita | `man bash`, *Lists* |
+| `cp`, `cp -r` | copiare file; copiare cartelle con il contenuto | `man cp` |
+| `mkdir -p` | creare cartelle con tutti i livelli mancanti | `man mkdir` |
+| `basename` | ultimo pezzo di un percorso | `man basename` |
+| `bash -x`, `set -x` | traccia dei comandi dopo le espansioni | `man bash` (`set`, `PS4`) |
+| `shellcheck` | analisi del testo di uno script | `man shellcheck` |
+| `man bash` | sezioni DEFINITIONS, Special Parameters, Word Splitting, EXPANSION (*Parameter Expansion*, *Command Substitution*), QUOTING, SHELL BUILTIN COMMANDS | — |
 
 ## Errori comuni e troubleshooting
 
@@ -307,6 +397,14 @@ quattro
 | `Permesso negato` con `./script.sh` | manca il permesso `x` | `ls -l script.sh` |
 | `comando non trovato` con `script.sh` | la cartella corrente non è in `$PATH` | usa `./script.sh` |
 | due valori «uguali» che il confronto dice diversi | spazi in testa o in coda (formato di `printf`, colonne allineate) | `… | od -c` |
+| un argomento con uno spazio arriva diviso in due | `$@` o `$*` (o `$var`) senza virgolette: word splitting | `printf '[%s]\n' $@` contro `"$@"` |
+| il risultato di `$( … | awk …)` è vuoto | `awk` senza `print` non scrive niente | prova il pezzo da solo al prompt |
+| lo script resta fermo senza stampare | un comando (es. `awk`) non ha input e legge dal terminale | il comando nella pipeline riceve qualcosa? |
+| un file chiamato `{nome}` o un percorso senza il nome | `{nome}` senza `$`, o `$nome_` letto come variabile `nome_` | `echo "[…]"` della stessa stringa |
+| `basename: operando … in più` | `basename $1` senza virgolette, nome con spazi | conta gli argomenti con `printf '[%s]\n' $1` |
+| `cp -r` non crea le cartelle di destinazione | la ricorsione riguarda la sorgente | serve `mkdir -p` prima |
+| la seconda copia del giorno cancella la prima | stesso nome, `cp` tronca e riscrive | data con ora, minuti e secondi |
+| la riga continua con `>` | `\` come ultimo carattere | togli la barra o premi Ctrl+C |
 | `grep mem` non trova `Mem:` | `grep` distingue maiuscole e minuscole | `grep -i` |
 
 **Metodo.** Quando uno script non fa quello che ti aspetti: lancialo **da solo** e guarda l'output prima del correttore; se è una pipeline, accorciala e controlla un pezzo alla volta da sinistra; se l'occhio non basta, guarda i byte.
@@ -342,6 +440,14 @@ Le parti su condizioni (`if`, `test`) e cicli (`for`, `while`) arriveranno con l
 9. Perché in `ps` non compare mai un processo `env` quando lanci uno script con `#!/usr/bin/env bash`?
 10. Quali permessi servono sullo script con `./script.sh` e con `bash script.sh`, e perché sono diversi?
 11. Perché `printf` è preferibile a `echo` negli script?
+12. Quante parole producono `"$*"`, `"$@"` e `$@` con `set -- a "b c"`? Da cosa dipende la differenza?
+13. Perché `$0` non basta a sapere il nome di uno script senza percorso?
+14. Che differenza c'è tra `A ; B`, `A && B` e `A || B`? Con quale codice esce ciascuna lista?
+15. Perché `[[ $1 ]]` non dice se un file esiste? Quale espressione serve, e cosa chiede al kernel?
+16. Perché `cp -r` non crea le cartelle di destinazione, e cosa succede nel kernel quando manca una cartella intermedia?
+17. Perché `"$nome_$data"` non dà errore pur non funzionando?
+18. Cosa indica il numero di `+` nella traccia di `bash -x`? In che ordine compaiono sostituzioni annidate e affiancate?
+19. Quali errori di uno script `shellcheck` non può trovare, e perché?
 
 ## Fonti
 
@@ -353,3 +459,6 @@ Le parti su condizioni (`if`, `test`) e cicli (`for`, `while`) arriveranno con l
 ## Cronologia
 
 - 2026-12-07: creato il capitolo con la teoria della lezione 01 del lab (problemi 0 e 1, 27/11 – 07/12): lettura di una riga, virgolette, variabili e ambiente, parametri speciali, sostituzione di comando, ricerca ed esecuzione dei comandi (`fork`, `execve`, `exec`), shebang, `echo` e `printf`.
+- 2026-12-09: problema 2 della lezione 01 (`argomenti.sh`): divisione del risultato delle espansioni (*word splitting*, `IFS`) come passo del §1; parametri posizionali contro speciali, `$0` con il percorso, `"$*"` e `"$@"` (§5); tre righe di errori comuni; due domande di autoverifica.
+- 2026-12-09: problema 3 della lezione 01 (`salva-conf.sh`): fine del nome di una variabile con `_`, `{nome}` senza `$` (§3.2); continuazione di riga e `\n` fuori dalle virgolette (§2); nuovi §10 (`;`, `&&`, `||`, codici di uscita per comando, `[[ … ]]` e `-f`) e §11 (`cp`, `cp -r`, `mkdir -p`, `basename`, alias negli script, copie datate); cinque righe di errori comuni; quattro domande di autoverifica.
+- 2026-12-09: problema 4 della lezione 01 (`conta-righe.sh`): niente word splitting nel valore delle assegnazioni (§3.1); nuovo §12 su `bash -x` (livelli di `PS4`, ordine delle sostituzioni) e `shellcheck`; due domande di autoverifica. Lezione 01 del lab conclusa.

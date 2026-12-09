@@ -120,9 +120,6 @@ report.txt: a.txt b.txt
 
 Decisioni di progetto, domande, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere alla fine, con le tue parole: cosa rifaresti diversamente, e cosa useresti al posto di bash per un programma più grande.
 
 ---
 

@@ -151,9 +151,6 @@ In `dati/bin` trovi `groupadd`, `useradd`, `usermod`, `rpm` e `dnf` finti, che l
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

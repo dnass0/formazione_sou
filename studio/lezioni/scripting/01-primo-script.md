@@ -22,8 +22,8 @@ La teoria scoperta in questa lezione è nel [Capitolo 09 – Scripting Bash](../
 | 0   | Previsioni — carta e penna, poi la prova     | ✅ |
 | 1   | `scheda.sh` — inquadrare una macchina        | ✅ |
 | 2   | `argomenti.sh` — cosa riceve uno script      | ✅ |
-| 3   | `salva-conf.sh` — copia prima di toccare     | — |
-| 4   | `conta-righe.sh` — riparare uno script rotto | — |
+| 3   | `salva-conf.sh` — copia prima di toccare     | ✅ |
+| 4   | `conta-righe.sh` — riparare uno script rotto | ✅ |
 
 ---
 
@@ -284,11 +284,66 @@ Errori di metodo: previsioni saltate (`chmod`, `od`), correttore lanciato più v
 
 > **D32.** Nome vuoto (`script: `) con l'input ormai giusto → confronto con `awk 'NR == 2 { print $4 }'` di D24 → trovato da me cosa mancava fra le graffe ✅. Correttore 2/2 ✅.
 
+**Dopo.**
+
+> **D33.** `"x$@y"` con `a "b c" d` / **R.** `"xa" "b c" "dy"` ✅ (testo attaccato solo alla prima e all'ultima parola).
+
+> **D34.** `printf '[%s]\n' "$*"` e `"$@"` con `uno "due tre" quattro` / **R.** «uguali con IFS standard, tre righe» ❌ → output vero: `"$*"` una riga sola `[uno due tre quattro]` → «con @ stringhe separate, con * la stessa stringa» ✅ (09/12).
+
+> **D35.** `printf '[%s]\n' $*` senza virgolette / **R.** «il word splitting li separa: uno, due, tre, quattro» ✅ (`due tre` si spezza).
+
+> **D36.** `printf '[%s]\n' $@` senza virgolette / **R.** «tre righe, `due tre` resta insieme» ❌ → output vero: quattro righe → «senza virgolette funzionano uguali» ✅: la differenza la fanno le virgolette (09/12).
+
 Errori di metodo: sessione di `script` chiusa senza accorgersene (log fermo per due ore); script scritto e lanciato prima della previsione.
 
-## Sintesi
+### Problema 3 — `salva-conf.sh` (09/12/2026)
 
-Da scrivere a lezione finita, con le tue parole.
+> **D37.** Scomposizione / **R.** «`cp` ricorsivo per creare le cartelle, `date` in una variabile, virgolette per gli spazi, il codice d'uscita lo dà `cp`» 🟨.
+
+> **D38.** `cp -r` verso `/tmp/prova-cp/dicembre/…` che non esiste / **R.** «crea le cartelle, codice 0» ❌ → provato → «serve a copiare le cartelle ricorsivamente, non a crearle» ✅ (la ricorsione agisce sulla sorgente).
+
+> **D39.** Script scritto e mandato al correttore senza le prove a mano: 2/4 (copia non nel posto giusto). Previsione chiesta sul nome creato → lanciato → errore `basename: operando "prova.ini" in più`.
+
+> **D40.** Quanti argomenti riceve `basename $1`? → corretto da me con le virgolette (collegato al word splitting di D35–D36) ✅; `ls` mostra anche il file `{nome}.{data}` creato dal primo tentativo → aggiunto il `$` mancante ✅. Correttore 4/4 ✅.
+
+**Dopo.**
+
+> **D41.** Secondo lancio lo stesso giorno / **R.** «la sovrascrive, ci trovo 9090» ✅.
+
+> **D42.** Domanda mia: funzionerebbe `"$2/$nome.$data"`? / **R.** «sì, `/` `.` e `"` chiudono il nome; i caratteri dopo li scrivo io» ✅.
+
+> **D43.** `"$2/$nome_$data"` / **R.** «errore, un nome non può iniziare con `_`» ❌ → prova al prompt: `[/tmp/le copie/20261209]` e `_prova=ciao` funziona → bash legge `nome_`, non impostata, vuota, nessun errore.
+
+> **D44.** Due lanci nello stesso giorno: accettabile? / **R.** «resta il file vecchio ma sovrascritto → serve un nome nuovo» ✅ → «ora e minuti, con `date`» ✅ (mancano i secondi per due lanci nello stesso minuto).
+
+> **D45.** Difetto non visto dalle prove: file mancante con cartella nuova / **R.** «le cartelle vengono create» ✅, «`$?` = 2» ❌ → 1: ogni comando ha i suoi codici (`cp` usa solo 1, `ls` distingue 1 e 2).
+
+> **D46.** Correggere il difetto subito. Collegamento «lancia il successivo solo se il precedente riesce» / **R.** «`||`» ❌ → prove al prompt falsate da una `\` a fine riga (prompt `>`) e da un `\n` scritto fuori dalle virgolette (diventa la lettera `n`) → letta la sezione *Lists* → «`&&`» ✅; previsione `A` e `D` sulle quattro prove con `;` ✅.
+
+> **D47.** Quale test? / **R.** «`[[ $1 ]]`» → previsto 0 su un file che non esiste ✅ ma «quindi `[[ $nome ]]`» ❌: guarda il testo, non il disco → `CONDITIONAL EXPRESSIONS` → «`[[ -f $1 ]]`» ✅. Correzione mia: `mkdir` solo dopo il test; previsto `$?` 1 e nessuna cartella ✅; correttore 4/4 ✅.
+
+Errori di metodo: correttore lanciato prima delle prove a mano; prove al prompt falsate da `\` e `\n` (rileggere la riga prima di Invio); `ls -d "tmp/vuota"` senza la `/` iniziale.
+
+### Problema 4 — `conta-righe.sh` (09/12/2026)
+
+> **D48.** Cosa succede con `./conta-righe.sh "dati/nome con spazi.log"`? / **R.** «non parte perché manca `+x`» ✅ (l'errore fuori dal testo).
+
+> **D49.** `file = $1` / **R.** «prende 3 variabili» 🟨 → `bash -x`: `+ file = dati/nome con spazi.log` → «prende `file` come comando, togliere gli spazi intorno all'`=`» ✅. Sorpresa: `file` esiste (`/usr/bin/file`), quindi nessun «comando non trovato» ma quattro «cannot open».
+
+> **D50.** `file=$1` senza virgolette, con spazi in `$1` / **R.** «solo `dati/nome`, il resto diventa comando» ❌ → `bash -x`: «lo prende tutto» → nelle assegnazioni non c'è word splitting.
+
+> **D51.** `righe=wc -l` / **R.** «il comando è `-l`, `righe=wc` diventa variabile d'ambiente» ✅; `redirezione ambigua` / **R.** «tre parole, non sa quale file aprire» ✅.
+
+> **D52.** Output previsto: «nome con spazi.log: 12 righe» 🟨 (`wc -l` da stdin stampa solo il numero ✅; manca `dati/`, che sta in `$file`). Prove mie al prompt su `wc -l < "file inesistente"`. Correttore 2/2 ✅.
+
+**Dopo.**
+
+> **D53.** Perché `++` davanti a `wc -l`? / **R.** «due espansioni» ❌ → «indica su quale processo sta lavorando, il figlio» ✅ (livelli di annidamento, primo carattere di `PS4` ripetuto).
+
+> **D54.** `bash -x -c 'x=$(echo $(echo ciao))'` / **R.** «non riesco a prevedere» → spiegato: prima `+++`, poi `++`, poi `+` (ogni livello aspetta quello interno). Esercizio `y=$(echo a)$(echo b)`: «due `++` e un `+`» ✅; ordine «prima `b`, da destra» ❌ → lanciato: `a` poi `b`, `y=ab` → «da sinistra verso destra» ✅.
+
+> **D55.** Quali errori trova `shellcheck`? / **R.** «tutti tranne il `+x`» ✅ (legge solo il testo; il permesso sta nell'inode). Non lanciato: confermato sull'output di `shellcheck` (SC2283, SC2037, SC2086, SC2016).
+
 
 ---
 

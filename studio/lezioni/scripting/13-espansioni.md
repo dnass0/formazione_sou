@@ -201,9 +201,6 @@ La mattina dopo il registro dice, per ogni passo, quando è partito, come è fin
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 

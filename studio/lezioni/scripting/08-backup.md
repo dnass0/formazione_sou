@@ -181,9 +181,6 @@ Per ripristinare si estraggono in ordine l'ultimo completo e tutti gli increment
 
 Domande numerate, risposte e correzioni di questa lezione.
 
-## Sintesi
-
-Da scrivere a lezione finita, con le tue parole.
 
 ---
 
