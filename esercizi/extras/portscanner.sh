@@ -13,7 +13,7 @@ if ! [[ $# -eq 3 ]]; then
         exit 1 
 fi
 
-if ! [[ "$2" =~ ^[1-9][0-9]+$ && "$2" -lt "$3" && "$3" =~ ^[1-9][0-9]+$ && "$3" -lt 65536 ]]; then
+if ! [[ "$2" =~ ^[1-9][0-9]*$ && "$2" -lt "$3" && "$3" =~ ^[1-9][0-9]*$ && "$3" -lt 65536 ]]; then
         echo "Errore: il secondo ed il terzo parametro devono essere numerici e consequenziali"
         echo "I parametri devono essere tra 1 e 65535"
         exit 2

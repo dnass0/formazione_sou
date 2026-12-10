@@ -16,7 +16,8 @@
 13. `ss -tln` sulla Rocky: previsione «22 e 80 su tutti gli indirizzi» ✅ (22 su due socket IPv4/IPv6, 80 su un socket `*`). `firewall-cmd --list-services` non mostra `http`: l'HTTP era stato aperto con `--add-port=80/tcp`; spiegazione «vediamo solo UDP» ❌. Poi HTTP aggiunto anche come servizio, tutto permanente. Porta 9090 dalla Debian: «chiusa» ✅.
 14. `nc` sulla Debian (comandi dati a livello 3 su richiesta): `type` → hashed, catena di alternative fino a `/usr/bin/nc.traditional` (non openbsd come avevo detto), `dpkg -S` sui link → nessun pacchetto, `nc -h` → v1.10-50.
 15. Porta 2223: `ncat -l` sulla Rocky irraggiungibile dalla Debian, il contrario sì → «il firewall della Rocky la blocca» ✅ (in ascolto ma filtrata).
-16. Prima bozza dello scanner (sulla Rocky, con `ncat`, bersaglio fisso `10.0.2.3`, ciclo su `seq 0 65535`): si procede con previsioni sui casi che lo fanno fallire.
+16. Prima bozza dello scanner (sulla Rocky, con `ncat`, bersaglio fisso `10.0.2.3`, ciclo su `seq 0 65535`): si procede con previsioni sui casi che lo fanno fallire. Shebang senza `/` ◐ (capito con la previsione); blocco sulla porta 22 ✅; stdin da `/dev/null` ✅.
+17. Script finito: `esercizi/extras/portscanner.sh` (argomenti, controllo con regex, `ncat … < /dev/null 2> /dev/null && echo`). Funziona; restano difetti che le prove normali non vedono: si analizzano uno alla volta con previsioni.
 12. Spiegazione approfondita di `curl` (nome e storia, URL, passi della richiesta HTTP, codici di stato e di uscita, opzioni, confronto con `wget`).
 
 ## Concetti spiegati
@@ -47,7 +48,7 @@
 - [x] SSH dal Mac a entrambe le VM (inoltro di porta nella Rete con NAT)
 - [x] Step 5: far comunicare in rete le due VM (`ping`)
 - [x] Step 5: Apache sulla prima VM, `curl` dalla seconda, pagina «Hello DevOpsTribe!»
-- [ ] Step 5, parte due, lettera c: port scanner
+- [~] Step 5, parte due, lettera c: port scanner (`esercizi/extras/portscanner.sh`), da rifinire sui casi limite
 - [ ] Spuntare in `PIANO_STUDIO.md` la VM Debian
 
 ## Domande aperte / da riprendere
