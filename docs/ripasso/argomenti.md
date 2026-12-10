@@ -16,7 +16,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 | Schema | Area | Volte | Dove |
 |---|---|---|---|
-| Attribuire al comando un lavoro che fa la shell (virgolette, espansioni, redirezioni) | Scripting | 4 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13 |
+| Attribuire al comando un lavoro che fa la shell (virgolette, espansioni, redirezioni) | Scripting | 5 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`) |
 | Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
 | Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione) | Entrambe | 6 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime |
 | Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
@@ -28,9 +28,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `sort f > f` svuota il file (bash apre e tronca prima di lanciare il comando)
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D1 · [resoconto 16/11](../resoconti-chat/2026-11-16-test-ingresso-2.md)
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ❌ lezione
-- **Forme usate:** aperta, `sort elenco.txt > elenco.txt` (2026-11-16)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-11-16 ❌ lezione · 2026-12-10 ◐ quotidiano (previsto «tutto in maiuscolo», `tr` che sovrascrive)
+- **Forme usate:** aperta, `sort elenco.txt > elenco.txt` (2026-11-16); previsione, `tr a-z A-Z < nomi.txt > nomi.txt` (2026-12-10)
 
 #### Cosa fa la pipe e cosa conta `cat /etc/passwd | grep bash | wc -l`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D3
@@ -96,9 +96,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `df` contro `du` (file cancellato ma ancora aperto)
 - **Fonte:** [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D4
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-12-03 ◐ lezione
-- **Forme usate:** aperta, `df` 9 GiB e `du` 2 GiB dopo `rm` di un log aperto (2026-12-03)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-03 ◐ lezione · 2026-12-10 ◐ quotidiano (prima «lo spazio è scrivibile ma i dati restano»; poi dopo l'indizio su `rm` e contatore: giusto)
+- **Forme usate:** aperta, `df` 9 GiB e `du` 2 GiB dopo `rm` di un log aperto (2026-12-03); aperta, collega che dice «df sbaglia» (2026-12-10)
 
 #### Superblocco in posizione fissa dentro la partizione
 - **Fonte:** [resoconto 26/11](../resoconti-chat/2026-11-26-confronto-admin-guide.md)
@@ -166,9 +166,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `dnf provides` (quale pacchetto fornisce un file)
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D10
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ◐ lezione
-- **Forme usate:** `/usr/share/man/man7/inode.7.gz` (2026-11-16)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-10 ◐ quotidiano («non so»; poi `dnf check --provides`; dopo due indizi `dnf provides semanage`)
+- **Forme usate:** `/usr/share/man/man7/inode.7.gz` (2026-11-16); aperta, `semanage` con `command not found` (2026-12-10)
 
 #### Sezioni del manuale; `-S`/`MANSECT` contro `-M`/`MANPATH`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D9 · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
@@ -190,9 +190,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Archivi e compressione (compressione ≠ crittografia; `tar` copia i metadati, non gli inode)
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D7
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ❌ lezione
-- **Forme usate:** aperta su `backup.tar.gz` (2026-11-16)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-11-16 ❌ lezione · 2026-12-10 ✅ quotidiano
+- **Forme usate:** aperta su `backup.tar.gz` (2026-11-16); crocette, cosa fanno `tar` e `gzip` in `tar -czf` (2026-12-10)
 
 ### Utenti e password
 
@@ -216,6 +216,32 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-12-07 ❌ lezione
 - **Forme usate:** aperta «perché /1024 e non /1000» (2026-12-07)
 
+### Rete
+
+#### Vedere l'indirizzo IP su Linux (`ip`, non `ipconfig` di Windows)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-10 ❌ lezione (proposto `ipconfig`)
+- **Forme usate:** aperta «come scopri l'IP che la rete con NAT ha dato alla VM» (2026-12-10)
+
+#### Firewall che rifiuta: `No route to host`, non `Connection refused`
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-10 ❌ lezione (previsto `Connection refused` con `httpd` in ascolto e `firewalld` di default; vero: `Nessun instradamento per l'host`)
+- **Forme usate:** previsione, `curl http://10.0.2.15` dalla Debian prima di aprire la porta 80 (2026-12-10)
+
+#### `firewalld`: aprire un servizio (`--add-service`) contro inoltrare una porta (`--add-forward-port`)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-10 ❌ lezione (scelto `--add-forward-port` per aprire l'HTTP)
+- **Forme usate:** aperta «quale servizio aggiungi e come lo rendi permanente» (2026-12-10)
+
+#### `firewall-cmd --list-services` non mostra le porte aperte con `--add-port`
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-10 ❌ lezione (spiegato con «qui vediamo solo UDP»: `ssh` e `cockpit` sono TCP; le porte stanno in `--list-ports`)
+- **Forme usate:** aperta «perché la 80 passa se `http` non è nell'elenco» (2026-12-10)
+
 ## Scripting
 
 ### Variabili, virgolette ed espansioni
@@ -228,9 +254,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Dove finisce il nome di una variabile; variabile non impostata
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D4
-- **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione; 2026-12-09 ❌ lezione (P3 D43: `$nome_$data` previsto errore; `_` è valido nel nome, bash legge `nome_` vuota)
-- **Forme usate:** previsione, `"ciao $nomeX"`, `"[$nome.txt]"` (2026-11-27)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-11-27 ❌ lezione; 2026-12-09 ❌ lezione (P3 D43: `$nome_$data` previsto errore; `_` è valido nel nome, bash legge `nome_` vuota) · 2026-12-10 ✅ quotidiano
+- **Forme usate:** previsione, `"ciao $nomeX"`, `"[$nome.txt]"` (2026-11-27); previsione, `"[$nome_$data]"` e `$?` (2026-12-10)
 
 #### Spazi nell'assegnazione (`nome = mario`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D5 e D15
@@ -264,15 +290,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `"$*"` contro `"$@"`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P2 Dopo D34
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (previsti uguali con IFS standard: `"$*"` invece è una parola sola; `$@` senza virgolette previsto come `"$@"`, invece subisce il word splitting)
-- **Forme usate:** previsione con `printf '[%s]\n'` dopo `set --` (2026-12-09)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-09 ❌ lezione (previsti uguali con IFS standard: `"$*"` invece è una parola sola; `$@` senza virgolette previsto come `"$@"`, invece subisce il word splitting) · 2026-12-10 ✅ quotidiano
+- **Forme usate:** previsione con `printf '[%s]\n'` dopo `set --` (2026-12-09); crocette, righe di `printf` con `"$*"` (2026-12-10)
 
 #### `cp -r` non crea le cartelle di destinazione
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D38
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (previsto che `-r` creasse le cartelle mancanti: agisce sulla sorgente)
-- **Forme usate:** previsione su `cp -r` verso un percorso inesistente (2026-12-09)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-09 ❌ lezione (previsto che `-r` creasse le cartelle mancanti: agisce sulla sorgente) · 2026-12-10 ✅ quotidiano
+- **Forme usate:** previsione su `cp -r` verso un percorso inesistente (2026-12-09); crocette, `cp -r` verso `/tmp/arch/dicembre/` (2026-12-10)
 
 #### Virgolette intorno a `$1` passato a un comando (`basename $1`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D39–D40
@@ -282,21 +308,21 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### I codici di uscita dipendono dal comando (`cp` 1, `ls` 2)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D45
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (previsto 2 per `cp` su file mancante, come `ls`: è 1)
-- **Forme usate:** previsione di `$?` dopo uno script fallito (2026-12-09)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-09 ❌ lezione (previsto 2 per `cp` su file mancante, come `ls`: è 1) · 2026-12-10 ❌ quotidiano (di nuovo 2 come `ls`)
+- **Forme usate:** previsione di `$?` dopo uno script fallito (2026-12-09); crocette, `echo $?` dopo `cp` fallito (2026-12-10)
 
 #### `&&` contro `||`; `\` a fine riga e `\n` fuori dalle virgolette
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D46
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (`||` scelto per «solo se riesce»; `\` finale unisce le righe; `\n` in shell è la lettera `n`)
-- **Forme usate:** prove con `true`/`false` al prompt (2026-12-09)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-09 ❌ lezione (`||` scelto per «solo se riesce»; `\` finale unisce le righe; `\n` in shell è la lettera `n`) · 2026-12-10 ✅ quotidiano
+- **Forme usate:** prove con `true`/`false` al prompt (2026-12-09); crocette, `mkdir -p` poi `cp` (2026-12-10)
 
 #### Nessun word splitting nel valore di un'assegnazione (`file=$1`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D50
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (previsto che `file=$1` tenesse solo `dati/nome`)
-- **Forme usate:** previsione verificata con `bash -x` (2026-12-09)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-09 ❌ lezione (previsto che `file=$1` tenesse solo `dati/nome`) · 2026-12-10 ◐ quotidiano (prima «$file unico argomento»; word splitting attribuito al parser; *undergo* letto «ignorano»)
+- **Forme usate:** previsione verificata con `bash -x` (2026-12-09); aperta, `file=$1` contro `cat $file` con la frase di PARAMETERS (2026-12-10)
 
 ### Comandi, processi ed esecuzione
 
@@ -308,21 +334,21 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Builtin contro programma su disco (`fork`, `execve`, `exec`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D17
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione
-- **Forme usate:** aperta; esperimento `bash`, `echo $$`, `exec ps -o pid,comm` (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ◐ quotidiano (nomi di `fork`/`execve` dimenticati; `$?` pensato dentro il vettore di `execve`)
+- **Forme usate:** aperta; esperimento `bash`, `echo $$`, `exec ps -o pid,comm` (2026-12-07); aperta, passi di `ls` dalla bash 2000 e `exec ls` (2026-12-10)
 
 #### Shebang ed `env`: chi diventa chi (`execve` senza nuovo processo)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D27
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione
-- **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2026-12-17
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ✅ quotidiano · 2026-12-10 ◐ lezione (scritto `#!usr/bin/env bash` nello scanner; capito con la previsione)
+- **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07); crocette, quanti processi con `#!/usr/bin/env bash` (2026-12-10); previsione su `./scanner.sh` con shebang senza `/` (2026-12-10)
 
 #### `bash -x`: livelli `+`, `++`, `+++` e ordine delle sostituzioni
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D53–D54
-- **Livello:** 0 · **Prossima:** 2026-12-16
-- **Esiti:** 2026-12-09 ❌ lezione (`++` letto come «due espansioni»; annidate non previste; sostituzioni affiancate previste da destra)
-- **Forme usate:** traccia di `conta-righe.sh`, `bash -x -c` con sostituzioni annidate e affiancate (2026-12-09)
+- **Livello:** 1 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-09 ❌ lezione (`++` letto come «due espansioni»; annidate non previste; sostituzioni affiancate previste da destra) · 2026-12-10 ✅ quotidiano
+- **Forme usate:** traccia di `conta-righe.sh`, `bash -x -c` con sostituzioni annidate e affiancate (2026-12-09); crocette, significato di `++` (2026-12-10)
 
 ### Testo e byte
 

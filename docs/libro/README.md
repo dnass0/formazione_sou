@@ -30,9 +30,9 @@ Stato: da scrivere · in corso · completo
 | 13 | Log: journald e rsyslog | da scrivere | Sistema in esecuzione |
 | 14 | [Storage: dischi, partizioni, LVM, swap](14-storage-dischi-partizioni-lvm.md) | in corso | Storage locale |
 | 15 | File system e mount: ext4, xfs, vfat, fstab, UUID | da scrivere | File system |
-| 16 | Fondamenti di networking: TCP/IP, subnetting, DNS, porte | da scrivere | Networking |
+| 16 | [Fondamenti di networking: TCP/IP, subnetting, DNS, porte, HTTP e curl](16-fondamenti-networking.md) | in corso | Networking |
 | 17 | Networking su RHEL/Rocky: NetworkManager, nmcli, hostname | da scrivere | Networking |
-| 18 | Firewall: firewalld | da scrivere | Networking, Sicurezza |
+| 18 | [Firewall: firewalld](18-firewalld.md) | in corso | Networking, Sicurezza |
 | 19 | SSH e trasferimento sicuro dei file | da scrivere | Strumenti essenziali, Sicurezza |
 | 20 | NFS e autofs | da scrivere | File system |
 | 21 | Pianificazione: cron, at, timer systemd | da scrivere | Deploy e manutenzione |

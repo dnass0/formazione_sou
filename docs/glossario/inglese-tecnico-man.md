@@ -58,9 +58,24 @@ All'esame EX200 la documentazione è in inglese. Questo glossario raccoglie le p
 | substring | sottostringa, un pezzo di una stringa |
 | suppress | sopprimere, non mostrare |
 | translate / convert | trasformare (es. da minuscolo a maiuscolo) |
+| undergo | subire, «passare attraverso» (*under* + *go*): «All values undergo tilde expansion…» in `man bash`, PARAMETERS = i valori **subiscono** queste espansioni, non le ignorano |
+| cruft | roba vecchia e inutile (`-h  this cruft` in `nc.traditional`: «questa robaccia», l'aiuto) |
+| inbound / outbound | in arrivo / in uscita (connessioni) |
+| zero-I/O mode | modalità senza input/output: apre la connessione e non scambia dati (`nc -z`) |
+| device | dispositivo; in `man ip` una scheda di rete (vera o virtuale) |
+| forward | inoltrare, mandare avanti (`--add-forward-port` = aggiungi un inoltro di porta) |
+| lifetime (`lft`) | durata di validità (di un indirizzo, in `ip a`) |
+| no route to host | nessuna strada verso la macchina; spesso vuol dire che un firewall ha rifiutato |
+| object | oggetto: la cosa di rete su cui lavora `ip` (`address`, `link`, `route`) |
+| prohibited | vietato (ICMP *administratively prohibited*: rifiuto del firewall) |
+| refused | rifiutato (`Connection refused`: nessuno in ascolto sulla porta) |
+| routing table entry | voce della tabella di instradamento |
+| verbose | prolisso, dettagliato (`-v`): mostra ogni passo |
 | whitespace | spazi e tabulazioni |
 
 ## Cronologia
 
 - 2026-11-19: creato durante lo studio di `man awk` (sezione *String Functions*), perché i termini tecnici in inglese rendevano difficile la lettura.
 - 2026-12-09: recuperate le parole delle pagine lette dal 19/11 a oggi (`man bash` DEFINITIONS, `help`, `man ls` EXIT STATUS, `man od`, `nproc`); da ora il glossario si aggiorna a ogni sessione, insieme a quello del libro.
+- 2026-12-10: *undergo*, letto al contrario («ignorano») durante il ripasso quotidiano.
+- 2026-12-10: parole di `man ip` (OBJECT), `man firewall-cmd`, `curl -v` ed errori di rete (Step 5 delle esercitazioni); poi `nc -h` di netcat-traditional.

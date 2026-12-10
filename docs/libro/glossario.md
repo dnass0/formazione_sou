@@ -11,6 +11,12 @@ Ogni voce ha tre parti:
 
 ## A
 
+**alternative (Debian, *alternatives*)**
+
+- **Nome:** sistema di Debian (e anche di Rocky) per scegliere quale programma risponde a un nome di comando quando più pacchetti lo forniscono.
+- **Cosa indica:** catena di link simbolici `/usr/bin/nc -> /etc/alternatives/nc -> /usr/bin/nc.traditional`, gestita da `update-alternatives`. I link non appartengono a nessun pacchetto: `dpkg -S` va fatto sul file finale.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](16-fondamenti-networking.md)
+
 **awk**
 
 - **Nome:** iniziali degli autori: Alfred **A**ho, Peter **W**einberger, Brian **K**ernighan (Bell Labs, 1977).
@@ -145,6 +151,12 @@ Ogni voce ha tre parti:
 
 ## C
 
+**curl**
+
+- **Nome:** *Client URL*, letto anche *see URL*; di Daniel Stenberg (1998, prima `httpget` e `urlget`).
+- **Cosa indica:** client da riga di comando per le URL: apre la connessione, invia una richiesta (per HTTP: metodo, percorso, intestazioni), scrive il corpo della risposta su stdout. Codice 0 anche con un errore HTTP, salvo `-f`. `-v` mostra ogni passo. Manuale: `man curl`.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
 **chmod**
 
 - **Nome:** *change mode*, «cambia modo»: il *mode* è l'insieme dei permessi del file.
@@ -182,6 +194,18 @@ Ogni voce ha tre parti:
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 ## D
+
+**dpkg -S**
+
+- **Nome:** *Debian package*; `-S` = *search*.
+- **Cosa indica:** cerca quale pacchetto installato possiede un file: l'equivalente Debian di `rpm -qf`. Manuale: `man dpkg`.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](16-fondamenti-networking.md)
+
+**DHCP**
+
+- **Nome:** *Dynamic Host Configuration Protocol*, protocollo di configurazione dinamica degli host.
+- **Cosa indica:** servizio che assegna in automatico a una macchina un indirizzo IP libero della rete, per un tempo limitato (*lease*). Nell'output di `ip` l'indirizzo appare come `dynamic` con `valid_lft` in secondi.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **/dev/null**
 
@@ -273,6 +297,12 @@ Ogni voce ha tre parti:
 
 ## F
 
+**firewalld**
+
+- **Nome:** *firewall* (muro tagliafuoco) + *d* di *daemon*.
+- **Cosa indica:** servizio che su Rocky decide quali pacchetti in arrivo lasciar passare, organizzato in zone e servizi, con regole runtime e permanenti. Si comanda con `firewall-cmd`. Per ciò che non è permesso risponde con un ICMP di rifiuto, che il client legge come `No route to host`.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
 **free**
 
 - **Nome:** inglese, «libero».
@@ -307,6 +337,30 @@ Ogni voce ha tre parti:
 
 ## H
 
+**hash (tabella dei comandi di bash)**
+
+- **Nome:** *hash table*, tabella che ritrova un dato a partire da una chiave.
+- **Cosa indica:** bash ricorda il percorso dei comandi esterni già lanciati, per non cercarli ogni volta nel `PATH`. `type` lo segnala con «hashed» («hash effettuato su nc (/usr/bin/nc)»); il builtin `hash` mostra e svuota la tabella.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](16-fondamenti-networking.md)
+
+**handshake TCP (SYN, SYN-ACK, RST)**
+
+- **Nome:** *stretta di mano*; SYN = *synchronize*, ACK = *acknowledge* (ricevuto), RST = *reset*.
+- **Cosa indica:** l'apertura di una connessione TCP: il client manda SYN, la destinazione risponde SYN-ACK se qualcuno ascolta sulla porta, RST se non c'è nessuno (`Connection refused`).
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
+**HTTP**
+
+- **Nome:** *HyperText Transfer Protocol*, protocollo di trasferimento dell'ipertesto.
+- **Cosa indica:** protocollo del web, a testo: il client invia metodo (`GET`), percorso, versione e intestazioni; il server risponde con un codice di stato (`200 OK`, `404 Not Found`), intestazioni e corpo. Porta di default 80.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
+**httpd**
+
+- **Nome:** *HTTP daemon*, demone HTTP.
+- **Cosa indica:** nome del pacchetto e del servizio di Apache HTTP Server su Rocky (su Debian `apache2`). Serve i file della *DocumentRoot* `/var/www/html`.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
 **hostname**
 
 - **Nome:** *host*, dal latino *hospes*, «chi ospita»: la macchina che offre servizi; più *name*.
@@ -320,6 +374,24 @@ Ogni voce ha tre parti:
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 ## I
+
+**ICMP**
+
+- **Nome:** *Internet Control Message Protocol*, protocollo dei messaggi di controllo di Internet.
+- **Cosa indica:** messaggi di servizio della rete: lo usa `ping` (echo) e lo usano router e firewall per dire «destinazione irraggiungibile».
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
+**inoltro di porta (*port forwarding*)**
+
+- **Nome:** *forward* = inoltrare, mandare avanti.
+- **Cosa indica:** regola che gira il traffico arrivato su una porta verso un'altra porta o un altro indirizzo. In VirtualBox porta dal Mac a una VM in Rete con NAT; in `firewalld` è `--add-forward-port`, che non serve per aprire un servizio locale.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
+**ip (comando)**
+
+- **Nome:** da *Internet Protocol*; pacchetto `iproute2`.
+- **Cosa indica:** strumento moderno per indirizzi, interfacce e rotte: `ip OGGETTO COMANDO` (`ip address show`, abbreviato `ip a`). Sostituisce `ifconfig`; `ipconfig` è di Windows. Manuale: `ip(8)`, da non confondere con `ip(7)`.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **identificatore** (*identifier*, nel manuale anche *name*)
 
@@ -349,6 +421,12 @@ Ogni voce ha tre parti:
 
 ## L
 
+**loopback (`lo`, `127.0.0.1`)**
+
+- **Nome:** *anello di ritorno*.
+- **Cosa indica:** interfaccia finta interna al kernel: i pacchetti non escono dalla macchina. `127.0.0.1` è «me stesso»: sul Mac è il Mac, in una VM è la VM.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
 **lscpu**
 
 - **Nome:** *list CPU*.
@@ -369,6 +447,12 @@ Ogni voce ha tre parti:
 
 ## M
 
+**MAC (indirizzo)**
+
+- **Nome:** *Media Access Control*.
+- **Cosa indica:** indirizzo hardware di una scheda di rete (`link/ether` in `ip a`). Il prefisso `08:00:27` è quello delle schede di VirtualBox.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+
 **mkdir**
 
 - **Nome:** *make directory*, «crea cartella».
@@ -382,6 +466,18 @@ Ogni voce ha tre parti:
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 (`echo ciao      mondo`) · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
 ## N
+
+**nc (netcat)**
+
+- **Nome:** *net* + *cat*: `cat` per la rete; originale del 1995 (*Hobbit*).
+- **Cosa indica:** legge e scrive attraverso connessioni TCP/UDP: client (`nc host porta`) o server (`-l`); il codice di uscita dice se la connessione è riuscita. Versioni diverse: `ncat` su Rocky, `nc.traditional` o `nc.openbsd` su Debian, con opzioni diverse.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](16-fondamenti-networking.md)
+
+**NAT**
+
+- **Nome:** *Network Address Translation*, traduzione degli indirizzi di rete.
+- **Cosa indica:** un router riscrive gli indirizzi dei pacchetti, così più macchine escono su internet con un solo indirizzo. In VirtualBox: «NAT» = un router privato per ogni VM, isolate tra loro; «Rete con NAT» = router condiviso, le VM si vedono.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **nproc**
 
@@ -404,6 +500,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 30/11/2026, svuotamento di `~/lab.log` con `> ~/lab.log` (inode 16926142 prima e dopo) · [resoconto](../resoconti-chat/2026-11-30-lab-scripting-01-2.md).
 
 ## P
+
+**porta (TCP)**
+
+- **Nome:** dal latino *porta*.
+- **Cosa indica:** numero da 1 a 65535 che identifica, su una macchina, il programma a cui consegnare i dati: un servizio ascolta su una porta (22 SSH, 80 HTTP); il client usa una porta effimera scelta dal kernel.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **printf**
 
@@ -547,6 +649,12 @@ Ogni voce ha tre parti:
 
 ## R
 
+**readlink -f**
+
+- **Nome:** *read link*; `-f` risolve tutta la catena (forma canonica).
+- **Cosa indica:** stampa il file finale a cui porta una catena di link simbolici. Manuale: `man readlink`.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](16-fondamenti-networking.md)
+
 **radix** (`od --address-radix`, `-A`)
 
 - **Nome:** latino *radix*, «radice». In matematica è la **base** di un sistema di numerazione: il numero di cifre disponibili (8 in ottale, 10 in decimale, 16 in esadecimale).
@@ -559,6 +667,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 09/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 4 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
 
 ## S
+
+**systemctl enable / start**
+
+- **Nome:** *system control*; *enable* = abilitare, *start* = avviare.
+- **Cosa indica:** `start` avvia un servizio adesso; `enable` crea un link in `multi-user.target.wants/` perché parta a ogni avvio. Una non implica l'altra.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **shellcheck**
 
@@ -627,6 +741,12 @@ Ogni voce ha tre parti:
 - **Incontrato:** 03/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0, riga 14 · [resoconto](../resoconti-chat/2026-12-03-lab-scripting-01.md).
 
 ## T
+
+**TCP**
+
+- **Nome:** *Transmission Control Protocol*, protocollo di controllo della trasmissione.
+- **Cosa indica:** protocollo che apre una connessione affidabile tra due porte (handshake), consegna i dati in ordine e ritrasmette quelli persi. Ci viaggiano SSH e HTTP.
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **tail**
 
