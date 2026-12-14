@@ -18,7 +18,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 |---|---|---|---|
 | Confondere il lavoro della shell con quello del comando (virgolette, espansioni, redirezioni; e al contrario, file argomento «aperti da bash») | Scripting | 6 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`); quotidiano 14/12 (`cat a.txt manca.txt`) |
 | Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
-| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione) | Entrambe | 6 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime |
+| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione, mtime/creazione) | Entrambe | 7 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime |
 | Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
 | Hard link tra file system diversi | Linux | 2 | 18/11; 03/12 D2 |
 
@@ -54,8 +54,8 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Date dell'inode (atime, mtime, ctime, btime) e `relatime`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D6 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md)
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-11-16 ❌ lezione (`>>` e atime) · 2026-11-18 ❌ lezione (`relatime` confronta anche la ctime) · 2026-12-03 ❌ lezione (ctime letta come creazione)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-11-16 ❌ lezione (`>>` e atime) · 2026-11-18 ❌ lezione (`relatime` confronta anche la ctime) · 2026-12-03 ❌ lezione (ctime letta come creazione) · 2026-12-14 ❌ lezione (`ls -t` letto come ordine di creazione)
 - **Forme usate:** esercizio 04-5 con `stat`, `chmod`, `cat`, `>>` (2026-11-18)
 
 #### Hard link e contatore dei link
@@ -243,6 +243,30 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-21
 - **Esiti:** 2026-12-14 ◐ lezione (`+x` per dare l'esecuzione al solo proprietario; errore spiegato bene dopo l'indizio)
 - **Forme usate:** pratica su `foo.log` (2026-12-14)
+
+#### Directory: la `x` serve per attraversare, la `r` per elencare
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione (previsione giusta, motivata con la `r` mancante sulla home invece della `x`; poi, con la sola `x`, invertiti `ls` e `cat`, giusto dopo la tabella)
+- **Forme usate:** previsione, `cat` di un file leggibile dentro una home `drwx------` (2026-12-14)
+
+#### Dimensione di un dispositivo: `lsblk`, non `du`
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ❌ lezione (`/dev/sda1` di 0 byte previsto giusto; «la memoria del dispositivo si controlla con `du`»)
+- **Forme usate:** previsione, `stat /dev/sda1` (2026-12-14)
+
+#### Cancellare un file dipende dalla `w` (e `x`) sulla directory, non dai permessi del file
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione (caso giusto, ma «perché root ignora i permessi»: confuso il proprietario del file con chi esegue `rm`)
+- **Forme usate:** confronto, file di root in directory propria contro file proprio in directory senza `w` (2026-12-14)
+
+#### `ls -lt`, `-lu`, `-ltu` e la riga `totale`
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione («`-lt` ordina per nome»: è `-lu`; `head -n 5` conta anche `totale`; giusto dopo l'esempio con `seq`)
+- **Forme usate:** pratica, i 5 file più recenti (2026-12-14)
 
 ### Hardware e unità
 
