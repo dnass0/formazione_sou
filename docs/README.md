@@ -40,3 +40,5 @@ Fuori da `docs/`:
 | 03/12/2026 | [Lab di scripting: lezione 01, riga 14](resoconti-chat/2026-12-03-lab-scripting-01.md) |
 | 07/12/2026 | [Lab di scripting: lezione 01, domande «Dopo»](resoconti-chat/2026-12-07-lab-scripting-01.md) |
 | 10/12/2026 | [Esercitazioni Step 5: verso il port scanner](resoconti-chat/2026-12-10-esercitazioni-step5.md) |
+| 14/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-14-ripasso.md) |
+| 14/12/2026 | [Esercitazioni Step 6 e 7: scadenze, utenti, chiavi, permessi](resoconti-chat/2026-12-14-esercitazioni-step6-7.md) |

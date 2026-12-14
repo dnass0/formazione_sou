@@ -16,7 +16,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 | Schema | Area | Volte | Dove |
 |---|---|---|---|
-| Attribuire al comando un lavoro che fa la shell (virgolette, espansioni, redirezioni) | Scripting | 5 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`) |
+| Confondere il lavoro della shell con quello del comando (virgolette, espansioni, redirezioni; e al contrario, file argomento «aperti da bash») | Scripting | 6 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`); quotidiano 14/12 (`cat a.txt manca.txt`) |
 | Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
 | Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione) | Entrambe | 6 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime |
 | Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
@@ -34,15 +34,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Cosa fa la pipe e cosa conta `cat /etc/passwd | grep bash | wc -l`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D3
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ◐ lezione
-- **Forme usate:** aperta, utente `bashful` (2026-11-16)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-14 ◐ quotidiano (file argomento pensati aperti da bash; numero e stderr fuori dalla pipe solo dopo l'indizio sui canali 0, 1, 2)
+- **Forme usate:** aperta, utente `bashful` (2026-11-16); previsione, `cat a.txt manca.txt | wc -l` (2026-12-14)
 
 #### Ancore di `grep` (`^`, `$`)
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D4
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ◐ lezione
-- **Forme usate:** solo gli utenti con shell bash, `grep 'bash$'` (attenzione a `rbash`) (2026-11-16)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-14 ✅ quotidiano
+- **Forme usate:** solo gli utenti con shell bash, `grep 'bash$'` (attenzione a `rbash`) (2026-11-16); previsione, `grep -c` con `^bash`, `bash$`, `:/bin/bash$` su 4 righe con `rbash` e `bashful` (2026-12-14)
 
 ### File, inode, link e directory
 
@@ -170,6 +170,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-11-16 ◐ lezione · 2026-12-10 ◐ quotidiano («non so»; poi `dnf check --provides`; dopo due indizi `dnf provides semanage`)
 - **Forme usate:** `/usr/share/man/man7/inode.7.gz` (2026-11-16); aperta, `semanage` con `command not found` (2026-12-10)
 
+#### `rpm -qc` e `rpm -qf`: Apache diviso in più pacchetti (`httpd.conf` sta in `httpd-core`)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-10 ❌ lezione (previsto `httpd.conf` nell'elenco di `rpm -qc httpd`) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** previsione dell'elenco di `rpm -qc httpd` (2026-12-10); crocette, perché `httpd.conf` non compare (2026-12-14)
+
 #### Sezioni del manuale; `-S`/`MANSECT` contro `-M`/`MANPATH`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D9 · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
 - **Livello:** 0 · **Prossima:** 2026-11-23
@@ -198,9 +204,45 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `/etc/shadow` contiene hash, non password cifrate; `passwd` contro `chpasswd`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D8
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ◐ lezione
-- **Forme usate:** aperta (2026-11-16)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-14 ✅ quotidiano
+- **Forme usate:** aperta (2026-11-16); crocette, «leggi la password di mario dal secondo campo» (2026-12-14)
+
+#### `/etc/login.defs` vale solo per gli utenti creati dopo (`PASS_MAX_DAYS`, `PASS_WARN_AGE`)
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione («no» giusto, ma motivato con il conteggio dei giorni; capito vedendo 99999 in `/etc/shadow`)
+- **Forme usate:** previsione, utente già esistente dopo la modifica del file (2026-12-14)
+
+#### `chage`: `-d` (ultimo cambio) contro `-W` (preavviso)
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ❌ lezione (`chage -d 5` per impostare 5 giorni di preavviso; errore notato da solo, effetto previsto giusto)
+- **Forme usate:** pratica su `test1`; aperta, effetto di `-d 5` con età massima 90 (2026-12-14)
+
+#### Il sale: stessa password, hash diversi
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione (previsto campo 2 uguale per password uguali; dopo l'indizio: il sale)
+- **Forme usate:** previsione su cinque utenti con la stessa password (2026-12-14)
+
+#### Standard input di un comando senza pipe né `<`: il terminale
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione (proposto `awk | chpasswd`; capito con `wc -l` da solo e `Ctrl+D`)
+- **Forme usate:** pratica con `chpasswd` (2026-12-14)
+
+#### `ssh-agent`: chiave sbloccata in memoria, non sul disco
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ❌ lezione («non lo so» su cosa succede dopo il riavvio)
+- **Forme usate:** previsione, `ssh` dopo `ssh-add` e riavvio del Mac (2026-12-14)
+
+#### `chmod +x` contro `chmod u+x` (chi riceve il permesso)
+- **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ lezione (`+x` per dare l'esecuzione al solo proprietario; errore spiegato bene dopo l'indizio)
+- **Forme usate:** pratica su `foo.log` (2026-12-14)
 
 ### Hardware e unità
 
@@ -212,9 +254,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Prefissi binari e decimali (KiB/MiB contro kB/MB)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D22
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione
-- **Forme usate:** aperta «perché /1024 e non /1000» (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-14 ❌ quotidiano (differenza attribuita al file system su disco vuoto; unità invertite; 1 GB = «1000 byte»; calcolo chiesto)
+- **Forme usate:** aperta «perché /1024 e non /1000» (2026-12-07); aperta, disco «500 GB» che `lsblk` mostra 465,8G (2026-12-14)
 
 ### Rete
 
@@ -226,9 +268,27 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Firewall che rifiuta: `No route to host`, non `Connection refused`
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-10 ❌ lezione (previsto `Connection refused` con `httpd` in ascolto e `firewalld` di default; vero: `Nessun instradamento per l'host`)
-- **Forme usate:** previsione, `curl http://10.0.2.15` dalla Debian prima di aprire la porta 80 (2026-12-10)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-10 ❌ lezione (previsto `Connection refused` con `httpd` in ascolto e `firewalld` di default; vero: `Nessun instradamento per l'host`) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** previsione, `curl http://10.0.2.15` dalla Debian prima di aprire la porta 80 (2026-12-10); crocette, porta 8080 senza processo né regola: il firewall decide prima del socket (2026-12-14)
+
+#### VirtualBox: NAT (un router per VM) contro Rete con NAT (router condiviso); inoltro di porta = voce fissa nella tabella NAT
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ quotidiano (prima «in NAT semplice non escono su internet»; dopo l'indizio su `10.0.2.15` uguale per tutte: un router per VM; inoltro: «non so», poi dopo la spiegazione della tabella NAT: nessuna voce per le connessioni da fuori)
+- **Forme usate:** aperta, perché le VM non si vedono in NAT e perché dal Mac serve l'inoltro (2026-12-14)
+
+#### Porta chiusa (SYN → RST, subito) contro filtrata con DROP (nessuna risposta, timeout)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](../libro/16-fondamenti-networking.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ quotidiano (prima solo «A dà errore, B niente»; «non so i termini» SYN/ACK/RST; poi SYN → RST, timeout, conto delle 65535 porte giusto)
+- **Forme usate:** aperta, bersaglio senza processo contro bersaglio con DROP e tempo dello scanner (2026-12-14)
+
+#### Leggere `inet 10.0.2.15/24 … dynamic` in `ip address` (maschera, DHCP e lease)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-14 ✅ quotidiano
+- **Forme usate:** crocette, significato di `/24` e `dynamic` (2026-12-14)
 
 #### `firewalld`: aprire un servizio (`--add-service`) contro inoltrare una porta (`--add-forward-port`)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
@@ -238,9 +298,17 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `firewall-cmd --list-services` non mostra le porte aperte con `--add-port`
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-10 ❌ lezione (spiegato con «qui vediamo solo UDP»: `ssh` e `cockpit` sono TCP; le porte stanno in `--list-ports`)
-- **Forme usate:** aperta «perché la 80 passa se `http` non è nell'elenco» (2026-12-10)
+- **Livello:** 1 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-10 ❌ lezione (spiegato con «qui vediamo solo UDP»: `ssh` e `cockpit` sono TCP; le porte stanno in `--list-ports`) · 2026-12-14 ✅ quotidiano
+- **Forme usate:** aperta «perché la 80 passa se `http` non è nell'elenco» (2026-12-10); crocette, `--add-port=80/tcp` poi `--list-services` (2026-12-14)
+
+### Servizi (systemd)
+
+#### `systemctl enable` non avvia il servizio (abilitare ≠ avviare)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-10 ✅ lezione (previsto «inactive») · 2026-12-14 ❌ quotidiano (scelto `active`, `enabled` dopo il solo `enable`)
+- **Forme usate:** previsione di `systemctl status` dopo `enable` (2026-12-10); crocette, `is-active` e `is-enabled` dopo il solo `enable` (2026-12-14)
 
 ## Scripting
 
@@ -251,6 +319,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-04
 - **Esiti:** 2026-11-27 ❌ lezione
 - **Forme usate:** previsione, `echo \"ciao      mondo\"` (2026-11-27)
+
+#### Espansione delle graffe: si combina solo dentro una parola; `{x..y..incr}` con il passo
+- **Fonte:** [Lezione 13](../../studio/lezioni/scripting/13-espansioni.md), P0 D2
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ❌ lezione (gruppi separati da spazio combinati come se fossero attaccati; `..3` letto come «torna indietro fino a 3»)
+- **Forme usate:** previsione, `echo {1..10..3} {e..a}` (2026-12-14)
 
 #### Dove finisce il nome di una variabile; variabile non impostata
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D4
@@ -317,6 +391,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 1 · **Prossima:** 2026-12-24
 - **Esiti:** 2026-12-09 ❌ lezione (`||` scelto per «solo se riesce»; `\` finale unisce le righe; `\n` in shell è la lettera `n`) · 2026-12-10 ✅ quotidiano
 - **Forme usate:** prove con `true`/`false` al prompt (2026-12-09); crocette, `mkdir -p` poi `cp` (2026-12-10)
+
+#### Codice di uscita di una lista `&&`, di un `for` e di uno script senza `exit` (ultimo comando eseguito)
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · `esercizi/extras/portscanner.sh`
+- **Livello:** 0 · **Prossima:** 2026-12-21
+- **Esiti:** 2026-12-14 ◐ quotidiano (previsto 0 «perché lo script è riuscito»; dopo l'indizio su `man bash` *Lists* e *Compound Commands*: 1, l'ultimo `ncat` fallisce)
+- **Forme usate:** previsione, `./portscanner.sh 10.0.2.3 20 23; echo $?` (2026-12-14)
 
 #### Nessun word splitting nel valore di un'assegnazione (`file=$1`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D50

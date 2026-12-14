@@ -17,7 +17,7 @@ Prima di eseguire una riga, la shell la riscrive: allarga graffe, tilde, variabi
 
 | # | Problema | Stato |
 |---|---|---|
-| 0 | Previsioni — carta e penna, poi la prova | — |
+| 0 | Previsioni — carta e penna, poi la prova | ⏳ |
 | 1 | `crea-struttura.sh` — cento cartelle con una riga | — |
 | 2 | `tabella.sh` — un rapporto che si legge | — |
 | 3 | `riesegui.sh` — un registro da cui rilanciare | — |
@@ -200,6 +200,14 @@ La mattina dopo il registro dice, per ogni passo, quando è partito, come è fin
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### 2026-12-14 — Problema 0
+
+> **D1.** Riga 1, `echo {a,b}{1,2}`: cosa stampa e perché in quell'ordine?
+> **R.** `a1 a2 b1 b2`: il primo gruppo genera una parola per elemento, il gruppo attaccato si espande in ciascuna. ✅
+
+> **D2.** Riga 2, `echo {1..10..3} {e..a}`: cosa stampa?
+> **R.** Prima previsione: combinazioni dei due gruppi come nella riga 1, da 1 a 10 e «poi indietro fino a 3» ❌. Errori: lo spazio separa due parole, quindi i gruppi non si combinano; il terzo numero è il passo (*increment*), non un punto di ritorno. Dopo i due indizi (spazio, frase *When the increment is supplied* di `man bash`): `1 4 7 10 e d c b a` ✅
 
 
 ---
