@@ -42,3 +42,4 @@ Fuori da `docs/`:
 | 10/12/2026 | [Esercitazioni Step 5: verso il port scanner](resoconti-chat/2026-12-10-esercitazioni-step5.md) |
 | 14/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-14-ripasso.md) |
 | 14/12/2026 | [Esercitazioni Step 6 e 7: scadenze, utenti, chiavi, permessi](resoconti-chat/2026-12-14-esercitazioni-step6-7.md) |
+| 15/12/2026 | [Esercitazioni Step 7: `15-soluzioni.pdf` e `find`](resoconti-chat/2026-12-15-esercitazioni-step7.md) |

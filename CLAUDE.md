@@ -25,8 +25,6 @@ Quando ti dico che la giornata finisce (o quando te lo chiedo), fermati anche a 
 
 ## Ripasso a intervalli
 
-Ripreso dal `CLAUDE.md` del repo di un collega ([DMGiulioRomano/formazione_sou](https://github.com/DMGiulioRomano/formazione_sou)), con i percorsi adattati a `docs/`.
-
 Il metodo è in `docs/ripasso/README.md`: leggilo prima di ogni ripasso.
 
 - **Inizio conversazione:** controlla nel diario del mese (`docs/ripasso/AAAA-MM.md`) se il ripasso quotidiano di oggi è fatto. Se manca, proponilo prima di tutto il resto; se è la prima conversazione della settimana o del mese, poi il settimanale e il mensile. Con «salta» lo registri come saltato.

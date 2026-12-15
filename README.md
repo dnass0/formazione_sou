@@ -40,7 +40,7 @@ formazione_sou/
 
 | Percorso | Cosa contiene |
 |---|---|
-| [`PIANO_STUDIO.md`](PIANO_STUDIO.md) | Routine settimanale, argomenti delle track, checklist dei progressi |
+| [`PIANO_STUDIO.md`](PIANO_STUDIO.md) | Piano dell'Academy (step della Track 1) e piano personale (EX200, laboratorio, calendario), con le checklist dei progressi |
 | [`docs/README.md`](docs/README.md) | Indice di tutta la documentazione e cronologia delle sessioni |
 | [`docs/libro/`](docs/libro/README.md) | Lezioni teoriche in stile libro di testo, dal basso livello (kernel, file system, processi) fino ai comandi |
 | [`docs/libro/glossario.md`](docs/libro/glossario.md) | Glossario di tutti i termini incontrati: origine del nome, cosa indica, dove l'ho incontrato ([PDF](docs/libro/pdf/glossario.pdf)) |

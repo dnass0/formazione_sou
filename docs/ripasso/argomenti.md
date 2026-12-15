@@ -84,15 +84,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Tabella degli inode: caselle fisse, riusate, non scorrono
 - **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
-- **Livello:** 0 · **Prossima:** 2026-11-24
-- **Esiti:** 2026-11-17 ❌ lezione
-- **Forme usate:** esercizio 04-4, inode riusato (2026-11-17)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-11-17 ❌ lezione · 2026-12-15 ✅ quotidiano
+- **Forme usate:** esercizio 04-4, inode riusato (2026-11-17); aperta, inode 500 riusato e totale di `df -i` su ext4 (2026-12-15)
 
 #### Cartella corrente ≠ file aperto
 - **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
-- **Livello:** 0 · **Prossima:** 2026-11-24
-- **Esiti:** 2026-11-17 ❌ lezione
-- **Forme usate:** esercizio 04-2 (2026-11-17)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-11-17 ❌ lezione · 2026-12-15 ✅ quotidiano
+- **Forme usate:** esercizio 04-2 (2026-11-17); aperta, `rm` di un file da 500 MB restando nella sua directory (2026-12-15)
 
 #### `df` contro `du` (file cancellato ma ancora aperto)
 - **Fonte:** [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D4
@@ -178,9 +178,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Sezioni del manuale; `-S`/`MANSECT` contro `-M`/`MANPATH`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D9 · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
-- **Livello:** 0 · **Prossima:** 2026-11-23
-- **Esiti:** 2026-11-16 ◐ lezione
-- **Forme usate:** aperta (2026-11-16); sezioni dei risultati di `apropos hostname` (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-15 ◐ quotidiano (ordine «in `man bash`» e comando `passwd` «in sezione 8»; dopo l'indizio su `man man`: `man 5 passwd`)
+- **Forme usate:** aperta (2026-11-16); sezioni dei risultati di `apropos hostname` (2026-12-07); aperta, aprire `passwd(5)` e perché `man passwd` dà la 1 (2026-12-15)
 
 #### `apropos`: cerca nelle descrizioni, non vede i builtin, con più parole ne basta una
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D7 e P1 · [resoconto 27/11](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
@@ -210,27 +210,27 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `/etc/login.defs` vale solo per gli utenti creati dopo (`PASS_MAX_DAYS`, `PASS_WARN_AGE`)
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione («no» giusto, ma motivato con il conteggio dei giorni; capito vedendo 99999 in `/etc/shadow`)
-- **Forme usate:** previsione, utente già esistente dopo la modifica del file (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-14 ◐ lezione («no» giusto, ma motivato con il conteggio dei giorni; capito vedendo 99999 in `/etc/shadow`) · 2026-12-15 ✅ quotidiano
+- **Forme usate:** previsione, utente già esistente dopo la modifica del file (2026-12-14); crocette, `mario` con 99999 e `PASS_MAX_DAYS 60` (2026-12-15)
 
 #### `chage`: `-d` (ultimo cambio) contro `-W` (preavviso)
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ❌ lezione (`chage -d 5` per impostare 5 giorni di preavviso; errore notato da solo, effetto previsto giusto)
-- **Forme usate:** pratica su `test1`; aperta, effetto di `-d 5` con età massima 90 (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-14 ❌ lezione (`chage -d 5` per impostare 5 giorni di preavviso; errore notato da solo, effetto previsto giusto) · 2026-12-15 ❌ quotidiano (scelto di nuovo `-d 10` per il preavviso)
+- **Forme usate:** pratica su `test1`; aperta, effetto di `-d 5` con età massima 90 (2026-12-14); crocette, avviso 10 giorni prima per `luigi` (2026-12-15)
 
 #### Il sale: stessa password, hash diversi
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione (previsto campo 2 uguale per password uguali; dopo l'indizio: il sale)
-- **Forme usate:** previsione su cinque utenti con la stessa password (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-14 ◐ lezione (previsto campo 2 uguale per password uguali; dopo l'indizio: il sale) · 2026-12-15 ◐ quotidiano («calcola l'hash con il sale», poi dopo l'indizio: sale preso dalla riga di `anna`, confronto con l'hash nel file)
+- **Forme usate:** previsione su cinque utenti con la stessa password (2026-12-14); aperta, i passi del login di `anna` con hash diverso da `bruno` (2026-12-15)
 
 #### Standard input di un comando senza pipe né `<`: il terminale
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione (proposto `awk | chpasswd`; capito con `wc -l` da solo e `Ctrl+D`)
-- **Forme usate:** pratica con `chpasswd` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-14 ◐ lezione (proposto `awk | chpasswd`; capito con `wc -l` da solo e `Ctrl+D`) · 2026-12-15 ◐ quotidiano (stdin dal terminale giusto; password del modo `echo … |` «nei file temporanei», poi dopo l'indizio: nella cronologia, `~/.bash_history`)
+- **Forme usate:** pratica con `chpasswd` (2026-12-14); aperta, `echo 'anna:…' | sudo chpasswd` contro `sudo chpasswd` da tastiera (2026-12-15)
 
 #### `ssh-agent`: chiave sbloccata in memoria, non sul disco
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
@@ -240,15 +240,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `chmod +x` contro `chmod u+x` (chi riceve il permesso)
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione (`+x` per dare l'esecuzione al solo proprietario; errore spiegato bene dopo l'indizio)
-- **Forme usate:** pratica su `foo.log` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-14 ◐ lezione (`+x` per dare l'esecuzione al solo proprietario; errore spiegato bene dopo l'indizio) · 2026-12-15 ❌ quotidiano (scelto `-rwxr--r--`; dubbio su cosa toglie la `umask`)
+- **Forme usate:** pratica su `foo.log` (2026-12-14); crocette, `chmod +x` con `umask 0022` (2026-12-15)
 
 #### Directory: la `x` serve per attraversare, la `r` per elencare
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione (previsione giusta, motivata con la `r` mancante sulla home invece della `x`; poi, con la sola `x`, invertiti `ls` e `cat`, giusto dopo la tabella)
-- **Forme usate:** previsione, `cat` di un file leggibile dentro una home `drwx------` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-14 ◐ lezione (previsione giusta, motivata con la `r` mancante sulla home invece della `x`; poi, con la sola `x`, invertiti `ls` e `cat`, giusto dopo la tabella) · 2026-12-15 ✅ quotidiano
+- **Forme usate:** previsione, `cat` di un file leggibile dentro una home `drwx------` (2026-12-14); crocette, `/srv/dati` con `drwxr-x--x` (2026-12-15)
 
 #### Dimensione di un dispositivo: `lsblk`, non `du`
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
@@ -264,17 +264,41 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `ls -lt`, `-lu`, `-ltu` e la riga `totale`
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione («`-lt` ordina per nome»: è `-lu`; `head -n 5` conta anche `totale`; giusto dopo l'esempio con `seq`)
-- **Forme usate:** pratica, i 5 file più recenti (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-14 ◐ lezione («`-lt` ordina per nome»: è `-lu`; `head -n 5` conta anche `totale`; giusto dopo l'esempio con `seq`) · 2026-12-15 ✅ quotidiano
+- **Forme usate:** pratica, i 5 file più recenti (2026-12-14); crocette, data usata da `ls -t` (2026-12-15)
+
+#### `find`: punti di partenza prima dell'espressione, apici sul modello, `-o` tra due test
+- **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ lezione (`find / *.log` senza test; `-iname` prima del percorso; `-o *.html` senza test; `'*.htm[l]+'` come regex)
+- **Forme usate:** es. 11 e 12 di `15-soluzioni.pdf` (2026-12-15)
+
+#### `find -size`: unità in MiB, arrotondamento per eccesso, `c` e `b`
+- **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ lezione (`-1Mb`; previsto che `-size 1M` non trovasse un file da 500 KiB)
+- **Forme usate:** previsione con `truncate` 500K e 5M (2026-12-15)
+
+#### `awk`: `NR` (righe) contro `NF` (campi); `sort` crescente di default
+- **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ❌ lezione (`$NR` per l'ultimo campo; `sort -g` senza `-r` per la top ten)
+- **Forme usate:** es. 14 di `15-soluzioni.pdf` (2026-12-15)
+
+#### `/proc` è un file system virtuale (`/proc/kcore` non occupa disco)
+- **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
+- **Livello:** 0 · **Prossima:** 2026-12-22
+- **Esiti:** 2026-12-15 ◐ lezione («è un processo»; poi FSTYPE `proc` con `findmnt`)
+- **Forme usate:** aperta su `/proc/kcore` da 128 TiB (2026-12-15)
 
 ### Hardware e unità
 
 #### CPU logiche (socket × core × thread)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D21
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione
-- **Forme usate:** aperta su `lscpu`; calcolo 2 × 12 × 2 (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-15 ✅ quotidiano
+- **Forme usate:** aperta su `lscpu`; calcolo 2 × 12 × 2 (2026-12-07); calcolo 1 × 6 × 2 (2026-12-15)
 
 #### Prefissi binari e decimali (KiB/MiB contro kB/MB)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D22
