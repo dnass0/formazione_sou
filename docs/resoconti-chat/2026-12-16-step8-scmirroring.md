@@ -37,4 +37,4 @@
 
 ## Domande aperte / da riprendere
 - Ripasso settimanale, mensile e recupero in sospeso.
-- Libro: parti su `find`, SSH/agente e permessi da scrivere.
+- ~~Libro: parti su `find`, SSH/agente e permessi da scrivere.~~ Scritte il 16/12 (capitoli 05, 19 e §10 del 03).

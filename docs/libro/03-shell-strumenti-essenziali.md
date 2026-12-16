@@ -9,7 +9,8 @@ Alla fine del capitolo saprai:
 - spiegare cosa fa il kernel quando colleghi due comandi con una pipe (`|`);
 - usare `grep` con le àncore `^` e `$` per cercare in modo preciso;
 - spiegare la differenza tra **archiviare** e **comprimere**, e perché `tar` e `gzip` sono strumenti separati;
-- trovare un comando o un'informazione **senza internet**, usando `man`, le sue sezioni, `apropos` e `whatis`.
+- trovare un comando o un'informazione **senza internet**, usando `man`, le sue sezioni, `apropos` e `whatis`;
+- cercare file con `find`, prevedendo cosa fa la shell al modello, come si combinano i test e come arrotonda `-size`.
 
 ## Prerequisiti
 
@@ -457,6 +458,96 @@ Ogni istruzione dello script ha la forma **`[indirizzo]comando[argomenti]`**; pi
 | `sed 's%/bin/bash%/bin/zsh%' /etc/passwd` | sostituisce la shell nell'output |
 | `sed 's/:/ \| /g' /etc/passwd` | tutti i `:` diventano ` \| ` |
 
+### 10. Cercare file: `find`
+
+`find` (inglese, «trova») cerca file **percorrendo davvero le directory**: entra in ognuna, legge la tabella dei nomi (capitolo 04, paragrafo 4) e, per ogni voce, controlla le condizioni che gli hai dato. Non usa un indice (quello è `locate`), quindi trova sempre lo stato attuale del disco, ma su `/` ci mette del tempo.
+
+#### 10.1 Il modello: percorso, poi espressione, un file alla volta
+
+La grammatica, da `man find` › *SYNOPSIS*:
+
+```
+find [opzioni] [punto di partenza...] [espressione]
+```
+
+- I **punti di partenza** sono le directory da cui scendere (`/`, `.`, `/etc`…). Se mancano, `find` usa `.`.
+- L'**espressione** è tutto ciò che viene dopo, e comincia dal primo argomento che inizia con `-`. È fatta di:
+  - **test**: domande vere o false su un file (`-name`, `-iname`, `-size`, `-type`, `-user`…);
+  - **azioni**: cose da fare, che restituiscono anch'esse vero o falso (`-print`, `-ls`, `-delete`, `-exec`);
+  - **operatori** che li legano (paragrafo 10.3);
+  - **opzioni globali** come `-xdev` (non scendere in file system diversi da quello di partenza) e `-maxdepth`.
+
+**Come lavora**, nell'ordine: prende un file, valuta l'espressione **da sinistra a destra** fermandosi appena il risultato è deciso, poi passa al file successivo. Se l'espressione non contiene nessuna azione, `find` aggiunge `-print` in fondo: per questo, senza azioni, stampa i percorsi trovati.
+
+Scomposto: `find /etc -name passwd` → parti da `/etc`; per ogni file, il test `-name passwd` è vero se il **nome** (l'ultima parte del percorso) è esattamente `passwd`; nessuna azione, quindi `-print` per i file per cui è vero.
+
+> Manuale: `man find` › *EXPRESSION* (test, azioni, opzioni globali, operatori).
+
+#### 10.2 `-name` e `-iname`: i jolly sono quelli della shell, ma li deve vedere `find`
+
+`-name` confronta il nome con un modello che usa i **jolly della shell** (`*`, `?`, `[...]`), non le espressioni regolari. `-iname` fa lo stesso ignorando maiuscole e minuscole (*insensitive*).
+
+Il modello va **tra apici**, perché altrimenti lo espande la shell prima che `find` parta (capitolo 09). Gli errori reali del 15/12 (es. 11 e 12 di `15-soluzioni.pdf`):
+
+- `find / *.log`: la shell ha sostituito `*.log` con i file `.log` della directory corrente; `find` li ha presi come **altri punti di partenza** e, senza test, ha stampato tutto quello che c'è sotto `/`. Si è visto con `echo find / *.log`.
+- Il test messo prima del percorso: `find: paths must precede expression`. I punti di partenza vengono prima.
+- In una directory con due file `.log`, `find . -name *.log` diventa `find . -name a.log b.log` e risponde (prova sulla VM, 16/12):
+
+  ```
+  find: paths must precede expression: `b.log'
+  find: possible unquoted pattern after predicate `-name'?
+  ```
+
+- `-iname '*.htm[l]+'`: il `+` è delle espressioni regolari; nei jolly è un carattere qualunque, quindi il modello cercava un `+` nel nome.
+
+Forma corretta: `find / -iname '*.log'`.
+
+#### 10.3 Gli operatori: `-a` implicito, `-o`, e la precedenza
+
+Due test uno dopo l'altro sono legati da `-a` (*and*), anche se non lo scrivi: devono essere veri entrambi. `-o` (*or*) vuole che ne sia vero almeno uno. `!` nega un test.
+
+`-o` lega **due espressioni complete**: `find / -iname '*.htm' -o '*.html'` non funziona, perché `'*.html'` da solo non è un test. Si scrive `-iname '*.htm' -o -iname '*.html'`.
+
+**La precedenza.** `-a` lega più forte di `-o`, come la moltiplicazione con l'addizione. Quindi
+
+```
+find . -name '*.trace' -o -name '*.strace' -delete
+```
+
+si legge `-name '*.trace' -o ( -name '*.strace' -a -delete )`: cancella solo i `.strace`. La versione usata il 15/12 (es. 15) mette l'azione in tutti e due i rami: `find . -name '*.trace' -delete -o -name '*.strace' -delete`. In alternativa si raggruppa con le parentesi, che vanno protette dalla shell: `\( … \)`.
+
+> Manuale: `man find` › *EXPRESSION* › *OPERATORS*; `man find` › *HISTORY* › *Operator precedence surprises* e *“paths must precede expression” error message* (righe 1631 e 1638 con `MANWIDTH=80`).
+
+#### 10.4 `-size`: unità e arrotondamento per eccesso
+
+`-size n[unità]` confronta la dimensione del file; `+n` vuol dire «più di», `-n` «meno di», `n` da solo «esattamente». Le unità: `c` byte, `k` KiB, `M` MiB, `G` GiB, e **`b` blocchi da 512 byte, che è il valore predefinito** se non scrivi l'unità.
+
+Il dettaglio che cambia il risultato: la dimensione viene **arrotondata per eccesso** all'unità scelta. Prova sulla VM, 16/12, con un file di 100 byte (`piccolo`), uno di 3 MiB (`grande`) e tre file vuoti:
+
+```
+find . -size 1M    →  .  ./sub  ./piccolo     (100 byte e 4096 byte arrotondati diventano 1 MiB)
+find . -size -1M   →  i tre file vuoti        («meno di 1» arrotondato vuol dire 0)
+find . -size +1M   →  ./grande
+```
+
+Il 15/12 `-size 1M` era stato previsto come «solo il file grande» ❌. Per una soglia precisa si usano i byte: `-size -1048576c`.
+
+> Manuale: `man find` › *EXPRESSION* › *TESTS*, voce `-size n[cwbkMG]`.
+
+#### 10.5 Azioni: `-ls`, `-delete`, `-exec`
+
+- `-ls` stampa ogni file in formato `ls -dils` (la dimensione è il campo 7).
+- `-delete` cancella il file trovato.
+- `-exec comando {} \;` lancia un comando per ogni file, mettendo il percorso al posto di `{}`; il `;` chiude il comando e va protetto dalla shell. Con `{} +` al posto di `{} \;`, `find` passa molti file a un solo comando.
+
+Perché non `rm -f "$(find …)"` (es. 15, 15/12): con le virgolette l'elenco intero diventa **un solo argomento**, un nome che non esiste; senza virgolette il word splitting (capitolo 09) spezza anche i nomi con spazi, e `log vecchio.trace` sopravvive. Le azioni di `find` passano ogni percorso intatto, senza passare dalla shell.
+
+#### 10.6 Gli errori `Permesso negato` e `-xdev`
+
+Su `/`, un utente normale riceve molti `find: ‘/etc/lvm/archive’: Permesso negato`. Per scendere in una directory e leggerne i nomi `find` ha bisogno di `r` (elencare) e `x` (entrare) (capitolo 05, paragrafo 4). I messaggi vanno sullo stderr e si scartano con `2>/dev/null` (paragrafo 3.2).
+
+`-xdev` serve a non entrare in altri file system: per esempio `/proc`, un file system **virtuale** creato dal kernel in memoria (paragrafo 2), dove `/proc/kcore` sembra un file enorme ma non occupa disco. Il 15/12 era comparso in cima alla classifica dei file più grandi.
+
 ---
 
 ## Comandi e file di riferimento
@@ -480,6 +571,7 @@ Ogni istruzione dello script ha la forma **`[indirizzo]comando[argomenti]`**; pi
 | `whatis` | In quali sezioni esiste una pagina | `man whatis` |
 | `/etc/man_db.conf` | Configurazione di `man`: ordine delle sezioni (`SECTION`) | `man 5 man_db.conf` |
 | `/usr/share/man/manN/` | Dove stanno le pagine della sezione N | — |
+| `find` | Cerca file percorrendo le directory: test, azioni, operatori | `man find` › **EXPRESSION** |
 
 ## Errori comuni e troubleshooting
 
@@ -506,6 +598,14 @@ Ogni istruzione dello script ha la forma **`[indirizzo]comando[argomenti]`**; pi
 - **Escape inutili** (`\ ` dentro apici singoli): l'escape serve solo se sai quale significato speciale togli, e a chi (shell o comando).
 - **`riga com.:3` con il testo di un altro comando:** un apice rimasto aperto ha fatto finire il comando successivo dentro il programma. Con il prompt `>` premi Ctrl+C.
 
+- **`find / *.log`:** il modello senza apici lo espande la shell; `find` riceve nomi di file come punti di partenza.
+- **Test prima del percorso:** `paths must precede expression`.
+- **`-o` seguito da un modello senza test** (`-iname '*.htm' -o '*.html'`): ogni ramo di `-o` è un'espressione completa.
+- **Un'azione solo nell'ultimo ramo di `-o`:** `-a` lega più forte, l'azione vale solo per quel ramo.
+- **Jolly confusi con le regex** (`'*.htm[l]+'`): `-name` usa i jolly della shell.
+- **`-size 1M` per «circa un mega»:** arrotonda per eccesso, trova anche i file piccoli; senza unità conta blocchi da 512 byte.
+- **`rm "$(find …)"`:** un solo argomento con le virgolette, nomi spezzati senza; si usano `-delete` o `-exec`.
+
 ## Collegamento con l'esame EX200
 
 Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
@@ -514,6 +614,7 @@ Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
 - *Use grep and regular expressions to analyze text*
 - *Archive, compress, unpack, and uncompress files using tar, gzip, and bzip2*
 - *Locate, read, and use system documentation including man, info, and files in /usr/share/doc*
+- *Create, delete, copy, and move files and directories* e, fra le attività tipiche dell'esame, trovare file per nome, proprietario, dimensione o permessi con `find`
 
 ## Esercizi
 
@@ -530,6 +631,11 @@ Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
 11. In `man apropos`, trova l'opzione che fa cercare le pagine che contengono **tutte** le parole indicate. Confronta il numero di risultati di `apropos change password` con e senza quell'opzione.
 12. Apri `/etc/man_db.conf` e trova l'ordine delle sezioni. Poi, solo per il terminale corrente, fai in modo che `man passwd` apra la sezione 5 senza indicarla.
 
+13. Trova in tutto il sistema i file che finiscono in `.conf` o in `.cnf`, senza messaggi d'errore a schermo. Prevedi prima cosa succede se togli gli apici, lanciando il comando da una directory che contiene due file `.conf`.
+14. In una directory di prova, crea file di 0 byte, 500 byte, 2000 byte e 2 MiB. Prevedi cosa trovano `-size 1k`, `-size -1k`, `-size +1M`, `-size 4` (senza unità); poi verifica.
+15. Trova i file dentro `/usr/bin` con il SUID acceso (capitolo 05) usando un solo test di `find`.
+16. In una directory di prova, cancella con un solo `find` tutti i file `.tmp` e `.bak`, compreso uno con uno spazio nel nome. Prevedi prima cosa farebbe la stessa riga con l'azione solo alla fine.
+
 ## Domande di autoverifica
 
 1. Perché un comando lanciato dalla shell ha già gli fd 0, 1 e 2 aperti, senza aprirli lui?
@@ -545,6 +651,11 @@ Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
 11. Cosa contiene la sezione 8 del manuale e perché è la più importante per l'EX200?
 12. Perché `man passwd` apre la sezione 1 e non la 5? Dove è deciso?
 13. Che differenza c'è tra `apropos` e `whatis`?
+14. Chi espande `*.log` in `find . -name *.log`, e quando? Perché a volte funziona lo stesso?
+15. Cosa fa `find` con un file per cui l'espressione è già falsa al primo test?
+16. Perché `find . -name a -o -name b -print` non stampa mai i file `a`?
+17. Perché `-size -1M` trova solo i file vuoti?
+18. Di quali permessi ha bisogno `find` su una directory per guardarci dentro?
 
 ## Fonti
 
@@ -554,9 +665,11 @@ Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
 - *Learning Bash with Rocky* (libro dell'Academy): capitoli su redirezioni e pipe
 - `man tar`, `man gzip`, `man file`
 - `man man`, `man apropos`, `man whatis`, `man 5 man_db.conf`
+- `man find` (*EXPRESSION*, *TESTS* › `-size`, *OPERATORS*, *HISTORY* › *Operator precedence surprises*)
 
 ## Cronologia
 
+- 2026-12-16: nuovo paragrafo 10, `find` (punti di partenza ed espressione, valutazione da sinistra a destra, `-print` implicita, jolly fra apici, `-a`/`-o` e precedenza, `-size` con unità e arrotondamento, `-ls`/`-delete`/`-exec`, `Permesso negato`, `-xdev` e `/proc`), dagli esercizi 11–15 di `15-soluzioni.pdf` (15/12), con le prove sulla VM.
 - 2026-11-19: nuovo paragrafo 9, `sed` (ciclo su una riga alla volta, stampa automatica e `-n`, sintassi `[indirizzo]comando[argomenti]`, indirizzi per numero e per contenuto, `p`/`d`/`q`/`s`, separatore di `s`, `-i`), con gli errori reali degli esercizi.
 - 2026-11-19: nuovo paragrafo 8, `awk` (record, campi, separatore, pattern e azione, `NR`/`NF`, come legge gli argomenti), con gli esempi e gli errori reali degli esercizi su `/etc/passwd`, per l'esercizio bonus sul CSV.
 

@@ -6,6 +6,7 @@ Ogni problema descrive una situazione da sistemista e il risultato atteso, non i
 |---|---|---|
 | Scripting (24 lezioni) | [`lezioni/scripting/`](lezioni/scripting/00-percorso.md), più gli [allenamenti](lezioni/scripting/allenamenti.md) | [`lab/scripting/`](lab/scripting/) |
 | AdminLinux (15 lezioni, comandi sulla *Rocky Linux Admin Guide*) | [`lezioni/adminLinux/`](lezioni/adminLinux/00-percorso.md) | [`lab/adminLinux/`](lab/adminLinux/) |
+| track1Vagrant (5 lezioni, Vagrant e Docker per `devops_everywhere` e `ping_pong`; si lavora sul Mac) | [`lezioni/track1Vagrant/`](lezioni/track1Vagrant/00-percorso.md) | [`lab/track1Vagrant/`](lab/track1Vagrant/) |
 
 Si parte dal `00-percorso.md` di ciascun lab: mappa, ordine delle lezioni e stato.
 
@@ -29,7 +30,7 @@ cd studio/lab/scripting
 ../../verifica.sh 01 1                 # lezione 01, problema 1
 ```
 
-AdminLinux si usa allo stesso modo da `studio/lab/adminLinux`; i problemi «Sistema» cambiano la VM e si correggono con `sudo ../../verifica.sh NN P`.
+AdminLinux si usa allo stesso modo da `studio/lab/adminLinux`; i problemi «Sistema» cambiano la VM e si correggono con `sudo ../../verifica.sh NN P`. Il lab track1Vagrant invece si usa **sul Mac**, da `studio/lab/track1Vagrant`, dove girano Vagrant e VirtualBox.
 
 ## Regole
 

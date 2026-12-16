@@ -118,6 +118,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man bash` › *PARAMETERS* › *Arrays*, riga 1439 (cerca `Associative`) · `man bash` › *SHELL BUILTIN COMMANDS*, riga 4661 (cerca `declare`)
 - **Incontrato:** 16/12/2026, Step 8, script 6 · [resoconto](../resoconti-chat/2026-12-16-step8-scmirroring.md)
 
+**authorized_keys** (`~/.ssh/authorized_keys`)
+
+- **Nome:** «chiavi autorizzate».
+- **Cosa indica:** file nella home dell'utente **sul server**: una chiave pubblica per riga, quelle ammesse a entrare come quell'utente. `ssh-copy-id` ci aggiunge la chiave in fondo. `sshd` lo ignora se la home, `~/.ssh` o il file sono scrivibili da altri (`StrictModes`).
+- **Manuale:** `man ssh` › *AUTHENTICATION*, riga 517 (cerca `authorized_keys lists`)
+- **Incontrato:** 14/12/2026, Step 6 delle esercitazioni · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+
 ## B
 
 **backtick** (`` `…` ``)
@@ -205,7 +212,7 @@ Ogni voce ha queste parti:
 - **Nome:** *CPU* = *Central Processing Unit*; *core*, «nucleo»; *socket*, «presa, alloggiamento»; *thread*, «filo».
 - **Cosa indica:** il **socket** è lo zoccolo del chip sulla scheda madre; ogni chip ha più **core** (unità di calcolo complete); con l'hyper-threading ogni core porta avanti più **thread**. Il kernel assegna i processi alle **CPU logiche** = socket × core × thread, numerate da 0 (`lscpu`: `CPU(s)` e `On-line CPU(s) list`, per esempio `0-47`).
 - **Manuale:** `man lscpu` › *DESCRIPTION*, riga 9
-- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md).
+- **Incontrato:** 07/12/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 1 · [resoconto](../resoconti-chat/2026-12-07-lab-scripting-01.md) · 14/12/2026, Step 7 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 05](05-permessi.md).
 
 **cp**
 
@@ -241,6 +248,20 @@ Ogni voce ha queste parti:
 - **Cosa indica:** con `!` subito dopo la graffa, l'espansione dà le **chiavi** (o gli indici) dell'array invece dei valori.
 - **Manuale:** `man bash` › *EXPANSION* › *Parameter Expansion*, riga 1754 (cerca `List`)
 - **Incontrato:** 16/12/2026, Step 8, script 6 · [resoconto](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+
+**chgrp**
+
+- **Nome:** *change group*, «cambia gruppo».
+- **Cosa indica:** cambia il gruppo di un file. Il proprietario può farlo solo verso un gruppo di cui fa parte (altrimenti `Operazione non permessa`); root verso qualunque gruppo.
+- **Manuale:** `man chgrp` › *DESCRIPTION*, riga 10
+- **Incontrato:** 14/12/2026, Step 7 (`foo.log` nel gruppo `foobar`) · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 05](05-permessi.md)
+
+**chown**
+
+- **Nome:** *change owner*, «cambia proprietario».
+- **Cosa indica:** cambia il proprietario di un file (e il gruppo, con `utente:gruppo`). Regalare un file a un altro utente può farlo solo root.
+- **Manuale:** `man chown` › *DESCRIPTION*, riga 10
+- **Incontrato:** 16/12/2026 · [Capitolo 05](05-permessi.md)
 
 ## D
 
@@ -400,6 +421,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man script` › *OPTIONS*, riga 69 (cerca `-f,`)
 - **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
 
+**find**
+
+- **Nome:** inglese, «trova».
+- **Cosa indica:** cerca file percorrendo le directory: `find [punti di partenza] [espressione]`. L'espressione è fatta di test (`-name`, `-iname`, `-size`…), azioni (`-print`, implicita se manca un'azione; `-ls`, `-delete`, `-exec`) e operatori (`-a` implicito, che lega più forte di `-o`). Il modello di `-name` usa i jolly della shell e va tra apici.
+- **Manuale:** `man find` › *EXPRESSION*, riga 197; `-size` riga 614; `-xdev` riga 358
+- **Incontrato:** 15/12/2026, es. 11–15 di `15-soluzioni.pdf` · [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md) · [Capitolo 03](03-shell-strumenti-essenziali.md)
+
 ## G
 
 **grep -i**
@@ -523,6 +551,13 @@ Ogni voce ha queste parti:
 - **Cosa indica:** `kill PID` manda `SIGTERM`; `kill -USR1 PID` manda `SIGUSR1`; `kill -9 PID` manda `SIGKILL`. In bash è un builtin, ed esiste anche il programma `/usr/bin/kill`.
 - **Manuale:** `man bash` › *SHELL BUILTIN COMMANDS*, riga 5067 (cerca `kill`) · `man 1 kill` › *DESCRIPTION*, riga 12
 - **Incontrato:** 16/12/2026, Step 8, script 7 · [resoconto](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+
+**known_hosts** (`~/.ssh/known_hosts`)
+
+- **Nome:** «host conosciuti».
+- **Cosa indica:** file sul **client** con le chiavi pubbliche dei server già visti. Alla prima connessione `ssh` chiede se fidarsi e salva la chiave; se poi cambia, si rifiuta di proseguire.
+- **Manuale:** `man ssh` › *VERIFYING HOST KEYS*, riga 691
+- **Incontrato:** 16/12/2026 · [Capitolo 19](19-ssh.md)
 
 ## L
 
@@ -773,6 +808,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man 7 pty` › *DESCRIPTION*, riga 6
 - **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
 
+**passphrase**
+
+- **Nome:** *pass phrase*, «frase d'accesso»: come una password, ma può essere una frase intera.
+- **Cosa indica:** cifra la chiave privata SSH sul disco: senza, chi copia il file non lo può usare. Si chiede ogni volta che la chiave serve, a meno che non sia già decifrata in `ssh-agent`.
+- **Manuale:** `man ssh-keygen` › *DESCRIPTION*, riga 44 (cerca `passphrase`)
+- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+
 ## Q
 
 **quiet** (opzione `-q`)
@@ -879,7 +921,7 @@ Ogni voce ha queste parti:
 - **Nome:** *Secure SHell*, «shell sicura». Creato nel 1995 da Tatu Ylönen per sostituire `rsh` e `telnet`, che facevano viaggiare password e comandi in chiaro.
 - **Cosa indica:** il programma e il protocollo per aprire una shell su un'altra macchina attraverso una connessione cifrata. Lo usiamo per leggere il log del lab dal Mac (VM su `127.0.0.1`, porta `2222`).
 - **Manuale:** `man ssh` › *DESCRIPTION*, riga 16
-- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md).
 
 **stringa** (*string*)
 
@@ -914,6 +956,48 @@ Ogni voce ha queste parti:
 - **Cosa indica:** attende il numero di secondi indicato e termina: `sleep 10`.
 - **Manuale:** `man sleep` › *DESCRIPTION*, riga 10
 - **Incontrato:** 16/12/2026, Step 8, script 7 · [resoconto](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+
+**ssh-agent** e **ssh-add**
+
+- **Nome:** *agent*, «agente» (latino *agens*, «che agisce»): un processo che lavora per conto tuo.
+- **Cosa indica:** `ssh-agent` tiene in **RAM** le chiavi private già decifrate e firma al posto di `ssh`, che lo trova con la variabile `SSH_AUTH_SOCK`. `ssh-add` gli consegna una chiave chiedendo la passphrase una volta; `ssh-add -l` elenca quelle caricate. Al riavvio la RAM si svuota e la passphrase viene chiesta di nuovo.
+- **Manuale:** `man ssh-agent` › *DESCRIPTION*, riga 13; `man ssh-add` › *DESCRIPTION*, riga 13
+- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+
+**ssh-copy-id**
+
+- **Nome:** «copia l'identità SSH»: *id* sta per *identity*, la coppia di chiavi.
+- **Cosa indica:** script che entra nel server con la password e **aggiunge** la chiave pubblica in `~/.ssh/authorized_keys` dell'utente remoto, creando file e cartella con i permessi giusti. `-i` sceglie la chiave.
+- **Manuale:** `man ssh-copy-id` › *DESCRIPTION*, riga 13
+- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+
+**ssh-keygen**
+
+- **Nome:** *SSH key generator*, «generatore di chiavi SSH».
+- **Cosa indica:** crea una coppia di chiavi: la privata (`~/.ssh/id_rsa`, permessi 600) e la pubblica (`id_rsa.pub`). `-t` sceglie l'algoritmo (`rsa`, `ed25519`…), `-b` i bit.
+- **Manuale:** `man ssh-keygen` › *DESCRIPTION*, riga 44
+- **Incontrato:** 14/12/2026, Step 6 (RSA a 3072 bit) · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+
+**sticky bit** (1000, `t`)
+
+- **Nome:** *sticky*, «appiccicoso»: sui vecchi Unix teneva il codice di un programma nella memoria di scambio anche dopo la fine.
+- **Cosa indica:** su una **directory**: un file si cancella o rinomina solo se ne sei proprietario (o della directory, o root), anche con la `w` sulla directory. Esempio: `/tmp`, `drwxrwxrwt` (1777).
+- **Manuale:** `man chmod` › *RESTRICTED DELETION FLAG OR STICKY BIT*, riga 76
+- **Incontrato:** 14/12/2026, accennato nell'es. 4 di `15-soluzioni.pdf` · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 05](05-permessi.md)
+
+**SUID** e **SGID** (4000 e 2000, `s`)
+
+- **Nome:** *Set User ID* e *Set Group ID*, «imposta l'ID dell'utente / del gruppo».
+- **Cosa indica:** SUID su un programma: il processo gira con l'UID del proprietario del file (`/usr/bin/passwd`, `-rwsr-xr-x`). SGID su una directory: i file nuovi prendono il gruppo della directory.
+- **Manuale:** `man chmod` › *SETUID AND SETGID BITS*, riga 61
+- **Incontrato:** 16/12/2026 · [Capitolo 05](05-permessi.md)
+
+**StrictModes**
+
+- **Nome:** *strict*, «rigoroso», e *modes*, i permessi (come in *change mode*).
+- **Cosa indica:** opzione di `sshd`, attiva di default: rifiuta `authorized_keys` se la home, `~/.ssh` o il file sono scrivibili da altri.
+- **Manuale:** `man sshd_config` › *DESCRIPTION*, riga 1247
+- **Incontrato:** 16/12/2026 · [Capitolo 19](19-ssh.md)
 
 ## T
 
@@ -994,6 +1078,20 @@ Ogni voce ha queste parti:
 - **Cosa indica:** variabile in **sola lettura** che bash riempie all'avvio con l'UID reale del proprio processo (chiamata di sistema `getuid`). Root ha 0. Con `sudo` il processo gira come root e vale 0.
 - **Manuale:** `man bash` › *PARAMETERS* › *Shell Variables*, riga 1080 (cerca `UID`) · `man 2 getuid` › *DESCRIPTION*, riga 15
 - **Incontrato:** 16/12/2026, Step 8, script 2 · [resoconto](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+
+**umask**
+
+- **Nome:** *user file-creation mode mask*, «maschera dei permessi per i file creati dall'utente».
+- **Cosa indica:** attributo del processo: i bit accesi nella `umask` vengono spenti nei permessi dei file nuovi (666 per i file, 777 per le directory). Con 0022: 644 e 755. È un builtin perché deve cambiare la shell stessa. `chmod` senza «chi» non tocca i bit accesi nella `umask`.
+- **Manuale:** `man bash` › *SHELL BUILTIN COMMANDS*, riga 6091; `help umask`
+- **Incontrato:** 15/12/2026, ripasso quotidiano (`chmod +x` con `umask 0022`) · [diario del ripasso](../ripasso/2026-12.md) · [Capitolo 05](05-permessi.md)
+
+**usermod -aG**
+
+- **Nome:** *user modify*; `-a` = *append*, «aggiungi in fondo»; `-G` = *groups*.
+- **Cosa indica:** aggiunge l'utente ai gruppi supplementari indicati. `-G` senza `-a` **sostituisce** l'elenco (l'utente esce dagli altri gruppi). Il gruppo nuovo vale dal login successivo.
+- **Manuale:** `man usermod` › *OPTIONS*, riga 16
+- **Incontrato:** 14/12/2026, Step 7 (`dnasso` in `foobar`) · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 05](05-permessi.md)
 
 ## V
 
@@ -1142,6 +1240,7 @@ Ogni voce ha queste parti:
 
 ## Cronologia
 
+- 2026-12-16: aggiunti authorized_keys, chgrp, chown, find, known_hosts, passphrase, ssh-agent/ssh-add, ssh-copy-id, ssh-keygen, sticky bit, SUID/SGID, StrictModes, umask, usermod -aG (capitoli 05, 19 e §10 del 03); link nuovi in chmod e ssh.
 - 2026-12-16: aggiunta a ogni voce la riga **Manuale** (pagina, sezione, riga con `MANWIDTH=80`), verificata sulla VM; nuove voci dello Step 8: array associativo, background, chiavi di un array, exit, id, interprete errato, kill, let, segnale, SIGUSR1, sleep, test e `[`, time, trap, UID, wait, `$!`.
 - 2026-12-09: aggiunti bash -x, file (comando), PS4, redirezione ambigua; shellcheck completato.
 - 2026-12-09: aggiunti basename, brace expansion, cp, ENOENT, espressione condizionale e `[[ ]]`, mkdir, prompt secondario, `&&` e `||`; `\` e codice di uscita completati.

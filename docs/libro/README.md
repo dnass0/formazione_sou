@@ -17,9 +17,9 @@ Stato: da scrivere · in corso · completo
 |---|---|---|---|
 | 01 | Introduzione a Linux e al software libero (GNU, kernel, distribuzioni, licenze) | da scrivere | — |
 | 02 | Architettura di un sistema Linux (hardware, kernel, user space, system call) | da scrivere | — |
-| 03 | [La shell e gli strumenti essenziali (redirezioni, pipe, grep, regex, archivi, documentazione)](03-shell-strumenti-essenziali.md) | in corso | Strumenti essenziali |
+| 03 | [La shell e gli strumenti essenziali (redirezioni, pipe, grep, regex, archivi, documentazione, find)](03-shell-strumenti-essenziali.md) | in corso | Strumenti essenziali |
 | 04 | [Il file system: gerarchia FHS, inode, file, hard link e link simbolici](04-file-system-inode-link.md) | in corso | Strumenti essenziali |
-| 05 | Permessi: rwx, ugo, umask, SUID/SGID/sticky bit | da scrivere | Strumenti essenziali, Sicurezza, File system |
+| 05 | [Permessi: rwx, ugo, umask, SUID/SGID/sticky bit](05-permessi.md) | in corso | Strumenti essenziali, Sicurezza, File system |
 | 06 | Vim | da scrivere | Strumenti essenziali |
 | 07 | [Gestione dei pacchetti: rpm, dnf, repository](07-gestione-pacchetti.md) | in corso | Deploy e manutenzione |
 | 08 | [Utenti, gruppi, password e sudo](08-utenti-gruppi-password.md) | in corso | Utenti e gruppi |
@@ -33,7 +33,7 @@ Stato: da scrivere · in corso · completo
 | 16 | [Fondamenti di networking: TCP/IP, subnetting, DNS, porte, HTTP e curl](16-fondamenti-networking.md) | in corso | Networking |
 | 17 | Networking su RHEL/Rocky: NetworkManager, nmcli, hostname | da scrivere | Networking |
 | 18 | [Firewall: firewalld](18-firewalld.md) | in corso | Networking, Sicurezza |
-| 19 | SSH e trasferimento sicuro dei file | da scrivere | Strumenti essenziali, Sicurezza |
+| 19 | [SSH e trasferimento sicuro dei file](19-ssh.md) | in corso | Strumenti essenziali, Sicurezza |
 | 20 | NFS e autofs | da scrivere | File system |
 | 21 | Pianificazione: cron, at, timer systemd | da scrivere | Deploy e manutenzione |
 | 22 | Sincronizzazione dell'ora: chrony | da scrivere | Deploy e manutenzione |

@@ -1,0 +1,196 @@
+---
+tags:
+  - lezione
+  - vagrant
+aliases:
+  - Track1 Vagrant 01 — Vagrant
+---
+# Track1 Vagrant 01 — Vagrant
+
+Finora la VM `lab-rocky` l'hai costruita a mano: ISO, installazione, pacchetti, configurazione. Se si rompe, la rifai a mano. Vagrant serve a non farlo più: la macchina si descrive in un file di testo, e da quel file chiunque la ricrea uguale con un solo comando.
+
+Lezione **Progetto**: tutto si fa sul Mac, nella cartella `palestra/l01`.
+
+```sh
+./prepara.sh 01 && cd palestra/l01
+```
+
+## La mappa
+
+| # | Problema | Tipo | Stato |
+|---|---|---|---|
+| 0 | Previsioni — cosa fa `vagrant up` | Previsioni | — |
+| 1 | La prima macchina | Progetto | — |
+| 2 | Un indirizzo e una cartella in comune | Progetto | — |
+| 3 | Il provisioner | Progetto | — |
+| 4 | Da zero | Progetto (lungo) | — |
+
+---
+
+## Problema 0 — Previsioni
+
+**Situazione.** Prima di scrivere un `Vagrantfile` conviene sapere cosa succede, nell'ordine, quando lo si usa.
+
+> [!info] Il contesto
+> **Lo scenario.** Un collega ti passa una cartella con dentro un file `Vagrantfile`. Tu lanci `vagrant up` e dopo qualche minuto hai la sua stessa macchina.
+> - **Vagrant** (inglese, «vagabondo», dal francese antico *vagant*, «che vaga»): il programma, scritto in Ruby da Mitchell Hashimoto nel 2010, poi base dell'azienda HashiCorp. Il nome richiama macchine che vanno da un computer all'altro.
+> - **Vagrantfile**: il file che descrive le macchine. È un programma **Ruby**: per questo ha blocchi `do ... end` e assegnamenti con il punto (`config.vm.box = "..."`). Non serve conoscere Ruby: si usano poche forme sempre uguali.
+> - **Box** (inglese, «scatola»): un'immagine di disco già installata (Rocky, Debian, Ubuntu...), scaricata una volta e riusata come stampo. Si chiama con `organizzazione/nome`. Non è una VM: è da lei che Vagrant crea le VM.
+> - **Provider** (inglese, «fornitore»): il programma che fa girare davvero la VM. Qui è VirtualBox; Vagrant lo comanda come faresti tu con `VBoxManage`.
+> - **Provisioner** (da *to provision*, «rifornire», latino *providere*, «provvedere»): ciò che configura la macchina dopo l'avvio: uno script di shell, Ansible, Puppet...
+>
+> **Cosa fa `vagrant up`, nell'ordine.**
+> 1. Cerca il `Vagrantfile` nella cartella corrente (o in quelle sopra) e lo esegue come programma Ruby: il risultato è una descrizione delle macchine.
+> 2. Per ogni macchina guarda in `.vagrant/` (una cartella nascosta accanto al `Vagrantfile`) se l'ha già creata. Se sì, la accende e basta.
+> 3. Se no, cerca la box in `~/.vagrant.d/boxes`; se manca la scarica.
+> 4. Chiede a VirtualBox di importare la box come VM nuova (una copia del disco) e scrive l'identificativo della VM in `.vagrant/`.
+> 5. Configura la prima scheda di rete in **NAT** (la VM esce su internet attraverso il Mac) e un **port forwarding**: la porta 2222 del Mac porta alla porta 22 della VM. È così che Vagrant ci entra con SSH.
+> 6. Accende la VM, aspetta che SSH risponda, entra come utente `vagrant` con una chiave nota a tutti e la sostituisce con una nuova, generata solo per questa macchina.
+> 7. Applica ciò che il `Vagrantfile` chiede: nome della macchina, altre schede di rete, cartelle condivise.
+> 8. Lancia i provisioner, **ma solo alla prima creazione**. Alle accensioni successive li salta, a meno che tu non lo chieda.
+>
+> **Perché conta.** Se sai in che passo sei, sai dove cercare quando qualcosa si rompe: box (3), VirtualBox (4), rete e SSH (5–6), il tuo script (8).
+
+**Compito.** Nella cartella `palestra/l01`, ancora vuota, per ogni riga scrivi **prima** cosa ti aspetti, poi lanciala.
+
+```sh
+vagrant --version
+vagrant help
+vagrant box list
+vagrant status
+vagrant global-status
+vagrant init --help
+VBoxManage list vms
+```
+
+**Verifica.** A mano, con Claude.
+
+**Dopo.** Perché `vagrant status` qui risponde in quel modo? Che differenza c'è fra `vagrant status` e `vagrant global-status`? Dove salverà Vagrant le box che scarichi, e perché non nella cartella del progetto?
+
+---
+
+## Problema 1 — La prima macchina
+
+**Situazione.** Vuoi una macchina Linux usa e getta, da accendere e buttare quando vuoi.
+
+> [!info] Il contesto
+> **Lo scenario.** È il primo passo di ogni progetto Vagrant: una box, un nome, una macchina accesa in cui entrare.
+> - **Vagrant Cloud** (`portal.cloud.hashicorp.com/vagrant/discover`): il catalogo pubblico delle box. Ogni box dice per quali provider e architetture esiste: qui servono **virtualbox** e **amd64** (il Mac è Intel).
+> - **Hostname** (*host name*, «nome dell'ospite»): il nome che la macchina dà a se stessa, quello che vedi nel prompt e che stampa il comando `hostname`.
+>
+> **Perché conta.** Una box sbagliata (architettura, provider, versione abbandonata) è il primo motivo per cui un `vagrant up` fallisce sulla macchina di un altro.
+
+**Compito.** In `palestra/l01`:
+
+- un `Vagrantfile` che descrive **una** macchina Linux (distribuzione a tua scelta);
+- la macchina accesa;
+- il suo hostname è `palestra`.
+
+Poi entraci, guardati intorno ed esci.
+
+**Verifica.** `../../verifica.sh 01 1`
+
+> [!question]- Indizio 1
+> Uno dei comandi del problema 0 crea un `Vagrantfile` di partenza, pieno di commenti. Leggilo: quasi tutto quello che ti serve in questa lezione è lì, commentato.
+
+> [!question]- Indizio 2
+> Nei commenti del `Vagrantfile` cerca `config.vm.`: dopo il punto vengono le impostazioni della macchina. Quale sceglie la box? Quale il nome?
+
+> [!question]- Indizio 3
+> La box non si scarica? Guarda nel catalogo se esiste davvero per `virtualbox` e `amd64`. Le box delle organizzazioni `bento` e quelle ufficiali delle distribuzioni sono le più curate.
+
+**Dopo.** Che cosa c'è adesso nella cartella `.vagrant/`? E in `VBoxManage list vms`, con che nome? Come sei entrato nella macchina senza scrivere una password? Che differenza c'è fra `vagrant halt`, `vagrant suspend` e `vagrant destroy`?
+
+---
+
+## Problema 2 — Un indirizzo e una cartella in comune
+
+**Situazione.** La macchina deve essere raggiungibile dal Mac con un indirizzo suo, e deve vedere i file del progetto senza copiarli a mano.
+
+> [!info] Il contesto
+> **Lo scenario.** Nella macchina girerà un servizio: dal Mac lo vuoi raggiungere a un indirizzo fisso. E gli script di configurazione li scrivi sul Mac, con il tuo editor.
+> - **Rete privata** (*private network*, nel linguaggio di Vagrant): una seconda scheda di rete della VM collegata a una rete **host-only** di VirtualBox, che esiste solo fra il Mac e le sue VM. Il Mac ci entra con un'interfaccia virtuale tutta sua. Da internet non si vede.
+> - **Cartella condivisa** (*synced folder*): una cartella del Mac che compare dentro la VM. Vagrant ne crea una da solo: la cartella del progetto, montata in `/vagrant`. Con VirtualBox il meccanismo vero dipende dalla box: le *Guest Additions* (moduli del kernel della VM che parlano con VirtualBox) se ci sono, altrimenti una copia con `rsync` fatta solo a `vagrant up` e `vagrant reload`.
+>
+> **Perché conta.** Una cartella condivisa che in realtà è una copia fa credere che una modifica sia arrivata nella VM quando non è vero.
+
+**Compito.** La macchina del problema 1:
+
+- risponde al `ping` dal Mac all'indirizzo `192.168.56.10`;
+- vede in `/vagrant`, in tempo reale, un file creato sul Mac nella cartella del progetto.
+
+**Verifica.** `../../verifica.sh 01 2` (crea un file nella cartella e lo cerca nella VM).
+
+> [!question]- Indizio 1
+> Dopo aver cambiato il `Vagrantfile` la macchina accesa non se ne accorge: quale comando di `vagrant help` la riavvia rileggendo il file?
+
+> [!question]- Indizio 2
+> Il file creato sul Mac non compare in `/vagrant`? Dentro la VM, `findmnt /vagrant` ti dice se è un mount vero o una semplice cartella. Che tipo di file system dice?
+
+**Dopo.** Quante schede di rete ha adesso la VM (`ip -br addr`)? A cosa serve ciascuna? Se dal Mac fai `ping 192.168.56.10`, attraverso quale interfaccia del Mac passa il pacchetto (`ifconfig`)?
+
+---
+
+## Problema 3 — Il provisioner
+
+**Situazione.** Una macchina vuota serve a poco: deve configurarsi da sola, senza che nessuno ci entri a lanciare comandi.
+
+> [!info] Il contesto
+> **Lo scenario.** È il cuore di `devops_everywhere`: chi riceve il progetto lancia `vagrant up` e trova la macchina già pronta.
+> - **Provisioner shell**: uno script di shell che Vagrant copia nella VM e lancia **come root**, alla prima creazione. Può stare dentro il `Vagrantfile` o in un file a parte del progetto.
+> - **Port forwarding** (inglese, «inoltro di porta»): una porta del Mac che porta a una porta della VM attraverso il NAT. È lo stesso meccanismo della 2222 → 22.
+> - **Idempotente** (latino *idem*, «lo stesso», e *potens*, «che ha potere»): un'operazione che, ripetuta, lascia il sistema come la prima volta. Uno script idempotente si può rilanciare senza fare danni né errori.
+>
+> **Perché conta.** Il provisioner si rilancia spesso, con `vagrant provision`, mentre lo correggi. Se alla seconda volta fallisce, non lo puoi più correggere senza distruggere la macchina.
+
+**Compito.** La macchina, configurata **solo** dal provisioner:
+
+- serve una pagina web sulla sua porta 80; la pagina contiene la parola `palestra`;
+- la pagina si raggiunge dal Mac sia a `http://192.168.56.10/` sia a `http://localhost:8080/`;
+- `vagrant provision` si può rilanciare quante volte vuoi, senza errori.
+
+**Verifica.** `../../verifica.sh 01 3` (rilancia il provisioner due volte).
+
+> [!question]- Indizio 1
+> Che cosa serve, dentro una macchina Linux, perché una porta 80 risponda con una pagina? Quali pacchetti conosci che lo fanno, e dove tengono la pagina?
+
+> [!question]- Indizio 2
+> Nel `Vagrantfile` di partenza cerca `provision` e `forwarded_port`. Lo script del provisioner gira senza terminale: un comando che chiede «Sei sicuro? [y/N]» resta lì ad aspettare. Come rispondi di sì in anticipo al gestore di pacchetti?
+
+> [!question]- Indizio 3
+> La pagina risponde da dentro la VM (`curl localhost`) ma non dal Mac? Fra la VM e il Mac c'è qualcosa che filtra le porte in ingresso: su Rocky è attivo, su Debian e Ubuntu di solito no.
+
+**Dopo.** Cosa succede se cambi lo script e fai solo `vagrant reload`? E con `vagrant reload --provision`? Quale parte del tuo script sarebbe un problema se lo rilanciassi cento volte?
+
+---
+
+## Problema 4 — Da zero
+
+**Situazione.** Una macchina che funziona solo perché ci hai messo le mani dentro non è portabile. La prova vera è distruggerla e ricrearla.
+
+> [!info] Il contesto
+> **Lo scenario.** È quello che farà chi valuta `devops_everywhere`: una macchina nuova, il tuo progetto, `vagrant up`, nient'altro.
+> - **Portabile**: che funziona su un'altra macchina, con un altro utente, in un'altra cartella. Nemici tipici: percorsi assoluti del tuo Mac (`/Users/...`), file fuori dalla cartella del progetto, comandi lanciati a mano «solo una volta».
+> - **Servizio abilitato**: la differenza fra *attivo* (gira adesso) e *abilitato* (parte all'avvio), già vista con systemd nel lab AdminLinux. Qui la si vede al riavvio della VM.
+>
+> **Perché conta.** Ciò che hai fatto a mano nella VM sparisce al primo `vagrant destroy`, e il revisore non lo ha mai avuto.
+
+**Compito.** Nessun cambiamento nuovo: i problemi 1, 2 e 3 devono passare anche dopo che la macchina è stata distrutta e ricreata, e dopo un riavvio.
+
+**Verifica.** `../../verifica.sh 01 4`: **distrugge la macchina**, la ricrea con `vagrant up`, la riavvia con `vagrant reload` e rifà i controlli. Qualche minuto.
+
+> [!question]- Indizio 1
+> Prima di lanciarlo, ripensa a tutto quello che hai fatto *dentro* la VM con `vagrant ssh`. È scritto anche nel provisioner?
+
+**Dopo.** Che cosa resta sul Mac dopo `vagrant destroy` (pensa a `.vagrant/` e a `~/.vagrant.d`)? Perché il secondo `vagrant up` è stato più veloce del primo?
+
+---
+
+## Diario
+
+Domande numerate, risposte e correzioni di questa lezione.
+
+
+---
+
+← [Il percorso](00-percorso.md) · ↑ [Il percorso](00-percorso.md) · → [Lezione 02](02-devops-everywhere.md)

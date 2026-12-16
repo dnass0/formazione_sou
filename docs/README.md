@@ -16,7 +16,7 @@ Tutto il materiale prodotto durante lo studio.
 
 Fuori da `docs/`:
 - il piano di studio è in [`PIANO_STUDIO.md`](../PIANO_STUDIO.md);
-- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) e il lab veloce di comandi [AdminLinux](../studio/lezioni/adminLinux/00-percorso.md) (15 lezioni), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
+- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) il lab veloce di comandi [AdminLinux](../studio/lezioni/adminLinux/00-percorso.md) (15 lezioni) e il mini lab [track1Vagrant](../studio/lezioni/track1Vagrant/00-percorso.md) (5 lezioni, Vagrant e Docker per il DevOps Contest), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
 - gli esercizi svolti sono in [`esercizi/`](../esercizi/);
 - la presentazione del repository è nel [`README.md`](../README.md) principale.
 
@@ -44,3 +44,5 @@ Fuori da `docs/`:
 | 14/12/2026 | [Esercitazioni Step 6 e 7: scadenze, utenti, chiavi, permessi](resoconti-chat/2026-12-14-esercitazioni-step6-7.md) |
 | 15/12/2026 | [Esercitazioni Step 7: `15-soluzioni.pdf` e `find`](resoconti-chat/2026-12-15-esercitazioni-step7.md) |
 | 16/12/2026 | [Step 8: Script Coding Mirroring, script 1 e 2](resoconti-chat/2026-12-16-step8-scmirroring.md) |
+| 16/12/2026 | [Creazione del mini lab track1Vagrant](resoconti-chat/2026-12-16-lab-track1vagrant.md) |
+| 16/12/2026 | [Libro: permessi, SSH e `find`; avvio del lab track1Vagrant](resoconti-chat/2026-12-16-libro-permessi-ssh-find.md) |

@@ -9,6 +9,10 @@ studio/lab/scripting/palestra/*/uscita/
 studio/lab/adminLinux/palestra/*/dati/
 studio/lab/adminLinux/palestra/.processi-*
 
+# Palestra di track1Vagrant: le macchine di Vagrant non vanno su git, i progetti sì
+studio/lab/track1Vagrant/palestra/*/.vagrant/
+studio/lab/track1Vagrant/palestra/*/.prova-condivisa
+
 # Obsidian: configurazione locale del vault
 .obsidian/
 

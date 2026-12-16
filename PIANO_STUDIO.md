@@ -100,6 +100,8 @@ Repo GitHub con gli script, versionati con Git; per ogni script un file con la s
 - [ ] Video corsi RHCSA (cartella Google Drive dell'Academy; senza accesso, scrivere agli istruttori)
 
 ### DevOps Contest
+Si preparano con il mini lab [track1Vagrant](studio/lezioni/track1Vagrant/00-percorso.md) (lezioni 02 e 05).
+
 - [ ] `devops_everywhere` (semplice): progetto Vagrant con un provisioner a scelta che configura una macchina Linux, portabile con `vagrant up`
 - [ ] `ping_pong` (difficile): progetto Vagrant a due nodi con Docker; il container `ealen/echo-server` gira su un nodo alla volta e ogni 60 secondi migra sull'altro
 
