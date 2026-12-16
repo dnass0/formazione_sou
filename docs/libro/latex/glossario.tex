@@ -1,0 +1,2602 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  italian,
+  11pt,
+  a4paper,
+]{report}
+\usepackage{xcolor}
+\usepackage[hmargin=2.2cm,vmargin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Stile del libro in LaTeX: solo scale di grigi e grassetto (come stile.typ).
+\usepackage{xcolor}
+\usepackage{newunicodechar}
+\usepackage{amssymb}
+\usepackage{etoolbox}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fvextra}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% Carattere principale: Times New Roman.
+\setmainfont{Times New Roman}
+
+% Carattere monospazio con i caratteri dei disegni ad albero (├ └ │ ─).
+\setmonofont{Menlo}[Scale=0.85,WordSpace={1,0,0}]
+
+% Blocchi di codice: sfondo grigio chiaro, bordo grigio, a capo automatico.
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
+\newtcolorbox{codice}{breakable,colback=black!6,colframe=black!35,boxrule=0.4pt,arc=0pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt}
+\BeforeBeginEnvironment{verbatim}{\begin{codice}}
+\AfterEndEnvironment{verbatim}{\end{codice}}
+
+% Citazioni (le note "> ...") con un filetto grigio a sinistra.
+\newtcolorbox{citazione}{breakable,enhanced,frame hidden,colback=white,arc=0pt,
+  left=9pt,top=2pt,bottom=2pt,
+  borderline west={1.5pt}{0pt}{black!45}}
+\renewenvironment{quote}{\begin{citazione}}{\end{citazione}}
+
+% Ogni capitolo su una pagina nuova, titolo in grassetto, senza linee di separazione.
+\titleformat{\chapter}[block]{\normalfont\bfseries\huge}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\bfseries\Large}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries\large}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries}{}{0pt}{}
+
+% Piè di pagina grigio: titolo a sinistra, numero a destra.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{black!65}Libro di testo – DevOps Academy}
+\fancyfoot[R]{\small\color{black!65}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\small\color{black!65}Libro di testo – DevOps Academy}
+  \fancyfoot[R]{\small\color{black!65}\thepage}}
+
+% Simboli che il carattere principale non ha.
+\newunicodechar{✅}{\ensuremath{\checkmark}}
+\newunicodechar{✔}{\ensuremath{\checkmark}}
+\newunicodechar{❌}{\ensuremath{\times}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{ḗ}{\'{\=e}}
+\newunicodechar{ṓ}{\'{\=o}}
+\newunicodechar{⌥}{{\fontspec{Apple Symbols}⌥}}
+
+\setlength{\parskip}{0.4em}
+
+% Tabelle classiche: filetti sottili, orizzontali (sopra, sotto l'intestazione, in fondo)
+% e verticali (aggiunti da bordi-verticali.py). Al posto dei filetti di booktabs uso
+% \hline, perché quelli di booktabs lasciano un vuoto dove incontrano i verticali.
+\setlength{\arrayrulewidth}{0.4pt}
+\AtBeginDocument{\ifdefined\extrarowheight\setlength{\extrarowheight}{1.5pt}\fi}
+\AtBeginDocument{%
+  \def\toprule{\hline}%
+  \def\midrule{\hline}%
+  \def\bottomrule{\hline}%
+}
+\renewcommand{\arraystretch}{1.15}
+\AtBeginEnvironment{longtable}{\small}
+\AtBeginDocument{\ifdefined\LTleft\setlength{\LTleft}{0pt}\fi}   % tabelle a sinistra, come il testo
+
+% Niente a capo che lascia poche lettere: sillabazione con almeno 3 lettere per parte.
+\AtBeginDocument{\lefthyphenmin=3 \righthyphenmin=3}
+
+% Più elasticità negli spazi prima di far uscire una riga dal margine.
+\AtBeginDocument{\setlength{\emergencystretch}{6em}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdflang={it},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={black},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\chapter{Glossario}\label{glossario}
+
+Tutti i termini incontrati nelle sessioni: le parole di cui abbiamo visto l\textquotesingle origine e i nomi tecnici dei meccanismi (per esempio \emph{parameter expansion}).
+Si aggiorna a ogni sessione. I termini sono in ordine alfabetico; i simboli stanno in fondo.
+
+Ogni voce ha queste parti:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} cosa significa la parola e da dove viene (sigle sciolte).
+\item
+  \textbf{Cosa indica:} la cosa concreta e cosa fa.
+\item
+  \textbf{Manuale:} dove se ne parla nella documentazione della VM: pagina, sezione › sottosezione e riga. Le righe valgono aprendo la pagina con \texttt{MANWIDTH=80} (es. \texttt{MANWIDTH=80\ man\ bash}): con un\textquotesingle altra larghezza del terminale cambiano. Dentro \texttt{man}, scrivi il numero seguito da \texttt{g} (es. \texttt{1658g}) per saltare alla riga, oppure cerca la parola indicata con \texttt{/}. Verificato sulla VM Rocky 9.8 del lab. Manca quando il termine non ha una pagina sul sistema.
+\item
+  \textbf{Incontrato:} quando e dove l\textquotesingle abbiamo visto, con i link ai file in cui compare (lezioni, capitoli del libro, resoconti), per studiarlo nel suo contesto. Se il termine ricompare altrove, il link si aggiunge qui.
+\end{itemize}
+
+\section{A}\label{a}
+
+\textbf{alternative (Debian, \emph{alternatives})}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} sistema di Debian (e anche di Rocky) per scegliere quale programma risponde a un nome di comando quando più pacchetti lo forniscono.
+\item
+  \textbf{Cosa indica:} catena di link simbolici \texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{nc\ -\textgreater{}\ /}\allowbreak{}\texttt{etc/}\allowbreak{}\texttt{alternatives/}\allowbreak{}\texttt{nc\ -\textgreater{}\ /}\allowbreak{}\texttt{usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{nc.traditional}, gestita da \texttt{update-alternatives}. I link non appartengono a nessun pacchetto: \texttt{dpkg\ -S} va fatto sul file finale.
+\item
+  \textbf{Manuale:} \texttt{man\ update-alternatives} › \emph{DESCRIPTION}, riga 29
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · resoconto · Capitolo 16
+\end{itemize}
+
+\textbf{awk}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} iniziali degli autori: Alfred \textbf{A}ho, Peter \textbf{W}einberger, Brian \textbf{K}ernighan (Bell Labs, 1977).
+\item
+  \textbf{Cosa indica:} linguaggio per elaborare testo: legge una riga (\emph{record}) alla volta, la divide in campi \texttt{\$1}, \texttt{\$2}\ldots{} (separati da spazi e tab, più spazi contano come uno; \texttt{\$0} è la riga intera) ed esegue il programma \texttt{condizione\ \{\ azione\ \}}. \texttt{NR} (\emph{Number of Record}) è il numero della riga corrente, da 1. Esempio: \texttt{awk\ \textquotesingle{}NR\ ==\ 2\ \{\ print\ \$4\ \}\textquotesingle{}}. Il programma va tra apici singoli perché bash non espanda \texttt{\$2}. Manuale: \texttt{man\ awk}.
+\item
+  \textbf{Manuale:} \texttt{man\ awk} › \emph{AWK PROGRAM EXECUTION} › \emph{Built-in Variables}, riga 525 (cerca \texttt{NR})
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{apropos}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal greco \emph{apropos} via francese \emph{à propos}, «a proposito (di)».
+\item
+  \textbf{Cosa indica:} cerca una parola nei \textbf{nomi e nelle descrizioni brevi} delle pagine \texttt{man} e stampa le pagine trovate con la loro sezione. Con più parole basta che ne compaia \textbf{una} (\texttt{-a} le richiede tutte). Non vede i builtin, che non hanno pagina \texttt{man}. Manuale: \texttt{man\ apropos}.
+\item
+  \textbf{Manuale:} \texttt{man\ apropos} › \emph{DESCRIZIONE}, riga 10
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{a capo} (\emph{newline}, \texttt{\textbackslash{}n}, LF)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{newline}, «nuova riga»; LF = \emph{Line Feed}, «avanzamento di riga», dalle telescriventi che facevano salire la carta di una riga.
+\item
+  \textbf{Cosa indica:} il byte numero 10 (esadecimale \texttt{0A}), scritto \texttt{\textbackslash{}n}, che nei file di testo Linux chiude ogni riga. È un carattere vero, che occupa un byte e si conta: \texttt{/etc/}\allowbreak{}\texttt{hostname} che contiene solo \texttt{\textbackslash{}n} dà \texttt{wc\ -c} = 1. \texttt{wc\ -l} conta proprio i \texttt{\textbackslash{}n}.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ ascii} › \emph{DESCRIPTION}, riga 28 (cerca \texttt{012})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{alias}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{alias}, «altrimenti, in altro modo»: un altro nome per la stessa cosa.
+\item
+  \textbf{Cosa indica:} un nome breve che bash sostituisce con un comando più lungo (per esempio \texttt{ll} per \texttt{ls\ -l}; su Rocky \texttt{ls} è l\textquotesingle alias di \texttt{ls\ -\/-color=auto}, definito in \texttt{/etc/}\allowbreak{}\texttt{profile.d/}\allowbreak{}\texttt{colorls.sh}). È il primo posto in cui bash cerca il nome di un comando: alias, parole chiave, funzioni, comandi interni, programmi nelle cartelle di \texttt{PATH}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{ALIASES}, riga 2332
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{ambiente} (\emph{environment})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dall\textquotesingle inglese \emph{environment}, dal francese antico \emph{environner}, «circondare», da \emph{environ}, «intorno» (\emph{en} + \emph{viron}, «giro», da \emph{virer}, «girare»; l\textquotesingle origine latina di \emph{virer} è incerta). È ciò che circonda un programma quando parte.
+\item
+  \textbf{Cosa indica:} la lista di stringhe \texttt{NOME=valore} che il kernel consegna a ogni processo all\textquotesingle avvio, insieme ad \texttt{argv}. Il programma può leggerla (per esempio \texttt{HOME}). Con \texttt{x=5\ comando} bash mette \texttt{x=5} nell\textquotesingle ambiente di quel solo comando, per quella sola volta; nella shell \texttt{x} non viene creata. Per questo \texttt{x=5\ echo\ "{[}\$x{]}"} stampa \texttt{{[}{]}}: \texttt{"{[}\$x{]}"} viene espanso dalla shell, dove \texttt{x} non esiste.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{ENVIRONMENT}, riga 2791
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{append} (opzione \texttt{-a})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, dal latino \emph{appendere}, «appendere, attaccare a».
+\item
+  \textbf{Cosa indica:} aggiungere in fondo a un file invece di sovrascriverlo. \texttt{script\ -f\ -q\ -a\ \textasciitilde{}/}\allowbreak{}\texttt{lab.log} riprende la registrazione nello stesso log.
+\item
+  \textbf{Manuale:} \texttt{man\ script} › \emph{OPTIONS}, riga 38 (cerca \texttt{-a,})
+\item
+  \textbf{Incontrato:} 27/11/2026, ripresa del log dopo \texttt{exec} · resoconto. 30/11/2026: con \texttt{-a} il kernel scrive sempre alla fine \emph{attuale} del file, per questo dopo il troncamento di \texttt{lab.log} \texttt{script} ha ripreso dal byte 0 · resoconto.
+\end{itemize}
+
+\textbf{argomento} (\emph{argument})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{argumentum}, «ciò che chiarisce». In matematica è il valore dato a una funzione.
+\item
+  \textbf{Cosa indica:} ognuna delle parole che seguono il nome del comando sulla riga, dopo che bash l\textquotesingle ha divisa. Il comando riceve gli argomenti già separati, in una lista.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{ARGUMENTS}, riga 122
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{argv} (\emph{argument vector})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «vettore degli argomenti». Viene dal linguaggio C, in cui sono scritti bash e quasi tutti i comandi: il programma principale riceve \texttt{argc} (\emph{argument count}, quanti sono) e \texttt{argv} (la lista).
+\item
+  \textbf{Cosa indica:} la lista di stringhe che il kernel consegna al programma lanciato. \texttt{argv{[}0{]}} è il nome del comando, \texttt{argv{[}1{]}} il primo argomento, e così via. Per \texttt{echo\ ciao\ mondo} è \texttt{{[}"echo",\ "ciao",\ "mondo"{]}}. In bash: \texttt{\$0} = \texttt{argv{[}0{]}}, \texttt{\$1} = \texttt{argv{[}1{]}}\ldots, \texttt{\$\#} = \texttt{argc\ -\ 1}. \texttt{argv{[}0{]}} è una \textbf{convenzione}: lo sceglie chi lancia il programma (al login la shell riceve \texttt{-bash}; con \texttt{bash\ -c\ \textquotesingle{}echo\ "\$0"\textquotesingle{}\ echo} la nuova shell si chiama \texttt{echo}).
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ execve} › \emph{SYNOPSIS}, riga 12 (cerca \texttt{int})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{array}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «schieramento, fila ordinata», dal francese antico \emph{areer}, «mettere in ordine» (dal latino volgare \emph{arredare}; l\textquotesingle origine più antica è incerta).
+\item
+  \textbf{Cosa indica:} una lista di elementi numerati a partire da \textbf{0}. \texttt{argv{[}0{]}} è l\textquotesingle elemento in posizione 0.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Arrays}, riga 1422
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{ASCII}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} sigla di \emph{American Standard Code for Information Interchange}, «codice standard americano per lo scambio di informazioni» (1963).
+\item
+  \textbf{Cosa indica:} la tabella che associa i numeri da 0 a 127 a caratteri: \texttt{a} = 97, la cifra \texttt{0} = 48, \texttt{\textbackslash{}n} = 10, NUL = 0. Un file contiene solo numeri; il «carattere» è l\textquotesingle interpretazione secondo questa tabella. Documentazione locale: \texttt{man\ ascii} (sezione 7), colonne \texttt{Dec} e \texttt{Char}.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ ascii} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 30/11/2026, \texttt{echo\ a0\ \textbar{}\ od\ -c\ -t\ u1} → 97 48 10 · resoconto.
+\end{itemize}
+
+\textbf{assegnamento} (\emph{assignment})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{assignare}, «attribuire, segnare a qualcuno».
+\item
+  \textbf{Cosa indica:} l\textquotesingle istruzione che dà un valore a una variabile: \texttt{nome=mario}. Se la variabile non esiste la crea. Bash la riconosce solo se \textbf{una sola parola} ha la forma \texttt{nome=valore}, senza spazi intorno all\textquotesingle{}\texttt{=}: con \texttt{nome\ =\ mario} le parole sono tre, \texttt{nome} viene preso per un comando e si ottiene \texttt{bash:\ nome:\ comando\ non\ trovato}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS}, riga 672
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{attributo} (di una variabile)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{attribuere}, «assegnare a qualcuno».
+\item
+  \textbf{Cosa indica:} una proprietà che bash associa a una variabile, oltre al valore. Per esempio l\textquotesingle attributo \emph{export} (la variabile va nell\textquotesingle ambiente dei processi lanciati) o \emph{readonly} (non si può modificare).
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4661 (cerca \texttt{declare})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{array associativo} (\emph{associative array})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{associative} = «associativo»: ogni valore è associato a un nome.
+\item
+  \textbf{Cosa indica:} una tabella in cui ogni valore si ritrova con una \textbf{chiave} testuale invece che con una posizione numerata. Si crea con \texttt{declare\ -A\ nome}, si riempie con \texttt{nome{[}chiave{]}=valore}, si legge con \texttt{\$\{nome{[}chiave{]}\}}. Bash lo conserva come tabella hash, quindi \textbf{l\textquotesingle ordine delle chiavi non è garantito}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Arrays}, riga 1439 (cerca \texttt{Associative}) · \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4661 (cerca \texttt{declare})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 6 · resoconto
+\end{itemize}
+
+\textbf{authorized\_keys} (\texttt{\textasciitilde{}/.ssh/}\allowbreak{}\texttt{authorized\_keys})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «chiavi autorizzate».
+\item
+  \textbf{Cosa indica:} file nella home dell\textquotesingle utente \textbf{sul server}: una chiave pubblica per riga, quelle ammesse a entrare come quell\textquotesingle utente. \texttt{ssh-copy-id} ci aggiunge la chiave in fondo. \texttt{sshd} lo ignora se la home, \texttt{\textasciitilde{}/.ssh} o il file sono scrivibili da altri (\texttt{StrictModes}).
+\item
+  \textbf{Manuale:} \texttt{man\ ssh} › \emph{AUTHENTICATION}, riga 517 (cerca \texttt{authorized\_keys\ lists})
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 6 delle esercitazioni · resoconto 14/12 · Capitolo 19
+\end{itemize}
+
+\section{B}\label{b}
+
+\textbf{backtick} (\texttt{\textasciigrave{}…\textasciigrave{}})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «spunta all\textquotesingle indietro»: l\textquotesingle accento grave, inclinato al contrario dell\textquotesingle apice. Sulla tastiera italiana del Mac: ⌥ + 9.
+\item
+  \textbf{Cosa indica:} la forma antica (Bourne shell) della sostituzione di comando: \texttt{\textasciigrave{}date\ +\%Y\textasciigrave{}} equivale a \texttt{\$(date\ +\%Y)}. \textbf{Non} è una virgoletta e non blocca le espansioni come l\textquotesingle apice singolo \texttt{\textquotesingle{}}. Oggi si preferisce \texttt{\$(\ …\ )}: più leggibile e annidabile.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Command Substitution}, riga 1903 (cerca \texttt{When})
+\item
+  \textbf{Incontrato:} 03/12/2026, Lezione 01, problema 0, riga 14 · resoconto.
+\end{itemize}
+
+\textbf{basename}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{base name}, «nome di base»: il nome del file senza le cartelle davanti.
+\item
+  \textbf{Cosa indica:} stampa l\textquotesingle ultimo pezzo di un percorso: \texttt{basename\ "dati/}\allowbreak{}\texttt{conf\ di\ prova.ini"} → \texttt{conf\ di\ prova.ini}. Accetta un percorso e, facoltativo, un suffisso da togliere; con più argomenti risponde «operando in più». Il percorso va fra virgolette se può contenere spazi. Manuale: \texttt{man\ basename}.
+\item
+  \textbf{Manuale:} \texttt{man\ basename} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 07/12/2026 (alternativa ad \texttt{awk} nel problema 2), 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{brace expansion} (espansione delle graffe)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{brace}, «graffa»; \emph{expansion}, «espansione».
+\item
+  \textbf{Cosa indica:} le graffe generano più parole solo se contengono una virgola o \texttt{..}: \texttt{file\{1,2\}} → \texttt{file1\ file2}, \texttt{\{1..3\}} → \texttt{1\ 2\ 3}. Altrimenti restano testo: \texttt{\{nome\}} senza \texttt{\$} arriva al comando tale e quale. Manuale: \texttt{man\ bash}, \emph{Brace Expansion}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Brace Expansion}, riga 1551
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{bash -c}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \texttt{-c} sta per \emph{command}, dal latino \emph{commendare}, «affidare».
+\item
+  \textbf{Cosa indica:} \texttt{bash\ -c\ \textquotesingle{}STRINGA\textquotesingle{}\ {[}nome\ {[}arg…{]}{]}} avvia una nuova bash che esegue la stringa e termina. Se dopo la stringa ci sono parole, la prima diventa \texttt{\$0} della nuova shell, le altre \texttt{\$1}, \texttt{\$2}\ldots{} Le virgolette singole servono perché sia la nuova shell, non quella esterna, a espandere \texttt{\$0}. Manuale: \texttt{man\ bash}, OPTIONS.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{OPTIONS}, riga 27 (cerca \texttt{-c})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{bash -x} (traccia)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \texttt{-x} = \emph{xtrace}, «traccia dell\textquotesingle esecuzione».
+\item
+  \textbf{Cosa indica:} esegue lo script stampando su stderr ogni comando dopo le espansioni, preceduto da \texttt{PS4} (\texttt{+\ }); il \texttt{+} si ripete per ogni livello di annidamento (\texttt{++} = subshell di \texttt{\$(\ )}). Dentro uno script: \texttt{set\ -x}. Manuale: \texttt{man\ bash}, \texttt{set} e \texttt{PS4}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5510 (cerca \texttt{-x})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 4 · resoconto.
+\end{itemize}
+
+\textbf{bash}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Bourne-Again SHell}. È un gioco di parole fra \emph{born again}, «rinato», e il nome di Stephen Bourne, che nel 1979 ai Bell Labs scrisse la shell \texttt{sh}. Bash l\textquotesingle ha scritta Brian Fox per il progetto GNU nel 1989.
+\item
+  \textbf{Cosa indica:} la shell predefinita su Rocky Linux, cioè il programma che legge le righe che scrivi, le divide in parole, applica le espansioni e lancia i comandi.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{DESCRIPTION}, riga 12
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{bit / byte}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{bit} = \emph{binary digit}, «cifra binaria»; \emph{byte} è una parola inventata in IBM (1956), deformazione voluta di \emph{bite}, «morso», per non confonderla con \emph{bit}.
+\item
+  \textbf{Cosa indica:} un bit vale 0 o 1. Un byte sono 8 bit: può assumere 256 valori, da 0 a 255. Ogni byte di un file è sempre un numero in questo intervallo.
+\item
+  \textbf{Incontrato:} 30/11/2026, \texttt{head\ -c\ 5\ /}\allowbreak{}\texttt{dev/}\allowbreak{}\texttt{zero\ \textbar{}\ od\ -c} · resoconto.
+\end{itemize}
+
+\textbf{builtin} (comando interno)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{built in}, «costruito dentro» (parole germaniche).
+\item
+  \textbf{Cosa indica:} un comando che fa parte del programma bash stesso, senza un file su disco (es. \texttt{echo}, \texttt{cd}, \texttt{export}, \texttt{help}). Non ha una pagina \texttt{man} propria, quindi \texttt{apropos} non lo trova: si documenta con \texttt{help\ NOME} e in \texttt{man\ bash}, sezione SHELL BUILTIN COMMANDS. \texttt{help\ -d\ \textquotesingle{}*\textquotesingle{}} dà una riga di descrizione per ogni builtin; il modello di \texttt{help} si confronta con il \textbf{nome}, non con la descrizione, quindi per cercare nelle descrizioni si filtra con \texttt{grep}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4281
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{background} (\texttt{\&})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «sfondo»: il comando gira «dietro», mentre la shell va avanti.
+\item
+  \textbf{Cosa indica:} un comando terminato da \texttt{\&} viene lanciato in una subshell e bash \textbf{non aspetta} che finisca: passa subito alla riga successiva. Il PID del processo lanciato finisce in \texttt{\$!}. Il contrario è \emph{foreground}, «primo piano».
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL GRAMMAR} › \emph{Lists}, riga 311 (cerca \texttt{If})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\section{C}\label{c}
+
+\textbf{curl}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Client URL}, letto anche \emph{see URL}; di Daniel Stenberg (1998, prima \texttt{httpget} e \texttt{urlget}).
+\item
+  \textbf{Cosa indica:} client da riga di comando per le URL: apre la connessione, invia una richiesta (per HTTP: metodo, percorso, intestazioni), scrive il corpo della risposta su stdout. Codice 0 anche con un errore HTTP, salvo \texttt{-f}. \texttt{-v} mostra ogni passo. Manuale: \texttt{man\ curl}.
+\item
+  \textbf{Manuale:} \texttt{man\ curl} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{chmod}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{change mode}, «cambia modo»: il \emph{mode} è l\textquotesingle insieme dei permessi del file.
+\item
+  \textbf{Cosa indica:} cambia i permessi. \texttt{chmod\ +x\ file} aggiunge l\textquotesingle esecuzione; senza \texttt{u}/\texttt{g}/\texttt{o} vale per tutti (meno quanto toglie la \texttt{umask}). Uno script lanciato come \texttt{./script} deve avere \texttt{x}, perché \texttt{execve()} lo controlla. Manuale: \texttt{man\ chmod}.
+\item
+  \textbf{Manuale:} \texttt{man\ chmod} › \emph{DESCRIPTION}, riga 11
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{CPU logica, core, socket, thread}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{CPU} = \emph{Central Processing Unit}; \emph{core}, «nucleo»; \emph{socket}, «presa, alloggiamento»; \emph{thread}, «filo».
+\item
+  \textbf{Cosa indica:} il \textbf{socket} è lo zoccolo del chip sulla scheda madre; ogni chip ha più \textbf{core} (unità di calcolo complete); con l\textquotesingle hyper-threading ogni core porta avanti più \textbf{thread}. Il kernel assegna i processi alle \textbf{CPU logiche} = socket × core × thread, numerate da 0 (\texttt{lscpu}: \texttt{CPU(s)} e \texttt{On-line\ CPU(s)\ list}, per esempio \texttt{0-47}).
+\item
+  \textbf{Manuale:} \texttt{man\ lscpu} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto · 14/12/2026, Step 7 · resoconto 14/12 · Capitolo 05.
+\end{itemize}
+
+\textbf{cp}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{copy}, «copia».
+\item
+  \textbf{Cosa indica:} copia file. Sotto: \texttt{stat()} sulla sorgente, poi \texttt{open()} della destinazione con \texttt{O\_CREAT} e \texttt{O\_TRUNC} (un file con lo stesso nome viene \textbf{sovrascritto senza avviso}), poi la copia dei byte. Non crea le cartelle della destinazione. \texttt{-r} (\emph{recursive}) copia una \textbf{cartella sorgente} con tutto il contenuto. Esce con 1 per qualsiasi errore. Su Rocky root ha \texttt{alias\ cp=\textquotesingle{}cp\ -i\textquotesingle{}}, che negli script non vale. Manuale: \texttt{man\ cp} (\texttt{-\/-no-clobber}, \texttt{-\/-backup} per non sovrascrivere).
+\item
+  \textbf{Manuale:} \texttt{man\ cp} › \emph{DESCRIPTION}, riga 11
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{cartella di lavoro} (\emph{working directory}, \emph{cwd})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{current working directory}, «cartella di lavoro corrente»; \emph{directory} dal latino \emph{dirigere}, «dirigere, ordinare».
+\item
+  \textbf{Cosa indica:} la cartella da cui partono i percorsi relativi. È una proprietà di \textbf{ogni processo}, conservata dal kernel; il figlio ne riceve una copia alla nascita. Per questo \texttt{cd} deve essere un builtin: \texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{cd\ /tmp} cambia la cartella del processo figlio, che poi termina, e la shell resta dov\textquotesingle era. \texttt{/usr/}\allowbreak{}\texttt{bin/cd} esiste solo perché POSIX lo richiede.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Shell Variables}, riga 1035 (cerca \texttt{PWD})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{codice di uscita} (\emph{exit status})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{exit} dal latino \emph{exitus}, «uscita», da \emph{exire}, «andare fuori»; \emph{status} dal latino \emph{status}, «condizione, modo di stare».
+\item
+  \textbf{Cosa indica:} il numero (0--255) che un processo restituisce al kernel quando termina; bash lo mette in \texttt{\$?}. \texttt{0} = successo, diverso da 0 = problema; il significato dei singoli numeri lo decide chi ha scritto il comando ed è nella sua pagina \texttt{man} (sezione \emph{Exit status}). Esempio: \texttt{ls} restituisce 1 per problemi minori (una sottodirectory illeggibile) e 2 per problemi seri (un argomento della riga di comando inaccessibile, come \texttt{ls\ /}\allowbreak{}\texttt{nessuno}). \texttt{cp} invece usa 1 per qualsiasi errore. Uno script senza \texttt{exit} esce con il codice del suo ultimo comando; 0 vuol dire «riuscito», non «ha fatto quello che volevi».
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXIT STATUS}, riga 2821 · \texttt{man\ bash} › \emph{EXIT STATUS}, riga 2834 (cerca \texttt{If})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{comando}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{mandare}, «affidare un incarico».
+\item
+  \textbf{Cosa indica:} la prima parola della riga, cioè il programma (o la funzione interna di bash) a cui affidi il lavoro.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL GRAMMAR} › \emph{Simple Commands}, riga 246
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01 · resoconto.
+\end{itemize}
+
+\textbf{chiavi di un array} (\texttt{\$\{!nome{[}@{]}\}}, \texttt{\$\{!nome{[}*{]}\}})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{key} = «chiave»; nel manuale anche \emph{indices}, «indici».
+\item
+  \textbf{Cosa indica:} con \texttt{!} subito dopo la graffa, l\textquotesingle espansione dà le \textbf{chiavi} (o gli indici) dell\textquotesingle array invece dei valori.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Parameter Expansion}, riga 1754 (cerca \texttt{List})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 6 · resoconto
+\end{itemize}
+
+\textbf{chgrp}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{change group}, «cambia gruppo».
+\item
+  \textbf{Cosa indica:} cambia il gruppo di un file. Il proprietario può farlo solo verso un gruppo di cui fa parte (altrimenti \texttt{Operazione\ non\ permessa}); root verso qualunque gruppo.
+\item
+  \textbf{Manuale:} \texttt{man\ chgrp} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 7 (\texttt{foo.log} nel gruppo \texttt{foobar}) · resoconto 14/12 · Capitolo 05
+\end{itemize}
+
+\textbf{chown}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{change owner}, «cambia proprietario».
+\item
+  \textbf{Cosa indica:} cambia il proprietario di un file (e il gruppo, con \texttt{utente:gruppo}). Regalare un file a un altro utente può farlo solo root.
+\item
+  \textbf{Manuale:} \texttt{man\ chown} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 16/12/2026 · Capitolo 05
+\end{itemize}
+
+\section{D}\label{d}
+
+\textbf{dpkg -S}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Debian package}; \texttt{-S} = \emph{search}.
+\item
+  \textbf{Cosa indica:} cerca quale pacchetto installato possiede un file: l\textquotesingle equivalente Debian di \texttt{rpm\ -qf}. Manuale: \texttt{man\ dpkg}.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · resoconto · Capitolo 16
+\end{itemize}
+
+\textbf{DHCP}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Dynamic Host Configuration Protocol}, protocollo di configurazione dinamica degli host.
+\item
+  \textbf{Cosa indica:} servizio che assegna in automatico a una macchina un indirizzo IP libero della rete, per un tempo limitato (\emph{lease}). Nell\textquotesingle output di \texttt{ip} l\textquotesingle indirizzo appare come \texttt{dynamic} con \texttt{valid\_lft} in secondi.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{/dev/null}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \texttt{/dev} = \emph{devices}, «dispositivi»; \emph{null} dal latino \emph{nullus}, «nessuno» (\emph{ne} + \emph{ullus}, «non uno»).
+\item
+  \textbf{Cosa indica:} un file di dispositivo a caratteri (\texttt{c}, major 1 = driver \texttt{mem}, minor 3). Quello che ci si scrive viene scartato dal driver; chi lo legge riceve subito «fine del file» (\texttt{read} restituisce 0). Non contiene dati da nessuna parte. Si usa per buttare via l\textquotesingle output: \texttt{echo\ due\ \textgreater{}\ /}\allowbreak{}\texttt{dev/}\allowbreak{}\texttt{null}. Documentazione: \texttt{man\ 4\ null}.
+\item
+  \textbf{Manuale:} \texttt{man\ 4\ null} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 30/11/2026, Lezione 01, problema 0, riga 13 · resoconto.
+\end{itemize}
+
+\textbf{date}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{date}, «data», dal latino \emph{data} (\emph{littera}), «(lettera) consegnata»: la formula con cui i Romani datavano i documenti.
+\item
+  \textbf{Cosa indica:} programma che legge l\textquotesingle orologio di sistema e stampa data e ora. Senza argomenti usa il formato predefinito (\texttt{gio\ 3\ dic\ 2026,\ 17:28:42,\ CET}); con un argomento che inizia con \texttt{+} stampa il \textbf{formato} indicato, dove \texttt{\%lettera} viene sostituito da un pezzo della data (\texttt{\%Y} = anno a quattro cifre). Manuale: \texttt{man\ date}, sezione FORMAT.
+\item
+  \textbf{Manuale:} \texttt{man\ date} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 03/12/2026, Lezione 01, problema 0, riga 14 · resoconto.
+\end{itemize}
+
+\textbf{devtmpfs}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{dev} (\emph{devices}) + \emph{tmpfs} (\emph{temporary file system}, file system temporaneo).
+\item
+  \textbf{Cosa indica:} il file system in RAM montato su \texttt{/dev}, riempito dal kernel all\textquotesingle avvio con i file di dispositivo. Per questo \texttt{/dev/}\allowbreak{}\texttt{null} e \texttt{/dev/sda} hanno come data l\textquotesingle orario dell\textquotesingle ultimo avvio.
+\item
+  \textbf{Incontrato:} 30/11/2026, Lezione 01, problema 0, riga 13 · resoconto.
+\end{itemize}
+
+\textbf{df} (\emph{disk free})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} sigla di \emph{disk free}, «disco libero».
+\item
+  \textbf{Cosa indica:} il comando che mostra, per ogni file system montato, dimensione, spazio usato e disponibile. Con \texttt{-h} (\emph{human-readable}) i numeri sono in K, M, G. \texttt{df\ -h\ \textasciitilde{}} mostra solo il file system su cui sta la tua home.
+\item
+  \textbf{Manuale:} \texttt{man\ df} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 30/11/2026, svuotamento di \texttt{\textasciitilde{}/lab.log} (da 6,7G a 3,8G usati) · resoconto.
+\end{itemize}
+
+\textbf{dispositivo a blocchi / a caratteri} (\texttt{b} / \texttt{c} in \texttt{ls\ -l})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{block device} e \emph{character device}.
+\item
+  \textbf{Cosa indica:} i due tipi di file di dispositivo. \textbf{A blocchi} (\texttt{b}): si legge e scrive a blocchi di dimensione fissa, in qualsiasi punto, passando dalla cache del kernel (dischi, partizioni, volumi logici). \textbf{A caratteri} (\texttt{c}): un flusso di byte, uno dopo l\textquotesingle altro, senza blocchi né posizioni (terminali, \texttt{/dev/}\allowbreak{}\texttt{null}, \texttt{/dev/}\allowbreak{}\texttt{zero}). Al posto della dimensione \texttt{ls\ -l} mostra \texttt{major,\ minor}: vedi Capitolo 14.
+\item
+  \textbf{Incontrato:} 30/11/2026, \texttt{ls\ -l\ /}\allowbreak{}\texttt{tmp/}\allowbreak{}\texttt{prova\ /}\allowbreak{}\texttt{dev/}\allowbreak{}\texttt{sda\ /}\allowbreak{}\texttt{dev/}\allowbreak{}\texttt{null} · resoconto.
+\end{itemize}
+
+\section{E}\label{e}
+
+\textbf{file} (comando)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{file}, «archivio, pratica».
+\item
+  \textbf{Cosa indica:} apre un file e dice di che tipo è (testo, immagine, eseguibile\ldots) guardandone il contenuto, non l\textquotesingle estensione. Comparso per sbaglio in \texttt{file\ =\ \$1}: con gli spazi la riga lancia \texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{file} invece di assegnare. Manuale: \texttt{man\ file}.
+\item
+  \textbf{Manuale:} \texttt{man\ file} › \emph{DESCRIPTION}, riga 13
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 4 · resoconto.
+\end{itemize}
+
+\textbf{ENOENT}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Error NO ENTry}, «errore: nessuna voce»: nella cartella non c\textquotesingle è una voce con quel nome.
+\item
+  \textbf{Cosa indica:} il codice d\textquotesingle errore che il kernel restituisce quando un percorso (o una cartella intermedia) non esiste; i programmi lo stampano come «File o directory non esistente». Manuale: \texttt{man\ 3\ errno}.
+\item
+  \textbf{Manuale:} \texttt{man\ 3\ errno} › \emph{DESCRIPTION} › \emph{Error numbers and names}, riga 56 (cerca \texttt{ENOENT})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{espressione condizionale} (\emph{conditional expression}) e \texttt{{[}{[}\ …\ {]}{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{condizionale}, dal latino \emph{condicio}, «patto, condizione».
+\item
+  \textbf{Cosa indica:} \texttt{{[}{[}\ …\ {]}{]}} è una parola chiave di bash che valuta un\textquotesingle espressione ed esce con 0 (vera) o 1 (falsa), senza stampare. \texttt{{[}{[}\ stringa\ {]}{]}} è vera se la stringa non è vuota (guarda il testo); \texttt{-e} se il percorso esiste, \texttt{-f} se è un file regolare, \texttt{-d} se è una cartella (guardano il disco). Dentro \texttt{{[}{[}\ {]}{]}} non c\textquotesingle è word splitting; nel vecchio \texttt{{[}} (\texttt{test}) sì. Manuale: \texttt{help\ {[}{[}}, \texttt{man\ bash} CONDITIONAL EXPRESSIONS.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{CONDITIONAL EXPRESSIONS}, riga 2521
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{env}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{environment}, «ambiente».
+\item
+  \textbf{Cosa indica:} esegue un comando cercandolo in \texttt{\$PATH} (eventualmente con un ambiente modificato). Nello shebang \texttt{\#!/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{env\ bash} serve a trovare bash ovunque sia installata. Lancia il comando con \texttt{execve()}, quindi \textbf{diventa} quel comando con lo stesso PID: in \texttt{ps} non compare. Manuale: \texttt{man\ env}.
+\item
+  \textbf{Manuale:} \texttt{man\ env} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{echo}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal greco \emph{ēchṓ}, «eco»: ripete ciò che riceve.
+\item
+  \textbf{Cosa indica:} il comando che stampa i suoi argomenti separati da \textbf{un solo spazio}, seguiti da un a capo. Non vede gli spazi o le virgolette della riga originale: riceve solo la lista degli argomenti già preparata da bash. Documentazione: \texttt{help\ echo}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4769 (cerca \texttt{echo})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{espansione dei parametri} (\emph{parameter expansion})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{espandere}, dal latino \emph{expandere}, «distendere»: un nome breve viene «disteso» nel suo valore. \emph{Parametro}, dal greco \emph{para} + \emph{métron}, «misura accanto»: in bash è qualsiasi entità che contiene un valore, come le variabili.
+\item
+  \textbf{Cosa indica:} la sostituzione di \texttt{\$NOME} con il valore della variabile, fatta da bash \textbf{prima} di lanciare il comando. Avviene fuori dalle virgolette e dentro le doppie, non dentro le singole. Manuale: \texttt{man\ bash}, sezione EXPANSION, sottosezione \emph{Parameter Expansion}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Parameter Expansion}, riga 1644
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 (\texttt{echo\ \textquotesingle{}ciao\ \$HOME\textquotesingle{}\ "ciao\ \$HOME"}) · resoconto.
+\end{itemize}
+
+\textbf{execve()}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{execute}, «eseguire» (latino \emph{exsequi}), più \emph{v} (gli argomenti arrivano come \emph{vettore}, l\textquotesingle{}\texttt{argv}) ed \emph{e} (\emph{environment}, l\textquotesingle ambiente passato al nuovo programma).
+\item
+  \textbf{Cosa indica:} chiamata di sistema con cui un processo \textbf{sostituisce il proprio programma} con quello di un file su disco. PID, padre e file aperti restano gli stessi; codice e memoria vengono rimpiazzati. Non torna indietro: se riesce, il vecchio programma non c\textquotesingle è più. Manuale: \texttt{man\ 2\ execve}.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ execve} › \emph{DESCRIPTION}, riga 15
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 0, «Dopo» · resoconto.
+\end{itemize}
+
+\textbf{export}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{exportare}, \emph{ex} «fuori» + \emph{portare} «portare»: portare fuori.
+\item
+  \textbf{Cosa indica:} il builtin che dà a una variabile di shell l\textquotesingle attributo \emph{export}: da quel momento bash la copia nell\textquotesingle ambiente di ogni comando che lancia. \texttt{help\ export} la descrive come «Set export attribute for shell variables».
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4850 (cerca \texttt{export})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{exec}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{exsequi}, «portare a termine, eseguire».
+\item
+  \textbf{Cosa indica:} builtin che \textbf{sostituisce} il processo della shell con il comando indicato, senza crearne uno nuovo (stesso PID, programma diverso). Quando il comando finisce, la shell non c\textquotesingle è più: \texttt{exec\ echo\ \$0} dentro \texttt{script} ha chiuso la registrazione. Sotto, bash chiama direttamente \texttt{execve()} senza \texttt{fork()}: con \texttt{bash}, \texttt{echo\ \$\$} → 2445, \texttt{exec\ ps\ -o\ pid,comm} → \texttt{ps} ha PID 2445, e alla fine si torna alla shell padre (2395).
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4829 (cerca \texttt{exec})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · 07/12/2026, resoconto.
+\end{itemize}
+
+\textbf{exit}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} latino \emph{exit}, «esce».
+\item
+  \textbf{Cosa indica:} builtin che \textbf{termina la shell} (o lo script) con il codice indicato: \texttt{exit\ 113}. Le righe dopo non vengono lette. Senza numero usa il codice dell\textquotesingle ultimo comando.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4845 (cerca \texttt{exit})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 2 e 5 · resoconto
+\end{itemize}
+
+\section{F}\label{f}
+
+\textbf{firewalld}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{firewall} (muro tagliafuoco) + \emph{d} di \emph{daemon}.
+\item
+  \textbf{Cosa indica:} servizio che su Rocky decide quali pacchetti in arrivo lasciar passare, organizzato in zone e servizi, con regole runtime e permanenti. Si comanda con \texttt{firewall-cmd}. Per ciò che non è permesso risponde con un ICMP di rifiuto, che il client legge come \texttt{No\ route\ to\ host}.
+\item
+  \textbf{Manuale:} \texttt{man\ firewalld} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 18 · resoconto
+\end{itemize}
+
+\textbf{free}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «libero».
+\item
+  \textbf{Cosa indica:} mostra la memoria RAM e la swap: \texttt{total}, \texttt{used}, \texttt{free}, \texttt{shared}, \texttt{buff/}\allowbreak{}\texttt{cache}, \texttt{available}. \texttt{-m} = \texttt{-\/-mebi} (MiB, 1024²), \texttt{-\/-mega} = MB (1000²). Legge \texttt{/proc/}\allowbreak{}\texttt{meminfo}. \texttt{total} è la memoria utilizzabile, un po\textquotesingle{} meno di quella installata. Manuale: \texttt{man\ free}.
+\item
+  \textbf{Manuale:} \texttt{man\ free} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{fork()}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «forchetta, biforcazione»: un processo si divide in due.
+\item
+  \textbf{Cosa indica:} chiamata di sistema con cui un processo crea un \textbf{figlio}, una sua copia quasi identica con un PID nuovo. Per lanciare un programma su disco bash fa \texttt{fork()}; il figlio fa \texttt{execve()} del programma e il padre aspetta che finisca (e ne raccoglie il codice di uscita, \texttt{\$?}). Un builtin invece gira nel processo della shell, senza \texttt{fork()}. Manuale: \texttt{man\ 2\ fork}.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ fork} › \emph{DESCRIPTION}, riga 14
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 0, «Dopo» · resoconto.
+\end{itemize}
+
+\textbf{file aperto} (da un processo)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «aperto» perché il processo ha chiesto al kernel di aprirlo (\emph{open}) e lo tiene aperto finché non lo chiude o termina.
+\item
+  \textbf{Cosa indica:} finché un processo tiene aperto un file, il kernel non ne libera inode e blocchi, anche se \texttt{rm} ha tolto l\textquotesingle ultimo nome (link count 0). Il processo continua a scriverci, ma nessuno può più aprirlo per nome. Vedi Capitolo 04.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ unlink} › \emph{DESCRIPTION}, riga 32 (cerca \texttt{If})
+\item
+  \textbf{Incontrato:} 30/11/2026, perché non cancellare \texttt{\textasciitilde{}/lab.log} mentre \texttt{script} è attivo · resoconto.
+\end{itemize}
+
+\textbf{flush} (opzione \texttt{-f} di \texttt{script})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «sciacquare, svuotare di colpo».
+\item
+  \textbf{Cosa indica:} scrivere subito nel file i dati accumulati in memoria (nel \emph{buffer}), invece di aspettare di averne raccolti abbastanza. Con \texttt{script\ -f} il log è aggiornato in tempo reale.
+\item
+  \textbf{Manuale:} \texttt{man\ script} › \emph{OPTIONS}, riga 69 (cerca \texttt{-f,})
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto.
+\end{itemize}
+
+\textbf{find}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «trova».
+\item
+  \textbf{Cosa indica:} cerca file percorrendo le directory: \texttt{find\ {[}punti\ di\ partenza{]}\ {[}espressione{]}}. L\textquotesingle espressione è fatta di test (\texttt{-name}, \texttt{-iname}, \texttt{-size}\ldots), azioni (\texttt{-print}, implicita se manca un\textquotesingle azione; \texttt{-ls}, \texttt{-delete}, \texttt{-exec}) e operatori (\texttt{-a} implicito, che lega più forte di \texttt{-o}). Il modello di \texttt{-name} usa i jolly della shell e va tra apici.
+\item
+  \textbf{Manuale:} \texttt{man\ find} › \emph{EXPRESSION}, riga 197; \texttt{-size} riga 614; \texttt{-xdev} riga 358
+\item
+  \textbf{Incontrato:} 15/12/2026, es. 11--15 di \texttt{15-soluzioni.pdf} · resoconto 15/12 · Capitolo 03
+\end{itemize}
+
+\section{G}\label{g}
+
+\textbf{grep -i}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \texttt{-i} = \texttt{-\/-ignore-case}, «ignora le maiuscole/minuscole» (\emph{case} dalle casse dei tipografi: \emph{upper case} in alto, \emph{lower case} in basso).
+\item
+  \textbf{Cosa indica:} senza \texttt{-i}, \texttt{grep} confronta i caratteri esattamente: \texttt{m} (109) e \texttt{M} (77) sono byte diversi, quindi \texttt{grep\ mem} non trova \texttt{Mem:}.
+\item
+  \textbf{Manuale:} \texttt{man\ grep} › \emph{OPTIONS} › \emph{Matching Control}, riga 63 (cerca \texttt{-i,})
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\section{H}\label{h}
+
+\textbf{hash (tabella dei comandi di bash)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{hash table}, tabella che ritrova un dato a partire da una chiave.
+\item
+  \textbf{Cosa indica:} bash ricorda il percorso dei comandi esterni già lanciati, per non cercarli ogni volta nel \texttt{PATH}. \texttt{type} lo segnala con «hashed» («hash effettuato su nc (/usr/bin/nc)»); il builtin \texttt{hash} mostra e svuota la tabella.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 4959 (cerca \texttt{hash})
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · resoconto · Capitolo 16
+\end{itemize}
+
+\textbf{handshake TCP (SYN, SYN-ACK, RST)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{stretta di mano}; SYN = \emph{synchronize}, ACK = \emph{acknowledge} (ricevuto), RST = \emph{reset}.
+\item
+  \textbf{Cosa indica:} l\textquotesingle apertura di una connessione TCP: il client manda SYN, la destinazione risponde SYN-ACK se qualcuno ascolta sulla porta, RST se non c\textquotesingle è nessuno (\texttt{Connection\ refused}).
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{HTTP}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{HyperText Transfer Protocol}, protocollo di trasferimento dell\textquotesingle ipertesto.
+\item
+  \textbf{Cosa indica:} protocollo del web, a testo: il client invia metodo (\texttt{GET}), percorso, versione e intestazioni; il server risponde con un codice di stato (\texttt{200\ OK}, \texttt{404\ Not\ Found}), intestazioni e corpo. Porta di default 80.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{httpd}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{HTTP daemon}, demone HTTP.
+\item
+  \textbf{Cosa indica:} nome del pacchetto e del servizio di Apache HTTP Server su Rocky (su Debian \texttt{apache2}). Serve i file della \emph{DocumentRoot} \texttt{/var/}\allowbreak{}\texttt{www/}\allowbreak{}\texttt{html}.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 18 · resoconto
+\end{itemize}
+
+\textbf{hostname}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{host}, dal latino \emph{hospes}, «chi ospita»: la macchina che offre servizi; più \emph{name}.
+\item
+  \textbf{Cosa indica:} stampa il nome della macchina (su questa VM \texttt{localhost.localdomain}). Si cambia in modo permanente con \texttt{hostnamectl}. Manuale: \texttt{man\ hostname}.
+\item
+  \textbf{Manuale:} \texttt{man\ hostname} › \emph{DESCRIPTION}, riga 22
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{HOME} (variabile)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «casa».
+\item
+  \textbf{Cosa indica:} la variabile che contiene il percorso assoluto della tua cartella personale (sulla VM \texttt{/home/}\allowbreak{}\texttt{dnasso}). La imposta il sistema al login.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Shell Variables}, riga 1225 (cerca \texttt{HOME})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\section{I}\label{i}
+
+\textbf{ICMP}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Internet Control Message Protocol}, protocollo dei messaggi di controllo di Internet.
+\item
+  \textbf{Cosa indica:} messaggi di servizio della rete: lo usa \texttt{ping} (echo) e lo usano router e firewall per dire «destinazione irraggiungibile».
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ icmp} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · Capitolo 18 · resoconto
+\end{itemize}
+
+\textbf{inoltro di porta (\emph{port forwarding})}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{forward} = inoltrare, mandare avanti.
+\item
+  \textbf{Cosa indica:} regola che gira il traffico arrivato su una porta verso un\textquotesingle altra porta o un altro indirizzo. In VirtualBox porta dal Mac a una VM in Rete con NAT; in \texttt{firewalld} è \texttt{-\/-add-forward-port}, che non serve per aprire un servizio locale.
+\item
+  \textbf{Manuale:} \texttt{man\ firewall-cmd} › \emph{OPTIONS} › \emph{Policy Options}, riga 442 (cerca \texttt{-\/-add-forward-port=port=portid-portid:proto=protocol:toport=portid})
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 18 · resoconto
+\end{itemize}
+
+\textbf{ip (comando)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} da \emph{Internet Protocol}; pacchetto \texttt{iproute2}.
+\item
+  \textbf{Cosa indica:} strumento moderno per indirizzi, interfacce e rotte: \texttt{ip\ OGGETTO\ COMANDO} (\texttt{ip\ address\ show}, abbreviato \texttt{ip\ a}). Sostituisce \texttt{ifconfig}; \texttt{ipconfig} è di Windows. Manuale: \texttt{ip(8)}, da non confondere con \texttt{ip(7)}.
+\item
+  \textbf{Manuale:} \texttt{man\ ip} › \emph{SYNOPSIS}, riga 6
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{identificatore} (\emph{identifier}, nel manuale anche \emph{name})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{idem}, «lo stesso», da cui \emph{identificare}, riconoscere una cosa come sé stessa.
+\item
+  \textbf{Cosa indica:} il nome di una variabile o di una funzione. In bash è formato da lettere (senza accenti), cifre e \texttt{\_}, e non può iniziare con una cifra. Dopo un \texttt{\$}, bash legge il nome finché i caratteri sono validi e si ferma al primo che non lo è: \texttt{\$nome.txt} è \texttt{\$nome} seguito da \texttt{.txt}, mentre \texttt{\$nomeX} è la variabile \texttt{nomeX}. Manuale: \texttt{man\ bash}, sezione DEFINITIONS, voce \emph{name}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{DEFINITIONS}, riga 223 (cerca \texttt{name})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{IFS} (\emph{Internal Field Separator})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «separatore di campo interno»: i caratteri che bash usa per dividere il testo in campi.
+\item
+  \textbf{Cosa indica:} variabile di shell che di serie contiene spazio, tab e a capo. Serve al \textbf{word splitting} (spezza il risultato delle espansioni non fra virgolette) e a \texttt{"\$*"}, che unisce i parametri con il suo \textbf{primo} carattere. Manuale: \texttt{man\ bash}, \emph{Shell Variables} e \emph{Word Splitting}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Shell Variables}, riga 1238 (cerca \texttt{IFS})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 2 · resoconto.
+\end{itemize}
+
+\textbf{interattiva} (shell)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{inter}, «fra», e \emph{agere}, «agire»: c\textquotesingle è uno scambio continuo fra te e il programma.
+\item
+  \textbf{Cosa indica:} una shell che legge i comandi dal terminale, uno alla volta, e mostra il prompt. Il contrario è una shell che esegue uno script da un file.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{INVOCATION}, riga 138 (cerca \texttt{An})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{id}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} da \emph{identity}, «identità».
+\item
+  \textbf{Cosa indica:} stampa UID, GID e gruppi dell\textquotesingle utente. \texttt{-u} solo l\textquotesingle utente, \texttt{-n} il nome invece del numero: \texttt{id\ -nu} = \texttt{whoami}.
+\item
+  \textbf{Manuale:} \texttt{man\ id} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 2 · resoconto
+\end{itemize}
+
+\textbf{interprete errato} (\emph{bad interpreter})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{interpreter}, il programma che legge ed esegue lo script.
+\item
+  \textbf{Cosa indica:} errore di bash quando lo shebang indica un interprete che non esiste (\texttt{\#!/bin/}\allowbreak{}\texttt{bash4}): \texttt{execve} fallisce con «file non trovato» e bash \textbf{non} ripiega su una subshell. Con \texttt{bash\ script.sh} lo shebang è solo un commento e lo script parte.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ execve} › \emph{DESCRIPTION} › \emph{Interpreter scripts}, riga 192
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 6 · resoconto
+\end{itemize}
+
+\section{K}\label{k}
+
+\textbf{KiB, MiB, GiB (prefissi binari)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{kibi}, \emph{mebi}, \emph{gibi} = \emph{kilo/mega/giga binary}, introdotti dalla IEC nel 1998.
+\item
+  \textbf{Cosa indica:} 1 KiB = 1024 byte, 1 MiB = 1024² byte, 1 GiB = 1024³. I prefissi del Sistema Internazionale (k, M, G) valgono 1000, 1000², 1000³. La RAM si misura in potenze di 2 perché si indirizza in binario; i dischi si vendono in unità decimali (1 TB ≈ 931 GiB).
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ units} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{kill}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «uccidere»; ma in realtà \textbf{manda un segnale}, non per forza mortale.
+\item
+  \textbf{Cosa indica:} \texttt{kill\ PID} manda \texttt{SIGTERM}; \texttt{kill\ -USR1\ PID} manda \texttt{SIGUSR1}; \texttt{kill\ -9\ PID} manda \texttt{SIGKILL}. In bash è un builtin, ed esiste anche il programma \texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{kill}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5067 (cerca \texttt{kill}) · \texttt{man\ 1\ kill} › \emph{DESCRIPTION}, riga 12
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\textbf{known\_hosts} (\texttt{\textasciitilde{}/.ssh/}\allowbreak{}\texttt{known\_hosts})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «host conosciuti».
+\item
+  \textbf{Cosa indica:} file sul \textbf{client} con le chiavi pubbliche dei server già visti. Alla prima connessione \texttt{ssh} chiede se fidarsi e salva la chiave; se poi cambia, si rifiuta di proseguire.
+\item
+  \textbf{Manuale:} \texttt{man\ ssh} › \emph{VERIFYING HOST KEYS}, riga 691
+\item
+  \textbf{Incontrato:} 16/12/2026 · Capitolo 19
+\end{itemize}
+
+\section{L}\label{l}
+
+\textbf{loopback (\texttt{lo}, \texttt{127.0.0.1})}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{anello di ritorno}.
+\item
+  \textbf{Cosa indica:} interfaccia finta interna al kernel: i pacchetti non escono dalla macchina. \texttt{127.0.0.1} è «me stesso»: sul Mac è il Mac, in una VM è la VM.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{lscpu}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{list CPU}.
+\item
+  \textbf{Cosa indica:} stampa le informazioni sul processore: architettura, \texttt{CPU(s)}, socket, core, thread, cache. Manuale: \texttt{man\ lscpu}.
+\item
+  \textbf{Manuale:} \texttt{man\ lscpu} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{locale}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «luogo»: le impostazioni legate alla lingua e al paese.
+\item
+  \textbf{Cosa indica:} decide lingua dei messaggi, formato di numeri e date: in italiano \texttt{df} scrive \texttt{3,9G} con la virgola e le intestazioni tradotte (\texttt{Dispon.}).
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ locale} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{less (pager)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{pager}, da \emph{page}, «pagina»; \emph{less} è un gioco di parole con il vecchio pager \texttt{more} («less is more»).
+\item
+  \textbf{Cosa indica:} mostra un testo una pagina alla volta: frecce/spazio per scorrere, \texttt{g} inizio, \texttt{G} fine, \texttt{/parola} cerca in avanti, \texttt{?parola} all\textquotesingle indietro, \texttt{n} occorrenza successiva (\emph{Pattern not found} = non ce ne sono più in quella direzione), \texttt{q} esce. \texttt{man} lo usa per le pagine. Si usa con una pipe: \texttt{comando\ \textbar{}\ less}.
+\item
+  \textbf{Manuale:} \texttt{man\ less} › \emph{COMMANDS}, riga 197 (cerca \texttt{/pattern})
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{let}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «lascia che, sia»: come in matematica «sia a = \ldots»; viene dal BASIC.
+\item
+  \textbf{Cosa indica:} builtin che calcola un\textquotesingle{}\textbf{espressione aritmetica} e assegna il risultato: \texttt{let\ a=16+5} dà 21, mentre \texttt{a=16+5} salva il testo \texttt{16+5}. Oggi si usa di più \texttt{((\ a\ =\ 16\ +\ 5\ ))}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5083 (cerca \texttt{let})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 4 · resoconto
+\end{itemize}
+
+\section{M}\label{m}
+
+\textbf{MAC (indirizzo)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Media Access Control}.
+\item
+  \textbf{Cosa indica:} indirizzo hardware di una scheda di rete (\texttt{link/}\allowbreak{}\texttt{ether} in \texttt{ip\ a}). Il prefisso \texttt{08:00:27} è quello delle schede di VirtualBox.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{mkdir}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{make directory}, «crea cartella».
+\item
+  \textbf{Cosa indica:} crea cartelle con la system call \texttt{mkdir()}, che crea solo l\textquotesingle ultimo pezzo del percorso. \texttt{-p} (\emph{parents}, «genitori») crea anche tutti i livelli mancanti e non dà errore se la cartella esiste già. Manuale: \texttt{man\ mkdir}.
+\item
+  \textbf{Manuale:} \texttt{man\ mkdir} › \emph{DESCRIPTION}, riga 18 (cerca \texttt{-p,})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{metacarattere} (\emph{metacharacter})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal greco \emph{metá}, «oltre, sopra», più \emph{carattere}. È un carattere che non fa parte del testo, ma dice qualcosa sulla struttura della riga.
+\item
+  \textbf{Cosa indica:} per bash, i caratteri che separano le parole: spazio, tab, a capo, e anche \texttt{\textbar{}}, \texttt{\&}, \texttt{;}, \texttt{(}, \texttt{)}, \texttt{\textless{}}, \texttt{\textgreater{}}. Fuori dalle virgolette, una sequenza di spazi vale come un solo separatore e viene scartata.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{DEFINITIONS}, riga 226 (cerca \texttt{metacharacter})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 (\texttt{echo\ ciao\ \ \ \ \ \ mondo}) · resoconto.
+\end{itemize}
+
+\section{N}\label{n}
+
+\textbf{nc (netcat)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{net} + \emph{cat}: \texttt{cat} per la rete; originale del 1995 (\emph{Hobbit}).
+\item
+  \textbf{Cosa indica:} legge e scrive attraverso connessioni TCP/UDP: client (\texttt{nc\ host\ porta}) o server (\texttt{-l}); il codice di uscita dice se la connessione è riuscita. Versioni diverse: \texttt{ncat} su Rocky, \texttt{nc.traditional} o \texttt{nc.openbsd} su Debian, con opzioni diverse.
+\item
+  \textbf{Manuale:} \texttt{man\ ncat} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · resoconto · Capitolo 16
+\end{itemize}
+
+\textbf{NAT}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Network Address Translation}, traduzione degli indirizzi di rete.
+\item
+  \textbf{Cosa indica:} un router riscrive gli indirizzi dei pacchetti, così più macchine escono su internet con un solo indirizzo. In VirtualBox: «NAT» = un router privato per ogni VM, isolate tra loro; «Rete con NAT» = router condiviso, le VM si vedono.
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{nproc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{number of processing units}.
+\item
+  \textbf{Cosa indica:} stampa il numero di CPU logiche disponibili al processo corrente (\texttt{-\/-all}: tutte quelle installate). Manuale: \texttt{man\ nproc}.
+\item
+  \textbf{Manuale:} \texttt{man\ nproc} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{NUL} (\texttt{\textbackslash{}0})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} abbreviazione di \emph{null}, dal latino \emph{nullus}, «nessuno».
+\item
+  \textbf{Cosa indica:} il byte che vale 0. Non ha un disegno, per questo \texttt{od\ -c} lo scrive \texttt{\textbackslash{}0}. Non è la cifra \texttt{0} (che vale 48) e non è un byte mancante: è un byte vero, con valore zero. \texttt{/dev/}\allowbreak{}\texttt{zero} restituisce solo byte NUL.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ ascii} › \emph{DESCRIPTION}, riga 18 (cerca \texttt{000})
+\item
+  \textbf{Incontrato:} 30/11/2026, \texttt{head\ -c\ 5\ /}\allowbreak{}\texttt{dev/}\allowbreak{}\texttt{zero\ \textbar{}\ od\ -c} · resoconto.
+\end{itemize}
+
+\section{O}\label{o}
+
+\textbf{O\_TRUNC} (troncare)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \texttt{O\_} = opzione di \emph{open}, la richiesta al kernel per aprire un file; \emph{TRUNC} da \emph{truncate}, «troncare», dal latino \emph{truncare}, «mozzare».
+\item
+  \textbf{Cosa indica:} aprendo un file in scrittura con questa opzione, se il file esiste il kernel ne porta la lunghezza a 0 e libera i blocchi; \textbf{inode e nome restano gli stessi}. È quello che fa bash con \texttt{\textgreater{}}. Scritto da solo (\texttt{\textgreater{}\ file}, senza comando) apre, tronca e richiude: è il modo per svuotare un file che un altro processo tiene aperto.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ open} › \emph{DESCRIPTION}, riga 65 (cerca \texttt{O\_TRUNC.})
+\item
+  \textbf{Incontrato:} 30/11/2026, svuotamento di \texttt{\textasciitilde{}/lab.log} con \texttt{\textgreater{}\ \textasciitilde{}/}\allowbreak{}\texttt{lab.log} (inode 16926142 prima e dopo) · resoconto.
+\end{itemize}
+
+\section{P}\label{p}
+
+\textbf{porta (TCP)}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{porta}.
+\item
+  \textbf{Cosa indica:} numero da 1 a 65535 che identifica, su una macchina, il programma a cui consegnare i dati: un servizio ascolta su una porta (22 SSH, 80 HTTP); il client usa una porta effimera scelta dal kernel.
+\item
+  \textbf{Manuale:} \texttt{man\ 5\ services} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{printf}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{print formatted}, dalla funzione \texttt{printf} del linguaggio C.
+\item
+  \textbf{Cosa indica:} stampa secondo un \textbf{formato}: \texttt{\%s} è sostituito dall\textquotesingle argomento successivo, \texttt{\textbackslash{}n} è l\textquotesingle a capo, il resto è copiato tale e quale (anche uno spazio in più). Non aggiunge a capo da solo. Se gli argomenti sono più dei segnaposto, \textbf{riusa il formato}: \texttt{printf\ \textquotesingle{}\%s\textbackslash{}n\textquotesingle{}\ a\ b\ c} stampa tre righe. Definito da POSIX, più prevedibile di \texttt{echo}. Manuale: \texttt{help\ printf}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5168 (cerca \texttt{printf})
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{pipe} \texttt{\textbar{}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «tubo» (dal latino tardo \emph{pipa}, da \emph{pipare}, «pigolare»: in origine un flauto, poi qualsiasi tubo).
+\item
+  \textbf{Cosa indica:} collega lo standard output di un comando allo standard input del successivo: \texttt{help\ -d\ \textquotesingle{}*\textquotesingle{}\ \textbar{}\ grep\ \textquotesingle{}var\textquotesingle{}}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL GRAMMAR} › \emph{Pipelines}, riga 256
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{POSIX} (\emph{Portable Operating System Interface})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «interfaccia portabile per sistemi operativi»; \emph{portable} dal latino \emph{portare}. La \emph{X} richiama Unix.
+\item
+  \textbf{Cosa indica:} lo standard che descrive comandi e comportamenti comuni ai sistemi di tipo Unix, perché programmi e script funzionino su sistemi diversi. Richiede, per esempio, che anche \texttt{cd} esista come file eseguibile (\texttt{/usr/}\allowbreak{}\texttt{bin/cd}).
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ standards} › \emph{DESCRIPTION}, riga 138 (cerca \texttt{POSIX.1-2001,})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{PID} (\emph{Process IDentifier})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «identificatore del processo»; \emph{identifier} dal latino \emph{idem}, «lo stesso».
+\item
+  \textbf{Cosa indica:} il numero che il kernel assegna a ogni processo quando lo crea, unico fra i processi in esecuzione. \texttt{\$\$} contiene il PID della shell; una nuova \texttt{bash} lanciata dentro la shell ha un PID diverso (es. 3667 → 3736), perché è un nuovo processo.
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{od}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{octal dump}, «scarico in ottale»: in origine mostrava i byte in base 8 (\emph{octal}, dal latino \emph{octo}, «otto»).
+\item
+  \textbf{Cosa indica:} mostra il contenuto di un file byte per byte, anche i caratteri invisibili. \texttt{od\ -c} li mostra come caratteri (\texttt{\textbackslash{}n} per l\textquotesingle a capo). Ogni riga inizia con un \textbf{offset} (posizione del primo byte della riga, in ottale) seguito da al massimo 16 byte; l\textquotesingle ultima riga contiene solo l\textquotesingle offset finale, cioè la dimensione del file (stesso valore di \texttt{wc\ -c}, in ottale). Il numero di righe di \texttt{od} non coincide né con i byte né con le righe del file.
+\item
+  \textbf{Manuale:} \texttt{man\ od} › \emph{DESCRIPTION}, riga 11
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{offset}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «spostamento, compensazione» (\emph{off} + \emph{set}, germanico).
+\item
+  \textbf{Cosa indica:} la posizione di un byte contata dall\textquotesingle inizio del file, a partire da 0.
+\item
+  \textbf{Manuale:} \texttt{man\ od} › \emph{DESCRIPTION}, riga 28 (cerca \texttt{-A,})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{ottale} (\emph{octal})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{octo}, «otto».
+\item
+  \textbf{Cosa indica:} la numerazione in base 8 (cifre 0--7): \texttt{20} ottale = 16 decimale. La usa \texttt{od} per gli offset.
+\item
+  \textbf{Manuale:} \texttt{man\ od} › \emph{DESCRIPTION}, riga 28 (cerca \texttt{-A,})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{padre} e \textbf{figlio} (processi; \emph{parent}, \emph{child})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{parent} dal latino \emph{parens}, «genitore», da \emph{parere}, «generare»; \emph{child} è germanico.
+\item
+  \textbf{Cosa indica:} il processo che ne crea un altro è il padre, quello creato è il figlio. Il figlio riceve una \textbf{copia} di ambiente e cartella di lavoro: le modifiche scendono dal padre al figlio, mai al contrario. La variabile \texttt{PPID} (\emph{Parent PID}) contiene il PID del padre.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ fork} › \emph{DESCRIPTION}, riga 14
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{PAM} (\emph{Pluggable Authentication Modules})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «moduli di autenticazione collegabili». \emph{Pluggable} da \emph{plug}, «spina» (germanico); \emph{authentication} dal greco \emph{authentikós}, «autentico, che viene dall\textquotesingle autore stesso».
+\item
+  \textbf{Cosa indica:} il sistema che gestisce login e autenticazione su Linux, a moduli. \texttt{pam\_env} (sezione 8, file \texttt{pam\_env.so}) imposta le variabili d\textquotesingle ambiente al login leggendo \texttt{/etc/}\allowbreak{}\texttt{environment}: non è un comando della shell.
+\item
+  \textbf{Manuale:} \texttt{man\ 8\ pam} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 (trovato con \texttt{apropos\ "environment\ variable"}) · resoconto.
+\end{itemize}
+
+\textbf{parametri posizionali} (\emph{positional parameters})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{posizionale} perché si riconoscono dalla posizione, cioè dal numero d\textquotesingle ordine.
+\item
+  \textbf{Cosa indica:} \texttt{\$1}, \texttt{\$2}, \ldots{} sono il primo, il secondo, \ldots{} argomento passato a uno script (la lista \texttt{argv} vista dall\textquotesingle interno). Per questo i nomi di variabile non possono iniziare con una cifra. Attenzione: \texttt{\$10} è \texttt{\$1} seguito da \texttt{0}; il decimo argomento si scrive \texttt{\$\{10\}}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Positional Parameters}, riga 731
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 (annunciati) · resoconto; 07/12/2026, problema 2: \texttt{\$\#} li conta ma è un parametro \textbf{speciale}; \texttt{\$0} (nome dello script) non è un posizionale.
+\end{itemize}
+
+\textbf{parola} (\emph{word}, anche \emph{token})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{token} in inglese vuol dire «gettone, segno»: un pezzo che vale come unità.
+\item
+  \textbf{Cosa indica:} ognuno dei pezzi in cui bash divide la riga. La prima parola è il comando, le altre diventano argomenti.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{DEFINITIONS}, riga 221 (cerca \texttt{word})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{parser}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dall\textquotesingle inglese \emph{to parse}, «analizzare grammaticalmente», che viene dal latino \emph{pars orationis}, «parte del discorso».
+\item
+  \textbf{Cosa indica:} la parte di bash che legge la riga, decide dove finisce ogni parola e quali caratteri sono speciali (virgolette, \texttt{\$}, \texttt{\textbackslash{}}, metacaratteri).
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{percorso assoluto} (\emph{absolute path})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{assoluto}, dal latino \emph{absolutus}, «sciolto, che non dipende da altro».
+\item
+  \textbf{Cosa indica:} un percorso che parte dalla radice \texttt{/} e quindi vale da qualunque cartella ti trovi, per esempio \texttt{/home/}\allowbreak{}\texttt{dnasso}. Il contrario è il percorso relativo, che parte dalla cartella corrente.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ path\_resolution} › \emph{DESCRIPTION} › \emph{Step 2: walk along the path}, riga 35
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 (valore di \texttt{\$HOME}) · resoconto.
+\end{itemize}
+
+\textbf{pwd}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{print working directory}, «stampa la cartella di lavoro».
+\item
+  \textbf{Cosa indica:} stampa la cartella di lavoro della shell.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5239 (cerca \texttt{pwd})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{printenv}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{print environment}, «stampa l\textquotesingle ambiente». \emph{Print} viene dal francese antico \emph{preinte}, «impronta», dal latino \emph{premere}, «premere» (la stampa preme i caratteri sulla carta).
+\item
+  \textbf{Cosa indica:} il comando che stampa l\textquotesingle ambiente che ha ricevuto; \texttt{printenv\ NOME} stampa solo quella variabile, oppure niente se non c\textquotesingle è.
+\item
+  \textbf{Manuale:} \texttt{man\ printenv} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{processo}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{processus}, «avanzamento», da \emph{procedere}, «andare avanti».
+\item
+  \textbf{Cosa indica:} un programma in esecuzione. Quando bash lancia un programma su disco (es. \texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{printenv}), il kernel crea un nuovo processo e gli consegna \texttt{argv} e l\textquotesingle ambiente. Il processo non vede le variabili di shell di bash, solo quelle esportate.
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{prompt secondario} (\texttt{PS2})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Prompt String 2}, «seconda stringa di invito».
+\item
+  \textbf{Cosa indica:} il \texttt{\textgreater{}\ } che bash mostra quando il comando non è finito (una \texttt{\textbackslash{}} a fine riga, virgolette aperte, \texttt{\&\&} in fondo) e aspetta il resto. Si esce con Ctrl+C.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Shell Variables}, riga 1341 (cerca \texttt{PS2})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{prompt}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dall\textquotesingle inglese \emph{to prompt}, «sollecitare, suggerire», come il suggeritore a teatro (\emph{prompter}). Risale al latino \emph{promptus}, «pronto, messo a disposizione», participio di \emph{promere}, «tirare fuori»: il prompt ti dice che la shell è pronta.
+\item
+  \textbf{Cosa indica:} il testo che la shell stampa quando è pronta a ricevere un comando, per esempio \texttt{{[}dnasso@localhost\ \textasciitilde{}{]}\$}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PROMPTING}, riga 2969
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{ps}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{process status}, «stato dei processi».
+\item
+  \textbf{Cosa indica:} stampa l\textquotesingle elenco dei processi. Senza opzioni solo quelli del terminale corrente; \texttt{-o} (\emph{output}) sceglie le colonne (\texttt{pid}, \texttt{ppid}, \texttt{comm}\ldots). Manuale: \texttt{man\ ps}, con la sezione EXAMPLES.
+\item
+  \textbf{Manuale:} \texttt{man\ ps} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 0, «Dopo» · resoconto.
+\end{itemize}
+
+\textbf{PS4}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Prompt String 4}, «quarta stringa di invito».
+\item
+  \textbf{Cosa indica:} il prefisso delle righe di \texttt{bash\ -x}, di serie \texttt{+\ }. Il primo carattere viene ripetuto per ogni livello di annidamento.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Shell Variables}, riga 1345 (cerca \texttt{PS4})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 4 · resoconto.
+\end{itemize}
+
+\textbf{pseudo-terminale} (\emph{pty}, \emph{pseudo-terminal})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal greco \emph{pseudḗs}, «falso». \emph{pty} sta per \emph{pseudo-teletype}: i primi terminali erano telescriventi (\emph{teletype}, da cui la sigla \texttt{tty}).
+\item
+  \textbf{Cosa indica:} un terminale finto creato dal kernel, che un programma può usare come se fosse uno vero. \texttt{script}, \texttt{ssh} e le finestre del terminale lo usano per far girare la shell. Si vede come \texttt{/dev/}\allowbreak{}\texttt{pts/0}, \texttt{/dev/}\allowbreak{}\texttt{pts/1}\ldots{}
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ pty} › \emph{DESCRIPTION}, riga 6
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{passphrase}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{pass phrase}, «frase d\textquotesingle accesso»: come una password, ma può essere una frase intera.
+\item
+  \textbf{Cosa indica:} cifra la chiave privata SSH sul disco: senza, chi copia il file non lo può usare. Si chiede ogni volta che la chiave serve, a meno che non sia già decifrata in \texttt{ssh-agent}.
+\item
+  \textbf{Manuale:} \texttt{man\ ssh-keygen} › \emph{DESCRIPTION}, riga 44 (cerca \texttt{passphrase})
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 6 · resoconto 14/12 · Capitolo 19
+\end{itemize}
+
+\section{Q}\label{q}
+
+\textbf{quiet} (opzione \texttt{-q})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «silenzioso», dal latino \emph{quietus}, «tranquillo, a riposo».
+\item
+  \textbf{Cosa indica:} un\textquotesingle opzione comune a molti comandi, che sopprime i messaggi non essenziali. In \texttt{script\ -q} toglie i messaggi di avvio e di chiusura.
+\item
+  \textbf{Manuale:} \texttt{man\ script} › \emph{OPTIONS}, riga 130 (cerca \texttt{-q,})
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto.
+\end{itemize}
+
+\textbf{quote removal} (rimozione delle virgolette)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{quote}, «virgoletta», e \emph{removal}, «rimozione». \emph{Quote} viene dal latino medievale \emph{quotare}, «numerare» (i capitoli di un testo, per citarli), da \emph{quot}, «quanti»: da «citare un passo» è passato ai segni che racchiudono una citazione. \emph{Removal} viene dal latino \emph{removere}, «spostare via».
+\item
+  \textbf{Cosa indica:} l\textquotesingle ultimo passo con cui bash prepara una riga: toglie le virgolette e i \texttt{\textbackslash{}} che hanno fatto il loro lavoro, prima di lanciare il comando. Per questo \texttt{echo\ "ciao"} stampa \texttt{ciao} senza virgolette: \texttt{echo} non le riceve mai. Manuale: \texttt{man\ bash}, sezione EXPANSION, sottosezione \emph{Quote Removal}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Quote Removal}, riga 2091
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\section{R}\label{r}
+
+\textbf{readlink -f}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{read link}; \texttt{-f} risolve tutta la catena (forma canonica).
+\item
+  \textbf{Cosa indica:} stampa il file finale a cui porta una catena di link simbolici. Manuale: \texttt{man\ readlink}.
+\item
+  \textbf{Manuale:} \texttt{man\ readlink} › \emph{DESCRIPTION}, riga 15 (cerca \texttt{-f,})
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · resoconto · Capitolo 16
+\end{itemize}
+
+\textbf{radix} (\texttt{od\ -\/-address-radix}, \texttt{-A})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} latino \emph{radix}, «radice». In matematica è la \textbf{base} di un sistema di numerazione: il numero di cifre disponibili (8 in ottale, 10 in decimale, 16 in esadecimale).
+\item
+  \textbf{Cosa indica:} in \texttt{od}, \texttt{-\/-address-radix=RADIX} (forma breve \texttt{-A}) sceglie in che base scrivere la colonna degli offset: una sola lettera fra \texttt{d} (decimale), \texttt{o} (ottale, predefinito), \texttt{x} (esadecimale), \texttt{n} (nessun offset). Non cambia come vengono mostrati i byte: quello lo decidono opzioni come \texttt{-c} o \texttt{-i}.
+\item
+  \textbf{Manuale:} \texttt{man\ od} › \emph{DESCRIPTION}, riga 28 (cerca \texttt{-A,})
+\item
+  \textbf{Incontrato:} 30/11/2026, \texttt{od\ -c\ -\/-address-radix=d\ /}\allowbreak{}\texttt{tmp/}\allowbreak{}\texttt{prova} → offset 0000000, 0000016, 0000020 · resoconto.
+\end{itemize}
+
+\textbf{redirezione ambigua} (\emph{ambiguous redirect})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} l\textquotesingle errore di bash quando la parola dopo \texttt{\textless{}} o \texttt{\textgreater{}} produce più parole (word splitting di una variabile con spazi senza virgolette) o nessuna: una redirezione apre un solo file. Rimedio: \texttt{\textless{}\ "\$file"}. Manuale: \texttt{man\ bash}, REDIRECTION.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{REDIRECTION}, riga 2126 (cerca \texttt{splitting.})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 4 · resoconto.
+\end{itemize}
+
+\section{S}\label{s}
+
+\textbf{systemctl enable / start}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{system control}; \emph{enable} = abilitare, \emph{start} = avviare.
+\item
+  \textbf{Cosa indica:} \texttt{start} avvia un servizio adesso; \texttt{enable} crea un link in \texttt{multi-user.target.wants/} perché parta a ogni avvio. Una non implica l\textquotesingle altra.
+\item
+  \textbf{Manuale:} \texttt{man\ systemctl} › \emph{COMMANDS} › \emph{Unit File Commands}, riga 553 (cerca \texttt{enable})
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 18 · resoconto
+\end{itemize}
+
+\textbf{shellcheck}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{shell} + \emph{check}, «controllo».
+\item
+  \textbf{Cosa indica:} analizza uno script e segnala gli errori tipici (variabili senza virgolette, costrutti non portabili\ldots). Il correttore del lab lo lancia se è installato.
+\item
+  \textbf{Manuale:} \texttt{man\ shellcheck} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto. · 09/12/2026, problema 4: trova tutti gli errori di testo di \texttt{conta-righe.sh} (SC2283, SC2037, SC2086, SC2016), non il permesso \texttt{x} né gli errori di logica.
+\end{itemize}
+
+\textbf{shebang (\texttt{\#!})}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{sharp} (\texttt{\#}) + \emph{bang} (\texttt{!}).
+\item
+  \textbf{Cosa indica:} prima riga di uno script: \texttt{\#!/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{env\ bash}. La legge il \textbf{kernel} durante \texttt{execve()}: se il file comincia con i byte \texttt{\#!} (35, 33), esegue l\textquotesingle interprete indicato passandogli il percorso dello script. Il percorso dev\textquotesingle essere assoluto (il kernel non usa \texttt{\$PATH}). Con \texttt{bash\ script} lo shebang è ignorato (è un commento). Senza shebang \texttt{execve()} fallisce (\texttt{ENOEXEC}) e solo bash ripiega eseguendolo da sé.
+\item
+  \textbf{Manuale:} \texttt{man\ 2\ execve} › \emph{DESCRIPTION} › \emph{Interpreter scripts}, riga 192
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{set} (builtin)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{to set}, «impostare».
+\item
+  \textbf{Cosa indica:} builtin di bash con molti usi; \texttt{set\ -\/-\ a\ "b\ c"\ d} sostituisce i parametri posizionali della shell corrente con quelli scritti dopo \texttt{-\/-} (il doppio trattino dice «da qui in poi niente opzioni»). Utile per provare \texttt{\$1}, \texttt{\$\#}, \texttt{"\$@"} al prompt, senza scrivere uno script. Manuale: \texttt{help\ set}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5368 (cerca \texttt{set})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 2 · resoconto.
+\end{itemize}
+
+\textbf{sezioni del manuale}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{section}, dal latino \emph{sectio}, «taglio».
+\item
+  \textbf{Cosa indica:} le pagine \texttt{man} sono divise in sezioni, indicate tra parentesi: 1 comandi, 2 chiamate di sistema, 3 funzioni di libreria (\texttt{3ossl} = OpenSSL), 4 file speciali di \texttt{/dev}, 5 formati dei file, 7 concetti, 8 amministrazione. \texttt{man\ 2\ fork} apre la sezione 2. Elenco in \texttt{man\ man}.
+\item
+  \textbf{Manuale:} \texttt{man\ man} › \emph{DESCRIZIONE}, riga 29
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{script} (file)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{scriptum}, «scritto». Poi è diventato il copione degli attori.
+\item
+  \textbf{Cosa indica:} un file di testo con una lista di comandi, che la shell esegue in ordine.
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01 · resoconto.
+\end{itemize}
+
+\textbf{script} (comando)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} stessa parola, nel senso di «copione»: il comando registra il copione della sessione.
+\item
+  \textbf{Cosa indica:} apre una nuova shell dentro uno pseudo-terminale e scrive in un file tutto ciò che compare a schermo. Si chiude con \texttt{exit} o \texttt{Ctrl-D}. Uso nel lab: \texttt{script\ -f\ -q\ \textasciitilde{}/}\allowbreak{}\texttt{lab.log}. Fa parte di \texttt{util-linux}. Manuale: \texttt{man\ script}.
+\item
+  \textbf{Manuale:} \texttt{man\ script} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto.
+\end{itemize}
+
+\textbf{shell}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «guscio» (parola germanica): avvolge il nucleo del sistema (il kernel) come un guscio.
+\item
+  \textbf{Cosa indica:} il programma che legge ciò che scrivi e lancia i comandi. Su Rocky quella predefinita è bash.
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01 · resoconto.
+\end{itemize}
+
+\textbf{sostituzione di comando} (\emph{command substitution})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{substitution} dal latino \emph{substituere}, «mettere al posto di».
+\item
+  \textbf{Cosa indica:} l\textquotesingle espansione \texttt{\$(\ comando\ )} (o \texttt{\textasciigrave{}comando\textasciigrave{}}): bash esegue il comando in una subshell, ne cattura lo standard output, toglie gli a capo finali e mette il testo al posto dell\textquotesingle espressione; solo dopo lancia il comando della riga. Dentro gli apici singoli non avviene. Manuale: \texttt{man\ bash}, EXPANSION, \emph{Command Substitution}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Command Substitution}, riga 1888
+\item
+  \textbf{Incontrato:} 03/12/2026, Lezione 01, problema 0, riga 14 · resoconto.
+\end{itemize}
+
+\textbf{ssh}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Secure SHell}, «shell sicura». Creato nel 1995 da Tatu Ylönen per sostituire \texttt{rsh} e \texttt{telnet}, che facevano viaggiare password e comandi in chiaro.
+\item
+  \textbf{Cosa indica:} il programma e il protocollo per aprire una shell su un\textquotesingle altra macchina attraverso una connessione cifrata. Lo usiamo per leggere il log del lab dal Mac (VM su \texttt{127.0.0.1}, porta \texttt{2222}).
+\item
+  \textbf{Manuale:} \texttt{man\ ssh} › \emph{DESCRIPTION}, riga 16
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto · Capitolo 03 · 14/12/2026, Step 6 · resoconto 14/12 · Capitolo 19.
+\end{itemize}
+
+\textbf{stringa} (\emph{string})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{string}, «filo, spago»: una fila di caratteri infilati uno dopo l\textquotesingle altro.
+\item
+  \textbf{Cosa indica:} una sequenza di caratteri. In shell il valore di ogni variabile è una stringa.
+\item
+  \textbf{Incontrato:} 03/12/2026, Lezione 01, problema 0, domande «Dopo» · resoconto.
+\end{itemize}
+
+\textbf{subshell}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} latino \emph{sub}, «sotto», più \emph{shell}: una shell figlia.
+\item
+  \textbf{Cosa indica:} un processo figlio che è una copia della shell corrente. Bash la crea, per esempio, per eseguire il comando di una sostituzione di comando \texttt{\$(\ …\ )}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{COMMAND EXECUTION ENVIRONMENT}, riga 2722
+\item
+  \textbf{Incontrato:} 03/12/2026, Lezione 01, problema 0, riga 14 · resoconto.
+\end{itemize}
+
+\textbf{segnale} (\emph{signal})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} latino \emph{signum}, «segno, avviso».
+\item
+  \textbf{Cosa indica:} un numero che il kernel recapita a un processo per avvisarlo. Il processo reagisce con l\textquotesingle azione predefinita (spesso terminare), lo ignora, o esegue un gestore (in bash con \texttt{trap}). \texttt{SIGKILL} e \texttt{SIGSTOP} non si possono intercettare. Ctrl+C manda \texttt{SIGINT}.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ signal} › \emph{DESCRIPTION} › \emph{Standard signals}, riga 234
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\textbf{SIGUSR1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{SIGnal USeR 1}, «segnale dell\textquotesingle utente 1» (esiste anche \texttt{SIGUSR2}).
+\item
+  \textbf{Cosa indica:} segnale numero 10 che il sistema non usa mai: lo usano i programmi con il significato che vogliono. Azione predefinita: terminare.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ signal} › \emph{DESCRIPTION} › \emph{Standard signals}, riga 280 (cerca \texttt{SIGUSR1})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\textbf{sleep}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «dormire».
+\item
+  \textbf{Cosa indica:} attende il numero di secondi indicato e termina: \texttt{sleep\ 10}.
+\item
+  \textbf{Manuale:} \texttt{man\ sleep} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\textbf{ssh-agent} e \textbf{ssh-add}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{agent}, «agente» (latino \emph{agens}, «che agisce»): un processo che lavora per conto tuo.
+\item
+  \textbf{Cosa indica:} \texttt{ssh-agent} tiene in \textbf{RAM} le chiavi private già decifrate e firma al posto di \texttt{ssh}, che lo trova con la variabile \texttt{SSH\_AUTH\_SOCK}. \texttt{ssh-add} gli consegna una chiave chiedendo la passphrase una volta; \texttt{ssh-add\ -l} elenca quelle caricate. Al riavvio la RAM si svuota e la passphrase viene chiesta di nuovo.
+\item
+  \textbf{Manuale:} \texttt{man\ ssh-agent} › \emph{DESCRIPTION}, riga 13; \texttt{man\ ssh-add} › \emph{DESCRIPTION}, riga 13
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 6 · resoconto 14/12 · Capitolo 19
+\end{itemize}
+
+\textbf{ssh-copy-id}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} «copia l\textquotesingle identità SSH»: \emph{id} sta per \emph{identity}, la coppia di chiavi.
+\item
+  \textbf{Cosa indica:} script che entra nel server con la password e \textbf{aggiunge} la chiave pubblica in \texttt{\textasciitilde{}/.ssh/}\allowbreak{}\texttt{authorized\_keys} dell\textquotesingle utente remoto, creando file e cartella con i permessi giusti. \texttt{-i} sceglie la chiave.
+\item
+  \textbf{Manuale:} \texttt{man\ ssh-copy-id} › \emph{DESCRIPTION}, riga 13
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 6 · resoconto 14/12 · Capitolo 19
+\end{itemize}
+
+\textbf{ssh-keygen}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{SSH key generator}, «generatore di chiavi SSH».
+\item
+  \textbf{Cosa indica:} crea una coppia di chiavi: la privata (\texttt{\textasciitilde{}/.ssh/}\allowbreak{}\texttt{id\_rsa}, permessi 600) e la pubblica (\texttt{id\_rsa.pub}). \texttt{-t} sceglie l\textquotesingle algoritmo (\texttt{rsa}, \texttt{ed25519}\ldots), \texttt{-b} i bit.
+\item
+  \textbf{Manuale:} \texttt{man\ ssh-keygen} › \emph{DESCRIPTION}, riga 44
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 6 (RSA a 3072 bit) · resoconto 14/12 · Capitolo 19
+\end{itemize}
+
+\textbf{sticky bit} (1000, \texttt{t})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{sticky}, «appiccicoso»: sui vecchi Unix teneva il codice di un programma nella memoria di scambio anche dopo la fine.
+\item
+  \textbf{Cosa indica:} su una \textbf{directory}: un file si cancella o rinomina solo se ne sei proprietario (o della directory, o root), anche con la \texttt{w} sulla directory. Esempio: \texttt{/tmp}, \texttt{drwxrwxrwt} (1777).
+\item
+  \textbf{Manuale:} \texttt{man\ chmod} › \emph{RESTRICTED DELETION FLAG OR STICKY BIT}, riga 76
+\item
+  \textbf{Incontrato:} 14/12/2026, accennato nell\textquotesingle es. 4 di \texttt{15-soluzioni.pdf} · resoconto 14/12 · Capitolo 05
+\end{itemize}
+
+\textbf{SUID} e \textbf{SGID} (4000 e 2000, \texttt{s})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Set User ID} e \emph{Set Group ID}, «imposta l\textquotesingle ID dell\textquotesingle utente / del gruppo».
+\item
+  \textbf{Cosa indica:} SUID su un programma: il processo gira con l\textquotesingle UID del proprietario del file (\texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{passwd}, \texttt{-rwsr-xr-x}). SGID su una directory: i file nuovi prendono il gruppo della directory.
+\item
+  \textbf{Manuale:} \texttt{man\ chmod} › \emph{SETUID AND SETGID BITS}, riga 61
+\item
+  \textbf{Incontrato:} 16/12/2026 · Capitolo 05
+\end{itemize}
+
+\textbf{StrictModes}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{strict}, «rigoroso», e \emph{modes}, i permessi (come in \emph{change mode}).
+\item
+  \textbf{Cosa indica:} opzione di \texttt{sshd}, attiva di default: rifiuta \texttt{authorized\_keys} se la home, \texttt{\textasciitilde{}/.ssh} o il file sono scrivibili da altri.
+\item
+  \textbf{Manuale:} \texttt{man\ sshd\_config} › \emph{DESCRIPTION}, riga 1247
+\item
+  \textbf{Incontrato:} 16/12/2026 · Capitolo 19
+\end{itemize}
+
+\section{T}\label{t}
+
+\textbf{TCP}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Transmission Control Protocol}, protocollo di controllo della trasmissione.
+\item
+  \textbf{Cosa indica:} protocollo che apre una connessione affidabile tra due porte (handshake), consegna i dati in ordine e ritrasmette quelli persi. Ci viaggiano SSH e HTTP.
+\item
+  \textbf{Manuale:} \texttt{man\ 7\ tcp} › \emph{DESCRIPTION}, riga 13
+\item
+  \textbf{Incontrato:} 10/12/2026, Step 5 delle esercitazioni · Capitolo 16 · resoconto
+\end{itemize}
+
+\textbf{tail}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «coda»: l\textquotesingle opposto di \texttt{head}, «testa».
+\item
+  \textbf{Cosa indica:} stampa le ultime righe di un testo; \texttt{-n\ N} quante (\texttt{tail\ -n\ 1} = l\textquotesingle ultima). Manuale: \texttt{man\ tail}.
+\item
+  \textbf{Manuale:} \texttt{man\ tail} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{true} e \textbf{false}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{true}, «vero» (germanico); \emph{false} dal latino \emph{falsus}, participio di \emph{fallere}, «ingannare».
+\item
+  \textbf{Cosa indica:} comandi che non fanno niente se non uscire con un codice fisso: \texttt{true} con 0, \texttt{false} con 1. Servono perché \texttt{if} e \texttt{while} decidono in base al codice di uscita di un comando (0 = vero). \texttt{while\ true} è il ciclo infinito classico.
+\item
+  \textbf{Manuale:} \texttt{man\ true} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{type}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «tipo», dal greco \emph{týpos}, «impronta, modello».
+\item
+  \textbf{Cosa indica:} builtin che dice che cosa eseguirebbe bash per un nome: alias, parola chiave, funzione, builtin o file. Si ferma alla prima cosa trovata; \texttt{type\ -a} le mostra tutte (es. \texttt{ls} è l\textquotesingle alias \texttt{ls\ -\/-color=auto} e anche \texttt{/usr/}\allowbreak{}\texttt{bin/ls}; \texttt{cd} è builtin e anche \texttt{/usr/}\allowbreak{}\texttt{bin/cd}).
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 6013 (cerca \texttt{type})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{typescript}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «testo battuto a macchina» (da \emph{typewriter}, macchina da scrivere). \emph{Type} viene dal greco \emph{týpos}, «impronta, colpo», \emph{script} dal latino \emph{scriptum}, «scritto».
+\item
+  \textbf{Cosa indica:} il file prodotto dal comando \texttt{script}. Se non indichi un nome, si chiama proprio \texttt{typescript}.
+\item
+  \textbf{Manuale:} \texttt{man\ script} › \emph{NAME}, riga 4 (cerca \texttt{script})
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto.
+\end{itemize}
+
+\textbf{test} e \textbf{\texttt{{[}}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «prova».
+\item
+  \textbf{Cosa indica:} builtin che valuta una condizione ed esce con \textbf{0} (vera), \textbf{1} (falsa) o \textbf{2} (errore, per esempio \texttt{{[}\ root\ -eq\ 0\ {]}}: \emph{integer expression expected}). \texttt{-eq} confronta numeri interi, \texttt{=} stringhe. \texttt{if} tratta il 2 come falso. \texttt{man\ test} descrive il programma \texttt{/usr/}\allowbreak{}\texttt{bin/}\allowbreak{}\texttt{test} e non ha la sezione dei codici: per quelli \texttt{info\ coreutils\ "test\ invocation"}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5901 (cerca \texttt{test}) · \texttt{man\ bash} › \emph{CONDITIONAL EXPRESSIONS}, riga 2628 (cerca \texttt{arg1})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 2 · resoconto
+\end{itemize}
+
+\textbf{time}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «tempo».
+\item
+  \textbf{Cosa indica:} parola chiave di bash che esegue un comando e alla fine stampa quanto è durato: \texttt{real} tempo trascorso, \texttt{user} e \texttt{sys} tempo di CPU.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL GRAMMAR} › \emph{Pipelines}, riga 280 (cerca \texttt{If})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\textbf{trap}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «trappola»: cattura il segnale prima dell\textquotesingle azione predefinita.
+\item
+  \textbf{Cosa indica:} builtin: \texttt{trap\ COMANDO\ SEGNALE} registra cosa fare quando la shell riceve il segnale, e finisce subito. \texttt{EXIT} non è un segnale ma l\textquotesingle uscita della shell. \texttt{trap\ EXIT} senza comando toglie la trappola. Se bash sta aspettando un comando esterno, il gestore parte quando quel comando finisce.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 5968 (cerca \texttt{trap})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\section{U}\label{u}
+
+\textbf{uname}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Unix name}.
+\item
+  \textbf{Cosa indica:} stampa informazioni sul kernel: \texttt{-s} il nome (\texttt{Linux}), \texttt{-r} il \textbf{rilascio}, cioè la versione (\texttt{5.14.0-…el9…}), \texttt{-v} la build (data di compilazione, non la versione), \texttt{-n} il nome della macchina. Manuale: \texttt{man\ uname}.
+\item
+  \textbf{Manuale:} \texttt{man\ uname} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{util-linux}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{utilities for Linux}, «strumenti di utilità per Linux». \emph{Utility} viene dal latino \emph{utilitas}, «utilità», da \emph{uti}, «usare».
+\item
+  \textbf{Cosa indica:} il pacchetto con molti comandi di base del sistema, come \texttt{script}, \texttt{mount}, \texttt{lsblk}, \texttt{fdisk} e \texttt{su}. Su Rocky è sempre installato.
+\item
+  \textbf{Incontrato:} 27/11/2026, preparazione del log della sessione · resoconto.
+\end{itemize}
+
+\textbf{UID} (variabile)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{User IDentifier}, «identificatore dell\textquotesingle utente».
+\item
+  \textbf{Cosa indica:} variabile in \textbf{sola lettura} che bash riempie all\textquotesingle avvio con l\textquotesingle UID reale del proprio processo (chiamata di sistema \texttt{getuid}). Root ha 0. Con \texttt{sudo} il processo gira come root e vale 0.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Shell Variables}, riga 1080 (cerca \texttt{UID}) · \texttt{man\ 2\ getuid} › \emph{DESCRIPTION}, riga 15
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 2 · resoconto
+\end{itemize}
+
+\textbf{umask}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{user file-creation mode mask}, «maschera dei permessi per i file creati dall\textquotesingle utente».
+\item
+  \textbf{Cosa indica:} attributo del processo: i bit accesi nella \texttt{umask} vengono spenti nei permessi dei file nuovi (666 per i file, 777 per le directory). Con 0022: 644 e 755. È un builtin perché deve cambiare la shell stessa. \texttt{chmod} senza «chi» non tocca i bit accesi nella \texttt{umask}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 6091; \texttt{help\ umask}
+\item
+  \textbf{Incontrato:} 15/12/2026, ripasso quotidiano (\texttt{chmod\ +x} con \texttt{umask\ 0022}) · diario del ripasso · Capitolo 05
+\end{itemize}
+
+\textbf{usermod -aG}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{user modify}; \texttt{-a} = \emph{append}, «aggiungi in fondo»; \texttt{-G} = \emph{groups}.
+\item
+  \textbf{Cosa indica:} aggiunge l\textquotesingle utente ai gruppi supplementari indicati. \texttt{-G} senza \texttt{-a} \textbf{sostituisce} l\textquotesingle elenco (l\textquotesingle utente esce dagli altri gruppi). Il gruppo nuovo vale dal login successivo.
+\item
+  \textbf{Manuale:} \texttt{man\ usermod} › \emph{OPTIONS}, riga 16
+\item
+  \textbf{Incontrato:} 14/12/2026, Step 7 (\texttt{dnasso} in \texttt{foobar}) · resoconto 14/12 · Capitolo 05
+\end{itemize}
+
+\section{V}\label{v}
+
+\textbf{variabile}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} dal latino \emph{variabilis}, «che può cambiare».
+\item
+  \textbf{Cosa indica:} un nome a cui la shell associa un valore, che è sempre una stringa di testo. Si legge con \texttt{\$NOME}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS}, riga 661
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{variabile d\textquotesingle ambiente} e \textbf{variabile di shell}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} una \emph{variabile di shell} vive solo nella memoria di bash (\texttt{x=5}): bash la espande, ma i processi lanciati non la vedono (\texttt{printenv\ x} non stampa niente). Una \emph{variabile d\textquotesingle ambiente} ha l\textquotesingle attributo \emph{export}: bash la copia nell\textquotesingle ambiente di ogni comando lanciato (es. \texttt{HOME}, ricevuta già esportata al login).
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{ENVIRONMENT}, riga 2791
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{variabile non impostata} (\emph{unset})
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese \emph{unset}, «non impostata».
+\item
+  \textbf{Cosa indica:} una variabile che non è mai stata creata (o è stata cancellata con \texttt{unset}). Se la espandi, bash la sostituisce con una \textbf{stringa vuota}, senza errori né avvisi: \texttt{echo\ "{[}ciao\ \$nomeX{]}"} stampa \texttt{{[}ciao\ {]}}. Un errore di battitura in un nome passa quindi inosservato.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 6108 (cerca \texttt{unset})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{virgolette doppie} \texttt{"…"}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} raggruppano il testo in una sola parola e conservano gli spazi, ma lasciano attivi \texttt{\$} (e quindi le espansioni) e \texttt{\textbackslash{}}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{QUOTING}, riga 607 (cerca \texttt{Enclosing})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{virgolette singole} \texttt{\textquotesingle{}…\textquotesingle{}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} raggruppano il testo in una sola parola e rendono \textbf{tutto} letterale: dentro, nessun carattere è speciale, nemmeno \texttt{\$}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{QUOTING}, riga 603 (cerca \texttt{Enclosing})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\section{W}\label{w}
+
+\textbf{word splitting} (divisione in parole del risultato)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{word}, «parola»; \emph{splitting}, «divisione, spaccatura».
+\item
+  \textbf{Cosa indica:} il passo in cui bash spezza in più parole il risultato di un\textquotesingle espansione (\texttt{\$var}, \texttt{\$(\ )}, \texttt{\$@}\ldots) fatta \textbf{fuori dalle virgolette}, a ogni carattere di \texttt{IFS}. Avviene dopo le espansioni e prima della rimozione delle virgolette. Il testo fra virgolette doppie non viene diviso: per questo \texttt{"\$var"} e \texttt{"\$@"} proteggono gli spazi. Manuale: \texttt{man\ bash}, \emph{Word Splitting}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Word Splitting}, riga 1948
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 2 · resoconto.
+\end{itemize}
+
+\textbf{whoami}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{who am I?}, «chi sono io?».
+\item
+  \textbf{Cosa indica:} stampa il nome dell\textquotesingle utente con cui gira il processo (l\textquotesingle utente \emph{effettivo}). Equivale a \texttt{id\ -un}. Manuale: \texttt{man\ whoami}.
+\item
+  \textbf{Manuale:} \texttt{man\ whoami} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\textbf{wc}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{word count}, «conteggio delle parole»; \emph{count} dal latino \emph{computare}, «calcolare».
+\item
+  \textbf{Cosa indica:} conta righe (\texttt{-l}, cioè i \texttt{\textbackslash{}n}), parole (\texttt{-w}) e byte (\texttt{-c}; senza opzioni stampa tutti e tre, in quest\textquotesingle ordine, da \emph{character}, greco \emph{charaktḗr}, «segno inciso»: nome di quando un carattere era sempre un byte; per i caratteri veri c\textquotesingle è \texttt{-m}).
+\item
+  \textbf{Manuale:} \texttt{man\ wc} › \emph{DESCRIPTION}, riga 10
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{wait}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «aspettare».
+\item
+  \textbf{Cosa indica:} builtin che aspetta la fine di un processo figlio (\texttt{wait\ \$pid}) e ne restituisce il codice di uscita.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL BUILTIN COMMANDS}, riga 6128 (cerca \texttt{wait})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\section{X}\label{x}
+
+\textbf{xargs}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{execute with arguments}.
+\item
+  \textbf{Cosa indica:} legge lo standard input, lo divide in parole (spazi e a capo) e lancia un comando con quelle parole come argomenti; senza comando usa \texttt{echo}. Per questo \texttt{…\ \textbar{}\ xargs} toglie gli spazi in testa. Interpreta virgolette e barre rovesciate. Manuale: \texttt{man\ xargs}.
+\item
+  \textbf{Manuale:} \texttt{man\ xargs} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 07/12/2026, Lezione 01, problema 1 · resoconto.
+\end{itemize}
+
+\section{Simboli}\label{simboli}
+
+\textbf{\texttt{\$}} (dollaro)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} davanti al nome di una variabile chiede a bash il suo valore (\texttt{\$HOME} diventa \texttt{/home/}\allowbreak{}\texttt{dnasso}). È speciale fuori dalle virgolette e dentro le doppie, non dentro le singole.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Parameter Expansion}, riga 1644
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\$*}} e \textbf{\texttt{\$@}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \texttt{*} è il carattere che nella shell significa «tutto»; \texttt{@} (\emph{at}) è solo un simbolo diverso per la seconda variante.
+\item
+  \textbf{Cosa indica:} tutti i parametri posizionali, da \texttt{\$1} in poi. Fra virgolette: \texttt{"\$*"} è \textbf{una} parola (parametri uniti dal primo carattere di \texttt{IFS}), \texttt{"\$@"} è \textbf{una parola per parametro} (\texttt{"\$1"\ "\$2"\ …}). Senza virgolette sono uguali e subiscono il word splitting. Per passare gli argomenti a un altro comando: \texttt{"\$@"}. Manuale: \texttt{man\ bash}, \emph{Special Parameters}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Special Parameters}, riga 745 (cerca \texttt{*})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 2 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\&\&}} e \textbf{\texttt{\textbar{}\textbar{}}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{AND list} e \emph{OR list}, «lista E» e «lista O», dagli operatori logici del linguaggio C.
+\item
+  \textbf{Cosa indica:} \texttt{A\ \&\&\ B} lancia \texttt{B} solo se \texttt{A} è uscito con 0; \texttt{A\ \textbar{}\textbar{}\ B} solo se \texttt{A} è uscito con un valore diverso da 0. Il codice della lista è quello dell\textquotesingle ultimo comando eseguito. \texttt{true\ \&\&\ echo\ A;\ false\ \textbar{}\textbar{}\ echo\ D} stampa \texttt{A} e \texttt{D}. Manuale: \texttt{man\ bash}, \emph{Lists}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL GRAMMAR} › \emph{Lists}, riga 319 (cerca \texttt{AND})
+\item
+  \textbf{Incontrato:} 09/12/2026, Lezione 01, problema 3 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{;}} (punto e virgola)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} separa due comandi sulla stessa riga. Bash esegue il primo, aspetta che finisca e poi passa al successivo, come se andassi a capo.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{SHELL GRAMMAR} › \emph{Lists}, riga 300
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\$\{…\}}} (dollaro con graffe)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} la forma completa dell\textquotesingle espansione di una variabile. Le graffe dicono a bash dove finisce il nome: \texttt{\$\{nome\}X} è il valore di \texttt{nome} seguito da \texttt{X}. Servono anche per i parametri posizionali oltre il 9 (\texttt{\$\{10\}}).
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{EXPANSION} › \emph{Parameter Expansion}, riga 1658 (cerca \texttt{when})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{/etc/}\allowbreak{}\texttt{hostname}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} il file in cui il sistema conserva il nome della macchina (\emph{hostname}: \emph{host} dal latino \emph{hospes}, «ospite, chi ospita»). Sulla VM contiene solo \texttt{\textbackslash{}n}: il nome \texttt{localhost.localdomain} è quello predefinito usato quando il file è vuoto. Si gestisce con \texttt{hostnamectl} (argomento d\textquotesingle esame EX200).
+\item
+  \textbf{Manuale:} \texttt{man\ 5\ hostname} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\$?}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} parametro speciale di bash (si legge soltanto, lo aggiorna bash): il codice di uscita dell\textquotesingle{}\textbf{ultimo} comando eseguito.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Special Parameters}, riga 771 (cerca \texttt{?})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\$0}}, \textbf{\texttt{\$\$}}, \textbf{\texttt{\$\#}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} parametri speciali. \texttt{\$0}: il nome con cui è stato avviato il processo (shell o script) in cui lo scrivi, cioè il suo \texttt{argv{[}0{]}}. \texttt{\$\$}: il PID della shell. \texttt{\$\#}: quanti parametri posizionali ci sono (il \texttt{\#} si legge \emph{number}). Li espande la shell \textbf{prima} di lanciare il comando: \texttt{echo\ \$0} stampa il nome della shell, non \texttt{echo}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Special Parameters}, riga 742 · \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Special Parameters}, riga 776 (cerca \texttt{\$})
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\textbackslash{}}} (backslash, «barra rovesciata»)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{back}, «all\textquotesingle indietro», più \emph{slash}, «barra» (entrambe parole germaniche, nessuna radice latina).
+\item
+  \textbf{Cosa indica:} il carattere di \emph{escape} (inglese, «fuga»; probabilmente dal latino tardo \emph{excappare}, «uscire dalla cappa», sfilarsi il mantello per sfuggire a chi ti trattiene): fa «sfuggire» il carattere successivo al suo significato speciale e lo rende un carattere normale. Con \texttt{echo\ \textbackslash{}"ciao\ \ \ \ \ \ mondo\textbackslash{}"} le virgolette arrivano a \texttt{echo} come testo, non raggruppano più, e gli argomenti diventano due: \texttt{"ciao} e \texttt{mondo"}. Come \textbf{ultimo} carattere della riga unisce la riga alla successiva (prompt \texttt{\textgreater{}\ }). Fuori dalle virgolette \texttt{\textbackslash{}n} è solo la lettera \texttt{n}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{QUOTING}, riga 597
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{!}} (punto esclamativo)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cosa indica:} nella shell interattiva è un carattere speciale; per scriverlo come testo si usa \texttt{\textbackslash{}!}. Il perché lo vedremo più avanti.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{HISTORY EXPANSION}, riga 4140
+\item
+  \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto.
+\end{itemize}
+
+\textbf{\texttt{\$!}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} punto esclamativo dopo \texttt{\$}.
+\item
+  \textbf{Cosa indica:} il PID dell\textquotesingle ultimo processo lanciato in background con \texttt{\&}.
+\item
+  \textbf{Manuale:} \texttt{man\ bash} › \emph{PARAMETERS} › \emph{Special Parameters}, riga 779 (cerca \texttt{!})
+\item
+  \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
+\end{itemize}
+
+\section{Cronologia}\label{cronologia}
+
+\begin{itemize}
+\tightlist
+\item
+  2026-12-16: aggiunti authorized\_keys, chgrp, chown, find, known\_hosts, passphrase, ssh-agent/ssh-add, ssh-copy-id, ssh-keygen, sticky bit, SUID/SGID, StrictModes, umask, usermod -aG (capitoli 05, 19 e §10 del 03); link nuovi in chmod e ssh.
+\item
+  2026-12-16: aggiunta a ogni voce la riga \textbf{Manuale} (pagina, sezione, riga con \texttt{MANWIDTH=80}), verificata sulla VM; nuove voci dello Step 8: array associativo, background, chiavi di un array, exit, id, interprete errato, kill, let, segnale, SIGUSR1, sleep, test e \texttt{{[}}, time, trap, UID, wait, \texttt{\$!}.
+\item
+  2026-12-09: aggiunti bash -x, file (comando), PS4, redirezione ambigua; shellcheck completato.
+\item
+  2026-12-09: aggiunti basename, brace expansion, cp, ENOENT, espressione condizionale e \texttt{{[}{[}\ {]}{]}}, mkdir, prompt secondario, \texttt{\&\&} e \texttt{\textbar{}\textbar{}}; \texttt{\textbackslash{}} e codice di uscita completati.
+\item
+  2026-12-09: aggiunti IFS, set, word splitting, \texttt{\$*} e \texttt{\$@}; parametri posizionali completati.
+\item
+  2026-12-07: aggiunti apropos, awk, chmod, CPU logica/core/socket/thread, env, free, grep -i, hostname, KiB/MiB, less, locale, lscpu, nproc, printf, sezioni del manuale, shebang, shellcheck, tail, uname, whoami, xargs.
+\item
+  2026-12-07: aggiunti execve(), fork(), ps; exec completato con l\textquotesingle esperimento dei PID.
+\item
+  2026-12-03: aggiunti backtick, date, sostituzione di comando, stringa, subshell.
+\item
+  2026-11-30: aggiunti df, file aperto, O\_TRUNC, radix, /dev/null, devtmpfs, dispositivo a blocchi/caratteri, ASCII, bit/byte, NUL; append aggiornato.
+\item
+  2026-11-27: aggiunti offset, ottale; formato di \texttt{od}; opzioni di \texttt{wc}.
+\item
+  2026-11-27: aggiunti a capo, od, /etc/hostname, wc.
+\item
+  2026-11-27: aggiunti cartella di lavoro, padre/figlio, POSIX, pwd, type.
+\item
+  2026-11-27: aggiunti append, array, bash -c, exec, PID, true/false, \texttt{\$0} \texttt{\$\$} \texttt{\$\#}; argv{[}0{]} come convenzione.
+\item
+  2026-11-27: aggiunti codice di uscita e \texttt{\$?}.
+\item
+  2026-11-27: aggiunti attributo, builtin, export, PAM, pipe, processo, variabile di shell/d\textquotesingle ambiente.
+\item
+  2026-11-27: aggiunti ambiente e printenv; etimologie più profonde (latino, greco) dove attestate.
+\item
+  2026-11-27: aggiunto alias; ordine di ricerca dei comandi; assegnamento senza spazi.
+\item
+  2026-11-27: aggiunti assegnamento, identificatore, parametri posizionali, variabile non impostata, \texttt{;}, \texttt{\$\{…\}}.
+\item
+  2026-11-27: aggiunti a ogni voce i link ai file in cui compare il termine (per Obsidian).
+\item
+  2026-11-27: creato il glossario con i termini della lezione 01 (problema 0) e del log della sessione con \texttt{script}.
+\end{itemize}
+
+\end{document}
