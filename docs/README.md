@@ -43,3 +43,4 @@ Fuori da `docs/`:
 | 14/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-14-ripasso.md) |
 | 14/12/2026 | [Esercitazioni Step 6 e 7: scadenze, utenti, chiavi, permessi](resoconti-chat/2026-12-14-esercitazioni-step6-7.md) |
 | 15/12/2026 | [Esercitazioni Step 7: `15-soluzioni.pdf` e `find`](resoconti-chat/2026-12-15-esercitazioni-step7.md) |
+| 16/12/2026 | [Step 8: Script Coding Mirroring, script 1 e 2](resoconti-chat/2026-12-16-step8-scmirroring.md) |

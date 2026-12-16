@@ -85,16 +85,16 @@ Mail "[DevOps Academy] Report Studio", ogni venerdì.
 - [x] Esercizi di `shell_linux.pdf`
 - [x] Esercizi di `15-soluzioni.pdf` (soluzioni dei due PDF in [`esercizi/step7-pdf.md`](esercizi/step7-pdf.md))
 
-### Step 8 – Script Coding Mirroring
+### Step 8 – Script Coding Mirroring (15–16/12)
 Repo GitHub con gli script, versionati con Git; per ogni script un file con la spiegazione del codice (con `man` e la rete). Riferimento: [Advanced Bash-Scripting Guide](https://tldp.org/LDP/abs/html/).
-- [ ] Creare il repo GitHub
-- [ ] Example 2-1: `cleanup`, pulizia dei log in `/var/log`
-- [ ] Example 9-5: `am-i-root.sh`
-- [ ] Example 4-5: parametri posizionali
-- [ ] Example 4-2: assegnazione di variabili
-- [ ] Example 6-1: `exit` e codice di uscita
-- [ ] Example 37-5: rubrica con array associativo (`fetch_address.sh`)
-- [ ] Example 32-7: barra di avanzamento (`progress-bar2.sh`)
+- [x] Creare il repo GitHub — `scmirroring` (15/12), spiegazioni in `spiegazioni/NN.md` (15–16/12)
+- [x] Example 2-1: `cleanup`, pulizia dei log in `/var/log`
+- [x] Example 9-5: `am-i-root.sh`
+- [x] Example 4-5: parametri posizionali
+- [x] Example 4-2: assegnazione di variabili
+- [x] Example 6-1: `exit` e codice di uscita
+- [x] Example 37-5: rubrica con array associativo (`fetch_address.sh`)
+- [x] Example 32-7: barra di avanzamento (`progress-bar2.sh`)
 
 ### Step 9 – Red Hat Certified System Administrator (RHEL9)
 - [ ] Video corsi RHCSA (cartella Google Drive dell'Academy; senza accesso, scrivere agli istruttori)
@@ -198,7 +198,7 @@ Due fasi: fino al 13/11 il materiale dell'Academy (Parte A), poi gli argomenti d
 - [~] **Script shell:** variabili, argomenti (`$1`, `$@`, `$#`), exit code, `if`/`test`, cicli `for`/`while`, catturare l'output dei comandi — variabili, `$#`, `$?`, `$( )` sì (lab scripting 01); `if`, `test`, cicli no
 
 #### 30/11 – 04/12 · Processi, servizi, boot
-- [ ] **Processi:** `ps`, `top`, segnali e `kill`, `nice`/`renice`, job in background
+- [~] **Processi:** `ps`, `top`, segnali e `kill`, `nice`/`renice`, job in background — `ps` (lab scripting 01); segnali, `kill`, `trap`, `&` e `wait` (Step 8, 16/12); `top`, `nice`/`renice`, job control no
 - [~] **systemd:** unit, `systemctl` (start, stop, enable, status), target, target di default — `enable`, `start`, `status` (10/12); unit e target no
 - [ ] **Boot:** sequenza di avvio, GRUB, avviare un target diverso, **interrompere il boot e reimpostare la password di root**
 - [ ] **Log:** `journalctl`, journal persistente, `/var/log`

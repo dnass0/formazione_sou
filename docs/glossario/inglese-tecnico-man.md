@@ -72,6 +72,17 @@ All'esame EX200 la documentazione è in inglese. Questo glossario raccoglie le p
 | routing table entry | voce della tabella di instradamento |
 | verbose | prolisso, dettagliato (`-v`): mostra ogni passo |
 | whitespace | spazi e tabulazioni |
+| initialized at shell startup | impostato all'avvio della shell (`UID` in `man bash`) |
+| readonly | in sola lettura: non si può assegnare |
+| spawned | generato, creato (*a subshell is spawned* = viene creata una subshell) |
+| executable format | formato eseguibile (binario o script con `#!`) |
+| bad interpreter | interprete errato: lo shebang indica un programma che non esiste |
+| keys / indices | chiavi / indici (di un array) |
+| user-defined | definito dall'utente (`SIGUSR1`: *User-defined signal 1*) |
+| caught, blocked, or ignored | intercettato, bloccato o ignorato (un segnale) |
+| sigspec | specifica di segnale: nome (`USR1`, `SIGUSR1`) o numero |
+| elapsed | trascorso (tempo reale, in `time`) |
+| integer expression expected | ci si aspettava un'espressione intera (`-eq` con un testo) |
 
 ## Cronologia
 
@@ -79,3 +90,4 @@ All'esame EX200 la documentazione è in inglese. Questo glossario raccoglie le p
 - 2026-12-09: recuperate le parole delle pagine lette dal 19/11 a oggi (`man bash` DEFINITIONS, `help`, `man ls` EXIT STATUS, `man od`, `nproc`); da ora il glossario si aggiorna a ogni sessione, insieme a quello del libro.
 - 2026-12-10: *undergo*, letto al contrario («ignorano») durante il ripasso quotidiano.
 - 2026-12-10: parole di `man ip` (OBJECT), `man firewall-cmd`, `curl -v` ed errori di rete (Step 5 delle esercitazioni); poi `nc -h` di netcat-traditional.
+- 2026-12-16: parole di `man bash` (*Shell Variables*, *COMMAND EXECUTION*, *EXIT STATUS*, `trap`), `man 7 signal` e dei messaggi d'errore incontrati nello Step 8.

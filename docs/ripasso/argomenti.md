@@ -452,6 +452,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-12-09 ❌ lezione (previsto che `file=$1` tenesse solo `dati/nome`) · 2026-12-10 ◐ quotidiano (prima «$file unico argomento»; word splitting attribuito al parser; *undergo* letto «ignorano»)
 - **Forme usate:** previsione verificata con `bash -x` (2026-12-09); aperta, `file=$1` contro `cat $file` con la frase di PARAMETERS (2026-12-10)
 
+#### Virgolette accoppiate da sinistra: `"…"$*""` lascia `$*` fuori
+- **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+- **Livello:** 0 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-16 ❌ lezione (previsti i tre spazi mantenuti; poi pensato che `$*` li tolga sempre; capito con `echo "$*"` contro `echo $*`)
+- **Forme usate:** previsione su `03-positional-parameters.sh "uno   due" tre`; esperimento con `set --` (2026-12-16)
+
 ### Comandi, processi ed esecuzione
 
 #### `type`: alias, builtin, programma
@@ -477,6 +483,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 1 · **Prossima:** 2026-12-24
 - **Esiti:** 2026-12-09 ❌ lezione (`++` letto come «due espansioni»; annidate non previste; sostituzioni affiancate previste da destra) · 2026-12-10 ✅ quotidiano
 - **Forme usate:** traccia di `conta-righe.sh`, `bash -x -c` con sostituzioni annidate e affiancate (2026-12-09); crocette, significato di `++` (2026-12-10)
+
+#### `test`: `-eq` solo con interi, codice 2 per errore
+- **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+- **Livello:** 0 · **Prossima:** 2026-12-23
+- **Esiti:** 2026-12-16 ◐ lezione (`[ root -eq 0 ]` previsto con 0; errore e codice 2 trovati dopo l'indizio su *EXIT STATUS*)
+- **Forme usate:** previsione, `[ 007 -eq 7 ]`, `[ 007 = 7 ]`, `[ root -eq 0 ]` (2026-12-16)
 
 ### Testo e byte
 

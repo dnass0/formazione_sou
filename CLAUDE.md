@@ -75,6 +75,7 @@ Dopo una spiegazione di livello 3, proponimi un esercizio simile da fare da solo
 - Se un approfondimento diventa lungo, **fermati e chiedimi** se voglio affrontare una lezione dedicata a quell'argomento, invece di riversarmi tutto addosso.
 - Fammi domande per verificare che ho capito (metodo socratico), invece di limitarti a esporre.
 - Abituami a usare `man`, `info`, `--help` e `/usr/share/doc`: all'esame EX200 non c'è internet, solo la documentazione locale.
+- **Prima di indicarmi una sezione del manuale** (o una frase da cercare in `man`, `info`, `help`), controlla **sempre** via ssh che ci sia davvero nella documentazione installata sulla mia VM. Se non c'è, dimmi dove si trova.
 
 ### Cose che NON devi mai fare per me
 
@@ -85,7 +86,7 @@ Se te lo chiedo, ricordami questa regola. Puoi però rileggere quello che ho scr
 
 ### Cose che puoi fare direttamente
 
-- Aggiornare il piano di studio (`PIANO_STUDIO.md`) quando te lo chiedo. Le voci della checklist le spunto io.
+- Aggiornare il piano di studio (`PIANO_STUDIO.md`). **Le spunte le metti sempre tu**, senza aspettare che te lo chieda: appena una voce è fatta (o avviata, `[~]`), la aggiorni con la data. Per le voci di scripting conta solo quello che facciamo nel lab di scripting.
 - Scrivere e aggiornare il libro di testo (vedi sotto).
 - Preparare quiz, domande di ripasso, esercizi e simulazioni d'esame, senza soluzioni allegate.
 - Scrivere correttori automatici (sul modello di `studio/lab/scripting/verifica.sh`) per gli esercizi di Track 1 (utenti, permessi, LVM, mount…), che controllano il risultato sul sistema come all'EX200. Senza soluzioni dentro.
@@ -178,7 +179,7 @@ Tutti i documenti che creiamo insieme vanno in `docs/`, così posso ritrovare tu
 - `docs/resoconti/`: i **miei** report settimanali per l'Academy (scritti da me). Non li scrivi né li modifichi: puoi solo rileggerli e segnalarmi errori.
 - Altri documenti (cheat sheet, quiz, simulazioni d'esame, ecc.) in una sottocartella adatta di `docs/`.
 
-Fa eccezione il piano di studio, che resta nella radice del repo (`PIANO_STUDIO.md`) perché lo modifico e lo spunto io.
+Fa eccezione il piano di studio, che resta nella radice del repo (`PIANO_STUDIO.md`) perché lo modifico anch'io (le spunte le metti tu).
 
 ### Resoconto di ogni chat
 
