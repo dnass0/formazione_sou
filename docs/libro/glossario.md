@@ -191,6 +191,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man bash` › *SHELL GRAMMAR* › *Lists*, riga 311 (cerca `If`)
 - **Incontrato:** 16/12/2026, Step 8, script 7 · [resoconto](../resoconti-chat/2026-12-16-step8-scmirroring.md)
 
+**box** (Vagrant)
+
+- **Nome:** inglese, «scatola».
+- **Cosa indica:** il disco di una macchina già installata, impacchettato e scaricato una volta in `~/.vagrant.d/boxes`; è lo stampo da cui Vagrant crea le macchine, ognuna con una copia del disco. Nome `organizzazione/nome`.
+- **Manuale:** non c'è una pagina `man`: `vagrant box -h` e developer.hashicorp.com/vagrant/docs/boxes
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+
 ## C
 
 **curl**
@@ -815,6 +822,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man ssh-keygen` › *DESCRIPTION*, riga 44 (cerca `passphrase`)
 - **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
 
+**provider** (Vagrant)
+
+- **Nome:** inglese, «fornitore» (latino *providere*, «provvedere»).
+- **Cosa indica:** il programma che fa girare davvero le macchine di Vagrant: qui VirtualBox.
+- **Manuale:** non c'è una pagina `man`: developer.hashicorp.com/vagrant/docs/providers
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+
 ## Q
 
 **quiet** (opzione `-q`)
@@ -1093,6 +1107,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man usermod` › *OPTIONS*, riga 16
 - **Incontrato:** 14/12/2026, Step 7 (`dnasso` in `foobar`) · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 05](05-permessi.md)
 
+**UUID**
+
+- **Nome:** *Universally Unique IDentifier*, «identificatore unico universale».
+- **Cosa indica:** codice di 128 bit scritto in esadecimale (`12e2dd07-2202-…`), generato perché due oggetti non abbiano mai lo stesso. VirtualBox identifica così le VM (`VBoxManage list vms`); Vagrant lo salva in `.vagrant/`. Lo stesso tipo di codice identifica i file system (`blkid`).
+- **Manuale:** `man uuidgen` › *DESCRIPTION*, riga 9
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+
 ## V
 
 **variabile**
@@ -1126,6 +1147,20 @@ Ogni voce ha queste parti:
 - **Cosa indica:** raggruppano il testo in una sola parola e rendono **tutto** letterale: dentro, nessun carattere è speciale, nemmeno `$`.
 - **Manuale:** `man bash` › *QUOTING*, riga 603 (cerca `Enclosing`)
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md).
+
+**Vagrant**
+
+- **Nome:** inglese, «vagabondo», dal francese antico *vagant*, «che vaga».
+- **Cosa indica:** programma (Mitchell Hashimoto, 2010, HashiCorp) che crea e configura macchine virtuali a partire da un file di testo, comandando un provider come VirtualBox.
+- **Manuale:** non c'è una pagina `man`: `vagrant help`
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+
+**Vagrantfile**
+
+- **Nome:** il file (*file*) di Vagrant.
+- **Cosa indica:** programma Ruby che descrive le macchine che devono esistere (box, nome, rete, provisioner). `vagrant status` lo cerca nella cartella corrente e in quelle sopra; le macchine create davvero stanno invece in `.vagrant/`.
+- **Manuale:** non c'è una pagina `man`: developer.hashicorp.com/vagrant/docs/vagrantfile
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
 
 ## W
 
@@ -1240,6 +1275,7 @@ Ogni voce ha queste parti:
 
 ## Cronologia
 
+- 2026-12-17: aggiunti box, provider, UUID, Vagrant, Vagrantfile (lab track1Vagrant, capitolo 27).
 - 2026-12-16: aggiunti authorized_keys, chgrp, chown, find, known_hosts, passphrase, ssh-agent/ssh-add, ssh-copy-id, ssh-keygen, sticky bit, SUID/SGID, StrictModes, umask, usermod -aG (capitoli 05, 19 e §10 del 03); link nuovi in chmod e ssh.
 - 2026-12-16: aggiunta a ogni voce la riga **Manuale** (pagina, sezione, riga con `MANWIDTH=80`), verificata sulla VM; nuove voci dello Step 8: array associativo, background, chiavi di un array, exit, id, interprete errato, kill, let, segnale, SIGUSR1, sleep, test e `[`, time, trap, UID, wait, `$!`.
 - 2026-12-09: aggiunti bash -x, file (comando), PS4, redirezione ambigua; shellcheck completato.

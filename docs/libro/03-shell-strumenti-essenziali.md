@@ -377,6 +377,15 @@ Conseguenze pratiche:
 
 Variabili riempite da `awk`: **`NR`** (numero della riga corrente), **`NF`** (quanti campi ha la riga), quindi **`$NF`** è l'ultimo campo.
 
+**Due divisioni, due separatori.** L'input si divide prima in **record** con il separatore `RS` (*Record Separator*, di default l'a capo), poi ogni record in **campi** con `FS` (*Field Separator*, quello che imposta `-F`). Quindi `-F` cambia `$1`, `$2`… e `NF`, ma non `NR`. E `$2` è sempre il **secondo campo della riga corrente**, mai la seconda riga: le righe si scelgono con `NR` (`NR == 2`).
+
+Esempio (ripasso del 17/12), con `t.txt` di tre righe `uno due tre`, `quattro   cinque`, `sei`:
+
+```
+awk '{ print NR, NF }' t.txt     →  1 3 / 2 2 / 3 1     (una riga di output per ogni riga letta)
+awk '$2 { print $1 }' t.txt      →  uno / quattro       (dove il campo 2 non è vuoto, stampa il campo 1)
+```
+
 **I campi esistono solo in base al separatore.** Senza `-F:`, una riga di `/etc/passwd` senza spazi è un unico campo (`$1` = riga intera); una riga con spazi nella descrizione (`nobody:x:65534:65534:Kernel Overflow User:…`) ha come `$1` tutto ciò che precede il primo spazio. Per lo stesso motivo, in un CSV una virgola dentro un campo (`Via Roma, 5`) sposta tutte le colonne successive.
 
 #### 8.2 Come `awk` legge i suoi argomenti
@@ -669,6 +678,7 @@ Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
 
 ## Cronologia
 
+- 2026-12-17: §8.1, `RS` contro `FS`, `$n` campo e non riga, esempio con `NR`, `NF` e `$2 { print $1 }` (ripasso quotidiano).
 - 2026-12-16: nuovo paragrafo 10, `find` (punti di partenza ed espressione, valutazione da sinistra a destra, `-print` implicita, jolly fra apici, `-a`/`-o` e precedenza, `-size` con unità e arrotondamento, `-ls`/`-delete`/`-exec`, `Permesso negato`, `-xdev` e `/proc`), dagli esercizi 11–15 di `15-soluzioni.pdf` (15/12), con le prove sulla VM.
 - 2026-11-19: nuovo paragrafo 9, `sed` (ciclo su una riga alla volta, stampa automatica e `-n`, sintassi `[indirizzo]comando[argomenti]`, indirizzi per numero e per contenuto, `p`/`d`/`q`/`s`, separatore di `s`, `-i`), con gli errori reali degli esercizi.
 - 2026-11-19: nuovo paragrafo 8, `awk` (record, campi, separatore, pattern e azione, `NR`/`NF`, come legge gli argomenti), con gli esempi e gli errori reali degli esercizi su `/etc/passwd`, per l'esercizio bonus sul CSV.

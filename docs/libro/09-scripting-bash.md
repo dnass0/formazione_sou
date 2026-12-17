@@ -257,6 +257,23 @@ Il percorso nello shebang dev'essere **assoluto**, perché il kernel non usa `$P
 
 **Senza shebang** il kernel non riconosce il formato ed `execve()` fallisce con l'errore `ENOEXEC`. Bash ripiega eseguendo il file da sé, quindi da terminale sembra funzionare; lanciato da un altro programma (`cron`, uno script Python) lo stesso file fallisce.
 
+**Come ripiega Bash, passo per passo** (`man bash` › *COMMAND EXECUTION*, riga 2706 con `MANWIDTH=80`):
+
+1. Bash fa `fork()`: il figlio è una **copia** della shell interattiva, con tutto ciò che questa ha in memoria (variabili anche non esportate, funzioni, alias, opzioni).
+2. Il figlio chiama `execve("./senza.sh", …)`. Il kernel non riconosce il formato e risponde con l'errore `ENOEXEC` (`man 2 execve`, riga 305): non esegue nulla e non sceglie nessuna shell.
+3. È **Bash**, nel figlio, a decidere che il file è uno script. Il figlio è già una Bash, quindi non deve avviarne una nuova: si **reinizializza**, cioè butta via ciò che ha ereditato dalla copia (variabili non esportate, funzioni, alias, opzioni) e tiene solo l'ambiente. Imposta `$0` e i parametri posizionali e legge il file riga per riga. L'effetto è come se fosse stata lanciata una Bash nuova (*as if a new shell had been invoked*).
+4. Unica eccezione: la **tabella hash**, l'elenco dei percorsi completi dei comandi già trovati in `$PATH` (`hash` senza argomenti la mostra). Il figlio la tiene, così non deve ricercare in `$PATH` i comandi che il padre aveva già trovato.
+
+Il *subshell* di cui parla il manuale è proprio questo figlio. Come in ogni subshell, però, `$$` **non** viene ricalcolato: nello script stampa il PID della shell interattiva, anche se il processo è un altro. Prova sulla VM, 17/12, con `x=1` non esportata e l'alias `ll` definiti nel padre:
+
+```
+padre 2424
+figlio 2424 x=[]
+./senza.sh: riga 1: type: ll: non trovata
+```
+
+Stesso `$$`, ma `x` e l'alias sono spariti: la reinizializzazione li ha buttati. Con lo shebang, invece, `execve` avvia una Bash davvero nuova e `$$` è il suo PID.
+
 #### 8.2 Il permesso di esecuzione
 
 Un file creato con un editor nasce senza il permesso `x`. Si aggiunge con `chmod`:
@@ -458,6 +475,7 @@ Le parti su condizioni (`if`, `test`) e cicli (`for`, `while`) arriveranno con l
 
 ## Cronologia
 
+- 2026-12-17: §8.1, come ripiega Bash su uno script senza shebang (`ENOEXEC`, figlio che si reinizializza, tabella hash conservata, `$$` del padre), dalla domanda 8 del ripasso quotidiano, con prova sulla VM.
 - 2026-12-07: creato il capitolo con la teoria della lezione 01 del lab (problemi 0 e 1, 27/11 – 07/12): lettura di una riga, virgolette, variabili e ambiente, parametri speciali, sostituzione di comando, ricerca ed esecuzione dei comandi (`fork`, `execve`, `exec`), shebang, `echo` e `printf`.
 - 2026-12-09: problema 2 della lezione 01 (`argomenti.sh`): divisione del risultato delle espansioni (*word splitting*, `IFS`) come passo del §1; parametri posizionali contro speciali, `$0` con il percorso, `"$*"` e `"$@"` (§5); tre righe di errori comuni; due domande di autoverifica.
 - 2026-12-09: problema 3 della lezione 01 (`salva-conf.sh`): fine del nome di una variabile con `_`, `{nome}` senza `$` (§3.2); continuazione di riga e `\n` fuori dalle virgolette (§2); nuovi §10 (`;`, `&&`, `||`, codici di uscita per comando, `[[ … ]]` e `-f`) e §11 (`cp`, `cp -r`, `mkdir -p`, `basename`, alias negli script, copie datate); cinque righe di errori comuni; quattro domande di autoverifica.

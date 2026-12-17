@@ -16,7 +16,7 @@ La differenza: qui si lavora **sul Mac**. Vagrant è un programma che gira sul M
 
 | # | Lezione | Il caso pratico | Tipo | Durata | Stato |
 |---|---|---|---|---|---|
-| 01 | [Vagrant](01-vagrant.md) | Una macchina usa e getta, uguale ogni volta | Progetto | 90' | — |
+| 01 | [Vagrant](01-vagrant.md) | Una macchina usa e getta, uguale ogni volta | Progetto | 90' | ⏳ |
 | 02 | [`devops_everywhere`](02-devops-everywhere.md) | **Esercizio del contest** | Progetto | libera | — |
 | 03 | [Docker](03-docker.md) | Un'applicazione in una scatola | Progetto, Sulla VM | 60' | — |
 | 04 | [Due nodi](04-due-nodi.md) | Due macchine che si vedono, un container spostato a mano | Progetto, Riga | 60' | — |
@@ -77,7 +77,7 @@ Ogni versione di Vagrant sa comandare solo le versioni di VirtualBox uscite prim
 **4. Registrare la sessione.** Come sulla VM, Claude legge il registro invece di aspettare che tu incolli l'output. Sul Mac il comando `script` ha opzioni diverse da Linux (`-F` invece di `-f`):
 
 ```sh
-script -q -a -F ~/lab-vagrant.log
+script -q -a -F ~/lab.log
 ```
 
 ## Le fonti

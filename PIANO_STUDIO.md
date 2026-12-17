@@ -53,6 +53,7 @@ Mail "[DevOps Academy] Report Studio", ogni venerdì.
 - [x] Pro Git, capitoli 1–3 → mail con i concetti compresi
 - [ ] Corso Git su ACloudGuru (credenziali dagli istruttori)
 - [x] learngitbranching.js.org
+- [ ] Esercizi Git (merge conflict, due remote e mirroring, rimozione di un file dalla storia, merge che sovrascrive, `foo.yaml`) → lab [gitPractice](studio/lezioni/gitPractice/00-percorso.md), creato il 17/12
 - [x] "Accenni di Networking" + To Do inviato (09/11): indirizzi disponibili con [ipcalc](https://jodies.de/ipcalc) per `10.10.0.0/16`, `10.10.10.0/24`, `10.10.10.0/32`, responso agli istruttori
 - [ ] Video consigliato sul subnetting
 - [ ] *Bash Beginners Guide*: tutti i capitoli, ad alto livello

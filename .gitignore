@@ -13,6 +13,10 @@ studio/lab/adminLinux/palestra/.processi-*
 studio/lab/track1Vagrant/palestra/*/.vagrant/
 studio/lab/track1Vagrant/palestra/*/.prova-condivisa
 
+# Palestra di gitPractice: i repository di prova non vanno su git, le sessioni e le risposte sì
+studio/lab/gitPractice/palestra/*/p[1-5]/
+studio/lab/gitPractice/palestra/*/remoti/
+
 # Obsidian: configurazione locale del vault
 .obsidian/
 

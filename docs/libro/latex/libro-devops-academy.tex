@@ -166,7 +166,7 @@
 \makeatother
 \subtitle{Linux System Administration e preparazione all\textquotesingle esame EX200}
 \author{Domenico Nasso}
-\date{Aggiornato al 16/12/2026}
+\date{Aggiornato al 17/12/2026}
 
 \begin{document}
 \maketitle
@@ -783,6 +783,15 @@ Conseguenze pratiche:
 
 Variabili riempite da \texttt{awk}: \textbf{\texttt{NR}} (numero della riga corrente), \textbf{\texttt{NF}} (quanti campi ha la riga), quindi \textbf{\texttt{\$NF}} è l\textquotesingle ultimo campo.
 
+\textbf{Due divisioni, due separatori.} L\textquotesingle input si divide prima in \textbf{record} con il separatore \texttt{RS} (\emph{Record Separator}, di default l\textquotesingle a capo), poi ogni record in \textbf{campi} con \texttt{FS} (\emph{Field Separator}, quello che imposta \texttt{-F}). Quindi \texttt{-F} cambia \texttt{\$1}, \texttt{\$2}\ldots{} e \texttt{NF}, ma non \texttt{NR}. E \texttt{\$2} è sempre il \textbf{secondo campo della riga corrente}, mai la seconda riga: le righe si scelgono con \texttt{NR} (\texttt{NR\ ==\ 2}).
+
+Esempio (ripasso del 17/12), con \texttt{t.txt} di tre righe \texttt{uno\ due\ tre}, \texttt{quattro\ \ \ cinque}, \texttt{sei}:
+
+\begin{verbatim}
+awk '{ print NR, NF }' t.txt     →  1 3 / 2 2 / 3 1     (una riga di output per ogni riga letta)
+awk '$2 { print $1 }' t.txt      →  uno / quattro       (dove il campo 2 non è vuoto, stampa il campo 1)
+\end{verbatim}
+
 \textbf{I campi esistono solo in base al separatore.} Senza \texttt{-F:}, una riga di \texttt{/etc/}\allowbreak{}\texttt{passwd} senza spazi è un unico campo (\texttt{\$1} = riga intera); una riga con spazi nella descrizione (\texttt{nobody:x:65534:65534:Kernel\ Overflow\ User:…}) ha come \texttt{\$1} tutto ciò che precede il primo spazio. Per lo stesso motivo, in un CSV una virgola dentro un campo (\texttt{Via\ Roma,\ 5}) sposta tutte le colonne successive.
 
 \subsubsection{\texorpdfstring{8.2 Come \texttt{awk} legge i suoi argomenti}{8.2 Come awk legge i suoi argomenti}}\label{82-come-awk-legge-i-suoi-argomenti}
@@ -1269,6 +1278,8 @@ Obiettivo ufficiale \emph{``Understand and use essential tools''}, in particolar
 
 \begin{itemize}
 \item
+  2026-12-17: §8.1, \texttt{RS} contro \texttt{FS}, \texttt{\$n} campo e non riga, esempio con \texttt{NR}, \texttt{NF} e \texttt{\$2\ \{\ print\ \$1\ \}} (ripasso quotidiano).
+\item
   2026-12-16: nuovo paragrafo 10, \texttt{find} (punti di partenza ed espressione, valutazione da sinistra a destra, \texttt{-print} implicita, jolly fra apici, \texttt{-a}/\texttt{-o} e precedenza, \texttt{-size} con unità e arrotondamento, \texttt{-ls}/\texttt{-delete}/\texttt{-exec}, \texttt{Permesso\ negato}, \texttt{-xdev} e \texttt{/proc}), dagli esercizi 11--15 di \texttt{15-soluzioni.pdf} (15/12), con le prove sulla VM.
 \item
   2026-11-19: nuovo paragrafo 9, \texttt{sed} (ciclo su una riga alla volta, stampa automatica e \texttt{-n}, sintassi \texttt{{[}indirizzo{]}comando{[}argomenti{]}}, indirizzi per numero e per contenuto, \texttt{p}/\texttt{d}/\texttt{q}/\texttt{s}, separatore di \texttt{s}, \texttt{-i}), con gli errori reali degli esercizi.
@@ -1582,7 +1593,7 @@ Ogni volta che lo usi, il kernel legge quel percorso e lo \textbf{risolve in que
 
 \textbf{Il contenuto è esattamente la stringa che scrivi.} Quando crei un link simbolico, il kernel salva il percorso \textbf{così come lo hai scritto}, nome del file compreso, senza completarlo e \textbf{senza controllare che il file esista}. Per questo la dimensione di un link simbolico è il numero di caratteri del percorso: un link a \texttt{hl\_prova.txt} è grande 12 byte. E per questo si può creare un link già pendente senza ricevere errori.
 
-\textbf{Percorso relativo: rispetto a cosa?} Se il percorso è relativo, il kernel lo risolve rispetto alla \textbf{directory in cui si trova il link}, non alla directory corrente di chi lo usa o di chi lo ha creato. Esempio reale: un link creato in \texttt{/home/}\allowbreak{}\texttt{dnasso/} con contenuto \texttt{hl\_prova.txt} porta a \texttt{/home/}\allowbreak{}\texttt{dnasso/}\allowbreak{}\texttt{hl\_prova.txt}, anche se il file vero è in \texttt{/home/}\allowbreak{}\texttt{dnasso/}\allowbreak{}\texttt{link/}. \texttt{ls} colora in rosso i link pendenti.
+\textbf{Percorso relativo: rispetto a cosa?} Se il percorso è relativo, il kernel lo risolve rispetto alla \textbf{directory in cui si trova il link}, non alla directory corrente di chi lo usa o di chi lo ha creato. Esempio reale: un link creato in \texttt{/home/}\allowbreak{}\texttt{dnasso/} con contenuto \texttt{hl\_prova.txt} porta a \texttt{/home/}\allowbreak{}\texttt{dnasso/}\allowbreak{}\texttt{hl\_prova.txt}, anche se il file vero è in \texttt{/home/}\allowbreak{}\texttt{dnasso/}\allowbreak{}\texttt{link/}. \texttt{ls} colora in rosso i link pendenti. Per vedere il percorso che il kernel ottiene davvero: \texttt{readlink\ -m\ link} (\emph{canonicalize missing}: percorso assoluto, anche se il file finale non esiste). Prova del 17/12, da \texttt{/home/}\allowbreak{}\texttt{dnasso/}\allowbreak{}\texttt{test} con \texttt{ln\ -s\ a/}\allowbreak{}\texttt{f\ b/l}: \texttt{readlink\ -m\ b/l} stampa \texttt{/home/}\allowbreak{}\texttt{dnasso/}\allowbreak{}\texttt{test/}\allowbreak{}\texttt{b/a/f}, con la \texttt{b} del link in mezzo. Il link giusto avrebbe contenuto \texttt{../a/f}.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1375}}|>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3645}}|>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2324}}|>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2324}}|}
@@ -1932,6 +1943,8 @@ Le basi del capitolo servono anche per \emph{``Create and configure file systems
 
 \begin{itemize}
 \tightlist
+\item
+  2026-12-17: §5.2, \texttt{readlink\ -m} per vedere da dove si risolve un link relativo (ripasso quotidiano).
 \item
   2026-11-26: nuovo §3.1, dove sta fisicamente la tabella degli inode: superblocco in posizione fissa, gruppi di blocchi e inode fissi in ext4 (esaurimento degli inode, \texttt{df\ -i}), inode allocati a gruppi di 64 in XFS; distinzione tra ``avere un inode'' e ``contenuto della directory dentro l\textquotesingle inode'' (domanda di ripasso).
 \item
@@ -3437,6 +3450,31 @@ Il percorso nello shebang dev\textquotesingle essere \textbf{assoluto}, perché 
 
 \textbf{Senza shebang} il kernel non riconosce il formato ed \texttt{execve()} fallisce con l\textquotesingle errore \texttt{ENOEXEC}. Bash ripiega eseguendo il file da sé, quindi da terminale sembra funzionare; lanciato da un altro programma (\texttt{cron}, uno script Python) lo stesso file fallisce.
 
+\textbf{Come ripiega Bash, passo per passo} (\texttt{man\ bash} › \emph{COMMAND EXECUTION}, riga 2706 con \texttt{MANWIDTH=80}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Bash fa \texttt{fork()}: il figlio è una \textbf{copia} della shell interattiva, con tutto ciò che questa ha in memoria (variabili anche non esportate, funzioni, alias, opzioni).
+\item
+  Il figlio chiama \texttt{execve("./}\allowbreak{}\texttt{senza.sh",\ …)}. Il kernel non riconosce il formato e risponde con l\textquotesingle errore \texttt{ENOEXEC} (\texttt{man\ 2\ execve}, riga 305): non esegue nulla e non sceglie nessuna shell.
+\item
+  È \textbf{Bash}, nel figlio, a decidere che il file è uno script. Il figlio è già una Bash, quindi non deve avviarne una nuova: si \textbf{reinizializza}, cioè butta via ciò che ha ereditato dalla copia (variabili non esportate, funzioni, alias, opzioni) e tiene solo l\textquotesingle ambiente. Imposta \texttt{\$0} e i parametri posizionali e legge il file riga per riga. L\textquotesingle effetto è come se fosse stata lanciata una Bash nuova (\emph{as if a new shell had been invoked}).
+\item
+  Unica eccezione: la \textbf{tabella hash}, l\textquotesingle elenco dei percorsi completi dei comandi già trovati in \texttt{\$PATH} (\texttt{hash} senza argomenti la mostra). Il figlio la tiene, così non deve ricercare in \texttt{\$PATH} i comandi che il padre aveva già trovato.
+\end{enumerate}
+
+Il \emph{subshell} di cui parla il manuale è proprio questo figlio. Come in ogni subshell, però, \texttt{\$\$} \textbf{non} viene ricalcolato: nello script stampa il PID della shell interattiva, anche se il processo è un altro. Prova sulla VM, 17/12, con \texttt{x=1} non esportata e l\textquotesingle alias \texttt{ll} definiti nel padre:
+
+\begin{verbatim}
+padre 2424
+figlio 2424 x=[]
+./senza.sh: riga 1: type: ll: non trovata
+\end{verbatim}
+
+Stesso \texttt{\$\$}, ma \texttt{x} e l\textquotesingle alias sono spariti: la reinizializzazione li ha buttati. Con lo shebang, invece, \texttt{execve} avvia una Bash davvero nuova e \texttt{\$\$} è il suo PID.
+
 \subsubsection{8.2 Il permesso di esecuzione}\label{82-il-permesso-di-esecuzione}
 
 Un file creato con un editor nasce senza il permesso \texttt{x}. Si aggiunge con \texttt{chmod}:
@@ -3768,6 +3806,8 @@ Le parti su condizioni (\texttt{if}, \texttt{test}) e cicli (\texttt{for}, \text
 
 \begin{itemize}
 \tightlist
+\item
+  2026-12-17: §8.1, come ripiega Bash su uno script senza shebang (\texttt{ENOEXEC}, figlio che si reinizializza, tabella hash conservata, \texttt{\$\$} del padre), dalla domanda 8 del ripasso quotidiano, con prova sulla VM.
 \item
   2026-12-07: creato il capitolo con la teoria della lezione 01 del lab (problemi 0 e 1, 27/11 -- 07/12): lettura di una riga, virgolette, variabili e ambiente, parametri speciali, sostituzione di comando, ricerca ed esecuzione dei comandi (\texttt{fork}, \texttt{execve}, \texttt{exec}), shebang, \texttt{echo} e \texttt{printf}.
 \item
@@ -5220,6 +5260,328 @@ Manuale: \texttt{man\ ssh} › \emph{VERIFYING HOST KEYS}.
 \tightlist
 \item
   2026-12-16: capitolo creato dallo Step 6 (14/12): client e server, coppia di chiavi, \texttt{authorized\_keys} e \texttt{ssh-copy-id}, \texttt{StrictModes}, i passi dell\textquotesingle autenticazione con chiave, passphrase, \texttt{ssh-agent} e il riavvio, \texttt{known\_hosts}.
+\end{itemize}
+
+\chapter{Capitolo 27 -- Vagrant e Docker}\label{capitolo-27--vagrant-e-docker}
+
+\begin{quote}
+Capitolo \textbf{in corso}: nasce il 2026-12-17 dal lab \texttt{track1Vagrant} (lezione 01, problema 0), che prepara i due esercizi del DevOps Contest. Vagrant e Docker non sono materia dell\textquotesingle EX200: qui c\textquotesingle è solo ciò che serve al contest, scoperto nel lab.
+\end{quote}
+
+\section{Obiettivi}\label{obiettivi-10}
+
+Alla fine del capitolo (per ora) saprai:
+
+\begin{itemize}
+\tightlist
+\item
+  spiegare cosa sono Vagrant, una box, un provider e un \texttt{Vagrantfile};
+\item
+  dire dove Vagrant tiene le box, le macchine di un progetto e l\textquotesingle elenco di tutte le tue macchine;
+\item
+  prevedere cosa rispondono \texttt{vagrant\ status} e \texttt{vagrant\ global-status}, e perché.
+\end{itemize}
+
+\section{Prerequisiti}\label{prerequisiti-10}
+
+\begin{itemize}
+\tightlist
+\item
+  Capitolo 16 (rete, NAT, inoltro di porta).
+\item
+  Capitolo 19 (SSH e chiavi).
+\item
+  Saper creare una VM a mano in VirtualBox (laboratorio).
+\end{itemize}
+
+\section{Teoria}\label{teoria-10}
+
+\subsection{1. Il problema: macchine fatte a mano}\label{1-il-problema-macchine-fatte-a-mano}
+
+La VM \texttt{lab-rocky} l\textquotesingle hai costruita a mano: ISO, installazione, pacchetti, configurazione. Se si rompe, la rifai a mano, e nessun altro può ricrearla uguale. \textbf{Vagrant} (inglese, «vagabondo», dal francese antico \emph{vagant}, «che vaga») risolve questo problema: le macchine si descrivono in un file di testo, e da quel file chiunque le ricrea uguali con un comando, \texttt{vagrant\ up}. L\textquotesingle ha scritto Mitchell Hashimoto nel 2010, in Ruby; è diventato poi la base dell\textquotesingle azienda HashiCorp.
+
+Vagrant non fa girare le macchine: comanda un \textbf{provider} (inglese, «fornitore»), il programma che le fa girare davvero. Nel lab è VirtualBox: Vagrant gli dà gli stessi ordini che daresti tu con \texttt{VBoxManage}.
+
+\subsection{\texorpdfstring{2. Box, \texttt{Vagrantfile}, ambiente}{2. Box, Vagrantfile, ambiente}}\label{2-box-vagrantfile-ambiente}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Box} (inglese, «scatola»): il disco di una macchina Linux \textbf{già installata}, impacchettato con un piccolo file di descrizione e scaricato una volta sola. Si chiama \texttt{organizzazione/}\allowbreak{}\texttt{nome} (per esempio \texttt{bento/}\allowbreak{}\texttt{rockylinux-9}). Non è una VM e non è una configurazione: è uno \textbf{stampo}. Ogni macchina creata da una box riceve una \textbf{copia} del disco.
+\item
+  \textbf{\texttt{Vagrantfile}}: il file che \textbf{descrive le macchine che devono esistere}: quale box, che nome, quali schede di rete, quale provisioner. È un programma Ruby, ma si usano poche forme sempre uguali. Vale anche prima che le macchine esistano: è una ricetta, non un registro.
+\item
+  \textbf{Ambiente} (\emph{Vagrant environment}): una cartella con un \texttt{Vagrantfile}, insieme alle macchine che descrive. È l\textquotesingle unità su cui lavorano quasi tutti i comandi.
+\end{itemize}
+
+\subsection{3. Dove tiene le cose}\label{3-dove-tiene-le-cose}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3778}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1777}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4123}}|}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Dove}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Cosa}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Di chi}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Vagrantfile}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax la descrizione delle macchine & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax del progetto \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{.vagrant/}}, accanto al \mbox{\texttt{Vagrantfile}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax le macchine \textbf{create davvero}: per ognuna l\textquotesingle UUID della VM di VirtualBox & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax del progetto \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{\textasciitilde{}/.vagrant.d/boxes/}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax le box scaricate & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax dell\textquotesingle utente, condivise da tutti i progetti \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{\textasciitilde{}/.vagrant.d/}\allowbreak{}\texttt{data/}\allowbreak{}\texttt{machine-index/} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax l\textquotesingle indice di tutte le macchine create dall\textquotesingle utente, con la cartella del loro \mbox{\texttt{Vagrantfile}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax dell\textquotesingle utente \\
+\end{longtable}
+}
+
+Le box stanno nella home e non nel progetto perché una stessa box serve a molti progetti e pesa centinaia di MB: si scarica una volta. La cartella \texttt{\textasciitilde{}/.vagrant.d} la crea il primo comando \texttt{vagrant} lanciato (sul Mac del lab, il 17/12 alle 12:45).
+
+Un \textbf{UUID} (\emph{Universally Unique IDentifier}) è il codice di 128 bit, scritto in esadecimale, con cui VirtualBox identifica una VM (\texttt{VBoxManage\ list\ vms} lo mostra fra graffe). È ciò che Vagrant salva in \texttt{.vagrant/} per ricordare quale VM è sua.
+
+\subsection{\texorpdfstring{4. \texttt{vagrant\ status} e \texttt{vagrant\ global-status}}{4. vagrant status e vagrant global-status}}\label{4-vagrant-status-e-vagrant-global-status}
+
+\texttt{vagrant\ status}, nell\textquotesingle ordine:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  cerca un \texttt{Vagrantfile} nella cartella corrente e, se manca, in quelle sopra fino alla radice;
+\item
+  lo esegue e ne ricava l\textquotesingle elenco delle macchine;
+\item
+  per ognuna guarda in \texttt{.vagrant/} se c\textquotesingle è un UUID: se no, la macchina è \emph{not created};
+\item
+  se c\textquotesingle è, chiede a VirtualBox lo stato di quella VM (\texttt{running}, \texttt{poweroff}, \texttt{saved}\ldots).
+\end{enumerate}
+
+Non guarda i processi né lo «stato di Vagrant». In una cartella senza \texttt{Vagrantfile} il passo 1 fallisce (prova del 17/12 in \texttt{palestra/l01} vuota):
+
+\begin{verbatim}
+A Vagrant environment or target machine is required to run this
+command. Run `vagrant init` to create a new Vagrant environment. Or,
+get an ID of a target machine from `vagrant global-status` to run
+this command on. A final option is to change to a directory with a
+Vagrantfile and to try again.
+\end{verbatim}
+
+\texttt{vagrant\ global-status} invece legge l\textquotesingle indice dell\textquotesingle utente in \texttt{\textasciitilde{}/.vagrant.d/}\allowbreak{}\texttt{data/}\allowbreak{}\texttt{machine-index/}: mostra le macchine di \textbf{tutti} i tuoi progetti e funziona da qualunque cartella. Il 17/12, senza macchine create, stampava solo l\textquotesingle intestazione della tabella e \emph{There are no active Vagrant environments on this computer!}. L\textquotesingle indice non viene ricontrollato a ogni lettura: se cancelli a mano un progetto o una VM, la voce resta finché non lanci \texttt{vagrant\ global-status\ -\/-prune}.
+
+\subsection{5. Scegliere una box}\label{5-scegliere-una-box}
+
+Prima di scrivere il \texttt{Vagrantfile} si sceglie la box, controllando nel catalogo (\texttt{portal.cloud.hashicorp.com/}\allowbreak{}\texttt{vagrant/}\allowbreak{}\texttt{discover}) tre cose: che esista per il \textbf{provider} (virtualbox) e per l\textquotesingle{}\textbf{architettura} del computer (amd64 su un Mac Intel), e che non sia \textbf{abbandonata}. Molte box scrivono la data nella versione (\texttt{openlogic/}\allowbreak{}\texttt{rockylinux-9} → \texttt{9.8.20260817}: Rocky 9.8, 17/08/2026); altre no (\texttt{generic/}\allowbreak{}\texttt{rocky9} → \texttt{4.3.12}, ferma al 16/01/2024). Dal terminale:
+
+\begin{verbatim}
+vagrant cloud search rockylinux-9 --provider virtualbox --limit 5
+vagrant cloud box show openlogic/rockylinux-9 --versions 9.8.20260817
+\end{verbatim}
+
+La seconda stampa \texttt{Status} e \texttt{Created} della versione. Una ricerca troppo generica (\texttt{vagrant\ cloud\ search\ linux}) fallisce con \texttt{received\ message\ larger\ than\ max}: la risposta supera i 4 MB che Vagrant accetta.
+
+Nell\textquotesingle elenco dei provider di una box può comparire \texttt{docker}: vuol dire che Vagrant può usare Docker \emph{come provider}, non che la box contenga Docker.
+
+\subsection{\texorpdfstring{6. Il primo \texttt{Vagrantfile} e il primo \texttt{vagrant\ up}}{6. Il primo Vagrantfile e il primo vagrant up}}\label{6-il-primo-vagrantfile-e-il-primo-vagrant-up}
+
+\texttt{vagrant\ init\ BOX} scrive nella cartella corrente un \texttt{Vagrantfile} di partenza, pieno di commenti (copia in \texttt{docs/}\allowbreak{}\texttt{vagrant/}\allowbreak{}\texttt{vagrantfile-di-partenza.md}); \texttt{-\/-output\ -} lo scrive a schermo. Il file è Ruby: tutto sta dentro il blocco
+
+\begin{verbatim}
+Vagrant.configure("2") do |config|
+  config.vm.box = "openlogic/rockylinux-9"
+  config.vm.hostname = "palestra"
+end
+\end{verbatim}
+
+\texttt{"2"} è la versione del formato; \texttt{config} è l\textquotesingle oggetto su cui si impostano le opzioni. Dentro il blocco l\textquotesingle ordine delle impostazioni semplici non conta; fanno eccezione i sotto-blocchi (\texttt{config.vm.provider\ "virtualbox"\ do\ \textbar{}vb\textbar{}\ …\ end}, \texttt{config.vm.define}) e le impostazioni ripetibili (reti, cartelle, provisioner), che girano nell\textquotesingle ordine scritto. L\textquotesingle elenco completo delle impostazioni \texttt{config.vm.*} è in \texttt{developer.hashicorp.com/}\allowbreak{}\texttt{vagrant/}\allowbreak{}\texttt{docs/}\allowbreak{}\texttt{vagrantfile/}\allowbreak{}\texttt{machine\_settings}.
+
+Il primo \texttt{vagrant\ up} (17/12, output reale), passo per passo:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4843}}|>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4843}}|}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Righe}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Cosa succede}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Box\ …\ could\ not\ be\ found}}, \mbox{\texttt{Downloading}}, \mbox{\texttt{Successfully\ added\ box}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax la box non è in \mbox{\texttt{\textasciitilde{}/.vagrant.d/boxes}}: la scarica (il passo più lento) \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Importing\ base\ box}}, \texttt{Setting\ the\ name\ of\ the\ VM:\ l01\_default\_1797518963921\_57552} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax copia la box in una VM nuova; nome = cartella, macchina, istante in ms, numero casuale \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Adapter\ 1:\ nat}}, \mbox{\texttt{22\ (guest)\ =\textgreater{}\ 2250\ (host)}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax scheda NAT e inoltro di una porta del Mac verso la 22 della VM \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{Fixed\ port\ collision\ for\ 22\ =\textgreater{}\ 2222.\ Now\ on\ port\ 2250.} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax la 2222 sembrava occupata: ne sceglie un\textquotesingle altra (ma vedi §8) \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Booting\ VM}}, \mbox{\texttt{SSH\ username:\ rocky}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax accende; l\textquotesingle utente lo dice la box (\mbox{\texttt{openlogic}} usa \mbox{\texttt{rocky}}, molte altre \mbox{\texttt{vagrant}}) \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{insecure\ key\ detected}}, \mbox{\texttt{Key\ inserted!}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax entra con la chiave pubblica «insicura», uguale per tutti, poi la sostituisce con una coppia nuova: pubblica in \mbox{\texttt{\textasciitilde{}rocky/.ssh/authorized\_keys}}, privata in \mbox{\texttt{.vagrant/…/private\_key}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{No\ guest\ additions\ were\ detected} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax mancano i programmi di VirtualBox dentro la VM (servono alle cartelle condivise): non è un errore \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Setting\ hostname...}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax applica il \mbox{\texttt{Vagrantfile}} \\
+\end{longtable}
+}
+
+\texttt{vagrant\ ssh\ {[}nome\textbar{}id{]}} entra nella macchina: è un normale \texttt{ssh\ -p\ PORTA\ -i\ .vagrant/}\allowbreak{}\texttt{…/}\allowbreak{}\texttt{private\_key\ rocky@127.0.0.1} con i dati che Vagrant conosce. Con \texttt{-c\ "comando"} esegue un solo comando e torna: è così che un correttore legge lo \textbf{stato vero} (per esempio \texttt{hostname}), non il \texttt{Vagrantfile}.
+
+Due nomi da non confondere: \textbf{\texttt{default}} è il nome della macchina \emph{per Vagrant} (\texttt{vagrant\ status}, nome della VM); \textbf{\texttt{palestra}} è l\textquotesingle{}\textbf{hostname}, il nome che la macchina dà a se stessa (prompt, \texttt{hostname}).
+
+In \texttt{.vagrant/}\allowbreak{}\texttt{machines/}\allowbreak{}\texttt{default/}\allowbreak{}\texttt{virtualbox/} il file \textbf{\texttt{id}} contiene l\textquotesingle UUID della VM: lo stesso che \texttt{VBoxManage\ list\ vms} mostra fra graffe. Il nome della VM si può cambiare, l\textquotesingle UUID no: è così che Vagrant ritrova la sua VM. Se si cancella \texttt{.vagrant/}, Vagrant «dimentica» la macchina, che resta orfana in VirtualBox; per lo stesso motivo (e per \texttt{private\_key}) \texttt{.vagrant/} va nel \texttt{.gitignore}.
+
+\subsection{\texorpdfstring{7. Fermare una macchina: \texttt{halt}, \texttt{suspend}, \texttt{destroy}}{7. Fermare una macchina: halt, suspend, destroy}}\label{7-fermare-una-macchina-halt-suspend-destroy}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0952}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1705}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3140}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2423}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1438}}|}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Comando}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{VM}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Cosa resta sul Mac}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{\texttt{vagrant\ up} dopo}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Stato}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{halt}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax spegnimento ordinato (forzato se non risponde, o con \mbox{\texttt{-f}}) & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax VM e disco & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax boot completo & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{poweroff}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{suspend}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax RAM copiata su disco, VM ferma & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax VM, disco e immagine della RAM & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax ripresa dal punto esatto (\mbox{\texttt{vagrant\ resume}} o \mbox{\texttt{up}}) & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{saved}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{destroy}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax VM cancellata, \mbox{\texttt{.vagrant/}} svuotata & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{Vagrantfile}} e box & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax import della box (senza riscaricarla) e boot & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{not\ created}} \\
+\end{longtable}
+}
+
+Gli stati li dà il provider: Vagrant riporta la parola di VirtualBox (\texttt{saved} = \emph{Save State}). Altri: \texttt{aborted} (spenta di colpo), \texttt{aborted-saved} (stato salvato non ripristinabile). \texttt{vagrant\ reload} = \texttt{halt} + \texttt{up}: serve a rileggere un \texttt{Vagrantfile} modificato.
+
+\subsection{\texorpdfstring{8. Due difetti incontrati sul Mac del lab (17\slash{}12\slash{}2026)}{8. Due difetti incontrati sul Mac del lab (17122026)}}\label{8-due-difetti-incontrati-sul-mac-del-lab-17122026}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Ogni porta sembra occupata.} Vagrant 2.4.9 controlla una porta collegandosi con un tempo massimo di 0,1 s (\texttt{lib/}\allowbreak{}\texttt{vagrant/}\allowbreak{}\texttt{util/}\allowbreak{}\texttt{is\_port\_open.rb}). Con il suo Ruby 3.3.8 su macOS 15, dopo un rifiuto il secondo tentativo di connessione risponde \texttt{EISCONN} («già connesso») e Ruby lo prende per un successo, anche se l\textquotesingle errore vero (\texttt{SO\_ERROR} = 61, \texttt{ECONNREFUSED}) è registrato. Effetti: al primo \texttt{up} la porta finisce sull\textquotesingle ultima dell\textquotesingle intervallo 2200--2250; dopo \texttt{suspend}, che non permette di cambiare l\textquotesingle inoltro, \texttt{up} e \texttt{resume} si fermano con \emph{The forwarded port to 2250 is already in use}. Correzione locale: dopo la connessione chiedere \texttt{remote\_address} (\texttt{getpeername}), che su un socket rifiutato dà \texttt{EINVAL}. Il file originale è salvato accanto come \texttt{is\_port\_open.rb.orig}; un aggiornamento di Vagrant cancella la correzione.
+\item
+  \textbf{Stato salvato illeggibile.} VirtualBox 7.2.20 non ha riletto lo stato della scheda video \texttt{vmsvga} (\texttt{Failed\ to\ load\ unit\ \textquotesingle{}vga\textquotesingle{}\ (VERR\_SSM\_DATA\_UNIT\_FORMAT\_CHANGED)}): VM in \texttt{aborted-saved}, non modificabile (\texttt{The\ machine\ is\ not\ mutable}), quindi anche \texttt{reload} fallisce. Si sblocca scartando lo stato: \texttt{VBoxManage\ discardstate\ UUID}, poi \texttt{vagrant\ up}.
+\end{enumerate}
+
+Conclusione pratica: con queste versioni si usa \texttt{vagrant\ halt}, non \texttt{suspend}.
+
+\section{Comandi e file di riferimento}\label{comandi-e-file-di-riferimento-10}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3318}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2812}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3548}}|}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Comando / file}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{A cosa serve}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\rule{0pt}{2.9ex}\mbox{\textbf{Documentazione}}\rule[-1.1ex]{0pt}{0pt}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ -\/-version}}, \mbox{\texttt{vagrant\ version}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax versione installata (la seconda confronta con l\textquotesingle ultima) & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ help}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ help}}, \mbox{\texttt{vagrant\ COMANDO\ -h}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax elenco dei comandi, aiuto di un comando & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax --- \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ box\ list}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax box scaricate & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ box\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ status}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax stato delle macchine del progetto & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ status\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{vagrant\ global-status\ {[}-\/-prune{]}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax stato di tutte le macchine dell\textquotesingle utente & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ global-status\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ init}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax crea un \mbox{\texttt{Vagrantfile}} di partenza & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ init\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{VBoxManage\ list\ vms}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax VM registrate in VirtualBox, con UUID & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{VBoxManage\ list\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ cloud\ search}}, \mbox{\texttt{vagrant\ cloud\ box\ show}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax cercare una box, vedere data e stato di una versione & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ cloud\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ up}}, \mbox{\texttt{vagrant\ ssh\ {[}-c\ CMD{]}}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax creare/accendere, entrare o eseguire un comando & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ up\ -h}}, \mbox{\texttt{vagrant\ ssh\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ halt}}, \mbox{\texttt{suspend}}, \mbox{\texttt{resume}}, \mbox{\texttt{reload}}, \mbox{\texttt{destroy}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax spegnere, sospendere, riprendere, riavviare rileggendo, cancellare & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ COMANDO\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{VBoxManage\ discardstate\ UUID}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax buttare uno stato salvato & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{VBoxManage\ discardstate\ -h}} \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{.vagrant/}\allowbreak{}\texttt{machines/}\allowbreak{}\texttt{NOME/}\allowbreak{}\texttt{virtualbox/id}, \mbox{\texttt{private\_key}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax UUID della VM; chiave privata per \mbox{\texttt{vagrant\ ssh}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax --- \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{\textasciitilde{}/.vagrant.d/}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax box, indice delle macchine, chiavi & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax developer.hashicorp.com/vagrant/docs \\
+\end{longtable}
+}
+
+\section{Errori comuni e troubleshooting}\label{errori-comuni-e-troubleshooting-10}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Confondere box e macchina}: la box è lo stampo, la macchina è una copia accesa.
+\item
+  \textbf{Confondere \texttt{default} e hostname}: il primo è il nome per Vagrant, il secondo quello della macchina.
+\item
+  \textbf{Cercare \texttt{vagrant\ login} o \texttt{powershell} per entrare}: si entra con \texttt{vagrant\ ssh} (\texttt{login} è per Vagrant Cloud, \texttt{powershell} per Windows).
+\item
+  \textbf{\texttt{vagrant\ up} dopo \texttt{suspend} che si ferma su una porta «occupata»} o con \texttt{VERR\_SSM\_…}: vedi §8.
+\item
+  \textbf{Lanciare \texttt{vagrant\ status} fuori dal progetto}: senza \texttt{Vagrantfile} nella cartella o sopra, errore.
+\item
+  \textbf{Credere che \texttt{global-status} sia sempre vero}: l\textquotesingle indice può avere voci di macchine cancellate a mano (\texttt{-\/-prune}).
+\item
+  \textbf{Chiamare il \texttt{Vagrantfile} «registro delle macchine installate»}: quelle create stanno in \texttt{.vagrant/}.
+\end{itemize}
+
+\section{Collegamento con l\textquotesingle esame EX200}\label{collegamento-con-lesame-ex200-10}
+
+Nessun obiettivo diretto. Utile per ricreare in pochi minuti le macchine di prova per l\textquotesingle esame.
+
+\section{Esercizi}\label{esercizi-10}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Senza creare macchine, trova quante box hai scaricato e dove stanno sul disco.
+\item
+  Crea una cartella vuota con dentro un\textquotesingle altra cartella vuota; prevedi cosa risponde \texttt{vagrant\ status} nella cartella interna se metti un \texttt{Vagrantfile} in quella esterna. Verifica.
+\item
+  Spiega perché \texttt{vagrant\ global-status} può mostrare una macchina che non esiste più, e come la togli.
+\item
+  Dopo un \texttt{vagrant\ destroy}, prevedi quali righe del primo \texttt{vagrant\ up} ricompaiono e quali no. Verifica.
+\end{enumerate}
+
+\section{Domande di autoverifica}\label{domande-di-autoverifica-10}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Che differenza c\textquotesingle è fra una box e una macchina di Vagrant?
+\item
+  Che cosa descrive un \texttt{Vagrantfile}, e che cosa invece registra \texttt{.vagrant/}?
+\item
+  Perché le box non stanno nella cartella del progetto?
+\item
+  Da dove prende l\textquotesingle elenco \texttt{vagrant\ global-status}?
+\item
+  In quale ordine lavora \texttt{vagrant\ status}?
+\item
+  Che differenza c\textquotesingle è fra \texttt{default} e l\textquotesingle hostname della macchina?
+\item
+  Come fa Vagrant a riconoscere la sua VM fra quelle di VirtualBox?
+\item
+  Cosa resta sul Mac dopo \texttt{halt}, \texttt{suspend} e \texttt{destroy}?
+\end{enumerate}
+
+\section{Fonti}\label{fonti-10}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{vagrant\ help} e \texttt{vagrant\ COMANDO\ -h} (Vagrant 2.4.9).
+\item
+  Documentazione di Vagrant: developer.hashicorp.com/vagrant/docs (Boxes, Vagrantfile, CLI).
+\item
+  Lab track1Vagrant, lezione 01.
+\end{itemize}
+
+\section{Cronologia}\label{cronologia-10}
+
+\begin{itemize}
+\tightlist
+\item
+  2026-12-17: §5--8 dal problema 1: scelta della box, \texttt{vagrant\ init}, il primo \texttt{vagrant\ up} riga per riga, \texttt{vagrant\ ssh}, \texttt{default} contro hostname, \texttt{id} e UUID, \texttt{halt}/\texttt{suspend}/\texttt{destroy}, i due difetti di Vagrant e VirtualBox sul Mac.
+\item
+  2026-12-17: capitolo creato dal problema 0 della lezione 01 del lab track1Vagrant: Vagrant e provider, box, \texttt{Vagrantfile}, ambiente, dove stanno le cose, \texttt{status} contro \texttt{global-status}.
 \end{itemize}
 
 \end{document}

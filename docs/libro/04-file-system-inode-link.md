@@ -187,7 +187,7 @@ Ogni volta che lo usi, il kernel legge quel percorso e lo **risolve in quel mome
 
 **Il contenuto è esattamente la stringa che scrivi.** Quando crei un link simbolico, il kernel salva il percorso **così come lo hai scritto**, nome del file compreso, senza completarlo e **senza controllare che il file esista**. Per questo la dimensione di un link simbolico è il numero di caratteri del percorso: un link a `hl_prova.txt` è grande 12 byte. E per questo si può creare un link già pendente senza ricevere errori.
 
-**Percorso relativo: rispetto a cosa?** Se il percorso è relativo, il kernel lo risolve rispetto alla **directory in cui si trova il link**, non alla directory corrente di chi lo usa o di chi lo ha creato. Esempio reale: un link creato in `/home/dnasso/` con contenuto `hl_prova.txt` porta a `/home/dnasso/hl_prova.txt`, anche se il file vero è in `/home/dnasso/link/`. `ls` colora in rosso i link pendenti.
+**Percorso relativo: rispetto a cosa?** Se il percorso è relativo, il kernel lo risolve rispetto alla **directory in cui si trova il link**, non alla directory corrente di chi lo usa o di chi lo ha creato. Esempio reale: un link creato in `/home/dnasso/` con contenuto `hl_prova.txt` porta a `/home/dnasso/hl_prova.txt`, anche se il file vero è in `/home/dnasso/link/`. `ls` colora in rosso i link pendenti. Per vedere il percorso che il kernel ottiene davvero: `readlink -m link` (*canonicalize missing*: percorso assoluto, anche se il file finale non esiste). Prova del 17/12, da `/home/dnasso/test` con `ln -s a/f b/l`: `readlink -m b/l` stampa `/home/dnasso/test/b/a/f`, con la `b` del link in mezzo. Il link giusto avrebbe contenuto `../a/f`.
 
 | Destinazione | Esempio | Resta valido se… | Si rompe se… |
 |---|---|---|---|
@@ -370,6 +370,7 @@ Le basi del capitolo servono anche per *"Create and configure file systems"* e *
 
 ## Cronologia
 
+- 2026-12-17: §5.2, `readlink -m` per vedere da dove si risolve un link relativo (ripasso quotidiano).
 - 2026-11-26: nuovo §3.1, dove sta fisicamente la tabella degli inode: superblocco in posizione fissa, gruppi di blocchi e inode fissi in ext4 (esaurimento degli inode, `df -i`), inode allocati a gruppi di 64 in XFS; distinzione tra "avere un inode" e "contenuto della directory dentro l'inode" (domanda di ripasso).
 - 2026-11-18: nuovo §4.2, directory *shortform* di XFS: l'elenco dei nomi sta dentro l'inode (`Blocchi: 0`), calcolo dei 26 e dei 9 byte con l'esempio reale di `link/`. Corretto subito dopo: in XFS solo directory e link simbolici stanno nell'inode, i file regolari usano sempre blocchi (page cache).
 - 2026-11-18: nuovo §4.1, com'è fatta una voce di directory sul disco (campi di `ext4_dir_entry_2`), tipo copiato nella voce, `.` e `..` e link count delle directory (domanda "dove stanno davvero i nomi?").

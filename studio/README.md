@@ -6,6 +6,7 @@ Ogni problema descrive una situazione da sistemista e il risultato atteso, non i
 |---|---|---|
 | Scripting (24 lezioni) | [`lezioni/scripting/`](lezioni/scripting/00-percorso.md), più gli [allenamenti](lezioni/scripting/allenamenti.md) | [`lab/scripting/`](lab/scripting/) |
 | AdminLinux (15 lezioni, comandi sulla *Rocky Linux Admin Guide*) | [`lezioni/adminLinux/`](lezioni/adminLinux/00-percorso.md) | [`lab/adminLinux/`](lab/adminLinux/) |
+| gitPractice (1 lezione, i quattro esercizi Git dell'Academy più due remote: merge, conflitti, specchio, storia riscritta) | [`lezioni/gitPractice/`](lezioni/gitPractice/00-percorso.md) | [`lab/gitPractice/`](lab/gitPractice/) |
 | track1Vagrant (5 lezioni, Vagrant e Docker per `devops_everywhere` e `ping_pong`; si lavora sul Mac) | [`lezioni/track1Vagrant/`](lezioni/track1Vagrant/00-percorso.md) | [`lab/track1Vagrant/`](lab/track1Vagrant/) |
 
 Si parte dal `00-percorso.md` di ciascun lab: mappa, ordine delle lezioni e stato.

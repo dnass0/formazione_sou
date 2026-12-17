@@ -41,6 +41,7 @@ Stato: da scrivere · in corso · completo
 | 24 | SELinux | da scrivere | Sicurezza |
 | 25 | Container con Podman | da scrivere | Container (da verificare sugli obiettivi attuali) |
 | 26 | Git | da scrivere | — (richiesto dall'Academy) |
+| 27 | [Vagrant e Docker](27-vagrant-docker.md) | in corso | — (DevOps Contest) |
 
 ## Appendici
 

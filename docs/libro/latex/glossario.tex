@@ -507,6 +507,20 @@ Ogni voce ha queste parti:
   \textbf{Incontrato:} 16/12/2026, Step 8, script 7 · resoconto
 \end{itemize}
 
+\textbf{box} (Vagrant)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «scatola».
+\item
+  \textbf{Cosa indica:} il disco di una macchina già installata, impacchettato e scaricato una volta in \texttt{\textasciitilde{}/.vagrant.d/}\allowbreak{}\texttt{boxes}; è lo stampo da cui Vagrant crea le macchine, ognuna con una copia del disco. Nome \texttt{organizzazione/}\allowbreak{}\texttt{nome}.
+\item
+  \textbf{Manuale:} non c\textquotesingle è una pagina \texttt{man}: \texttt{vagrant\ box\ -h} e developer.hashicorp.com/vagrant/docs/boxes
+\item
+  \textbf{Incontrato:} 17/12/2026, Lezione 01 di track1Vagrant, problema 0 · resoconto · Capitolo 27
+\end{itemize}
+
 \section{C}\label{c}
 
 \textbf{curl}
@@ -1725,6 +1739,20 @@ Ogni voce ha queste parti:
   \textbf{Incontrato:} 14/12/2026, Step 6 · resoconto 14/12 · Capitolo 19
 \end{itemize}
 
+\textbf{provider} (Vagrant)
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «fornitore» (latino \emph{providere}, «provvedere»).
+\item
+  \textbf{Cosa indica:} il programma che fa girare davvero le macchine di Vagrant: qui VirtualBox.
+\item
+  \textbf{Manuale:} non c\textquotesingle è una pagina \texttt{man}: developer.hashicorp.com/vagrant/docs/providers
+\item
+  \textbf{Incontrato:} 17/12/2026, Lezione 01 di track1Vagrant, problema 0 · resoconto · Capitolo 27
+\end{itemize}
+
 \section{Q}\label{q}
 
 \textbf{quiet} (opzione \texttt{-q})
@@ -2271,6 +2299,20 @@ Ogni voce ha queste parti:
   \textbf{Incontrato:} 14/12/2026, Step 7 (\texttt{dnasso} in \texttt{foobar}) · resoconto 14/12 · Capitolo 05
 \end{itemize}
 
+\textbf{UUID}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} \emph{Universally Unique IDentifier}, «identificatore unico universale».
+\item
+  \textbf{Cosa indica:} codice di 128 bit scritto in esadecimale (\texttt{12e2dd07-2202-…}), generato perché due oggetti non abbiano mai lo stesso. VirtualBox identifica così le VM (\texttt{VBoxManage\ list\ vms}); Vagrant lo salva in \texttt{.vagrant/}. Lo stesso tipo di codice identifica i file system (\texttt{blkid}).
+\item
+  \textbf{Manuale:} \texttt{man\ uuidgen} › \emph{DESCRIPTION}, riga 9
+\item
+  \textbf{Incontrato:} 17/12/2026, Lezione 01 di track1Vagrant, problema 0 · resoconto · Capitolo 27
+\end{itemize}
+
 \section{V}\label{v}
 
 \textbf{variabile}
@@ -2335,6 +2377,34 @@ Ogni voce ha queste parti:
   \textbf{Manuale:} \texttt{man\ bash} › \emph{QUOTING}, riga 603 (cerca \texttt{Enclosing})
 \item
   \textbf{Incontrato:} 27/11/2026, Lezione 01, problema 0 · resoconto · Capitolo 03.
+\end{itemize}
+
+\textbf{Vagrant}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} inglese, «vagabondo», dal francese antico \emph{vagant}, «che vaga».
+\item
+  \textbf{Cosa indica:} programma (Mitchell Hashimoto, 2010, HashiCorp) che crea e configura macchine virtuali a partire da un file di testo, comandando un provider come VirtualBox.
+\item
+  \textbf{Manuale:} non c\textquotesingle è una pagina \texttt{man}: \texttt{vagrant\ help}
+\item
+  \textbf{Incontrato:} 17/12/2026, Lezione 01 di track1Vagrant, problema 0 · resoconto · Capitolo 27
+\end{itemize}
+
+\textbf{Vagrantfile}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Nome:} il file (\emph{file}) di Vagrant.
+\item
+  \textbf{Cosa indica:} programma Ruby che descrive le macchine che devono esistere (box, nome, rete, provisioner). \texttt{vagrant\ status} lo cerca nella cartella corrente e in quelle sopra; le macchine create davvero stanno invece in \texttt{.vagrant/}.
+\item
+  \textbf{Manuale:} non c\textquotesingle è una pagina \texttt{man}: developer.hashicorp.com/vagrant/docs/vagrantfile
+\item
+  \textbf{Incontrato:} 17/12/2026, Lezione 01 di track1Vagrant, problema 0 · resoconto · Capitolo 27
 \end{itemize}
 
 \section{W}\label{w}
@@ -2557,6 +2627,8 @@ Ogni voce ha queste parti:
 
 \begin{itemize}
 \tightlist
+\item
+  2026-12-17: aggiunti box, provider, UUID, Vagrant, Vagrantfile (lab track1Vagrant, capitolo 27).
 \item
   2026-12-16: aggiunti authorized\_keys, chgrp, chown, find, known\_hosts, passphrase, ssh-agent/ssh-add, ssh-copy-id, ssh-keygen, sticky bit, SUID/SGID, StrictModes, umask, usermod -aG (capitoli 05, 19 e §10 del 03); link nuovi in chmod e ssh.
 \item

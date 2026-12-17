@@ -18,7 +18,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 |---|---|---|---|
 | Confondere il lavoro della shell con quello del comando (virgolette, espansioni, redirezioni; e al contrario, file argomento «aperti da bash») | Scripting | 6 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`); quotidiano 14/12 (`cat a.txt manca.txt`) |
 | Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
-| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione, mtime/creazione) | Entrambe | 7 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime |
+| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione, mtime/creazione, bit/byte, `r`=4/`x`=1, campo/riga in `awk`) | Entrambe | 10 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime; quotidiano 17/12 (byte, ottale, `$2` come riga) |
 | Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
 | Hard link tra file system diversi | Linux | 2 | 18/11; 03/12 D2 |
 
@@ -72,15 +72,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Link simbolico: contiene esattamente il percorso scritto; il relativo si risolve dalla cartella del link; il percorso sta nell'inode del link
 - **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md)
-- **Livello:** 0 · **Prossima:** 2026-11-25
-- **Esiti:** 2026-11-17 ❌ lezione · 2026-11-18 ❌ lezione
-- **Forme usate:** esercizio 04-3 (2026-11-17), `stat` e `Blocchi: 0` (2026-11-18)
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-11-17 ❌ lezione · 2026-11-18 ❌ lezione · 2026-12-17 ◐ quotidiano (errore e dimensione giusti ma «3 bit»; percorso risolto «dalla cartella corrente», poi «dalla radice»; ricavato da `readlink -m`: dalla cartella del link)
+- **Forme usate:** esercizio 04-3 (2026-11-17), `stat` e `Blocchi: 0` (2026-11-18); previsione, `ln -s a/f b/l` e `cat b/l`, poi esperimento `readlink -m` (2026-12-17)
 
 #### Directory: i nomi stanno nel contenuto; creare o cancellare un nome cambia mtime e ctime
 - **Fonte:** [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md)
-- **Livello:** 0 · **Prossima:** 2026-11-25
-- **Esiti:** 2026-11-18 ❌ lezione
-- **Forme usate:** `touch link/1`, `rm link/1` e dimensione della cartella (2026-11-18)
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-11-18 ❌ lezione · 2026-12-17 ✅ quotidiano
+- **Forme usate:** `touch link/1`, `rm link/1` e dimensione della cartella (2026-11-18); previsione, `touch` di un file nuovo contro `>>` su un file esistente (2026-12-17)
 
 #### Tabella degli inode: caselle fisse, riusate, non scorrono
 - **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
@@ -268,6 +268,18 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-12-14 ◐ lezione («`-lt` ordina per nome»: è `-lu`; `head -n 5` conta anche `totale`; giusto dopo l'esempio con `seq`) · 2026-12-15 ✅ quotidiano
 - **Forme usate:** pratica, i 5 file più recenti (2026-12-14); crocette, data usata da `ls -t` (2026-12-15)
 
+#### Git conserva solo «eseguibile sì o no» (`100644`/`100755`); al `clone` decide la `umask`
+- **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md) · ripasso 2026-12-17
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ quotidiano (previsto che arrivasse il `700` del Mac, poi `400` e `100`; ricavato `755` dopo gli indizi su `100755` e sulla `umask`)
+- **Forme usate:** aperta, `chmod 700` sul Mac e `git clone` sulla VM (2026-12-17)
+
+#### Permessi in ottale: `r` = 4, `w` = 2, `x` = 1
+- **Fonte:** ripasso 2026-12-17
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ❌ quotidiano («solo la `x` al proprietario» scritto `400`, pensando che 4 fosse la `x`)
+- **Forme usate:** dentro l'aperta su Git e `umask` (2026-12-17)
+
 #### `find`: punti di partenza prima dell'espressione, apici sul modello, `-o` tra due test
 - **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
 - **Livello:** 0 · **Prossima:** 2026-12-22
@@ -340,9 +352,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `firewalld`: aprire un servizio (`--add-service`) contro inoltrare una porta (`--add-forward-port`)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-10 ❌ lezione (scelto `--add-forward-port` per aprire l'HTTP)
-- **Forme usate:** aperta «quale servizio aggiungi e come lo rendi permanente» (2026-12-10)
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-10 ❌ lezione (scelto `--add-forward-port` per aprire l'HTTP) · 2026-12-17 ◐ quotidiano (cosa aggiungere giusto; il perché dopo l'indizio sulla 2222 → 22)
+- **Forme usate:** aperta «quale servizio aggiungi e come lo rendi permanente» (2026-12-10); aperta a distanza, perché non `--add-forward-port=port=80…:toport=80` (2026-12-17)
 
 #### `firewall-cmd --list-services` non mostra le porte aperte con `--add-port`
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
@@ -357,6 +369,38 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-21
 - **Esiti:** 2026-12-10 ✅ lezione (previsto «inactive») · 2026-12-14 ❌ quotidiano (scelto `active`, `enabled` dopo il solo `enable`)
 - **Forme usate:** previsione di `systemctl status` dopo `enable` (2026-12-10); crocette, `is-active` e `is-enabled` dopo il solo `enable` (2026-12-14)
+
+### Vagrant
+
+#### `vagrant status` legge il `Vagrantfile` (e `.vagrant/`); `global-status` l'indice in `~/.vagrant.d`
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P0 D2–D3
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ❌ lezione («se Vagrant è attivo»; «cerca nei processi»; `global-status` «da `.vagrant/`»)
+- **Forme usate:** previsione dei sette comandi in una cartella vuota (2026-12-17)
+
+#### Box: disco già installato, stampo da copiare (non configurazione); salvata in `~/.vagrant.d/boxes`
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P0 D1–D4
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ lezione («configurazione per installare più macchine con lo stesso disco»; perché in `~/.vagrant.d` ✅)
+- **Forme usate:** previsione di `vagrant box list`; aperta, perché non nel progetto (2026-12-17)
+
+#### `default` (nome della macchina per Vagrant) contro hostname (`config.vm.hostname`, quello del prompt)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D4
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ❌ lezione (previsto `default` nel prompt)
+- **Forme usate:** previsione del prompt dopo `vagrant ssh` (2026-12-17)
+
+#### `vagrant ssh` per entrare (non `login`/`powershell`); il correttore usa `vagrant ssh -c`
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D4–D5
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ❌ lezione (`vagrant login`, `vagrant powershell`; hostname letto «dai metadati»)
+- **Forme usate:** quale comando; esperimento mentale con `hostnamectl` (2026-12-17)
+
+#### `halt` (poweroff) / `suspend` (`saved`, RAM su disco, solo questo progetto) / `destroy` (resta la box)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D7
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-17 ◐ lezione («`suspend` le spegne tutte»; stato `suspended` invece di `saved`)
+- **Forme usate:** previsione dei tre comandi e del `vagrant up` dopo (2026-12-17)
 
 ## Scripting
 
@@ -430,9 +474,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### I codici di uscita dipendono dal comando (`cp` 1, `ls` 2)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D45
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-09 ❌ lezione (previsto 2 per `cp` su file mancante, come `ls`: è 1) · 2026-12-10 ❌ quotidiano (di nuovo 2 come `ls`)
-- **Forme usate:** previsione di `$?` dopo uno script fallito (2026-12-09); crocette, `echo $?` dopo `cp` fallito (2026-12-10)
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-09 ❌ lezione (previsto 2 per `cp` su file mancante, come `ls`: è 1) · 2026-12-10 ❌ quotidiano (di nuovo 2 come `ls`) · 2026-12-17 ✅ quotidiano (127 per comando non trovato)
+- **Forme usate:** previsione di `$?` dopo uno script fallito (2026-12-09); crocette, `echo $?` dopo `cp` fallito (2026-12-10); crocette, `comandoinesistente; echo $?` (2026-12-17)
 
 #### `&&` contro `||`; `\` a fine riga e `\n` fuori dalle virgolette
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P3 D46
@@ -442,9 +486,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Codice di uscita di una lista `&&`, di un `for` e di uno script senza `exit` (ultimo comando eseguito)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · `esercizi/extras/portscanner.sh`
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ quotidiano (previsto 0 «perché lo script è riuscito»; dopo l'indizio su `man bash` *Lists* e *Compound Commands*: 1, l'ultimo `ncat` fallisce)
-- **Forme usate:** previsione, `./portscanner.sh 10.0.2.3 20 23; echo $?` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-14 ◐ quotidiano (previsto 0 «perché lo script è riuscito»; dopo l'indizio su `man bash` *Lists* e *Compound Commands*: 1, l'ultimo `ncat` fallisce) · 2026-12-17 ✅ quotidiano (redirezione negata, lo script prosegue: `rc=0`)
+- **Forme usate:** previsione, `./portscanner.sh 10.0.2.3 20 23; echo $?` (2026-12-14); crocette, `bash c.sh` con due redirezioni negate (2026-12-17)
 
 #### Nessun word splitting nel valore di un'assegnazione (`file=$1`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D50
@@ -454,9 +498,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Virgolette accoppiate da sinistra: `"…"$*""` lascia `$*` fuori
 - **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md)
-- **Livello:** 0 · **Prossima:** 2026-12-23
-- **Esiti:** 2026-12-16 ❌ lezione (previsti i tre spazi mantenuti; poi pensato che `$*` li tolga sempre; capito con `echo "$*"` contro `echo $*`)
-- **Forme usate:** previsione su `03-positional-parameters.sh "uno   due" tre`; esperimento con `set --` (2026-12-16)
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-16 ❌ lezione (previsti i tre spazi mantenuti; poi pensato che `$*` li tolga sempre; capito con `echo "$*"` contro `echo $*`) · 2026-12-17 ✅ quotidiano
+- **Forme usate:** previsione su `03-positional-parameters.sh "uno   due" tre`; esperimento con `set --` (2026-12-16); crocette, `echo "Args: "$*""` con `set --` (2026-12-17)
 
 ### Comandi, processi ed esecuzione
 
@@ -468,15 +512,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Builtin contro programma su disco (`fork`, `execve`, `exec`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D17
-- **Livello:** 0 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ◐ quotidiano (nomi di `fork`/`execve` dimenticati; `$?` pensato dentro il vettore di `execve`)
-- **Forme usate:** aperta; esperimento `bash`, `echo $$`, `exec ps -o pid,comm` (2026-12-07); aperta, passi di `ls` dalla bash 2000 e `exec ls` (2026-12-10)
+- **Livello:** 0 · **Prossima:** 2026-12-24
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ◐ quotidiano (nomi di `fork`/`execve` dimenticati; `$?` pensato dentro il vettore di `execve`) · 2026-12-17 ◐ quotidiano (script senza shebang: «il kernel avvia la shell predefinita», poi «il kernel lo tratta come script»; è Bash a ripiegare dopo `ENOEXEC`; spiegata su richiesta la reinizializzazione del figlio e la tabella hash)
+- **Forme usate:** aperta; esperimento `bash`, `echo $$`, `exec ps -o pid,comm` (2026-12-07); aperta, passi di `ls` dalla bash 2000 e `exec ls` (2026-12-10); aperta, chi esegue `./senza.sh` senza shebang (2026-12-17)
 
 #### Shebang ed `env`: chi diventa chi (`execve` senza nuovo processo)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D27
-- **Livello:** 1 · **Prossima:** 2026-12-17
-- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ✅ quotidiano · 2026-12-10 ◐ lezione (scritto `#!usr/bin/env bash` nello scanner; capito con la previsione)
-- **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07); crocette, quanti processi con `#!/usr/bin/env bash` (2026-12-10); previsione su `./scanner.sh` con shebang senza `/` (2026-12-10)
+- **Livello:** 2 · **Prossima:** 2027-01-16
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ✅ quotidiano · 2026-12-10 ◐ lezione (scritto `#!usr/bin/env bash` nello scanner; capito con la previsione) · 2026-12-17 ✅ quotidiano (`#!/bin/bash4`: `./` errore, `bash s.sh` funziona)
+- **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07); crocette, quanti processi con `#!/usr/bin/env bash` (2026-12-10); previsione su `./scanner.sh` con shebang senza `/` (2026-12-10); crocette, shebang con interprete inesistente (2026-12-17)
 
 #### `bash -x`: livelli `+`, `++`, `+++` e ordine delle sostituzioni
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D53–D54
@@ -489,6 +533,18 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-23
 - **Esiti:** 2026-12-16 ◐ lezione (`[ root -eq 0 ]` previsto con 0; errore e codice 2 trovati dopo l'indizio su *EXIT STATUS*)
 - **Forme usate:** previsione, `[ 007 -eq 7 ]`, `[ 007 = 7 ]`, `[ root -eq 0 ]` (2026-12-16)
+
+#### `$UID`: impostata da Bash all'avvio (dal kernel), sola lettura
+- **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-17 ✅ quotidiano
+- **Forme usate:** crocette, da dove viene `$UID` e cosa fa `UID=0` (2026-12-17)
+
+#### `for` lascia l'ultimo valore; `let` calcola, l'assegnamento normale no
+- **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md)
+- **Livello:** 1 · **Prossima:** 2026-12-31
+- **Esiti:** 2026-12-17 ✅ quotidiano
+- **Forme usate:** previsione, `for i in 1 2 3`, `let n=2+3`, `m=2+3` (2026-12-17)
 
 ### Testo e byte
 
@@ -506,10 +562,10 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `awk`: campi contro righe, `NR`, pattern, `-F`
 - **Fonte:** [resoconto 19/11](../resoconti-chat/2026-11-19-lezione-file-system.md)
-- **Livello:** 0 · **Prossima:** 2026-11-26
+- **Livello:** 0 · **Prossima:** 2026-12-24
 - **Esiti:** 2026-11-19 ❌ lezione (`$1` come prima riga, pattern `/bin/bash`, `[1-3]` invece di `NR <= 3`, `F:` senza trattino)
-- **Forme usate:** esercizi su `/etc/passwd` 1–4 (2026-11-19)
-- **Esiti (segue):** 2026-12-07 ❌ lezione (P2 D31–D32: `awk` senza input nello script, resta sul terminale; `{ $NF }` senza `print` non stampa niente)
+- **Forme usate:** esercizi su `/etc/passwd` 1–4 (2026-11-19); previsione su `t.txt` di tre righe, `print NR, NF` e `$2 { print $1 }` (2026-12-17)
+- **Esiti (segue):** 2026-12-07 ❌ lezione (P2 D31–D32: `awk` senza input nello script, resta sul terminale; `{ $NF }` senza `print` non stampa niente) · 2026-12-17 ◐ quotidiano (`print NR, NF` letto come totali, poi `NR` sempre 1; `$2` «sarebbe la riga»; stampati i `$2` invece dei `$1`; ci è arrivato con la scomposizione della riga 1)
 
 #### `grep` distingue maiuscole e minuscole
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D23

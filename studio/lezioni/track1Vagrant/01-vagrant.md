@@ -19,8 +19,8 @@ Lezione **Progetto**: tutto si fa sul Mac, nella cartella `palestra/l01`.
 
 | # | Problema | Tipo | Stato |
 |---|---|---|---|
-| 0 | Previsioni — cosa fa `vagrant up` | Previsioni | — |
-| 1 | La prima macchina | Progetto | — |
+| 0 | Previsioni — cosa fa `vagrant up` | Previsioni | ✅ |
+| 1 | La prima macchina | Progetto | ✅ |
 | 2 | Un indirizzo e una cartella in comune | Progetto | — |
 | 3 | Il provisioner | Progetto | — |
 | 4 | Da zero | Progetto (lungo) | — |
@@ -189,6 +189,51 @@ Poi entraci, guardati intorno ed esci.
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 0 — 17/12/2026
+
+Vagrant 2.4.9 installato dall'utente; sessione registrata in `~/lab.log` del Mac. Previsioni date per tutti e sette i comandi insieme.
+
+> **D1.** Cosa stampano `vagrant --version`, `vagrant help`, `vagrant box list`, `vagrant init --help`, `VBoxManage list vms`?
+> **R.** Versione, comandi base, elenco delle box («non so cosa siano»), aiuto di `init`, VM di VirtualBox. ✅ (box spiegata prima del lancio: elenco vuoto)
+
+> **D2.** Cosa stampa `vagrant status` in `palestra/l01` vuota?
+> **R.** «Se Vagrant è attivo». ❌ Errore: serve un ambiente. Poi «non c'è nessuna macchina», «cerca nei processi» ❌; dopo l'indizio sull'ultima frase dell'errore: un file di configurazione con le macchine «installate». Il nome (`Vagrantfile`) l'ha dato Claude; precisato che descrive le macchine **da** creare, mentre `.vagrant/` ricorda quelle create. ◐
+
+> **D3.** Cosa stampa `vagrant global-status`, e da dove prende l'elenco?
+> **R.** «Se Vagrant è attivo globalmente su più utenti» ❌; poi «da `.vagrant/`» ❌; dopo l'indizio su *for this user*: `~/.vagrant.d/data/machine-index` ✅. Visto anche `--prune` per le voci rimaste dopo una cancellazione a mano.
+
+> **D4.** Perché le box stanno in `~/.vagrant.d/boxes` e non nel progetto?
+> **R.** Per usarle in progetti diversi senza scaricarle ogni volta. ✅
+
+Errori ricorrenti: box confusa con «configurazione»; i comandi di Vagrant pensati come domande sullo stato del programma, invece che sulle macchine descritte da un `Vagrantfile`.
+
+### Problema 1 — 17/12/2026
+
+Box scelta: prima `generic/rocky9` (giusta per virtualbox/amd64, ma ferma al 16/01/2024), poi `openlogic/rockylinux-9` (9.8.20260817). `vagrant init` più `config.vm.hostname`; `vagrant up`; correttore 3/3.
+
+> **D1.** Come scomponi il compito?
+> **R.** Studiare il `Vagrantfile`, poi i comandi. ◐ Mancava il primo passo, scegliere la box (trovato con un indizio sul riquadro «Il contesto»).
+
+> **D2.** Come vedi se una box è abbandonata?
+> **R.** Non lo trovava sulla pagina. Mostrati la data nel numero di versione e `vagrant cloud box show BOX --versions V` (*Created*). `vagrant cloud search linux` fallisce: risposta troppo grande, va ristretta.
+
+> **D3.** Cosa stampa `vagrant up` e qual è il passo più lento?
+> **R.** «Scarica la box, che è il passo più lento, poi avvia.» ✅ ma parziale: confrontato con gli 8 passi dell'output (import, NAT e inoltro, cambio di chiave, `Setting hostname`).
+
+> **D4.** Con quale comando entri e cosa vedi nel prompt?
+> **R.** `vagrant login`, poi `vagrant powershell` ❌, poi `vagrant ssh` ✅. Utente `rocky` ✅; nome nel prompt «`default`» ❌: è `palestra`, l'hostname; `default` è il nome della macchina per Vagrant.
+
+> **D5.** Come legge l'hostname il correttore?
+> **R.** «Dai metadati di Vagrant» ❌; con l'esperimento mentale (`hostnamectl` a mano) ha capito che entra con `vagrant ssh -c` ✅.
+
+> **D6.** Cosa c'è in `.vagrant/` e come riconosci la VM in `VBoxManage list vms`?
+> **R.** Chiavi e altri file; 4 VM ✅, nome «`default`» ◐ (`l01_default_<ms>_<caso>`); la prova è l'UUID del file `id` ✅. Errore: `cat .vagrant/…` lanciato da dentro `.vagrant/…/virtualbox` (percorso relativo).
+
+> **D7.** `halt`, `suspend`, `destroy`?
+> **R.** Prima previsione: «`suspend` le spegne tutte» ❌; seconda: `suspend` salva lo stato ✅, `destroy` più lento al nuovo `up` ✅ (ma senza riscaricare la box). Stato dopo `suspend`: previsto `suspended`, è `saved` ❌.
+
+**Imprevisto (non errore suo).** Su questo Mac `vagrant up`/`resume` dopo `suspend` falliscono: (1) il controllo porte di Vagrant 2.4.9 dava ogni porta per occupata (Ruby 3.3 + macOS 15, `EISCONN`), corretto il 17/12 in `/opt/vagrant/…/util/is_port_open.rb` (originale in `is_port_open.rb.orig`); (2) VirtualBox 7.2.20 non rilegge lo stato salvato (`VERR_SSM_DATA_UNIT_FORMAT_CHANGED`), VM in `aborted-saved`, sbloccata con `VBoxManage discardstate`. Decisione: nel lab si usa solo `vagrant halt`.
 
 
 ---
