@@ -30,9 +30,12 @@
 
 - [ ] Rileggere il glossario (anche le 100 voci nuove) e segnalarmi ciò che non ti convince.
 - [x] Ripasso quotidiano del 18/12
-- [ ] Ripasso settimanale, mensile e recupero (in sospeso dal 14/12)
+- [ ] Ripasso settimanale, mensile e recupero (in sospeso dal 14/12, rimandati anche oggi)
+- [x] Ordine alfabetico del glossario (sistemato)
 
 ## Domande aperte / da riprendere
 
-- Ordine alfabetico del glossario sbagliato dentro molte lettere: sistemarlo?
-- Da ieri: `vagrant halt` forzato dopo 60 s; lezione 04 con due VM; issue #1 (glossario per argomenti); scelta fra PDF Typst e LaTeX.
+- `vagrant halt` forzato dopo 60 s (17/12): secondo te la VM era ancora in avvio; si lascia, e si verifica (`vagrant halt --debug`, `journalctl`) solo se ricapita.
+- Lezione 04 di track1Vagrant (due VM): controllare allora che la correzione delle porte regga.
+- Issue #1 (glossario per argomenti); scelta fra PDF Typst e LaTeX.
+- Idea «fantasiosa» per la lezione 02 (`devops_everywhere`), da scegliere.

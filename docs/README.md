@@ -50,3 +50,6 @@ Fuori da `docs/`:
 | 17/12/2026 | [Ripasso quotidiano e avvio del lab track1Vagrant](resoconti-chat/2026-12-17-ripasso.md) |
 | 17/12/2026 | [Creazione del lab gitPractice](resoconti-chat/2026-12-17-lab-gitpractice.md) |
 | 18/12/2026 | [Glossario (etimologie e recupero) e ripasso quotidiano](resoconti-chat/2026-12-18-revisione-glossario.md) |
+| 18/12/2026 | [Lab track1Vagrant, lezione 01, problema 2](resoconti-chat/2026-12-18-lab-track1vagrant.md) |
+| 18/12/2026 | [Progettazione del lab di reti (grill-me)](resoconti-chat/2026-12-18-progettazione-lab-reti.md) |
+| 18/12/2026 | [Ripresa di trap e wait (Step 8, script 7)](resoconti-chat/2026-12-18-trap-scmirroring.md) |

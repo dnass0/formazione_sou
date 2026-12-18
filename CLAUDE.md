@@ -15,6 +15,15 @@ Viene prima di tutte le altre. Prima di inviare una spiegazione, rileggila e con
 
 Se mi accorgo di aver spiegato qualcosa a metà, lo dico apertamente e lo completo.
 
+## Gestione dell'effort
+
+L'effort (quanto ragiona Claude prima di rispondere) lo imposti tu con `/effort` o `/model`: Claude non può cambiarlo da solo.
+
+- **xhigh:** progettazione di lab, lezioni e correttori; capitoli del libro; collaudo dei problemi.
+- **high:** lezioni a problemi e spiegazioni di livello 3.
+- **medium:** ripassi, aggiornamento di resoconti, registro, diario e piano.
+- Quando il lavoro passa a una fascia diversa, Claude lo dice e **chiede sempre** prima: «propongo di passare a effort X perché…». Il cambio lo fai tu.
+
 ## All'inizio di ogni chat
 
 Prima di tutto leggi l'ultimo resoconto in `docs/resoconti-chat/` (e i test aperti in `docs/test/`), così sai dove eravamo rimasti. Poi riassumimi in poche righe da dove ripartiamo e cosa resta in sospeso.
