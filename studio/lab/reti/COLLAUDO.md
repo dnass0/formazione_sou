@@ -32,6 +32,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ip(8)` | scelta della famiglia (`-6`) | da verificare sulla VM |
 | `dnsmasq(8)` | annunci dei router (`enable-ra`), intervalli «ra-only», lavoro su una sola interfaccia, DNS spento | da verificare sulla VM |
 | `nm-settings(5)` | *stable privacy* (`addr-gen-mode`) | da verificare sulla VM |
+| `ncat(1)` | ascolto, `-k`, esecuzione di un comando per connessione, UDP | da verificare sulla VM (Rocky ha nmap-ncat 7.92) |
+| `ss(8)` | scelte per ascolto/TCP/UDP/numeri, significato di `Recv-Q` e `Send-Q` per i socket in ascolto, sezioni *STATE-FILTER* ed *EXPRESSION* | da verificare sulla VM |
+| `nft(8)` | elenco di tutte le regole (`list ruleset`) | da verificare sulla VM |
+| `ascii(7)` | presenza della pagina (pacchetto `man-pages`) | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -64,3 +68,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 04.1.2 Costruisci | **non collaudato**: il kernel del container ha IPv6 spento (`ipv6.disable=1`) | — | da collaudare sulla VM: soluzione giusta e una senza inoltro IPv6; tempi di DAD (`ATTESA=3`) |
 | 04.1.3 Costruisci | **non collaudato**, stesso motivo | — | da collaudare sulla VM: `dnsmasq` con RA nel namespace, rotta `proto ra`, flag `dynamic`; tempi (`ATTESA=6`) |
 | 04.1.4 Guasto | **non collaudato**, stesso motivo | — | da collaudare sulla VM: le quattro cause, riparazione sul posto, rete rifatta bocciata; formato «Time exceeded: Hop limit» letto da `salti` |
+| 05.1.0 Previsioni | a mano, con Claude | — | — |
+| 05.1.1 Previsione del filo | container: sequenza giusta (11 segmenti) passa, chiusura in tre bocciata | 4, 91 | prova sulla VM (server e client in Python con pause fisse: controllare che la sequenza resti stabile anche lì) |
+| 05.1.2 Risposte | container: letture con `ss` passano, porta del server al posto dell'effimera bocciata | 4, 91 | prova sulla VM |
+| 05.1.3 Risposte | container: misure dal client con `ncat` passano, «rifiutata» scambiata per «scartata» bocciata | 4, 91 | prova sulla VM |
+| 05.2.1 Byte a byte | container: lettura giusta (Python) passa, lunghezza UDP senza intestazione bocciata | 4, 91 | prova sulla VM |
+| 05.2.2 Costruisci | container: giusta passa, servizio in ascolto su tutti gli indirizzi bocciato | 4, 91 | prova sulla VM con `ncat` di Rocky (`-c`, eco UDP con `-e /bin/cat`) |
+| 05.2.3 Riga | container: filtro di `ss` per stato e porta passa, `grep` (conta anche CLOSE-WAIT) bocciato | 4, 91 | prova sulla VM |
+| 05.2.4 Guasto | container: le quattro cause provate, non riparata bocciata, riparata passa | 4, 91, 6, 2 | prova sulla VM; manca la prova «rete rifatta da capo» (stesso meccanismo del 03.3.2, collaudato lì) |

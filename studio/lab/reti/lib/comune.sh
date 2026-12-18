@@ -289,6 +289,7 @@ confronta_filo() {
         return 1
     fi
     previsto=$(righe_previsione "$f")
+    visto=$(tr "[:upper:]" "[:lower:]" <<<"$visto")
     if [[ $previsto == "$visto" ]]; then
         passa "$d"
         return 0
