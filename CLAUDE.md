@@ -39,7 +39,7 @@ Il metodo è in `docs/ripasso/README.md`: leggilo prima di ogni ripasso.
 - **Inizio conversazione:** controlla nel diario del mese (`docs/ripasso/AAAA-MM.md`) se il ripasso quotidiano di oggi è fatto. Se manca, proponilo prima di tutto il resto; se è la prima conversazione della settimana o del mese, poi il settimanale e il mensile. Con «salta» lo registri come saltato.
 - **Registro:** dopo ogni domanda aggiorna `docs/ripasso/argomenti.md` (esito, livello, prossima, forma usata) e il diario del mese.
 - **Durante lo studio:** in lezioni, problemi ed esercizi, ogni errore o «non so» che va nel diario della lezione entra anche in `argomenti.md`, senza che te lo chieda.
-- **Aree:** il registro è diviso in area Linux e area Scripting, e dentro per argomento. Su richiesta faccio «ripasso Linux», «ripasso Scripting» o «ripasso generale» (dettagli nel metodo).
+- **Aree:** il registro è diviso in area Linux, area Scripting e area Reti, e dentro per argomento. Su richiesta faccio «ripasso Linux», «ripasso Scripting», «ripasso Reti» o «ripasso generale» (dettagli nel metodo).
 
 ## Domande lasciate indietro
 
@@ -170,6 +170,20 @@ Ripasso veloce (1–2 giorni) di comandi e concetti della *Rocky Linux Admin Gui
 2. **Ritmo veloce**: niente lezioni lunghe. Le spiegazioni restano complete (Regola n. 1), ma brevi e mirate al punto debole emerso; se un approfondimento si allunga, proponi di rimandarlo al libro.
 3. Le soluzioni dei problemi «Sistema» non si scrivono da nessuna parte del repo: nel Diario vanno solo errori, domande e cosa me li ha fatti capire.
 4. La prova finale (lezione 15) si fa senza indizi e senza Claude; dopo il riavvio si guardano insieme i compiti bocciati, facendomi prevedere perché.
+
+### Lab di reti (`studio/lezioni/reti/`, `studio/lab/reti/`)
+
+Un lab grande sulle reti, dal filo Ethernet ai servizi, in due tappe. Percorso, mappa e tipi di problema in `studio/lezioni/reti/00-percorso.md`; ogni modulo è una cartella con un README (mappa, disegno della rete, tempi) e da una a tre lezioni. Valgono **tutte** le regole delle lezioni di scripting qui sopra, con queste differenze:
+
+1. **Tappe.** Tappa 1 (moduli 01-09) prima dell'esame della Track 1: la pila fino a DNS e NAT e la rete dell'EX200. Tappa 2 (moduli 10-25) dopo l'esame. Le certificazioni della mappa sono un riferimento, non un vincolo.
+2. **Macchina.** Si lavora nella VM «reti» creata dal `Vagrantfile` di `studio/lab/reti/` (dal modulo 08 anche `reti-b`; nella Tappa 2 `reti-docker`), mai su `lab-rocky`. Il kit gira dentro la VM con `sudo`: `sudo ./prepara.sh MM L [--seme N]`, `sudo ../../../verifica.sh MM L P`, `verifica.sh MM`, `verifica.sh stato`. Il registro del terminale è `~/lab.log` (`script -f -q -a ~/lab.log`), che leggo con `vagrant ssh reti -c 'tail -n 100 ~/lab.log'` quando lo studente me lo chiede.
+3. **Forme.** Oltre a Previsioni, Riga, Risposte, Sistema e Ripara: **Costruisci** (forma base: dal disegno si costruisce la rete; il correttore prova chi raggiunge chi e per quale strada), **Guasto** (`prepara.sh` costruisce e rompe in un punto nascosto: diagnosi in `risposte.txt` e riparazione sul posto; un guasto in uno strato noto alla fine del modulo 03, uno strato qualsiasi in 04-07, a tempo nel 09, guasti multipli nella Tappa 2), **Previsione del filo** (i pacchetti che passeranno, confrontati con una cattura vera solo sui campi chiave), **Byte a byte** (un pacchetto in esadecimale decifrato a mano), **Attacco e difesa** (solo modulo 22, solo nel lab chiuso). Al massimo una forma speciale per lezione oltre a Costruisci e Guasto.
+4. **Consegna.** Moduli 01-07: uno script `pN.sh` che costruisce la rete da zero; il correttore cancella tutti i namespace e lo lancia (Infrastructure as Code). Moduli 08-09: lavoro a mano e correttore sullo stato del sistema, anche dopo un riavvio. Tappa 2: di norma script o file di topologia.
+5. **Varianti.** Dove ha senso `prepara.sh` sceglie una variante da un seme e la scrive in `dati/variante.txt`; per riprovare lo stesso caso si usa `--seme N`. Nel ripasso a intervalli posso proporre un problema con un seme nuovo.
+6. **Prove senza Claude.** La prova di tappa (modulo 09, lezione 2) e la prova finale (modulo 25) si fanno a tempo, senza indizi e senza Claude; dopo si guardano insieme i compiti bocciati, facendogli prevedere perché.
+7. **Fili e catture.** Quando lo studente incolla una cattura di `tcpdump`, prima gli chiedo di leggere lui una riga campo per campo; i campi nuovi si spiegano dal nome (sigle sciolte), come ogni altra parola.
+8. **La teoria va nel libro** dopo la scoperta: i capitoli 17-28 della Parte I e quelli della Parte II (dal 50). Finché un capitolo non esiste, le lezioni rimandano all'indice del libro; quando lo scrivo, sostituisco quei rimandi con il link al capitolo.
+9. **Collaudo.** Lo stato del collaudo di ogni problema, e le pagine di `man` ancora da verificare sulla VM, sono in `studio/lab/reti/COLLAUDO.md` (mai soluzioni). Prima di indicare allo studente una sezione di manuale segnata «da verificare», la controllo via ssh sulla VM «reti».
 
 ## Contesto del percorso
 

@@ -166,6 +166,7 @@ Hypervisor: VirtualBox (già installato sul Mac: Intel x86_64, 16 GB di RAM).
 
 - [~] **Lab di scripting** ([percorso](studio/lezioni/scripting/00-percorso.md)): lezione 01 ✅, lezione 13 (espansioni e virgolette) in corso
 - [ ] **Lab AdminLinux** ([percorso](studio/lezioni/adminLinux/00-percorso.md)): 15 lezioni di comandi sulla *Admin Guide*, non iniziato
+- [ ] **Lab di reti** ([percorso](studio/lezioni/reti/00-percorso.md)): 25 moduli in due tappe nella VM «reti»; Tappa 1 (moduli 01-09, la pila fino a DNS e NAT e la rete dell'EX200) stimata in 4 giornate prima dell'esame, Tappa 2 dopo l'esame
 - [x] Libro di testo ([`docs/libro/`](docs/libro/README.md)) e glossario, aggiornati a ogni sessione
 - [x] Ripasso a intervalli ([`docs/ripasso/`](docs/ripasso/README.md)), attivo dall'08/12
 - [x] Installazione manuale di Arch Linux in VM, BIOS + MBR, in gruppo (30/10 – 02/11)

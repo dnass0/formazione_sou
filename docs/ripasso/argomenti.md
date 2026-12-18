@@ -8,7 +8,7 @@ aliases:
 
 Il metodo è in [README](README.md). Esiti: ✅ al primo colpo, ◐ giusta dopo uno o più indizi, ❌ risposta chiesta o lasciata. La fonte `lezione` indica un errore registrato durante una lezione, un problema, un esercizio, un test o un'interrogazione.
 
-Il registro è diviso in **aree** (`## Linux`, `## Scripting`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
+Il registro è diviso in **aree** (`## Linux`, `## Scripting`, `## Reti`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
 
 Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 07/12. Gli altri argomenti entrano man mano.
 
@@ -596,3 +596,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-14
 - **Esiti:** 2026-12-07 ❌ lezione
 - **Forme usate:** `printf "%s \n" "host: $host" …` e correttore (2026-12-07)
+
+## Reti
+
+Gli argomenti del [lab di reti](../../studio/lezioni/reti/00-percorso.md) e dei capitoli di rete del libro. Entrano man mano, dagli errori nei Diari delle lezioni e dai ripassi.
