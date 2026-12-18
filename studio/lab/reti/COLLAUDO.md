@@ -29,6 +29,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ip-link(8)` | il tipo `dummy` | da verificare sulla VM |
 | `ipcalc(1)` | presenza del comando (pacchetto `ipcalc`, aggiunto al provisioning) | da verificare sulla VM |
 | `tracepath(8)` | `-n` | da verificare sulla VM |
+| `ip(8)` | scelta della famiglia (`-6`) | da verificare sulla VM |
+| `dnsmasq(8)` | annunci dei router (`enable-ra`), intervalli «ra-only», lavoro su una sola interfaccia, DNS spento | da verificare sulla VM |
+| `nm-settings(5)` | *stable privacy* (`addr-gen-mode`) | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -56,3 +59,8 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 03.2.3 Costruisci | container: giusta passa, strada più corta all'andata bocciata | 3, 58 | prova sulla VM |
 | 03.3.1 Risposte | container: risposte misurate sul filo passano, codice 13 scambiato con 1 bocciato | 3, 58, 11, 200, 7 | prova sulla VM (l'attesa ARP di Rocky prima del codice 1) |
 | 03.3.2 Guasto | container: tutte e quattro le cause provate; diagnosi senza riparazione bocciata, riparazione sul posto passa, rete rifatta da capo bocciata | 3, 58, 11, 200, 7 | prova sulla VM |
+| 04.1.0 Previsioni | a mano, con Claude | — | — |
+| 04.1.1 Risposte | container: i conti del kit (forma canonica, forma estesa, EUI-64, multicast sollecitato) confrontati con `ipaddress` di Python su 300 semi, nessuna differenza | 1-300 | prova del problema sulla VM |
+| 04.1.2 Costruisci | **non collaudato**: il kernel del container ha IPv6 spento (`ipv6.disable=1`) | — | da collaudare sulla VM: soluzione giusta e una senza inoltro IPv6; tempi di DAD (`ATTESA=3`) |
+| 04.1.3 Costruisci | **non collaudato**, stesso motivo | — | da collaudare sulla VM: `dnsmasq` con RA nel namespace, rotta `proto ra`, flag `dynamic`; tempi (`ATTESA=6`) |
+| 04.1.4 Guasto | **non collaudato**, stesso motivo | — | da collaudare sulla VM: le quattro cause, riparazione sul posto, rete rifatta bocciata; formato «Time exceeded: Hop limit» letto da `salti` |
