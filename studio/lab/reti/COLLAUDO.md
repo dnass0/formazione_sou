@@ -36,6 +36,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ss(8)` | scelte per ascolto/TCP/UDP/numeri, significato di `Recv-Q` e `Send-Q` per i socket in ascolto, sezioni *STATE-FILTER* ed *EXPRESSION* | da verificare sulla VM |
 | `nft(8)` | elenco di tutte le regole (`list ruleset`) | da verificare sulla VM |
 | `ascii(7)` | presenza della pagina (pacchetto `man-pages`) | da verificare sulla VM |
+| `dnsmasq(8)` | solo DHCP, intervallo e durata, prenotazione per MAC (`dhcp-host`), opzione router, relay (`dhcp-relay`) | da verificare sulla VM |
+| `dhclient(8)` | uscita a parole (`-v`), file della concessione | da verificare sulla VM |
+| `/etc/services` | righe `67/udp` e `68/udp` | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -76,3 +79,8 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 05.2.2 Costruisci | container: giusta passa, servizio in ascolto su tutti gli indirizzi bocciato | 4, 91 | prova sulla VM con `ncat` di Rocky (`-c`, eco UDP con `-e /bin/cat`) |
 | 05.2.3 Riga | container: filtro di `ss` per stato e porta passa, `grep` (conta anche CLOSE-WAIT) bocciato | 4, 91 | prova sulla VM |
 | 05.2.4 Guasto | container: le quattro cause provate, non riparata bocciata, riparata passa | 4, 91, 6, 2 | prova sulla VM; manca la prova «rete rifatta da capo» (stesso meccanismo del 03.3.2, collaudato lì) |
+| 06.1.0 Previsioni | a mano, con Claude | — | — |
+| 06.1.1 Previsione del filo | container: DORA (client nuovo) e Request-Ack (client che ricorda) passano, sequenze sbagliate bocciate | 8, 21 | prova sulla VM (`dhclient` 4.4 di Rocky: messaggio di INIT-REBOOT) |
+| 06.1.2 Costruisci | container: giusta passa, senza prenotazione bocciata | 8, 21, 7, 4 | prova sulla VM |
+| 06.1.3 Costruisci | container: giusta passa, senza rotta di ritorno sul server bocciata | 8, 21, 7, 4 | prova sulla VM |
+| 06.1.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa | 8, 21, 7, 4 | prova sulla VM |
