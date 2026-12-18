@@ -309,3 +309,34 @@ confronta_filo() {
 # esadecimale: stampa i byte (in un file binario o da stdin) come le righe di
 # un analizzatore: posizione, 16 byte in esadecimale.
 esadecimale() { od -An -tx1 -v -w16 "$@" | awk '{printf "%04x  %s\n", (NR-1)*16, substr($0,2)}'; }
+
+# ---- Lettura del filo ------------------------------------------------------
+
+# mappa_nomi: «indirizzo nome» per ogni MAC e ogni IP di ogni namespace, così
+# una cattura si può riscrivere con i nomi delle macchine.
+mappa_nomi() {
+    local ns
+    for ns in $(ip netns list 2>/dev/null | awk '{print $1}'); do
+        ip -n "$ns" -o link show 2>/dev/null | awk -v n="$ns" '/link\/ether/ {for (i = 1; i <= NF; i++) if ($i == "link/ether") print $(i + 1), n}'
+        ip -n "$ns" -o addr show 2>/dev/null | awk -v n="$ns" '$3 == "inet" || $3 == "inet6" {sub("/.*", "", $4); print $4, n}'
+    done
+    echo "ff:ff:ff:ff:ff:ff tutti"
+    echo "255.255.255.255 tutti"
+}
+
+# filo_l2 FILE_PCAP: una riga «tipo da a» per ogni frame ARP e ICMP (eco),
+# con i nomi delle macchine al posto dei MAC. Il resto (IPv6, LLDP...) è rumore.
+filo_l2() {
+    local mappa
+    mappa=$(mappa_nomi)
+    tcpdump -nn -e -r "$1" 2>/dev/null | awk -v mappa="$mappa" '
+        BEGIN { n = split(mappa, r, "\n"); for (i = 1; i <= n; i++) { split(r[i], c, " "); nome[c[1]] = c[2] } }
+        function chi(m) { return (m in nome) ? nome[m] : "?" }
+        {
+            da = chi($2); a = $4; sub(",$", "", a); a = chi(a)
+            if ($0 ~ /Request who-has/) print "arp-richiesta", da, a
+            else if ($0 ~ /Reply [^ ]* is-at/) print "arp-risposta", da, a
+            else if ($0 ~ /ICMP echo request/) print "icmp-richiesta", da, a
+            else if ($0 ~ /ICMP echo reply/) print "icmp-risposta", da, a
+        }'
+}

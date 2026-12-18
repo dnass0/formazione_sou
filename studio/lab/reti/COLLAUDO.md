@@ -21,6 +21,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `tcpdump(1)` | stampa dell'intestazione di collegamento, stampa in esadecimale, lettura da file | da verificare sulla VM |
 | `pcap-filter(7)` | campi ICMP (`icmp[...]`), nomi simbolici dei tipi, `and` | da verificare sulla VM |
 | `/etc/protocols` | presenza del file e della riga `icmp` | da verificare sulla VM |
+| `ip-link(8)` | `address` (MAC), `master`, il tipo `bridge` e `ageing_time` (unità di misura), `arp off` | da verificare sulla VM |
+| `bridge(8)` | `bridge link`, `bridge fdb show`, la parola `permanent` | da verificare sulla VM |
+| `ip-neighbour(8)` | `add`, stato `permanent` | da verificare sulla VM |
+| `arp(7)` | stati `REACHABLE` e `STALE` | da verificare sulla VM |
+| `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
 
@@ -31,3 +36,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 01.1.2 Risposte | container: giuste passano, due sbagliate bocciate | 7, 123 | prova sulla VM |
 | 01.1.3 Riga | container: filtro giusto passa, filtro solo `icmp` bocciato | 7, 123 | prova sulla VM |
 | 01.1.4 Costruisci | container: giusta passa, con inoltro e rotte (alfa raggiunge beta) bocciata | 7, 123 | prova sulla VM |
+| 02.1.0 Previsioni | a mano, con Claude | — | — |
+| 02.1.1 Costruisci | container: giusta passa, porte fuori dal ponte bocciata | 5, 77 | prova sulla VM |
+| 02.1.2 Byte a byte | container: lettura giusta passa, mittente e cercato scambiati bocciata; il seme 5 dà una risposta ARP, il 77 una richiesta | 5, 77 | prova sulla VM |
+| 02.1.3 Risposte | container: giuste passano, centesimi al posto dei secondi bocciati | 5, 77 | prova sulla VM; se dietro l'armadio comparisse un MAC in più (quello del ponte `br1`), avvisare |
+| 02.2.1 Previsione del filo | container: previsione giusta passa, «il terzo vede tutto» bocciata | 5, 77 | prova sulla VM (formato delle righe ARP di `tcpdump -e`) |
+| 02.2.2 Costruisci | container: giusta passa, senza le voci in `h3` bocciata | 5, 77 | prova sulla VM |
+| 02.2.3 Risposte | container: giuste passano, MAC del legittimo bocciato | 5, 77 | prova sulla VM, con `arping` di Rocky |
