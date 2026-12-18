@@ -66,6 +66,14 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | *Linux Ethernet Bonding Driver HOWTO* | presenza nel pacchetto `kernel-doc` (oppure solo in rete) | da verificare sulla VM |
 | `/sys/class/net/br0/bridge/` | `bridge_id`, `root_id` letti dentro il namespace | da verificare sulla VM (nel container `ip -d link` stampa male la radice: il kit usa questi file) |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
+| `ping(8)` | dimensione dei dati (`-s`), bit DF (`-M do`, `-M dont`) | da verificare sulla VM (iputils 20210202) |
+| `tracepath(8)` | la riga `pmtu` e il riassunto finale | da verificare sulla VM |
+| `ip-link(8)` | `mtu`; tipo `vxlan` (`id`, `local`, `remote`, `dstport`, `dev`); tipo `gre` (`local`, `remote`, `ttl`, `inherit`) | da verificare sulla VM |
+| `ip-route(8)` | `get`, `flush cache`, la riga `cache expires ... mtu` | da verificare sulla VM |
+| `bridge(8)` | `fdb show` con le voci `dst` del VTEP | da verificare sulla VM |
+| `nft(8)` | opzioni di TCP (`tcp option maxseg size`) e MTU della rotta (`rt mtu`), sezioni sulle espressioni delle intestazioni e del routing | da verificare sulla VM |
+| `tcp(7)`, `ip(7)` | MSS, scoperta dell'MTU del percorso | da verificare sulla VM (pacchetto `man-pages`) |
+| `ethtool(8)` | `-K` con `tso`, `gso`, `gro` | da verificare sulla VM |
 
 ## Stato per problema
 
@@ -144,3 +152,16 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 10.3.1 Costruisci | container: priorità giuste passano; sw3 più forte di sw2 bocciato | 6, 31, 3, 2 | prova sulla VM |
 | 10.3.2 Previsione del filo | container: BPDU calcolate con un modello indipendente di 802.1D passano, costo sbagliato bocciato | 6, 31, 3, 2 | prova sulla VM (formato STP di `tcpdump -v` 4.99) |
 | 10.3.3 Guasto multiplo | container: le tre coppie di cause, non riparata bocciata, riparata passa (il correttore aspetta che STP sia d'accordo su una radice e svuota le tabelle MAC prima del ping) | 6, 31, 3, 2 | prova sulla VM |
+| 11.1.0 Previsioni | container: righe provate (MTU 1500, frammenti da 1500 e 21 byte, errore locale con DF, `tracepath` con pmtu 1400) | — | prova sulla VM (messaggi di iputils 20210202) |
+| 11.1.1 Previsione del filo | container: frammenti calcolati da un modello a parte passano, primo frammento senza «altri» bocciato | 9, 13, 21, 5, 41 | prova sulla VM (formato di `tcpdump -v`; che nel namespace del router non ci sia il riassemblaggio di conntrack) |
+| 11.1.2 Costruisci | container: MTU giuste passano, transito a 1400 da una parte sola bocciato | 9, 13, 21, 5, 41 | prova sulla VM |
+| 11.1.3 Guasto multiplo | container: le tre coppie di cause, non riparata bocciata, riparata passa | 9, 13, 21, 5, 41 | prova sulla VM |
+| 11.2.0 Previsioni | container: righe provate (due coppie di ARP, VXLAN sul cavo, MTU 1500 senza interfaccia esterna, un ping in quattro frammenti esterni) | — | prova sulla VM (l'iproute2 di Ubuntu stampa anche `fan-map`, quello di Rocky no) |
+| 11.2.1 Costruisci (GRE) | **non collaudato**: il kernel del container non ha `ip_gre` | — | da collaudare sulla VM: GRE giusto passa, senza rotta verso il tunnel bocciato; controllare il formato `GREv0` di `tcpdump` e il TTL `inherit` in `ip -d link` |
+| 11.2.2 Costruisci (VXLAN) | container: giusto passa; VNI diversi, host a 1500, VTEP senza interfaccia esterna con host a 1500 bocciati; VTEP a 1500 con host a 1450 passa | 9, 13, 21, 5, 41 | prova sulla VM; che con il VTEP senza interfaccia esterna il kernel 5.14 mandi l'ICMP «frammentazione necessaria» a nome della destinazione, come il 6.18 del container |
+| 11.2.3 Byte a byte | container: frame decifrato a parte con Python passa, «8 byte aggiunti» bocciato | 9, 13, 21, 5, 41 | prova sulla VM |
+| 11.2.4 Risposte | container: conti giusti passano; VXLAN su IPv6 come su IPv4 e trasporto sottratto invece che sommato bocciati | 5, 41 | — |
+| 11.3.0 Previsioni | container: righe provate (MSS 1460 nei due SYN, cache del server con mtu 1000, 0 byte dopo il filtro, `tracepath` dal client ancora a 1000) | — | prova sulla VM (`ncat` 7.92 con lo standard input da `/dev/null`: che riceva fino alla chiusura) |
+| 11.3.1 Costruisci | container: blocco dell'MSS su r1 passa, senza blocco bocciato | 9, 13, 21, 5, 41 | prova sulla VM |
+| 11.3.2 Guasto multiplo | container: non riparata bocciata, riparata passa, con le coppie (a2 b2), (a1 b2), (a2 b1) | 9, 13, 21, 5, 41 | prova sulla VM; che `ethtool -K` spenga TSO, GSO e GRO sulle veth di Rocky (con le offload accese il guasto si nasconde) |
+| 11.3.3 Risposte | container: MSS giusti passano, IPv6 come IPv4 bocciato, con le MTU 1500, 1280, 9000 e 1400 | 9, 13, 21, 5, 41 | — |

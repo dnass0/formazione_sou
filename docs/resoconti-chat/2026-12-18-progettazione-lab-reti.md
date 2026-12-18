@@ -75,10 +75,16 @@ Tappa 2, modulo 10 (VLAN, bonding e STP), stessa giornata, effort max:
 - **Collaudo:** il kernel del container non ha VLAN, filtro VLAN né bonding, quindi 10.1 (tranne il Byte a byte) e 10.2 sono da collaudare sulla VM; le letture JSON del kit sono provate su uscite d'esempio. STP (10.3) collaudato tutto, con un modello indipendente di 802.1D per le BPDU attese.
 - **Difetti trovati dal collaudo e corretti:** `nodo` usciva con errore dove IPv6 manca e interrompeva le catene di comandi; il kernel del container stampa male la radice in `ip -d link` (il kit ora legge `/sys/class/net/br0/bridge/`); il correttore STP guardava prima che gli switch scordassero la radice vecchia (*max age*) e prima che le tabelle MAC dimenticassero la strada di prima (in 802.1D fino a 5 minuti: ora le svuota, e la lezione lo spiega).
 
+Tappa 2, modulo 11 (MTU e reti sovrapposte), stessa giornata, effort max:
+
+- **Tre lezioni scritte** (`l1-mtuFrammentazione.md`, `l2-iTunnel.md`, `l3-ilBucoNero.md`) con 14 problemi: il pacchetto troppo grande, la previsione dei frammenti su due cavi, tre collegamenti con tre MTU, il download che si blocca (guasto multiplo fra ICMP del router, ICMP del server e MTU del transito); tunnel GRE, VXLAN fra due sedi, un frame VXLAN byte per byte, il conto dei byte; il blocco dell'MSS, il buco nero in una rete sovrapposta, l'MSS giusto. Kit in `moduli/m11.sh`.
+- **Collaudo:** tutto nel container tranne il GRE (il kernel non ha `ip_gre`), con i semi 9, 13, 21, 5 e 41: soluzioni giuste passano, ingenue bocciate.
+- **Difetti trovati dal collaudo e corretti:** il servizio di download serviva una connessione alla volta, e una connessione rimasta appesa nel buco nero bloccava quelle arrivate dopo la riparazione (ora ogni connessione ha il suo filo e al massimo 15 secondi); nella rete VXLAN del guasto le offload delle schede virtuali facevano passare i segmenti troppo grandi e nascondevano il guasto (il kit le spegne); due risposte del problema 11.2.4 e la formula di 11.3.3 erano scritte in chiaro nel kit (ora solo impronte).
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
-- [ ] **Portare su GitHub il ramo `lab-reti`**: la sessione automatica non aveva i permessi di scrittura (errore 403). Ricollegare GitHub a Claude (o installare la Claude GitHub App sul repository) e far ripartire il lavoro, oppure recuperare i commit dalla sessione prima che il contenitore venga chiuso.
+- [ ] **Portare su GitHub il ramo `lab-reti`**: la sessione automatica non aveva i permessi di scrittura (errore 403). Ricollegare GitHub a Claude (https://claude.ai/customize/connectors?auth_start=github&auth_start_force=1, oppure installare la Claude GitHub App sul repository) e far ripartire il lavoro, oppure recuperare i commit dal file `lab-reti.bundle` (`git fetch lab-reti.bundle lab-reti:lab-reti`, poi `git push origin lab-reti`).
 - [ ] `RETI_RAMO=lab-reti vagrant up` da `studio/lab/reti`: controllare che il provisioning installi tutto (in particolare `python3-scapy`, `ShellCheck`, `dhcp-client`, `wireshark-cli`, `policycoreutils-python-utils`).
 - [ ] Collaudare sulla VM i problemi segnati «da collaudare» in `studio/lab/reti/COLLAUDO.md`: tutto il modulo 04 (il kernel del contenitore aveva IPv6 spento) e i problemi «Sistema» dei moduli 08 e 09 (servono systemd, SELinux, firewalld, NetworkManager e le due VM).
 - [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
@@ -102,5 +108,10 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Moduli 10-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva.
+- Moduli 12-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10 e 11 sono scritti.
+- 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
+- 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
+- 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
+- 11.2.4: le domande sono quelle che i problemi 2 e 3 non danno già (GRE, VXLAN su IPv6, trasporto necessario per tenere 1500 dentro).
+- 11.3.0: la rete delle Previsioni si accende con `prepara.sh 11 3 --prova`.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.

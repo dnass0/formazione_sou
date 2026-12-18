@@ -5,22 +5,25 @@ Ogni collegamento ha una dimensione massima del pacchetto (MTU). Cosa succede qu
 ## La rete
 
 ```text
-  sito A                                                 sito B
- +----+    +-----+   rete di trasporto (MTU 1400)  +-----+    +----+
- | a  |----| ta  |=================================| tb  |----| b  |
- +----+    +-----+    tunnel GRE / VXLAN            +-----+    +----+
-                      [IP esterno][UDP 4789][VXLAN][Ethernet][IP][...]
+   sede A                                                      sede B
+ +----+     +-----+               +------+               +-----+     +----+
+ | a1 |-----| gwA |---------------| inet |---------------| gwB |-----| b1 |
+ +----+     +-----+               +------+               +-----+     +----+
+               |                                            |
+               +=========== tunnel GRE o VXLAN =============+
+
+ su internet:  [IP esterno][UDP 4789][VXLAN][Ethernet][IP][dati]
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — MTU e frammentazione](l1-mtuFrammentazione.md) | Il pacchetto troppo grande, i frammenti su due cavi, tre collegamenti con tre MTU, il download che si blocca | 0-3 | Previsioni, Previsione del filo, Costruisci, Guasto multiplo | 1,5 h | — |
+| [2 — I tunnel](l2-iTunnel.md) | Due sedi unite da GRE, poi nella stessa rete con VXLAN; un frame VXLAN byte per byte; il conto dei byte | 0-4 | Previsioni, Costruisci, Byte a byte, Risposte | 2 h | — |
+| [3 — Il buco nero](l3-ilBucoNero.md) | I download senza gli ICMP (blocco dell'MSS), il buco nero dentro una rete sovrapposta, l'MSS giusto | 0-3 | Previsioni, Costruisci, Guasto multiplo, Risposte | 1,5 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — MTU e frammentazione | Il pacchetto troppo grande, la frammentazione e il PMTUD | Previsione del filo, Guasto | — | — |
-| 2 — I tunnel | Due siti uniti da GRE, poi da VXLAN; l'intestazione VXLAN letta byte per byte | Costruisci, Byte a byte (VXLAN) | — | — |
-| 3 — Il buco nero | Siti che si vedono con il ping ma non con HTTPS | Guasto multiplo | — | — |
+Si lavora nei namespace della VM «reti». Il tunnel GRE usa il modulo del kernel `ip_gre`, che Rocky carica da solo.
 
 ## La teoria
 

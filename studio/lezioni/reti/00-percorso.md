@@ -31,8 +31,8 @@ Si va nell'ordine dei numeri: ogni modulo usa ciò che hanno costruito i precede
 | 07 | [Nomi e traduzioni](07-nomiTraduzioni/README.md) | 1 | CCNA: servizi IP (DNS, NAT) · RHCSA: risoluzione dei nomi · LPIC-2: DNS client | Previsione del filo | 3 h | — |
 | 08 | [Servizi EX200](08-serviziEx200/README.md) | 1 | RHCSA: SSH, NFS, autofs, chrony, firewalld · LPIC-2: NFS | — | 3 h | — |
 | 09 | [La rete su RHEL](09-reteSuRhel/README.md) | 1 | RHCSA: nmcli, IPv4 e IPv6 statici, nome host | Prova di tappa | 3 h | — |
-| 10 | [VLAN, bonding e STP](10-vlanBondingStp/README.md) | 2 | CCNA: accesso (VLAN, trunk, EtherChannel, STP) · ENCOR: switching | Byte a byte | 5 h | — |
-| 11 | [MTU e reti sovrapposte](11-mtuOverlay/README.md) | 2 | ENCOR: tunnel GRE e VXLAN · CKA: overlay · ANS-C01: MTU | Byte a byte | 5 h | — |
+| 10 | [VLAN, bonding e STP](10-vlanBondingStp/README.md) | 2 | CCNA: accesso (VLAN, trunk, EtherChannel, STP) · ENCOR: switching | Byte a byte, Previsione del filo | 5 h | — |
+| 11 | [MTU e reti sovrapposte](11-mtuOverlay/README.md) | 2 | ENCOR: tunnel GRE e VXLAN · CKA: overlay · ANS-C01: MTU | Previsione del filo, Byte a byte | 5 h | — |
 | 12 | [OSPF](12-ospf/README.md) | 2 | CCNA: connettività IP (OSPFv2) · ENCOR: OSPF | Previsione del filo | 5 h | — |
 | 13 | [BGP](13-bgp/README.md) | 2 | ENCOR: eBGP · ANS-C01: BGP verso il cloud | Previsione del filo | 5 h | — |
 | 14 | [nftables e conntrack](14-nftablesConntrack/README.md) | 2 | SCOR: firewall · CKS: isolamento · LPIC-2: netfilter | — | 5 h | — |

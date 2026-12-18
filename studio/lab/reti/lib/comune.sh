@@ -389,6 +389,7 @@ cavo() {
     ip link add "$2" netns "$1" type veth peer name "$5" netns "$4"
     if [[ $3 != - ]]; then ip -n "$1" addr add "$3" dev "$2"; fi
     if [[ $6 != - ]]; then ip -n "$4" addr add "$6" dev "$5"; fi
-    ip -n "$1" link set "$2" up
-    ip -n "$4" link set "$5" up
+    # «dev» davanti al nome: un'interfaccia chiamata per esempio «a» non va letta come «address»
+    ip -n "$1" link set dev "$2" up
+    ip -n "$4" link set dev "$5" up
 }
