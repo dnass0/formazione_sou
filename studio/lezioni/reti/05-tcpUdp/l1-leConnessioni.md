@@ -136,7 +136,7 @@ Dopo il primo SYN, quasi ogni segmento ha l'ACK acceso: perché? E alla porta ch
 
 <details><summary>Indizio 2</summary>
 
-Per i socket in ascolto le colonne `Recv-Q` e `Send-Q` non vogliono dire ciò che dice il nome. Cosa dice `man ss`, o la documentazione del kernel, su quelle colonne per un socket in ascolto?
+Per i socket in ascolto le colonne `Recv-Q` e `Send-Q` non vogliono dire ciò che dice il nome: un socket in ascolto non manda dati. Nelle Previsioni il servizio di `ncat` in ascolto mostrava un numero in `Send-Q`: cosa potrebbe contare? Cerca la parola *backlog* in `man 2 listen`.
 
 </details>
 

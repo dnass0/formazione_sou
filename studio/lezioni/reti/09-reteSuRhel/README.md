@@ -21,7 +21,7 @@ I nomi delle schede (`eth0`, `eth1`, `eth2` oppure `enp0s3`, `enp0s8`, `enp0s9`)
 
 | Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
 |---|---|---|---|---|---|
-| [1 — NetworkManager](l1-networkManager.md) | Un profilo statico IPv4 e IPv6, un nome, una rotta che sopravvive al riavvio | 0-3 | Previsioni, Sistema | 1,5 h | — |
+| [1 — NetworkManager](l1-networkManager.md) | Un profilo statico IPv4 e IPv6, un nome, una rotta che sopravvive al riavvio | 0-4 | Previsioni, Sistema, Risposte | 1,5 h | — |
 | [2 — Prova di tappa](l2-provaDiTappa.md) | Una simulazione d'esame su tutta la Tappa 1, con un guasto a tempo | 1-6 | Prova di tappa | 1,5 h | — |
 
 ## La teoria

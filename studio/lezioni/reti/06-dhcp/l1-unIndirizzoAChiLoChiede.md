@@ -142,7 +142,7 @@ Prima il server da solo: lancia `dnsmasq` in `srv` con il minimo che ti sembra n
 
 <details><summary>Indizio 2</summary>
 
-`man dnsmasq` ha una sezione di esempi e, per ogni scelta, la forma lunga e quella corta. Cerca le parole *range*, *host* e *router*: che forma hanno, e cosa vuole ognuna?
+In `man dnsmasq` ogni scelta ha una forma lunga e spesso una corta. Cerca le parole *range*, *host* e *router* (l'opzione router è una delle *dhcp-option*): che forma hanno le scelte che le contengono, e cosa vuole ognuna?
 
 </details>
 

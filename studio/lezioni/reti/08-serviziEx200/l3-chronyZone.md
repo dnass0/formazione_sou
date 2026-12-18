@@ -117,6 +117,12 @@ Il correttore su `reti` controlla che SSH sulla 2222, `/mnt/condivisa` e l'ora d
 
 **Verifica.** `sudo ../../../verifica.sh 08 3 3`
 
+<details><summary>Indizio 1</summary>
+
+Per la precedenza: in `man firewalld.zones` cerca come firewalld sceglie la zona di un pacchetto. Per le cartelle: `man firewalld` elenca dove legge la configurazione; poi guarda cosa è cambiato sul disco di `reti-b` dopo il problema 2.
+
+</details>
+
 **Dopo.** Che differenza c'è fra i file in `/usr/lib/firewalld/zones/` e quelli della cartella della risposta 4? Cosa succede a una zona di sistema quando la cambi?
 
 ---

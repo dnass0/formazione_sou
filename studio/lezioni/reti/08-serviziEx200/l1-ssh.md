@@ -110,7 +110,7 @@ Per spegnere la password solo per un utente: `man sshd_config`, cerca `Match`. D
 >
 > **Perché conta.** Una copia che perde le date fa sembrare tutto nuovo ai backup; una che segue i collegamenti invece di copiarli duplica dati o esce dalla cartella.
 
-**Compito.** Su `reti-b`, `/srv/copia` deve contenere esattamente ciò che c'è in `/srv/da-copiare`: stessi nomi, tipi, permessi, date di modifica, dimensioni e destinazioni dei collegamenti. Il proprietario non conta. Il correttore confronta da `reti`, passando da SSH come `ospite`.
+**Compito.** La cartella `/srv/copia` la crei tu su `reti-b`, e appartiene a `ospite`. Alla fine deve contenere esattamente ciò che c'è in `/srv/da-copiare` di `reti`: stessi nomi, tipi, permessi, date di modifica, dimensioni e destinazioni dei collegamenti. Il proprietario non conta. Il correttore confronta da `reti`, passando da SSH come `ospite`.
 
 **Verifica.** `sudo ../../../verifica.sh 08 1 2`, su `reti`.
 

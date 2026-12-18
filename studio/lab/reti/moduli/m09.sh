@@ -76,8 +76,8 @@ p_09_1_3() {
 }
 
 p_09_1_4() {
-    risposta_h cartella_dei_profili 0c9b914663c224a4 9d98f9f95ac5e091
-    risposta_h formato_dei_profili 44603219e9396923
+    risposta_h file_di_lab_statico 322240cd42175ac8
+    risposta_h permessi_del_file 284b7e6d788f363f 33a243e5c5cb90b6 57a74db13a2bf4f8 799d8c39e9c38a8c
     risposta_h comando_che_rilegge_i_file ecf0ed2672336da6 e4f4220c6e1b542b a1196ba35e23b5ef
 }
 

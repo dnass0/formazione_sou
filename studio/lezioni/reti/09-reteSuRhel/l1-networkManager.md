@@ -177,11 +177,19 @@ Le impostazioni che contengono un elenco si possono riscrivere tutte o allungare
 
 | Chiave | Domanda |
 |---|---|
-| `cartella_dei_profili` | La cartella in cui NetworkManager di Rocky 9 salva i profili creati con `nmcli` |
-| `formato_dei_profili` | Il nome del formato di quei file |
+| `file_di_lab_statico` | Il percorso completo del file in cui NetworkManager ha salvato il profilo `lab-statico` |
+| `permessi_del_file` | I permessi di quel file, in ottale |
 | `comando_che_rilegge_i_file` | Il comando `nmcli` che fa rileggere i file dei profili dopo averli cambiati con un editor |
 
 **Verifica.** `sudo ../../../verifica.sh 09 1 4`
+
+<details><summary>Indizio 1</summary>
+
+Dopo il problema 1 il profilo `lab-statico` è stato scritto da qualche parte: nelle Previsioni hai già guardato la cartella giusta. Come leggi i permessi in ottale di un file (`man stat`)? Per il comando: in `man nmcli`, fra i verbi di `connection`, quale parla di ricaricare i file dal disco?
+
+</details>
+
+**Dopo.** Perché quei permessi, e non quelli di un file qualunque? Cosa c'è nel file che non deve leggere chiunque (pensa a un profilo Wi-Fi o VPN)? Se cambi `lab-statico` con un editor e lo fai rileggere, la scheda cambia subito? Cosa manca?
 
 ---
 

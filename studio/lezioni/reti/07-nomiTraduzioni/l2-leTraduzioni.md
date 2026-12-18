@@ -116,7 +116,7 @@ La regola deve dire «se il pacchetto esce da `fuori`, cambiagli la sorgente». 
 
 <details><summary>Indizio 2</summary>
 
-`man nft`: in fondo alla pagina ci sono esempi di tabelle e catene; cerca poi la parola *masquerade*. Scrivi una riga alla volta e dopo ognuna guarda il risultato con l'elenco di tutte le regole.
+`man nft`: le sezioni su tabelle (*TABLES*), catene (*CHAINS*) e regole (*RULES*) dicono come crearle; poi cerca la parola *masquerade*. Scrivi un comando alla volta e dopo ognuno guarda il risultato con l'elenco di tutte le regole.
 
 </details>
 

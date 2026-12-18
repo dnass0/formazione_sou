@@ -65,6 +65,9 @@ Revisione a effort max (stessa giornata):
 - **Indizi:** riscritti quelli che elencavano le scelte da cercare o i passi da fare (04.1.3, 05.2.2, 06.1.2, 07.1.2, 07.2.2, 08.2.1): ora partono da una prova o da una domanda; tolto un comando quasi risolutivo (`bridge fdb show`) da un «Dopo» e da un indizio del modulo 02.
 - **Previsioni:** 05.1.0 riscritto (`ncat -l ... &` in sottofondo si fermava leggendo la tastiera e lasciava processi vivi in un namespace cancellato).
 - **Disegni:** ridisegnati 03.2 (problemi 2 e 3), 06.1 (problema 2 e README), 07.2 (problemi 2 e 3).
+- **Controllo strutturale** di tutti i problemi (Situazione, contesto con scenario e «Perché conta», Compito, Verifica, indizi numerati, Dopo): aggiunti gli indizi di 08.3.3 e indizi e «Dopo» di 09.1.4.
+- **09.1.4 rifatto:** due delle tre risposte erano già nelle Previsioni e nel contesto; ora chiede il file del profilo `lab-statico` e i suoi permessi.
+- **Rimandi alla documentazione:** tolte tre affermazioni non verificate (esempi in fondo a `man nft` e in `man dnsmasq`, gli stati ARP in `arp(7)`) e sostituite con sezioni più sicure; tutte le pagine citate restano in `COLLAUDO.md` da verificare sulla VM.
 
 ## Cose che devo fare io
 

@@ -65,7 +65,7 @@ Lo switch impara dal MAC **sorgente** di ogni frame che riceve. Dopo il primo fr
 
 </details>
 
-**Dopo.** Il destinatario, quando riceve la richiesta ARP, deve a sua volta chiedere il MAC del mittente per rispondere? Perché no? Se rilanci il ping dopo un secondo, cosa passa sulla porta del mittente? E dopo dieci minuti? Guarda `ip neigh` e cerca in `man 7 arp` cosa vogliono dire `REACHABLE` e `STALE`.
+**Dopo.** Il destinatario, quando riceve la richiesta ARP, deve a sua volta chiedere il MAC del mittente per rispondere? Perché no? Se rilanci il ping dopo un secondo, cosa passa sulla porta del mittente? E dopo dieci minuti? Guarda `ip neigh` e cerca in `man ip-neighbour` cosa vogliono dire gli stati `REACHABLE` e `STALE`; `man 7 arp` racconta i tempi che li fanno cambiare.
 
 ---
 

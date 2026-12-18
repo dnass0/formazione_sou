@@ -24,7 +24,8 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ip-link(8)` | `address` (MAC), `master`, il tipo `bridge` e `ageing_time` (unità di misura), `arp off` | da verificare sulla VM |
 | `bridge(8)` | `bridge link`, `bridge fdb show`, la parola `permanent` | da verificare sulla VM |
 | `ip-neighbour(8)` | `add`, stato `permanent` | da verificare sulla VM |
-| `arp(7)` | stati `REACHABLE` e `STALE` | da verificare sulla VM |
+| `ip-neighbour(8)`, `arp(7)` | stati `REACHABLE` e `STALE`; i tempi che li fanno cambiare | da verificare sulla VM |
+| `firewalld(1)` | le cartelle della configurazione | da verificare sulla VM |
 | `ip-route(8)` | aggiunta di una rotta con next hop, tipi `prohibit`, `blackhole`, `unreachable` | da verificare sulla VM |
 | `ip-link(8)` | il tipo `dummy` | da verificare sulla VM |
 | `ipcalc(1)` | presenza del comando (pacchetto `ipcalc`, aggiunto al provisioning) | da verificare sulla VM |
@@ -42,7 +43,7 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ip-netns(8)` | i file di `/etc/netns/NOME/` montati al posto di quelli di `/etc/` | da verificare sulla VM |
 | `dig(1)` | `-x`, `+short`, sezioni *QUESTION*, *ANSWER*, *AUTHORITY*, flag `aa` | da verificare sulla VM |
 | `dnsmasq(8)` | `host-record`, `cname`, `mx-host`, `local`, `no-hosts`, `no-resolv` | da verificare sulla VM |
-| `nft(8)` | tabelle, catene con gancio `nat`, `masquerade`, `dnat` | da verificare sulla VM |
+| `nft(8)` | sezioni *TABLES*, *CHAINS*, *RULES*; catene con gancio `nat`, `masquerade`, `dnat` | da verificare sulla VM |
 | `conntrack(8)` | `-L` (pacchetto `conntrack-tools`) | da verificare sulla VM |
 | `sshd_config(5)` | `Port`, `Match`, `PasswordAuthentication`, `StrictModes` | da verificare sulla VM |
 | `semanage-port(8)` | aggiunta di una porta a `ssh_port_t` (pacchetto `policycoreutils-python-utils`: verificare che il provisioning lo porti) | da verificare sulla VM |
@@ -53,6 +54,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `auto.master(5)`, `autofs(5)` | mappe indirette con `*` e `&`, mappe dirette `/-` | da verificare sulla VM |
 | `chrony.conf(5)`, `chronyc(1)` | `allow`, `local`, `server ... iburst`, simboli di `sources` | da verificare sulla VM |
 | `nmcli(1)`, `nmcli-examples(7)`, `nm-settings(5)` | `+`/`-` sulle impostazioni, `ipv4.routes`, `connection.zone`, `connection reload` | da verificare sulla VM |
+| `listen(2)` | la parola *backlog* | da verificare sulla VM (pacchetto `man-pages`) |
+| `stat(1)` | permessi in ottale | da verificare sulla VM |
+| keyfile di NetworkManager | il file di `lab-statico` si chiama `lab-statico.nmconnection` e ha permessi 600 (lo presuppone il problema 09.1.4) | da verificare sulla VM |
 | `hosts(5)` | nome canonico e alias | da verificare sulla VM |
 | `bash(1)` | sezione *Lists* (il sottofondo con `&`); `help for` | da verificare sulla VM |
 | `exports(5)` | sezione *User ID Mapping* (`all_squash`), opzione `ro` | da verificare sulla VM |
