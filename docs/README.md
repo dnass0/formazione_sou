@@ -49,3 +49,4 @@ Fuori da `docs/`:
 | 16/12/2026 | [Libro: permessi, SSH e `find`; avvio del lab track1Vagrant](resoconti-chat/2026-12-16-libro-permessi-ssh-find.md) |
 | 17/12/2026 | [Ripasso quotidiano e avvio del lab track1Vagrant](resoconti-chat/2026-12-17-ripasso.md) |
 | 17/12/2026 | [Creazione del lab gitPractice](resoconti-chat/2026-12-17-lab-gitpractice.md) |
+| 18/12/2026 | [Glossario (etimologie e recupero) e ripasso quotidiano](resoconti-chat/2026-12-18-revisione-glossario.md) |

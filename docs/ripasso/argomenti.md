@@ -18,7 +18,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 |---|---|---|---|
 | Confondere il lavoro della shell con quello del comando (virgolette, espansioni, redirezioni; e al contrario, file argomento «aperti da bash») | Scripting | 6 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`); quotidiano 14/12 (`cat a.txt manca.txt`) |
 | Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
-| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione, mtime/creazione, bit/byte, `r`=4/`x`=1, campo/riga in `awk`) | Entrambe | 10 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime; quotidiano 17/12 (byte, ottale, `$2` come riga) |
+| Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione, mtime/creazione, bit/byte, `r`=4/`x`=1, campo/riga in `awk`, `IFS`/`FS`) | Entrambe | 12 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime; quotidiano 17/12 (byte, ottale, `$2` come riga); quotidiano 18/12 (`$1` della shell per i campi di `awk`, `IFS` per `FS`) |
 | Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
 | Hard link tra file system diversi | Linux | 2 | 18/11; 03/12 D2 |
 
@@ -60,9 +60,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Hard link e contatore dei link
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D5 · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
-- **Livello:** 1 · **Prossima:** 2026-12-01
-- **Esiti:** 2026-11-16 ◐ lezione · 2026-11-17 ✅ lezione
-- **Forme usate:** aperta (2026-11-16), esercizio 04-1 con `ls -li` (2026-11-17)
+- **Livello:** 2 · **Prossima:** 2027-01-17
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-11-17 ✅ lezione · 2026-12-18 ✅ quotidiano (2 per `b` e `c`, `cat c` stampa il contenuto; imprecisione: «tutti i file puntano agli stessi blocchi», l'inode è uno solo)
+- **Forme usate:** aperta (2026-11-16), esercizio 04-1 con `ls -li` (2026-11-17); previsione, `ln a b; ln a c; rm a; ls -l b c` (2026-12-18)
 
 #### Hard link tra file system diversi (`EXDEV`)
 - **Fonte:** [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D2
@@ -122,9 +122,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Dove sta la tabella delle partizioni (settore 0, non file system né `fstab`)
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
-- **Livello:** 0 · **Prossima:** 2026-12-02
-- **Esiti:** 2026-11-25 ❌ lezione
-- **Forme usate:** aperta, poi a passi su `sda1` dal settore 0 (2026-11-25)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-11-25 ❌ lezione · 2026-12-18 ✅ quotidiano
+- **Forme usate:** aperta, poi a passi su `sda1` dal settore 0 (2026-11-25); crocette, MBR: `fstab`, superblocco di `sda1`, settore 0, `/boot` (2026-12-18)
 
 #### Partizione: intervallo contiguo, inizio per tradurre e dimensione per i confini
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
@@ -134,9 +134,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Allineamento a 1 MiB (inizio al settore 2048)
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
-- **Livello:** 0 · **Prossima:** 2026-12-02
-- **Esiti:** 2026-11-25 ❌ lezione
-- **Forme usate:** verifica in `/sys` (2026-11-25)
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-11-25 ❌ lezione · 2026-12-18 ◐ quotidiano (settore 1: «il sistema non riconosce il fs»; con il disegno: blocco sui settori 1–8, a cavallo di due pezzi ✅; read-modify-write con l'esempio del quaderno; 2048 × 512 = 1048576 ✅, ma non riconosciuto come 1 MiB né il perché, spiegato)
+- **Forme usate:** verifica in `/sys` (2026-11-25); aperta, partizione al settore 1 contro 2048 e conto 2048 × 512, con disegno dei pezzi fisici (2026-12-18)
 
 #### Dispositivo contro formato (`fdisk` contro `mkfs`, `mkswap`, `pvcreate`)
 - **Fonte:** [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md)
@@ -270,9 +270,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Git conserva solo «eseguibile sì o no» (`100644`/`100755`); al `clone` decide la `umask`
 - **Fonte:** [resoconto 16/12](../resoconti-chat/2026-12-16-step8-scmirroring.md) · ripasso 2026-12-17
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ◐ quotidiano (previsto che arrivasse il `700` del Mac, poi `400` e `100`; ricavato `755` dopo gli indizi su `100755` e sulla `umask`)
-- **Forme usate:** aperta, `chmod 700` sul Mac e `git clone` sulla VM (2026-12-17)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ◐ quotidiano (previsto che arrivasse il `700` del Mac, poi `400` e `100`; ricavato `755` dopo gli indizi su `100755` e sulla `umask`) · 2026-12-18 ✅ quotidiano
+- **Forme usate:** aperta, `chmod 700` sul Mac e `git clone` sulla VM (2026-12-17); crocette, file `640` sul Mac e `umask 0002` sulla VM (2026-12-18)
 
 #### Permessi in ottale: `r` = 4, `w` = 2, `x` = 1
 - **Fonte:** ripasso 2026-12-17
@@ -366,29 +366,35 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `systemctl enable` non avvia il servizio (abilitare ≠ avviare)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-10 ✅ lezione (previsto «inactive») · 2026-12-14 ❌ quotidiano (scelto `active`, `enabled` dopo il solo `enable`)
-- **Forme usate:** previsione di `systemctl status` dopo `enable` (2026-12-10); crocette, `is-active` e `is-enabled` dopo il solo `enable` (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-10 ✅ lezione (previsto «inactive») · 2026-12-14 ❌ quotidiano (scelto `active`, `enabled` dopo il solo `enable`) · 2026-12-18 ◐ quotidiano («cambia la porta 80»; boot «controlla i servizi abilitati»; previsti file di configurazione in `.wants/`, sono link simbolici; poi verso invertito: `enable` «crea l'unit file e aggiunge `WantedBy`», invece lo legge e crea il link)
+- **Forme usate:** previsione di `systemctl status` dopo `enable` (2026-12-10); crocette, `is-active` e `is-enabled` dopo il solo `enable` (2026-12-14); aperta, cosa cambia sul disco con `enable` ed esperimento `ls -l multi-user.target.wants/` con `sshd` (2026-12-18)
 
 ### Vagrant
 
 #### `vagrant status` legge il `Vagrantfile` (e `.vagrant/`); `global-status` l'indice in `~/.vagrant.d`
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P0 D2–D3
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ❌ lezione («se Vagrant è attivo»; «cerca nei processi»; `global-status` «da `.vagrant/`»)
-- **Forme usate:** previsione dei sette comandi in una cartella vuota (2026-12-17)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ❌ lezione («se Vagrant è attivo»; «cerca nei processi»; `global-status` «da `.vagrant/`») · 2026-12-18 ✅ quotidiano
+- **Forme usate:** previsione dei sette comandi in una cartella vuota (2026-12-17); crocette, `vagrant status` in una cartella senza `Vagrantfile` (2026-12-18)
+
+#### `.vagrant/` collega il progetto alla VM con l'UUID (file `id`); senza, `not created` e `vagrant up` crea una VM nuova (la vecchia resta orfana)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D6 · [ripasso 18/12](2026-12.md) D7
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-18 ◐ quotidiano (`status` «errore», poi «spento»; `up` «ricrea i metadati»; 2 VM ✅; in `.vagrant/` solo «la chiave ssh»; con gli indizi: ambiente sì, VM no, `up` ne crea un'altra; file `id` e UUID spiegati su richiesta; esperimento con l'UUID modificato non lanciato: previsto `not created` ✅, e dal codice di Vagrant 2.4.9 un UUID scaduto fa cancellare `id`, la voce dell'indice e tutta `.vagrant/machines/default/virtualbox/`, chiave privata compresa)
+- **Forme usate:** aperta, `.vagrant/` cancellata con la VM spenta: `status`, `up`, `VBoxManage list vms` (2026-12-18)
 
 #### Box: disco già installato, stampo da copiare (non configurazione); salvata in `~/.vagrant.d/boxes`
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P0 D1–D4
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ◐ lezione («configurazione per installare più macchine con lo stesso disco»; perché in `~/.vagrant.d` ✅)
-- **Forme usate:** previsione di `vagrant box list`; aperta, perché non nel progetto (2026-12-17)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ◐ lezione («configurazione per installare più macchine con lo stesso disco»; perché in `~/.vagrant.d` ✅) · 2026-12-18 ✅ quotidiano
+- **Forme usate:** previsione di `vagrant box list`; aperta, perché non nel progetto (2026-12-17); crocette, cos'è una box (contro configurazione, VM, `.vagrant/`) (2026-12-18)
 
 #### `default` (nome della macchina per Vagrant) contro hostname (`config.vm.hostname`, quello del prompt)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D4
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ❌ lezione (previsto `default` nel prompt)
-- **Forme usate:** previsione del prompt dopo `vagrant ssh` (2026-12-17)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ❌ lezione (previsto `default` nel prompt) · 2026-12-18 ✅ quotidiano
+- **Forme usate:** previsione del prompt dopo `vagrant ssh` (2026-12-17); crocette, prompt dopo `vagrant ssh` con `config.vm.hostname` (2026-12-18)
 
 #### `vagrant ssh` per entrare (non `login`/`powershell`); il correttore usa `vagrant ssh -c`
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D4–D5
@@ -398,9 +404,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `halt` (poweroff) / `suspend` (`saved`, RAM su disco, solo questo progetto) / `destroy` (resta la box)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D7
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ◐ lezione («`suspend` le spegne tutte»; stato `suspended` invece di `saved`)
-- **Forme usate:** previsione dei tre comandi e del `vagrant up` dopo (2026-12-17)
+- **Livello:** 1 · **Prossima:** 2027-01-01
+- **Esiti:** 2026-12-17 ◐ lezione («`suspend` le spegne tutte»; stato `suspended` invece di `saved`) · 2026-12-18 ✅ quotidiano
+- **Forme usate:** previsione dei tre comandi e del `vagrant up` dopo (2026-12-17); crocette, stato dopo `vagrant suspend` (2026-12-18)
 
 ## Scripting
 
@@ -522,6 +528,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ✅ quotidiano · 2026-12-10 ◐ lezione (scritto `#!usr/bin/env bash` nello scanner; capito con la previsione) · 2026-12-17 ✅ quotidiano (`#!/bin/bash4`: `./` errore, `bash s.sh` funziona)
 - **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07); crocette, quanti processi con `#!/usr/bin/env bash` (2026-12-10); previsione su `./scanner.sh` con shebang senza `/` (2026-12-10); crocette, shebang con interprete inesistente (2026-12-17)
 
+#### Script senza shebang: `ENOEXEC`, Bash ripiega nel figlio (sottoshell, `$$` del padre); `bash prova` è un processo nuovo
+- **Fonte:** [ripasso 17/12](2026-12.md) D8 · [Capitolo 09, §8.1](../libro/09-scripting-bash.md)
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-12-17 ◐ quotidiano («il kernel usa la shell predefinita») · 2026-12-18 ◐ quotidiano (`./prova` «dà errore»; poi «numero diverso»; con l'esperimento `( echo $$ )` sul Mac: `PID: 1000`; `bash prova` prima giusto, poi «anche lui il padre», infine processo nuovo dopo l'indizio su `execve`)
+- **Forme usate:** aperta, chi esegue uno script senza shebang (2026-12-17); previsione, `echo "PID: $$"` con `./prova` e `bash prova`, esperimento `( echo $$ )` (2026-12-18)
+
 #### `bash -x`: livelli `+`, `++`, `+++` e ordine delle sostituzioni
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P4 D53–D54
 - **Livello:** 1 · **Prossima:** 2026-12-24
@@ -562,9 +574,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `awk`: campi contro righe, `NR`, pattern, `-F`
 - **Fonte:** [resoconto 19/11](../resoconti-chat/2026-11-19-lezione-file-system.md)
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-11-19 ❌ lezione (`$1` come prima riga, pattern `/bin/bash`, `[1-3]` invece di `NR <= 3`, `F:` senza trattino)
-- **Forme usate:** esercizi su `/etc/passwd` 1–4 (2026-11-19); previsione su `t.txt` di tre righe, `print NR, NF` e `$2 { print $1 }` (2026-12-17)
+- **Livello:** 0 · **Prossima:** 2026-12-25
+- **Esiti:** 2026-11-19 ❌ lezione (`$1` come prima riga, pattern `/bin/bash`, `[1-3]` invece di `NR <= 3`, `F:` senza trattino) · 2026-12-18 ◐ quotidiano (campi chiamati «variabili posizionali», `NR` «le righe», separatore dei campi «IFS»; record tagliati «con lo spazio» confuso con i campi; conclusione giusta: `-F` cambia `FS`, i record dipendono dagli a capo; `RS` dato da Claude)
+- **Forme usate:** esercizi su `/etc/passwd` 1–4 (2026-11-19); previsione su `t.txt` di tre righe, `print NR, NF` e `$2 { print $1 }` (2026-12-17); aperta, record e campi, `RS` e `FS`, perché `-F` non cambia `NR` (2026-12-18)
 - **Esiti (segue):** 2026-12-07 ❌ lezione (P2 D31–D32: `awk` senza input nello script, resta sul terminale; `{ $NF }` senza `print` non stampa niente) · 2026-12-17 ◐ quotidiano (`print NR, NF` letto come totali, poi `NR` sempre 1; `$2` «sarebbe la riga»; stampati i `$2` invece dei `$1`; ci è arrivato con la scomposizione della riga 1)
 
 #### `grep` distingue maiuscole e minuscole
