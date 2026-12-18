@@ -5,6 +5,7 @@
 1. Richiesta: un lab sulle reti molto approfondito e a basso livello (pila ISO/OSI, TCP/IP, NAT e tutti i protocolli principali), con percorso e documentazione basati su certificazioni di rete, anche difficili. Deve essere migliore del lab di scripting.
 2. Aggiunta al CLAUDE.md la sezione «Gestione dell'effort»: fasce xhigh, high e medium; l'effort lo cambi tu con `/effort`, Claude lo propone e chiede sempre.
 3. Avviata la progettazione seguendo a mano la skill `grill-me`; poi installata in `.claude/skills/` e rilanciata davvero dopo il riavvio della sessione.
+4. Sessione automatica (la sera, a PC spento): costruzione del lab sul ramo `lab-reti` seguendo le decisioni D1-D17: scheletro, rinumerazione del libro, regole e registri, moduli 01-09 della Tappa 1 con collaudo.
 
 ## Concetti spiegati
 
@@ -43,10 +44,44 @@ Nessuno per ora: è una sessione di progettazione.
 - `docs/README.md`: aggiunto il resoconto all'elenco.
 - `.claude/skills/grill-me/`: skill grill-me installata nel progetto (da `domeniconasso/skills`, a sua volta fork di `mattpocock/skills`).
 
+Sessione automatica, ramo `lab-reti` (commit locali: **il push su GitHub è stato rifiutato con errore 403**, sia su `lab-reti` sia su `claude/lab-reti`; vedi «Cose che devo fare io»):
+
+- `studio/lezioni/reti/00-percorso.md`: introduzione, mappa dei 25 moduli (tappa, voci di blueprint, forme, tempi, stato), come funziona un problema, i tipi di problema, preparare la VM, le fonti.
+- `studio/lezioni/reti/NN-nome/README.md` per tutti i 25 moduli: mappa, disegno ASCII della rete, ore; per la Tappa 2 le lezioni previste (da scrivere). Nel 21 le condizioni attuali del piano gratuito AWS, controllate sul sito.
+- Lezioni complete della Tappa 1: 01 (1 lezione), 02 (2), 03 (3), 04 (1), 05 (2), 06 (1), 07 (2), 08 (3), 09 (2, con la prova di tappa): 17 lezioni, circa 60 problemi.
+- `studio/lab/reti/`: `Vagrantfile` (VM `reti`, `reti-b`, `reti-docker`, provisioning con tutti gli strumenti), `prepara.sh` (semi, `--guasto`), `verifica.sh` (`MM L P`, `MM`, `stato`), `lib/comune.sh` (generatore delle varianti, pulizia dei namespace, prove di raggiungibilità e di strada a TTL crescente, lettura del filo), `moduli/m01.sh`-`m09.sh`, `COLLAUDO.md`.
+- Libro: rinumerata la Parte I (firewalld 18 → 25, SSH 19 → 26, Vagrant e Docker 27 → 34; capitoli 17-23 della pila e 24-28 dei servizi nell'indice), nuova «Parte II – Le reti in profondità» dal capitolo 50 (solo indice); link aggiornati in tutto il repo e controllati con uno script (nessun link relativo rotto); Cronologia dei capitoli spostati e del 16.
+- `CLAUDE.md`: sezione «Lab di reti»; area Reti e «ripasso Reti» nella sezione del ripasso.
+- `docs/ripasso/README.md` e `argomenti.md`: area Reti e «ripasso Reti».
+- `PIANO_STUDIO.md`: voce del lab di reti, 4 giornate per la Tappa 1.
+- `studio/README.md`, `docs/README.md`, `.gitignore`: il lab di reti.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
+- [ ] **Portare su GitHub il ramo `lab-reti`**: la sessione automatica non aveva i permessi di scrittura (errore 403). Ricollegare GitHub a Claude (o installare la Claude GitHub App sul repository) e far ripartire il lavoro, oppure recuperare i commit dalla sessione prima che il contenitore venga chiuso.
+- [ ] `RETI_RAMO=lab-reti vagrant up` da `studio/lab/reti`: controllare che il provisioning installi tutto (in particolare `python3-scapy`, `ShellCheck`, `dhcp-client`, `wireshark-cli`, `policycoreutils-python-utils`).
+- [ ] Collaudare sulla VM i problemi segnati «da collaudare» in `studio/lab/reti/COLLAUDO.md`: tutto il modulo 04 (il kernel del contenitore aveva IPv6 spento) e i problemi «Sistema» dei moduli 08 e 09 (servono systemd, SELinux, firewalld, NetworkManager e le due VM).
+- [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
+- [ ] Verificare sulla VM tutte le pagine di `man` elencate in `COLLAUDO.md` (regola del CLAUDE.md: prima di indicarle).
+- [ ] Ricontrollare la colonna «Voci di blueprint» sul PDF ufficiale degli argomenti del CCNA v2.0: il sito di Cisco non era raggiungibile dalla sessione.
+- [ ] Rigenerare i PDF del libro (`sh docs/libro/pdf/genera-pdf.sh`) dopo la rinumerazione.
 
 ## Domande aperte / da riprendere
 
+Scelte fatte da solo nella sessione automatica (da confermare):
+
+- Indizi in riquadri `<details>` (come chiesto), ma il riquadro «Il contesto» resta un callout `> [!info]` come negli altri lab.
+- Finché un capitolo del libro non esiste, le lezioni rimandano all'indice del libro e non a un file futuro: altrimenti il controllo dei link avrebbe trovato link rotti.
+- Lezioni dentro le cartelle dei moduli con nomi `lL-nomeInCamelCase.md` (es. `l1-ilPrimoCavo.md`), come `palestra/mMM/lL/`.
+- Il kit costruisce da sé le reti dei Guasti e di alcuni Risposte: quel codice è nel kit (`moduli/`), sotto la stessa regola «non leggere» degli altri lab.
+- Quando una lezione ha sia una rete da osservare sia un Guasto, la rete del Guasto si accende a parte con `prepara.sh ... --guasto`.
+- Un Guasto «riparato sul posto» si riconosce da un segno (alias) messo dal kit su ogni interfaccia: se la rete è rifatta da capo, il correttore boccia.
+- `verifica.sh stato` mostra l'ultimo esito salvato di ogni problema invece di rilanciarli: rilanciarli cancellerebbe le reti accese.
+- Nei moduli 01-07 il kit spegne IPv6 nei namespace (catture senza rumore); il modulo 04 lo accende.
+- Rotte in IPv4 di transito `/30`; reti «pubbliche» solo nei blocchi di documentazione.
+- Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
+- Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
+- Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
+- Moduli 10-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.
