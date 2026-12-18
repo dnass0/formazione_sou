@@ -39,6 +39,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `dnsmasq(8)` | solo DHCP, intervallo e durata, prenotazione per MAC (`dhcp-host`), opzione router, relay (`dhcp-relay`) | da verificare sulla VM |
 | `dhclient(8)` | uscita a parole (`-v`), file della concessione | da verificare sulla VM |
 | `/etc/services` | righe `67/udp` e `68/udp` | da verificare sulla VM |
+| `ip-netns(8)` | i file di `/etc/netns/NOME/` montati al posto di quelli di `/etc/` | da verificare sulla VM |
+| `dig(1)` | `-x`, `+short`, sezioni *QUESTION*, *ANSWER*, *AUTHORITY*, flag `aa` | da verificare sulla VM |
+| `dnsmasq(8)` | `host-record`, `cname`, `mx-host`, `local`, `no-hosts`, `no-resolv` | da verificare sulla VM |
+| `nft(8)` | tabelle, catene con gancio `nat`, `masquerade`, `dnat` | da verificare sulla VM |
+| `conntrack(8)` | `-L` (pacchetto `conntrack-tools`) | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -84,3 +89,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 06.1.2 Costruisci | container: giusta passa, senza prenotazione bocciata | 8, 21, 7, 4 | prova sulla VM |
 | 06.1.3 Costruisci | container: giusta passa, senza rotta di ritorno sul server bocciata | 8, 21, 7, 4 | prova sulla VM |
 | 06.1.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa | 8, 21, 7, 4 | prova sulla VM |
+| 07.1.0 Previsioni | a mano, con Claude | — | — |
+| 07.1.1 Previsione del filo | container: giusta passa, nome inverso non rovesciato bocciato | 12, 40 | prova sulla VM (formato delle righe DNS di `tcpdump` 4.99) |
+| 07.1.2 Costruisci | container: giusta passa, senza `local` e con il file hosts bocciata | 12, 40 | prova sulla VM |
+| 07.1.3 Risposte | container: letture giuste passano con i due ordini di `nsswitch.conf`, `getent` scambiato con `dig` bocciato | 12, 40 | prova sulla VM: su Rocky `/etc/nsswitch.conf` è un collegamento gestito da `authselect`; verificare che il montaggio per namespace funzioni |
+| 07.2.1 Previsione del filo | container: giusta passa, «senza traduzione» bocciata | 12, 40 | prova sulla VM |
+| 07.2.2 Costruisci | container: giusta passa, rotta su esterno al posto del NAT bocciata | 12, 40 | prova sulla VM |
+| 07.2.3 Costruisci | container: giusta passa, web senza gateway bocciata | 12, 40 | prova sulla VM |
+| 07.2.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa | 12, 40, 1, 9 | prova sulla VM |
