@@ -44,6 +44,16 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `dnsmasq(8)` | `host-record`, `cname`, `mx-host`, `local`, `no-hosts`, `no-resolv` | da verificare sulla VM |
 | `nft(8)` | tabelle, catene con gancio `nat`, `masquerade`, `dnat` | da verificare sulla VM |
 | `conntrack(8)` | `-L` (pacchetto `conntrack-tools`) | da verificare sulla VM |
+| `sshd_config(5)` | `Port`, `Match`, `PasswordAuthentication`, `StrictModes` | da verificare sulla VM |
+| `semanage-port(8)` | aggiunta di una porta a `ssh_port_t` (pacchetto `policycoreutils-python-utils`: verificare che il provisioning lo porti) | da verificare sulla VM |
+| `firewall-cmd(1)` | porte e servizi permanenti, zone nuove, spostare un'interfaccia, sorgenti | da verificare sulla VM |
+| `firewalld.zones(5)`, `firewalld.zone(5)` | precedenza fra sorgente e interfaccia, bersagli, cartelle delle zone | da verificare sulla VM |
+| `scp(1)`, `rsync(1)` | modalità archivio, porta SSH diversa, barra finale della sorgente | da verificare sulla VM (`rsync` va installato anche su reti-b: c'è nel provisioning) |
+| `exports(5)`, `exportfs(8)` | righe di esportazione, `root_squash`, applicare senza riavvio | da verificare sulla VM |
+| `auto.master(5)`, `autofs(5)` | mappe indirette con `*` e `&`, mappe dirette `/-` | da verificare sulla VM |
+| `chrony.conf(5)`, `chronyc(1)` | `allow`, `local`, `server ... iburst`, simboli di `sources` | da verificare sulla VM |
+| `nmcli(1)`, `nmcli-examples(7)`, `nm-settings(5)` | `+`/`-` sulle impostazioni, `ipv4.routes`, `connection.zone`, `connection reload` | da verificare sulla VM |
+| `hosts(5)` | nome canonico e alias | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -97,3 +107,16 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 07.2.2 Costruisci | container: giusta passa, rotta su esterno al posto del NAT bocciata | 12, 40 | prova sulla VM |
 | 07.2.3 Costruisci | container: giusta passa, web senza gateway bocciata | 12, 40 | prova sulla VM |
 | 07.2.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa | 12, 40, 1, 9 | prova sulla VM |
+| 08.1.0 Previsioni | a mano, con Claude | — | — |
+| 08.1.1 Sistema | **non collaudato**: il container non ha systemd, SELinux, firewalld né due VM | — | da collaudare sulla VM: soluzione giusta e una senza `semanage` (o senza firewalld), su reti e reti-b |
+| 08.1.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: `rsync` in modalità archivio passa, `scp` semplice bocciato |
+| 08.2.1 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM, anche dopo il riavvio di reti |
+| 08.2.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: mappa con `*`/`&` passa, una riga per utente bocciata |
+| 08.3.1 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM (quanto tempo serve perché compaia `^*`) |
+| 08.3.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: zona completa passa, zona senza la 2222 bocciata |
+| 08.3.3 Risposte | container: risposte giuste passano (anche scritte con maiuscole e con la barra finale), «interfaccia» bocciata | — | — |
+| 09.1.0 Previsioni | a mano, con Claude | — | — |
+| 09.1.1-09.1.3 Sistema | **non collaudati**: servono NetworkManager e le due VM | — | da collaudare sulla VM, prima e dopo un riavvio; controllare che `scheda57` trovi la terza scheda della box |
+| 09.1.4 Risposte | container: giuste passano, `ifcfg` bocciato | — | — |
+| 09.2.1-09.2.4, 09.2.6 Prova di tappa | **non collaudati**, stesso motivo | — | da collaudare sulla VM, con il riavvio; controllare il tempo segnato da `.inizio` |
+| 09.2.5 Prova di tappa (guasto a tempo) | container (con `MACCHINA=reti`): non riparato bocciato, riparato passa | 3, 5 | prova sulla VM |
