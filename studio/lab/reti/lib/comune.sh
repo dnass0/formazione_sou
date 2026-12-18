@@ -340,3 +340,54 @@ filo_l2() {
             else if ($0 ~ /ICMP echo reply/) print "icmp-risposta", da, a
         }'
 }
+
+# filo_l3 FILE_PCAP: una riga «tipo da a ttl=N» per ogni pacchetto ICMP, con i
+# nomi dei namespace al posto degli IP. Le copie del pacchetto originale che
+# ICMP riporta dentro i messaggi d'errore non contano.
+filo_l3() {
+    local mappa
+    mappa=$(mappa_nomi)
+    tcpdump -nn -v -r "$1" icmp 2>/dev/null | awk -v mappa="$mappa" '
+        BEGIN { n = split(mappa, r, "\n"); for (i = 1; i <= n; i++) { split(r[i], c, " "); nome[c[1]] = c[2] } }
+        function chi(x) { return (x in nome) ? nome[x] : "?" }
+        /^[0-9]/ { ttl = ""; if (match($0, /ttl [0-9]+/)) ttl = substr($0, RSTART + 4, RLENGTH - 4); vuole = 1; next }
+        vuole && /^    [0-9]/ {
+            vuole = 0
+            da = chi($1); a = $3; sub(":$", "", a); a = chi(a)
+            if ($0 ~ /echo request/) t = "icmp-richiesta"
+            else if ($0 ~ /echo reply/) t = "icmp-risposta"
+            else if ($0 ~ /time exceeded/) t = "icmp-tempo-scaduto"
+            else if ($0 ~ /unreachable/) t = "icmp-irraggiungibile"
+            else t = "icmp-altro"
+            print t, da, a, "ttl=" ttl
+        }'
+}
+
+# ---- Costruire le reti del kit ---------------------------------------------
+
+# nodo NOME...: namespace con lo accesa e IPv6 spento (catture senza rumore)
+nodo() {
+    local n
+    for n in "$@"; do
+        ip netns add "$n"
+        ip -n "$n" link set lo up
+        in_ns "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
+    done
+}
+# router NOME...: come nodo, con l'inoltro IPv4 acceso
+router() {
+    local n
+    for n in "$@"; do
+        nodo "$n"
+        in_ns "$n" sysctl -qw net.ipv4.ip_forward=1
+    done
+}
+# cavo NS1 IF1 IP1/P NS2 IF2 IP2/P: un cavo veth acceso, con gli indirizzi
+# (un indirizzo «-» lascia l'interfaccia senza IP)
+cavo() {
+    ip link add "$2" netns "$1" type veth peer name "$5" netns "$4"
+    [[ $3 != - ]] && ip -n "$1" addr add "$3" dev "$2"
+    [[ $6 != - ]] && ip -n "$4" addr add "$6" dev "$5"
+    ip -n "$1" link set "$2" up
+    ip -n "$4" link set "$5" up
+}

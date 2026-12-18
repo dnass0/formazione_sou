@@ -25,6 +25,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `bridge(8)` | `bridge link`, `bridge fdb show`, la parola `permanent` | da verificare sulla VM |
 | `ip-neighbour(8)` | `add`, stato `permanent` | da verificare sulla VM |
 | `arp(7)` | stati `REACHABLE` e `STALE` | da verificare sulla VM |
+| `ip-route(8)` | aggiunta di una rotta con next hop, tipi `prohibit`, `blackhole`, `unreachable` | da verificare sulla VM |
+| `ip-link(8)` | il tipo `dummy` | da verificare sulla VM |
+| `ipcalc(1)` | presenza del comando (pacchetto `ipcalc`, aggiunto al provisioning) | da verificare sulla VM |
+| `tracepath(8)` | `-n` | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -43,3 +47,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 02.2.1 Previsione del filo | container: previsione giusta passa, «il terzo vede tutto» bocciata | 5, 77 | prova sulla VM (formato delle righe ARP di `tcpdump -e`) |
 | 02.2.2 Costruisci | container: giusta passa, senza le voci in `h3` bocciata | 5, 77 | prova sulla VM |
 | 02.2.3 Risposte | container: giuste passano, MAC del legittimo bocciato | 5, 77 | prova sulla VM, con `arping` di Rocky |
+| 03.1.0 Previsioni | a mano, con Claude | — | — |
+| 03.1.1 Risposte | container: risposte calcolate a parte con Python passano, `numero_host` con rete e broadcast bocciato | 3, 58 | prova sulla VM |
+| 03.1.2 Byte a byte | container: lettura giusta (calcolata a parte con Python) passa, lunghezza dell'intestazione in parole bocciata; checksum sbagliata nel seme 3, giusta nel 58 | 3, 58 | prova sulla VM |
+| 03.1.3 Costruisci | container: giusta passa, senza inoltro bocciata | 3, 58 | prova sulla VM |
+| 03.2.1 Previsione del filo | container: giusta passa (TTL 1 e 2), TTL della risposta invariato bocciato | 3, 58 | prova sulla VM (formato di `tcpdump -v`) |
+| 03.2.2 Costruisci | container: giusta passa, senza rotta di ritorno bocciata | 3, 58 | prova sulla VM |
+| 03.2.3 Costruisci | container: giusta passa, strada più corta all'andata bocciata | 3, 58 | prova sulla VM |
+| 03.3.1 Risposte | container: risposte misurate sul filo passano, codice 13 scambiato con 1 bocciato | 3, 58, 11, 200, 7 | prova sulla VM (l'attesa ARP di Rocky prima del codice 1) |
+| 03.3.2 Guasto | container: tutte e quattro le cause provate; diagnosi senza riparazione bocciata, riparazione sul posto passa, rete rifatta da capo bocciata | 3, 58, 11, 200, 7 | prova sulla VM |

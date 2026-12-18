@@ -6,6 +6,7 @@
 #
 #   sudo ./prepara.sh 03 2             modulo 03, lezione 2, variante nuova
 #   sudo ./prepara.sh 03 2 --seme 41   rifà esattamente la variante 41
+#   sudo ./prepara.sh 03 3 --seme 41 --guasto   accende la rete del Guasto
 #
 # Gira nella VM «reti» con sudo, perché crea namespace di rete. Rilanciarlo
 # rigenera dati/ e la rete da zero, ma non tocca mai i tuoi file pN.sh,
@@ -42,10 +43,14 @@ variante() { printf '%s\n' "$@" >>dati/variante.txt; }
 MM=$1 LL=$2
 shift 2
 SEME_DATO=
-if [[ ${1:-} == --seme ]]; then
-    [[ ${2:-} =~ ^[0-9]+$ ]] || uso
-    SEME_DATO=$2
-fi
+export PREPARA_OPZ=
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --seme) [[ ${2:-} =~ ^[0-9]+$ ]] || uso; SEME_DATO=$2; shift 2 ;;
+        --*) PREPARA_OPZ=$1; shift ;;   # per esempio --guasto: lo legge la lezione
+        *) uso ;;
+    esac
+done
 declare -F "prepara_${MM}_${LL}" >/dev/null || { echo "Lezione sconosciuta: $MM $LL" >&2; uso; }
 serve_root
 

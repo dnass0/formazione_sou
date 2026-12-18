@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# shellcheck disable=SC2034,SC2154  # variabili condivise con prepara.sh e verifica.sh
+# shellcheck disable=SC2034,SC2154,SC2153  # variabili condivise con prepara.sh e verifica.sh
 # Modulo 01 — Vedere i pacchetti. Lezione 1: il primo cavo.
 
 variante_01_1() {

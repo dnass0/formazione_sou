@@ -79,7 +79,7 @@ Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../../../CLAUDE.md): qu
 
 Il Guasto cresce: dalla fine del modulo 03 un solo guasto in uno strato dichiarato; nei moduli 04-07 un guasto in uno strato qualsiasi; nel modulo 09 un guasto a tempo; nella Tappa 2 guasti multipli. Ogni lezione ha al massimo una forma speciale (Previsione del filo, Byte a byte, Attacco e difesa) oltre a Costruisci e Guasto.
 
-**Le varianti.** Nei problemi Costruisci, Guasto, Byte a byte e nei calcoli di sottorete `prepara.sh` sceglie una variante (indirizzi, nomi, punto del guasto) da un numero detto **seme** e la stampa; la ritrovi in `dati/variante.txt`. Con `--seme N` rifai esattamente la variante N, utile per riprovare o per il ripasso. Senza seme ne esce una nuova. I problemi in cui conta un caso preciso sono fissi.
+**Le varianti.** Nei problemi Costruisci, Guasto, Byte a byte e nei calcoli di sottorete `prepara.sh` sceglie una variante (indirizzi, nomi, punto del guasto) da un numero detto **seme** e la stampa; la ritrovi in `dati/variante.txt`. Con `--seme N` rifai esattamente la variante N, utile per riprovare o per il ripasso. Senza seme ne esce una nuova. I problemi in cui conta un caso preciso sono fissi. Quando una lezione ha sia una rete da osservare sia un Guasto, la rete del Guasto si accende a parte, con `--guasto` (il comando esatto è in `dati/variante.txt`).
 
 **Non leggere `prepara.sh`, `verifica.sh` e la cartella `moduli/`:** per costruire le reti dei Guasti il kit deve sapere come sono fatte, e i controlli dicono troppo.
 

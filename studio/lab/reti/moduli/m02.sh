@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# shellcheck disable=SC2034,SC2154  # variabili condivise con prepara.sh e verifica.sh
+# shellcheck disable=SC2034,SC2154,SC2153  # variabili condivise con prepara.sh e verifica.sh
 # Modulo 02 — Ethernet e ARP. Lezione 1: lo switch. Lezione 2: la cache ARP.
 
 # ---- La rete del kit: uno switch con N macchine ----------------------------

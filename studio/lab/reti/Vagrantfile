@@ -19,7 +19,7 @@ RAMO = ENV.fetch("RETI_RAMO", "main")
 REPO = "https://github.com/dnass0/formazione_sou.git"
 
 PACCHETTI = %w[
-  iproute iproute-tc iputils traceroute tcpdump wireshark-cli ethtool
+  iproute iproute-tc iputils ipcalc traceroute tcpdump wireshark-cli ethtool
   nftables conntrack-tools bind-utils dnsmasq dhcp-client
   nmap-ncat socat curl openssl iperf3 python3 python3-pip
   nfs-utils autofs chrony firewalld openssh-clients rsync
