@@ -242,19 +242,22 @@ lancia() {
 
 # ---- Catture ---------------------------------------------------------------
 
-# cattura_avvia NS INTERFACCIA FILTRO...: tcpdump in sottofondo su file pcap
+# cattura_avvia NS INTERFACCIA FILE FILTRO...: tcpdump in sottofondo su un file
+# pcap; torna solo quando tcpdump dice «listening on», cioè ascolta davvero
+# (l'intestazione del file la scrive prima di essere pronto).
 cattura_avvia() {
-    local ns=$1 i=$2
-    shift 2
-    CATTURA=$BASE/cattura.pcap
+    local ns=$1 i=$2 k log
+    CATTURA=$3
+    shift 3
     rm -f "$CATTURA"
-    ip netns exec "$ns" tcpdump -i "$i" -nn -U -s 0 -w "$CATTURA" "$@" >/dev/null 2>&1 &
+    log=$(mktemp)
+    ip netns exec "$ns" tcpdump -Z root --immediate-mode -i "$i" -nn -U -s 0 -w "$CATTURA" "$@" >/dev/null 2>"$log" &
     CATTURA_PID=$!
-    local k
-    for k in 1 2 3 4 5 6 7 8 9 10; do
-        [[ -s $CATTURA ]] && break
+    for k in $(seq 1 50); do
+        grep -q 'listening on' "$log" && break
         sleep 0.1
     done
+    rm -f "$log"
     sleep 0.3
 }
 cattura_ferma() {
