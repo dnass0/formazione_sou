@@ -6,6 +6,7 @@
 2. Aggiunta al CLAUDE.md la sezione «Gestione dell'effort»: fasce xhigh, high e medium; l'effort lo cambi tu con `/effort`, Claude lo propone e chiede sempre.
 3. Avviata la progettazione seguendo a mano la skill `grill-me`; poi installata in `.claude/skills/` e rilanciata davvero dopo il riavvio della sessione.
 4. Sessione automatica (la sera, a PC spento): costruzione del lab sul ramo `lab-reti` seguendo le decisioni D1-D17: scheletro, rinumerazione del libro, regole e registri, moduli 01-09 della Tappa 1 con collaudo.
+5. Ripreso da te: la sessione automatica non era girata all'effort xhigh che il `CLAUDE.md` chiede per questo lavoro, e Claude non l'aveva segnalato. Scelta: **revisione** a effort max invece di ricominciare (il kit e i collaudi reggono; il rischio stava nei testi e nelle parti non collaudabili), riscrivendo dove serve.
 
 ## Concetti spiegati
 
@@ -55,6 +56,15 @@ Sessione automatica, ramo `lab-reti` (commit locali: **il push su GitHub è stat
 - `docs/ripasso/README.md` e `argomenti.md`: area Reti e «ripasso Reti».
 - `PIANO_STUDIO.md`: voce del lab di reti, 4 giornate per la Tappa 1.
 - `studio/README.md`, `docs/README.md`, `.gitignore`: il lab di reti.
+
+Revisione a effort max (stessa giornata):
+
+- **Kit:** `verifica.sh MM L` lanciava i problemi in ordine, e quelli che ricostruiscono la rete cancellavano la rete accesa che serviva ai successivi (per esempio 05.1, problemi 2 e 3, sempre bocciati nel giro completo): ora i problemi che leggono la rete accesa (`VIVE_MM_L` nei moduli) vanno per primi. `salti` legge anche gli indirizzi IPv6 link-local (`fe80::1%eth0`). Modulo 04: il guasto «collegamento» non cancella più gli indirizzi IPv6 insieme alla scheda. Modulo 08: la zona permanente di un'interfaccia si legge anche dal profilo di NetworkManager (`connection.zone`), il confronto fra configurazione attiva e permanente guarda solo servizi e porte, il confronto della copia con `rsync` non usa più la dimensione delle cartelle (dipende dal file system).
+- **Problemi nuovi:** 03.3.2 *Ripara* (lo script di un collega con tre sbagli, di cui uno silenzioso; il Guasto diventa 03.3.3) e 08.2.3 *Sistema* (esportazione NFS in sola lettura a una sola macchina, con `all_squash`): le due lezioni avevano due soli problemi.
+- **Testi:** riquadri «Il contesto» scritti dove mancavano (09.1 problemi 1-4, 08.3 problema 3) o senza scenario (08.1, 08.3); tolta un'ipotesi falsa (09.1 dava per fatto AdminLinux 13); spiegati dal nome `arping`, NOARP, `ipcalc`, `dummy`, multicast, `dnsmasq`, demone, `nmap`, MSS, `getent`, `dig`, i tipi di record, `in-addr.arpa`, SELinux, `semanage`, `StrictModes`, metadati, NetworkManager e `nmcli`, `hostnamectl`, FQDN; aggiunto il modello del viaggio di un pacchetto in un router Linux (ganci di netfilter) prima dei problemi di NAT; spiegato il sottofondo (il capitolo 09 non lo tratta ancora).
+- **Indizi:** riscritti quelli che elencavano le scelte da cercare o i passi da fare (04.1.3, 05.2.2, 06.1.2, 07.1.2, 07.2.2, 08.2.1): ora partono da una prova o da una domanda; tolto un comando quasi risolutivo (`bridge fdb show`) da un «Dopo» e da un indizio del modulo 02.
+- **Previsioni:** 05.1.0 riscritto (`ncat -l ... &` in sottofondo si fermava leggendo la tastiera e lasciava processi vivi in un namespace cancellato).
+- **Disegni:** ridisegnati 03.2 (problemi 2 e 3), 06.1 (problema 2 e README), 07.2 (problemi 2 e 3).
 
 ## Cose che devo fare io
 

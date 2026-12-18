@@ -1,6 +1,6 @@
 # Collaudo del lab di reti
 
-Stato del collaudo di ogni problema: dove è stato provato, con quali semi, cosa manca. Non contiene soluzioni. «Container» indica l'ambiente di sviluppo usato per scrivere il kit (Ubuntu 24.04 con root, bash 5.2, iproute2, tcpdump e iputils 20240117): i namespace di rete sono veri, ma non è Rocky 9 e non ha systemd né VirtualBox.
+Stato del collaudo di ogni problema (aggiornato dopo la revisione del 18/12/2026): dove è stato provato, con quali semi, cosa manca. Non contiene soluzioni. «Container» indica l'ambiente di sviluppo usato per scrivere il kit (Ubuntu 24.04 con root, bash 5.2, iproute2, tcpdump e iputils 20240117): i namespace di rete sono veri, ma non è Rocky 9 e non ha systemd né VirtualBox.
 
 Ogni problema automatico è stato provato con una soluzione giusta (deve passare) e una ingenua (deve essere bocciata), scritte in `/tmp` e cancellate dopo; dove c'è una variante, su almeno due semi.
 
@@ -54,6 +54,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `chrony.conf(5)`, `chronyc(1)` | `allow`, `local`, `server ... iburst`, simboli di `sources` | da verificare sulla VM |
 | `nmcli(1)`, `nmcli-examples(7)`, `nm-settings(5)` | `+`/`-` sulle impostazioni, `ipv4.routes`, `connection.zone`, `connection reload` | da verificare sulla VM |
 | `hosts(5)` | nome canonico e alias | da verificare sulla VM |
+| `bash(1)` | sezione *Lists* (il sottofondo con `&`); `help for` | da verificare sulla VM |
+| `exports(5)` | sezione *User ID Mapping* (`all_squash`), opzione `ro` | da verificare sulla VM |
+| `nfs(5)`, `fstab(5)` | opzioni di montaggio NFS, campi di `fstab` | da verificare sulla VM |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -80,7 +83,8 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 03.2.2 Costruisci | container: giusta passa, senza rotta di ritorno bocciata | 3, 58 | prova sulla VM |
 | 03.2.3 Costruisci | container: giusta passa, strada più corta all'andata bocciata | 3, 58 | prova sulla VM |
 | 03.3.1 Risposte | container: risposte misurate sul filo passano, codice 13 scambiato con 1 bocciato | 3, 58, 11, 200, 7 | prova sulla VM (l'attesa ARP di Rocky prima del codice 1) |
-| 03.3.2 Guasto | container: tutte e quattro le cause provate; diagnosi senza riparazione bocciata, riparazione sul posto passa, rete rifatta da capo bocciata | 3, 58, 11, 200, 7 | prova sulla VM |
+| 03.3.2 Ripara | container: lo script del collega così com'è bocciato; corretti solo i due sbagli che danno errore bocciato (il terzo è silenzioso); corretto tutto passa | 3, 58 | prova sulla VM (messaggi d'errore di `ip` di Rocky) |
+| 03.3.3 Guasto | container: tutte e quattro le cause provate; diagnosi senza riparazione bocciata, riparazione sul posto passa, rete rifatta da capo bocciata (rinumerato: era il problema 2) | 3, 58, 11, 200, 7 | prova sulla VM |
 | 04.1.0 Previsioni | a mano, con Claude | — | — |
 | 04.1.1 Risposte | container: i conti del kit (forma canonica, forma estesa, EUI-64, multicast sollecitato) confrontati con `ipaddress` di Python su 300 semi, nessuna differenza | 1-300 | prova del problema sulla VM |
 | 04.1.2 Costruisci | **non collaudato**: il kernel del container ha IPv6 spento (`ipv6.disable=1`) | — | da collaudare sulla VM: soluzione giusta e una senza inoltro IPv6; tempi di DAD (`ATTESA=3`) |
@@ -112,6 +116,7 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 08.1.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: `rsync` in modalità archivio passa, `scp` semplice bocciato |
 | 08.2.1 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM, anche dopo il riavvio di reti |
 | 08.2.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: mappa con `*`/`&` passa, una riga per utente bocciata |
+| 08.2.3 Sistema | **non collaudato**, stesso motivo; la lettura di `exportfs -v` è provata nel container su righe d'esempio (righe corte, cartella lunga su una riga a sé, più client, `all_squash` contro `no_all_squash`) | — | da collaudare sulla VM: esportazione a un solo client con `ro` e `all_squash` passa, esportazione a tutta la rete bocciata |
 | 08.3.1 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM (quanto tempo serve perché compaia `^*`) |
 | 08.3.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: zona completa passa, zona senza la 2222 bocciata |
 | 08.3.3 Risposte | container: risposte giuste passano (anche scritte con maiuscole e con la barra finale), «interfaccia» bocciata | — | — |
