@@ -1,4 +1,4 @@
-# Capitolo 19 – SSH e trasferimento sicuro dei file
+# Capitolo 26 – SSH e trasferimento sicuro dei file
 
 > Capitolo **in corso**: nasce il 2026-12-16 dallo Step 6 delle esercitazioni (14/12: coppia di chiavi RSA sul Mac, accesso con chiave all'utente `test1` della VM, passphrase e `ssh-agent`). Configurazione di `sshd`, `scp`/`sftp` e inoltro di porte verranno dopo.
 
@@ -165,4 +165,5 @@ Anche il **server** ha una coppia di chiavi (in `/etc/ssh/ssh_host_*_key`). Alla
 
 ## Cronologia
 
+- 2026-12-18: rinumerato da capitolo 19 a capitolo 26 (file `19-…md` → `26-…md`) con la riorganizzazione della Parte I per il lab di reti: dopo il 16 vengono i capitoli base della pila, poi i servizi EX200, poi gli altri.
 - 2026-12-16: capitolo creato dallo Step 6 (14/12): client e server, coppia di chiavi, `authorized_keys` e `ssh-copy-id`, `StrictModes`, i passi dell'autenticazione con chiave, passphrase, `ssh-agent` e il riavvio, `known_hosts`.

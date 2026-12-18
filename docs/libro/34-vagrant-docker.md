@@ -1,4 +1,4 @@
-# Capitolo 27 – Vagrant e Docker
+# Capitolo 34 – Vagrant e Docker
 
 > Capitolo **in corso**: nasce il 2026-12-17 dal lab `track1Vagrant` (lezione 01, problema 0), che prepara i due esercizi del DevOps Contest. Vagrant e Docker non sono materia dell'EX200: qui c'è solo ciò che serve al contest, scoperto nel lab.
 
@@ -13,7 +13,7 @@ Alla fine del capitolo (per ora) saprai:
 ## Prerequisiti
 
 - Capitolo 16 (rete, NAT, inoltro di porta).
-- Capitolo 19 (SSH e chiavi).
+- Capitolo 26 (SSH e chiavi).
 - Saper creare una VM a mano in VirtualBox (laboratorio).
 
 ---
@@ -188,5 +188,6 @@ Nessun obiettivo diretto. Utile per ricreare in pochi minuti le macchine di prov
 
 ## Cronologia
 
+- 2026-12-18: rinumerato da capitolo 27 a capitolo 34 (file `27-…md` → `34-…md`) con la riorganizzazione della Parte I per il lab di reti: dopo il 16 vengono i capitoli base della pila, poi i servizi EX200, poi gli altri.
 - 2026-12-17: §5–8 dal problema 1: scelta della box, `vagrant init`, il primo `vagrant up` riga per riga, `vagrant ssh`, `default` contro hostname, `id` e UUID, `halt`/`suspend`/`destroy`, i due difetti di Vagrant e VirtualBox sul Mac.
 - 2026-12-17: capitolo creato dal problema 0 della lezione 01 del lab track1Vagrant: Vagrant e provider, box, `Vagrantfile`, ambiente, dove stanno le cose, `status` contro `global-status`.

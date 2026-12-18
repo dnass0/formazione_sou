@@ -1,4 +1,4 @@
-# Capitolo 18 – Firewall: firewalld
+# Capitolo 25 – Firewall: firewalld
 
 > Capitolo **in corso**: nasce il 2026-12-10 dallo Step 5 delle esercitazioni (Apache sulla Rocky, irraggiungibile dalla Debian finché non si apre l'HTTP).
 
@@ -107,4 +107,5 @@ Nella sezione *Zone Options* di `man firewall-cmd` ci sono opzioni dal nome simi
 
 ## Cronologia
 
+- 2026-12-18: rinumerato da capitolo 18 a capitolo 25 (file `18-…md` → `25-…md`) con la riorganizzazione della Parte I per il lab di reti: dopo il 16 vengono i capitoli base della pila, poi i servizi EX200, poi gli altri.
 - 2026-12-10: capitolo creato durante lo Step 5: `enable` contro `start`, zone, servizi, runtime e permanente, rifiuto con ICMP visto da `curl -v`, `--add-service` contro `--add-forward-port`.

@@ -10,7 +10,7 @@
 
 - Etimologie e termini recuperati: [glossario](../libro/glossario.md).
 - `$$` in una sottoshell resta il PID della shell principale (copiato da `fork()`, senza `execve()`); `bash prova` è un processo nuovo. Esperimento `( echo $$ )` sul Mac. `man bash` › *Special Parameters*, riga 776: [Capitolo 09, §8.1](../libro/09-scripting-bash.md).
-- Il file `.vagrant/machines/default/virtualbox/id` (UUID) lega il progetto alla VM; senza, `not created` e `vagrant up` crea una seconda VM; con un UUID scaduto Vagrant 2.4.9 svuota la cartella della macchina (letto nel codice): [Capitolo 27](../libro/27-vagrant-docker.md).
+- Il file `.vagrant/machines/default/virtualbox/id` (UUID) lega il progetto alla VM; senza, `not created` e `vagrant up` crea una seconda VM; con un UUID scaduto Vagrant 2.4.9 svuota la cartella della macchina (letto nel codice): [Capitolo 34](../libro/34-vagrant-docker.md).
 - `awk`: record (`RS`, a capo) e campi (`FS`, spazi): [Capitolo 03, §8](../libro/03-shell-strumenti-essenziali.md).
 - `systemctl enable` legge `WantedBy=` e crea un link in `multi-user.target.wants/`; non apre porte.
 - Allineamento: partizione al settore 1 → read-modify-write; 2048 × 512 = 1 MiB: [Capitolo 14, §7](../libro/14-storage-dischi-partizioni-lvm.md).
