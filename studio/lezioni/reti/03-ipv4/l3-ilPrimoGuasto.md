@@ -7,7 +7,7 @@ aliases:
 ---
 # Reti 03.3 — Il primo guasto
 
-Finora hai costruito reti che funzionano. Il lavoro vero, però, comincia quando una rete non funziona e non sai perché. Prima impari a leggere i messaggi d'errore che ICMP manda indietro, poi ripari la prima rete rotta: il guasto è nello strato 3, il punto non te lo dice nessuno.
+Finora hai costruito reti che funzionano. Il lavoro vero, però, comincia quando una rete non funziona e non sai perché. Prima impari a leggere i messaggi d'errore che ICMP manda indietro, poi ripari lo script di un collega, infine la prima rete rotta: il guasto è nello strato 3, il punto non te lo dice nessuno.
 
 ```sh
 cd ~/formazione_sou/studio/lab/reti
@@ -17,15 +17,17 @@ cat dati/variante.txt
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto le lezioni 1 e 2.
-> - `prepara.sh` accende la rete del problema 1. La rete del problema 2 si accende con il comando scritto in `dati/variante.txt` (stesso seme, più `--guasto`), e cancella quella del problema 1.
-> - Nel problema 2 **non rifai la rete da capo**: la ripari dove sta. Il correttore se ne accorge.
+> - `prepara.sh` accende la rete del problema 1. La rete del problema 3 si accende con il comando scritto in `dati/variante.txt` (stesso seme, più `--guasto`), e cancella quella del problema 1. Il correttore del problema 2 cancella tutte e due.
+> - Per ripulire la VM da tutti i namespace (per esempio prima di rilanciare uno script che li crea): `sudo ip -all netns delete`.
+> - Nel problema 3 **non rifai la rete da capo**: la ripari dove sta. Il correttore se ne accorge.
 
 ## La mappa
 
 | # | Problema | Tipo | Stato |
 |---|---|---|---|
 | 1 | `risposte.txt` — quattro destinazioni, quattro silenzi diversi | Risposte | — |
-| 2 | La rete che non va (strato 3) | Guasto | — |
+| 2 | `p2.sh` — lo script del collega | Ripara | — |
+| 3 | La rete che non va (strato 3) | Guasto | — |
 
 ---
 
@@ -62,7 +64,56 @@ Una delle quattro risposte arriva dopo qualche secondo, le altre subito. Cosa st
 
 ---
 
-## Problema 2 — La rete che non va
+## Problema 2 — `p2.sh`: lo script del collega
+
+**Situazione.** Un collega ha scritto lo script che costruisce la catena `a` – `r1` – `r2` – `b` (lo trovi in `dati/rete-collega.sh`), poi è andato in ferie. Ti ha lasciato un biglietto: «funziona quasi, `a` non arriva a `b`». Lo devi rimettere a posto, cambiando il meno possibile.
+
+```text
+ +---+  LAN 1   +----+  transito /30  +----+  LAN 2   +---+
+ | a |----------| r1 |----------------| r2 |----------| b |
+ +---+          +----+                +----+          +---+
+```
+
+> [!info] Il contesto
+> **Lo scenario.** Si eredita spesso la configurazione scritta da altri: script, file di Ansible, Terraform. Riscriverla da capo costa e cancella le scelte che non capisci ancora; ripararla obbliga a leggerla.
+> - **Ripara** (la forma di problema): un programma rotto da capire prima di correggerlo, come nella lezione 01 di scripting.
+> - **Uscita d'errore** (*standard error*, stderr): il canale su cui i comandi scrivono gli errori. Uno script bash, se non gli si dice altro, dopo un comando fallito **va avanti** con il successivo: l'errore resta solo sullo schermo.
+>
+> **Perché conta.** Non tutti gli sbagli producono un errore. Un comando che il kernel accetta ma che non fa ciò che serve è il più difficile da trovare: lo si scopre solo provando la rete.
+
+**Compito.** Copia lo script in `p2.sh` e correggilo:
+
+- costruisce da zero la rete del disegno, con gli indirizzi scritti nei commenti dello script;
+- finisce con codice 0 e **non stampa errori**;
+- il correttore controlla che `r1` e `r2` stiano sulla stessa rete di transito, che `a` e `b` si raggiungano e le strade: `r1 r2 b` all'andata, `r2 r1 a` al ritorno.
+
+Prima di lanciarlo, leggilo tutto e scrivi su carta quali righe pensi che falliranno, e perché. Poi lancialo su una VM pulita e confronta.
+
+**Verifica.** `sudo ../../../verifica.sh 03 3 2`
+
+<details><summary>Indizio 1</summary>
+
+Lancia lo script del collega così com'è e conta le righe d'errore. Per ognuna: quale comando l'ha prodotta? Cosa mancava al kernel, in quel momento, per accettarlo?
+
+</details>
+
+<details><summary>Indizio 2</summary>
+
+Un errore dice dove il kernel ha rifiutato un comando, non per forza dove sta lo sbaglio. Il comando rifiutato parla di un indirizzo: chi dovrebbe averlo, e ce l'ha davvero, con quel prefisso?
+
+</details>
+
+<details><summary>Indizio 3</summary>
+
+Niente più errori, ma il ping non passa ancora? Segui il pacchetto salto per salto: fin dove arriva? Confronta ciò che lo script fa a `r1` con ciò che fa a `r2`.
+
+</details>
+
+**Dopo.** Quanti sbagli c'erano, e quanti davano un errore? Perché il comando sbagliato su `r1` non ha dato errore? Come avrebbe potuto il collega far fermare lo script al primo errore, e perché a volte non conviene?
+
+---
+
+## Problema 3 — La rete che non va
 
 **Situazione.** Accendi la rete del guasto con il comando di `dati/variante.txt`. È una catena `a` – `r1` – `r2` – `b` (LAN 1, transito `/30`, LAN 2) che ieri funzionava; oggi `a` non raggiunge più `b`. Qualcuno ha cambiato **una sola cosa**, nello strato 3: un indirizzo, una rotta, un gateway, o l'inoltro di un router.
 
@@ -88,7 +139,7 @@ Una delle quattro risposte arriva dopo qualche secondo, le altre subito. Cosa st
 
 Il correttore controlla la diagnosi, che la rete sia la stessa che ha acceso `prepara.sh`, che `a` raggiunga `b` e che le strade siano `r1 r2 b` all'andata e `r2 r1 a` al ritorno.
 
-**Verifica.** `sudo ../../../verifica.sh 03 3 2`. Per ricominciare: lo stesso comando di `prepara.sh` con `--guasto`.
+**Verifica.** `sudo ../../../verifica.sh 03 3 3`. Per ricominciare: lo stesso comando di `prepara.sh` con `--guasto`.
 
 <details><summary>Indizio 1</summary>
 

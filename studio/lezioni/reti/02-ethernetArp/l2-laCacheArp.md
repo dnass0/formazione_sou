@@ -76,7 +76,7 @@ Lo switch impara dal MAC **sorgente** di ogni frame che riceve. Dopo il primo fr
 > [!info] Il contesto
 > **Lo scenario.** Voci ARP scritte a mano si usano per apparati critici, per difendersi dagli ARP falsi (lo vedrai nel modulo 22) o con interfacce che non possono usare ARP.
 > - **Voce statica** (o permanente): una coppia IP → MAC scritta a mano nella cache, che non scade e non viene mai chiesta sul filo.
-> - **NOARP**: il segno di un'interfaccia che non usa ARP: non chiede e non risponde.
+> - **NOARP** (*no ARP*, «niente ARP»): il segno che `ip link` mostra su un'interfaccia che non usa ARP: non chiede e non risponde.
 >
 > **Perché conta.** Togliere ARP a una macchina senza dare le voci a tutti quelli che le parlano la rende irraggiungibile, e il guasto non lascia tracce nei log.
 
@@ -113,7 +113,7 @@ Togliere ARP a un'interfaccia è un'impostazione dell'interfaccia stessa: cercal
 > [!info] Il contesto
 > **Lo scenario.** Un indirizzo doppio nasce da un indirizzo statico scritto due volte, o da un apparato portato da casa. I sintomi sembrano un guasto intermittente.
 > - **Indirizzo conteso** (*IP conflict*): due interfacce sulla stessa rete con lo stesso IPv4. Chi chiede con ARP riceve due risposte, e la cache tiene quella arrivata per ultima.
-> - **`arping`**: manda richieste ARP a mano e mostra chi risponde; sa anche controllare se un indirizzo è già usato (*duplicate address detection*). Pagina `arping(8)`.
+> - **`arping`** (da *ARP* e *ping*: un ping fatto con ARP invece che con ICMP): manda richieste ARP a mano e mostra chi risponde; sa anche controllare se un indirizzo è già usato (*duplicate address detection*, «rilevamento degli indirizzi doppi»). Pagina `arping(8)`, pacchetto `iputils`.
 >
 > **Perché conta.** Il traffico finisce a caso all'una o all'altra macchina: connessioni che cadono, risposte da un server sbagliato.
 

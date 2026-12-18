@@ -92,13 +92,17 @@ Il messaggio «tempo scaduto» è un pacchetto nuovo, creato dal router che scar
 **Compito.** `p2.sh` costruisce da zero questa rete (i prefissi cominciano con `10.W`, in `dati/variante.txt`):
 
 ```text
-  LAN 1 10.W.1.0/24        transito 10.W.12.0/30         LAN 2 10.W.2.0/24
- +--------+       +-----------+          +-----------+       +--------+
- | a .10  |-------| .1   r1  .1|---------|.2  r2   .1|-------| b .10  |
- +--------+ eth0  +-----------+          |           |  eth0 +--------+
-                                         |         .1|-------+--------+
-                                         +-----------+  eth0 | c .10  |
-                                                LAN 3 10.W.3.0/24 -----+
+   LAN 1 10.W.1.0/24        transito 10.W.12.0/30        LAN 2 10.W.2.0/24
+ +----------+         +----------+           +----------+         +----------+
+ | a        |         | r1       |           | r2       |         | b        |
+ | eth0 .10 +---------+ .1    .1 +-----------+ .2    .1 +---------+ eth0 .10 |
+ +----------+         +----------+           |          |         +----------+
+                                             |       .1 +----+
+                                             +----------+    |    LAN 3 10.W.3.0/24
+                                                             |    +----------+
+                                                             +----+ eth0 .10 |
+                                                                  | c        |
+                                                                  +----------+
 ```
 
 - Namespace `a`, `b`, `c`, `r1`, `r2`; `a`, `b`, `c` hanno `eth0` e una rotta di default verso il loro router.
@@ -137,15 +141,16 @@ Fai una tabella su carta: per ogni router, quali reti conosce già perché le to
 **Compito.** `p3.sh` costruisce da zero questa rete (prefissi `10.W`, in `dati/variante.txt`):
 
 ```text
-                         +------+
-               .12.2/30  |  r2  | .23.1/30
-                 +-------+      +-------+
-                 |       +------+       |
-   LAN 1         | .12.1/30      .23.2/30|          LAN 2
- +------+     +--+---+                +--+---+     +------+
- | a .10|-----| r1  .1|---------------|.2  r3 |-----| b .10|
- +------+ .1.0+-------+  .13.0/30     +-------+.2.0 +------+
-          /24  lan1 .1  .13.1    .13.2  lan2 .1     /24
+                              +------------+
+                    .12.2/30  |     r2     |  .23.1/30
+                  +-----------+            +-----------+
+                  |           +------------+           |
+                  | .12.1/30                   .23.2/30|
+   LAN 1    +-----+------+                      +------+-----+    LAN 2
+ +------+   |     r1     |      .13.0/30        |     r3     |   +------+
+ | a .10+---+ .1         +----------------------+         .1 +---+ b .10|
+ +------+   +------------+ .13.1          .13.2 +------------+   +------+
+  10.W.1.0/24                                                 10.W.2.0/24
 ```
 
 - Namespace `a`, `b`, `r1`, `r2`, `r3`. LAN 1 `10.W.1.0/24` (`a` .10, `r1` .1), LAN 2 `10.W.2.0/24` (`b` .10, `r3` .1). Transiti: `r1`–`r2` `10.W.12.0/30`, `r2`–`r3` `10.W.23.0/30`, `r1`–`r3` `10.W.13.0/30`; in ogni transito il router con il numero più basso ha l'indirizzo `.1`, l'altro `.2`. I nomi delle interfacce dei router li scegli tu.

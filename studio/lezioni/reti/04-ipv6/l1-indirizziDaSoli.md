@@ -41,6 +41,7 @@ cat dati/variante.txt
 > - **IPv6** (*Internet Protocol version 6*, RFC 8200): 128 bit scritti come otto gruppi di quattro cifre esadecimali separati da `:`.
 > - **Link-local** («locale al collegamento»): un indirizzo che comincia con `fe80::`, valido solo sul cavo a cui appartiene. Ogni scheda IPv6 se ne dà uno da sola, e i router non lo inoltrano.
 > - **NDP** (*Neighbor Discovery Protocol*, RFC 4861): il protocollo che in IPv6 fa il lavoro di ARP, con messaggi ICMPv6 (*Neighbor Solicitation*, «sollecitazione del vicino», e *Neighbor Advertisement*, «annuncio del vicino») e annunci dei router.
+> - **Multicast** (inglese, «trasmissione a molti»): un indirizzo che non indica una macchina ma un **gruppo**; chi fa parte del gruppo riceve. In IPv6 cominciano con `ff`; `ff02::1` è il gruppo di tutte le macchine IPv6 dello stesso collegamento. IPv6 non ha il broadcast: usa gruppi multicast.
 >
 > **Perché conta.** Chi cerca in IPv6 le abitudini di IPv4 (ARP, broadcast, indirizzi tutti dati a mano) non capisce perché una macchina ha tre indirizzi che nessuno ha configurato.
 
@@ -155,7 +156,8 @@ Il router c'è, gli indirizzi pure, ma il ping non passa? Nel problema 0 hai let
 > **Lo scenario.** È ciò che succede su ogni rete Wi-Fi IPv6 e in molte reti cloud.
 > - **RA** (*Router Advertisement*, «annuncio del router»): un messaggio ICMPv6 che il router manda periodicamente (e su richiesta) con il prefisso della rete e se stesso come gateway.
 > - **SLAAC** (*StateLess Address AutoConfiguration*, RFC 4862, «autoconfigurazione senza stato»): la macchina prende il prefisso dall'annuncio e ci aggiunge un identificativo suo. «Senza stato» perché nessun server tiene un elenco di chi ha cosa (a differenza del DHCP, modulo 06).
-> - **`dnsmasq`**: un piccolo server che fa DNS, DHCP e annunci dei router. Qui ti serve solo per gli annunci. Pagina `dnsmasq(8)`.
+> - **`dnsmasq`** (da *DNS* e *masquerade*: nacque come piccolo DNS per le reti di casa dietro un router che fa *masquerade*, il NAT che vedrai nel modulo 07): un server leggero che fa DNS, DHCP e annunci dei router. Qui ti serve solo per gli annunci. Pagina `dnsmasq(8)`.
+> - **Demone** (*daemon*, dal greco *daimon*, lo spirito che lavora senza farsi vedere; il nome lo scelsero negli anni Sessanta i programmatori del MIT): un programma che lavora in sottofondo, staccato dal terminale. `dnsmasq`, appena parte, diventa da solo un demone: il comando che lo lancia torna subito.
 >
 > **Perché conta.** Una macchina che non riceve gli annunci resta con il solo link-local: vede i vicini ma non esce dalla sua rete, e nessun messaggio d'errore lo dice.
 
@@ -171,13 +173,19 @@ Il correttore aspetta qualche secondo, poi controlla che `h1` abbia un indirizzo
 
 <details><summary>Indizio 1</summary>
 
-In `man dnsmasq` cerca come abilitare gli annunci dei router, e come dire per quale rete annunciare un prefisso «solo annuncio», senza DHCP. Ti serviranno anche le scelte che fanno lavorare `dnsmasq` su una sola interfaccia, e senza il servizio DNS.
+Perché `h1` possa costruirsi un indirizzo deve sapere la rete. Chi gliela dice, e con quale messaggio? Lancia una cattura sulla LAN 1 prima di accendere `dnsmasq`: passa qualcosa?
 
 </details>
 
 <details><summary>Indizio 2</summary>
 
-Gli annunci partono ma `h1` non si costruisce niente? Cattura sulla LAN 1: passano gli RA? Quale impostazione di `h1`, vista nel problema 0, dice al kernel di accettarli?
+`man dnsmasq`: cerca *Router Advertisement* e il modo di dare un intervallo «solo annuncio», cioè senza DHCP. Poi chiediti: `dnsmasq` di suo fa anche il DNS e ascolta su tutte le interfacce; vuoi che lo faccia, dentro `rt`?
+
+</details>
+
+<details><summary>Indizio 3</summary>
+
+Gli annunci passano ma `h1` non si costruisce niente? Quale impostazione di `h1`, vista nel problema 0, dice al kernel di accettarli?
 
 </details>
 

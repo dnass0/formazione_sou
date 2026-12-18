@@ -39,6 +39,8 @@ cat dati/variante.txt
 > - **Rotta** (dal latino *rupta*, «via aperta rompendo»): una riga «per la rete X, esci da questa interfaccia, eventualmente passando da questo vicino».
 > - **Rotta connessa**: quella che il kernel aggiunge da solo quando dai un indirizzo con prefisso a un'interfaccia.
 > - **Gateway** («cancello») o **next hop** («prossimo salto»): il router vicino a cui consegnare i pacchetti per una rete lontana. La **rotta di default** (`default`, `0.0.0.0/0`) vale per tutto ciò che non ha una rotta più precisa.
+> - **Interfaccia `dummy`** (inglese, «fantoccio»): un'interfaccia finta, senza cavo, che serve solo a portare un indirizzo. Qui la usi per vedere cosa fa il kernel quando dai un indirizzo con prefisso.
+> - **`ipcalc`** (*IP calculator*, «calcolatrice IP»): fa i conti delle sottoreti. Pagina `ipcalc(1)`.
 >
 > **Perché conta.** Il kernel non «cerca» la destinazione: guarda la tabella e sceglie la riga più precisa che la contiene. Se la riga manca, il pacchetto non parte nemmeno.
 

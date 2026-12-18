@@ -3,6 +3,9 @@
 # Modulo 03 — IPv4. Lezione 1: indirizzi e sottoreti. Lezione 2: instradare.
 # Lezione 3: il primo guasto.
 
+# Problemi che leggono la rete lasciata accesa da prepara.sh (verifica.sh li prova per primi)
+VIVE_03_3="3"
+
 ip2n() { local a b c d; IFS=. read -r a b c d <<<"$1"; echo $(( (a << 24) + (b << 16) + (c << 8) + d )); }
 n2ip() { echo "$(( ($1 >> 24) & 255 )).$(( ($1 >> 16) & 255 )).$(( ($1 >> 8) & 255 )).$(( $1 & 255 ))"; }
 
@@ -224,12 +227,75 @@ prepara_03_3() {
     for k in 1 2 3 4; do d+=("$(_destinazione "$k" "$(_comportamenti | cut -d' ' -f$k)")"); done
     variante "Problema 1: rete accesa ora: a ($x.1.10) - r - b ($x.2.10)." \
         "  Le quattro destinazioni, da provare da a: 1 = ${d[0]}, 2 = ${d[1]}, 3 = ${d[2]}, 4 = ${d[3]}." \
-        "Problema 2: la rete del guasto si accende con  sudo ./prepara.sh 03 3 --seme $VSEME --guasto  (il guasto è nello strato 3)."
+        "Problema 2: lo script del collega è in dati/rete-collega.sh." \
+        "Problema 3: la rete del guasto si accende con  sudo ./prepara.sh 03 3 --seme $VSEME --guasto  (il guasto è nello strato 3)."
+    _script_collega "$x" >dati/rete-collega.sh
     if [[ ${PREPARA_OPZ:-} == --guasto ]]; then
         pulisci_rete
         _guasto_03
-        leggimi "Rete del problema 2 accesa: a - r1 - r2 - b, LAN 1 = $x.1.0/24, LAN 2 = $x.2.0/24. a non raggiunge b."
+        leggimi "Rete del problema 3 accesa: a - r1 - r2 - b, LAN 1 = $x.1.0/24, LAN 2 = $x.2.0/24. a non raggiunge b."
     fi
+}
+
+# Lo script del collega (problema 2): costruisce la catena a - r1 - r2 - b, ma
+# contiene tre sbagli; due fanno uscire un errore, uno no.
+_script_collega() {
+    local x=$1
+    cat <<EOF
+#!/bin/bash
+# Rete di prova a - r1 - r2 - b, scritta da un collega che è in ferie.
+# «Funziona quasi»: a non arriva a b.
+# LAN 1 $x.1.0/24, transito $x.12.0/30, LAN 2 $x.2.0/24
+
+for n in a r1 r2 b; do
+    ip netns add \$n
+    ip -n \$n link set lo up
+done
+
+# i tre cavi
+ip link add eth0 netns a type veth peer name lan1 netns r1
+ip link add tr netns r1 type veth peer name tr netns r2
+ip link add lan2 netns r2 type veth peer name eth0 netns b
+
+# LAN 1
+ip -n a addr add $x.1.10/24 dev eth0
+ip -n r1 addr add $x.1.1/24 dev lan1
+# transito
+ip -n r1 addr add $x.12.1/30 dev tr
+ip -n r2 addr add $x.12.5/30 dev tr
+# LAN 2
+ip -n r2 addr add $x.2.1/24 dev lan2
+ip -n b route add default via $x.2.1
+ip -n b addr add $x.2.10/24 dev eth0
+
+for i in "a eth0" "r1 lan1" "r1 tr" "r2 tr" "r2 lan2" "b eth0"; do
+    set -- \$i
+    ip -n \$1 link set \$2 up
+done
+
+ip -n a route add default via $x.1.1
+ip -n r1 route add $x.2.0/24 via $x.12.2
+ip -n r2 route add $x.1.0/24 via $x.12.1
+
+ip netns exec r1 sysctl -qw net.ipv4.ip_forward=1
+EOF
+}
+
+p_03_3_2() {
+    lancia 2 || return
+    local x=10.$V n
+    for n in a r1 r2 b; do esiste_ns "$n" || { boccia "il namespace $n esiste" "non c'è"; return; }; done
+    if [[ -s $BASE/errori ]]; then
+        boccia "p2.sh non stampa errori" "$(head -n 3 "$BASE/errori")"
+    else
+        passa "p2.sh non stampa errori"
+    fi
+    uguale "r1 e r2 sono sulla stessa rete di transito" "$x.12.1/30 $x.12.2/30" \
+        "$(ip -n r1 -4 -o addr show dev tr 2>/dev/null | awk '{print $4}') $(ip -n r2 -4 -o addr show dev tr 2>/dev/null | awk '{print $4}')"
+    prova_raggiunge a "$x.2.10" b
+    prova_raggiunge b "$x.1.10" a
+    prova_strada a "$x.2.10" "r1 r2 b"
+    prova_strada b "$x.1.10" "r2 r1 a"
 }
 
 _guasto_03() {
@@ -262,7 +328,7 @@ p_03_3_1() {
     done
 }
 
-p_03_3_2() {
+p_03_3_3() {
     local x=10.$V n i ok=si dove cosa
     case $GUASTO in
         0) dove=r1 cosa=inoltro ;;

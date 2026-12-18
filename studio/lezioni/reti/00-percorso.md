@@ -72,6 +72,7 @@ Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../../../CLAUDE.md): qu
 | **Riga** | `pN.sh` con una sola riga di comando | Il correttore la lancia e confronta l'uscita |
 | **Risposte** | Righe `chiave: valore` in `risposte.txt` | Il correttore le confronta con la tua variante, o con le impronte sha256 se le risposte sono fisse |
 | **Sistema** | Cambi la VM con `sudo` (moduli 08-09) | Il correttore guarda lo stato del sistema, anche dopo un riavvio, come all'EX200 |
+| **Ripara** | Uno script rotto (di solito di un «collega»), corretto cambiando il meno possibile | Il correttore lo lancia da zero e prova la rete, come nei Costruisci |
 | **Guasto** | `prepara.sh` costruisce una rete e la rompe in un punto nascosto: dici dove e cosa (`risposte.txt`) e la ripari sul posto | Il correttore controlla la diagnosi e che la rete torni a funzionare senza rifarla da capo |
 | **Previsione del filo** | `previsione.txt`: i pacchetti che passeranno, in ordine | Il correttore li cattura con `tcpdump` e confronta solo i campi chiave, scartando il rumore (per esempio gli annunci IPv6) |
 | **Byte a byte** | Un pacchetto in esadecimale da decifrare a mano, risposte in `risposte.txt` | Il correttore confronta con la tua variante |

@@ -111,11 +111,11 @@ Il MAC di un'interfaccia si cambia con lo stesso comando che la accende. In `man
 
 <details><summary>Indizio 3</summary>
 
-Tre macchine fatte allo stesso modo: lo script ripete tre volte le stesse righe? Quale costrutto di bash hai già usato per ripetere un lavoro su un elenco?
+Tre macchine fatte allo stesso modo: lo script ripete tre volte le stesse righe? Bash ha un costrutto che ripete gli stessi comandi per ogni parola di un elenco: se non l'hai ancora incontrato, `help for`.
 
 </details>
 
-**Dopo.** Perché il ponte non ha bisogno di un indirizzo IP? Cosa cambierebbe se gliene dessi uno? Cosa vedi con `sudo ip netns exec sw bridge fdb show` dopo i ping?
+**Dopo.** Perché il ponte non ha bisogno di un indirizzo IP? Cosa cambierebbe se gliene dessi uno? Dopo i ping, lo switch ha imparato qualcosa: cosa, e dove lo tiene? Lo scoprirai nel problema 3.
 
 ---
 
@@ -143,7 +143,7 @@ Tre macchine fatte allo stesso modo: lo script ripete tre volte le stesse righe?
 | `ip_cercato` | L'indirizzo IPv4 «di destinazione» del messaggio ARP |
 | `mac_cercato` | Il MAC «di destinazione» scritto dentro il messaggio ARP |
 
-Niente `tcpdump` su questo file: è testo. La struttura dei campi ARP è nella RFC 826; la parte di Ethernet la ricavi dal problema 2 del modulo 01.
+Niente `tcpdump` su questo file: è testo. Il frame è come la scheda lo consegna al kernel: senza il **preambolo** (i byte di sincronizzazione che precedono ogni frame sul cavo) e senza la **FCS** (*Frame Check Sequence*, i quattro byte di controllo in coda), che la scheda toglie. La struttura dei campi ARP è nella RFC 826; la parte di Ethernet la ricavi dal problema 2 del modulo 01.
 
 **Verifica.** `sudo ../../../verifica.sh 02 1 2`
 
@@ -189,7 +189,7 @@ Il messaggio ARP dice prima *che tipo* di indirizzi trasporta e *quanto sono lun
 
 <details><summary>Indizio 1</summary>
 
-`bridge fdb show` mostra molte righe: alcune le ha imparate dal traffico, altre il ponte le conosce da sé perché sono le sue porte. Quale parola le distingue? Leggi `man bridge`, sezione su `fdb`.
+La tabella sta nel ponte, e il ponte sta in un namespace: da dove lanci lo strumento che la legge? Nell'elenco alcune righe sono imparate dal traffico, altre il ponte le conosce da sé perché sono le sue porte: in `man bridge`, quale parola le distingue?
 
 </details>
 

@@ -21,7 +21,7 @@ Il cuore della pila: l'indirizzo IPv4, la sottorete, il router che sposta i pacc
 |---|---|---|---|---|---|
 | [1 — Indirizzi e sottoreti](l1-indirizziESottoreti.md) | Dividere una rete, leggere un'intestazione, il primo router | 0-3 | Previsioni, Risposte, Byte a byte, Costruisci | 1,5 h | — |
 | [2 — Instradare](l2-instradare.md) | Più router in fila, due strade per la stessa meta | 1-3 | Previsione del filo, Costruisci | 1,5 h | — |
-| [3 — Il primo guasto](l3-ilPrimoGuasto.md) | I messaggi d'errore di ICMP, una rete rotta allo strato 3 | 1-2 | Risposte, Guasto | 1,5 h | — |
+| [3 — Il primo guasto](l3-ilPrimoGuasto.md) | I messaggi d'errore di ICMP, lo script di un collega, una rete rotta allo strato 3 | 1-3 | Risposte, Ripara, Guasto | 1,5 h | — |
 
 ## La teoria
 
