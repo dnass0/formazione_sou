@@ -1,0 +1,308 @@
+# shellcheck shell=bash
+# Strumenti comuni del kit di reti: li caricano prepara.sh e verifica.sh.
+# Non contiene soluzioni: solo il generatore delle varianti, la pulizia dei
+# namespace e le prove (chi raggiunge chi, per quale strada, cosa passa sul filo).
+
+export LC_ALL=C
+PASSATE=0
+FALLITE=0
+export UTENTE=${SUDO_USER:-$(id -un)}
+
+# ---- Esiti -----------------------------------------------------------------
+
+passa() { PASSATE=$((PASSATE + 1)); printf '  ok    %s\n' "$1"; }
+boccia() {
+    FALLITE=$((FALLITE + 1))
+    printf '  NO    %s\n' "$1"
+    shift
+    local r
+    for r in "$@"; do printf '        %s\n' "$r"; done
+}
+nota() { printf '  nota  %s\n' "$1"; }
+
+# uguale DESCRIZIONE ATTESO OTTENUTO
+uguale() {
+    if [[ $3 == "$2" ]]; then
+        passa "$1"
+    elif [[ $2$3 == *$'\n'* ]]; then
+        boccia "$1" "--- atteso ---" "${2:-(niente)}" "--- ottenuto ---" "${3:-(niente)}"
+    else
+        boccia "$1" "atteso:   ${2:-(niente)}" "ottenuto: ${3:-(niente)}"
+    fi
+}
+
+# vero DESCRIZIONE COMANDO...: passa se il comando esce con 0
+vero() {
+    local d=$1
+    shift
+    if "$@" >/dev/null 2>&1; then passa "$d"; else boccia "$d" "non è così"; fi
+}
+
+# falso DESCRIZIONE COMANDO...: passa se il comando fallisce
+falso() {
+    local d=$1
+    shift
+    if "$@" >/dev/null 2>&1; then boccia "$d" "invece ci riesce"; else passa "$d"; fi
+}
+
+serve_root() {
+    if ((EUID != 0)); then
+        echo "Il kit di reti crea e distrugge namespace di rete: lancialo con sudo." >&2
+        exit 2
+    fi
+}
+
+# ---- Risposte --------------------------------------------------------------
+
+# Forma normale di una risposta: minuscole, spazi in testa e in coda tolti,
+# spazi interni ridotti a uno.
+norm() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; s/[[:space:]][[:space:]]*/ /g'; }
+
+impronta() { printf '%s' "$(norm "$1")" | sha256sum | cut -c1-16; }
+
+# leggi_risposta CHIAVE [FILE]: il valore di «chiave: valore», in forma normale
+leggi_risposta() {
+    local f=${2:-$L/risposte.txt}
+    norm "$(sed -n "s/^$1:[[:space:]]*//p" "$f" 2>/dev/null | head -n 1)"
+}
+
+# risposta CHIAVE VALORE...: confronta con i valori accettati, calcolati al
+# momento dalla variante (nessuna risposta scritta nel kit).
+risposta() {
+    local k=$1 v a
+    shift
+    v=$(leggi_risposta "$k")
+    if [[ -z $v ]]; then
+        boccia "$k" "manca la riga «$k: ...» in risposte.txt"
+        return 1
+    fi
+    for a in "$@"; do
+        if [[ $v == "$(norm "$a")" ]]; then
+            passa "$k"
+            return 0
+        fi
+    done
+    boccia "$k" "«$v» non è la risposta attesa"
+    return 1
+}
+
+# risposta_h CHIAVE IMPRONTA...: per le risposte fisse, il kit conosce solo
+# le impronte sha256 (prime 16 cifre) della forma normale.
+risposta_h() {
+    local k=$1 v h a
+    shift
+    v=$(leggi_risposta "$k")
+    if [[ -z $v ]]; then
+        boccia "$k" "manca la riga «$k: ...» in risposte.txt"
+        return 1
+    fi
+    h=$(impronta "$v")
+    for a in "$@"; do
+        if [[ $h == "$a" ]]; then
+            passa "$k"
+            return 0
+        fi
+    done
+    boccia "$k" "«$v» non è la risposta attesa"
+    return 1
+}
+
+# ---- Varianti --------------------------------------------------------------
+
+# Generatore pseudocasuale scritto qui (non $RANDOM), così la stessa variante
+# esce uguale con ogni versione di bash. «caso N» mette in C un numero da 0 a N-1.
+SEME=1
+semina() { SEME=$(( ($1 % 2147483647) + 1 )); }
+caso() {
+    SEME=$(( (SEME * 48271) % 2147483647 ))
+    C=$(( SEME % $1 ))
+}
+
+# Il seme della lezione preparata, salvato da prepara.sh accanto ai tuoi file.
+leggi_seme() {
+    if [[ ! -f $L/.seme ]]; then
+        echo "Manca $L/.seme: lancia prima  sudo ./prepara.sh $MM $LL" >&2
+        exit 2
+    fi
+    VSEME=$(cat "$L/.seme")
+    semina "$VSEME"
+}
+
+# Due numeri da 1 a 254 diversi da quelli dati: per costruire reti 10.A.B.0/24.
+ottetto() { caso 250; C=$((C + 2)); }
+
+# Un indirizzo MAC amministrato localmente (secondo bit del primo byte a 1).
+mac_da() { printf '02:00:5e:%02x:%02x:%02x' $(( $1 % 256 )) $(( $2 % 256 )) $(( $3 % 256 )); }
+
+# ---- Namespace -------------------------------------------------------------
+
+# Tutta la rete del lab vive nei namespace: la pulizia ferma i processi che ci
+# girano dentro e cancella tutti i namespace con nome, e le loro interfacce.
+# La VM «reti» è dedicata al lab: nel namespace principale non si tocca niente.
+pulisci_rete() {
+    local ns p
+    for ns in $(ip netns list 2>/dev/null | awk '{print $1}'); do
+        for p in $(ip netns pids "$ns" 2>/dev/null); do kill "$p" 2>/dev/null; done
+    done
+    sleep 0.2
+    for ns in $(ip netns list 2>/dev/null | awk '{print $1}'); do
+        for p in $(ip netns pids "$ns" 2>/dev/null); do kill -9 "$p" 2>/dev/null; done
+        ip netns del "$ns" 2>/dev/null
+    done
+    rm -rf /etc/netns
+    rm -f /var/lib/dhclient/lab-*.leases /tmp/lab-reti-*.leases 2>/dev/null
+    return 0
+}
+
+in_ns() { local ns=$1; shift; ip netns exec "$ns" "$@"; }
+esiste_ns() { [[ -e /run/netns/$1 ]]; }
+
+# Il namespace che possiede un indirizzo IP (v4 o v6), oppure «?».
+ns_di() {
+    local ip=$1 ns
+    for ns in $(ip netns list 2>/dev/null | awk '{print $1}'); do
+        if ip -n "$ns" -o addr show 2>/dev/null | awk '{print $4}' | sed 's,/.*,,' | grep -qixF -- "$ip"; then
+            echo "$ns"
+            return 0
+        fi
+    done
+    echo "?"
+}
+
+# raggiunge NS IP: una risposta a un ping entro un secondo (due tentativi:
+# il primo può perdersi mentre ARP o NDP cercano il vicino)
+raggiunge() {
+    in_ns "$1" ping -n -c1 -W1 "$2" >/dev/null 2>&1 || in_ns "$1" ping -n -c1 -W1 "$2" >/dev/null 2>&1
+}
+
+# prova_raggiunge NS IP NOME: prova con esito
+prova_raggiunge() {
+    if ! esiste_ns "$1"; then boccia "$1 raggiunge $3 ($2)" "il namespace $1 non esiste"; return; fi
+    if raggiunge "$1" "$2"; then passa "$1 raggiunge $3 ($2)"; else boccia "$1 raggiunge $3 ($2)" "nessuna risposta al ping"; fi
+}
+prova_non_raggiunge() {
+    if ! esiste_ns "$1"; then boccia "$1 non raggiunge $3 ($2)" "il namespace $1 non esiste"; return; fi
+    if raggiunge "$1" "$2"; then boccia "$1 non raggiunge $3 ($2)" "invece risponde"; else passa "$1 non raggiunge $3 ($2)"; fi
+}
+
+# salti NS IP: la strada verso IP, come elenco di namespace, scoperta con ping
+# a TTL crescente: chi manda «tempo scaduto» al salto k è il k-esimo router.
+salti() {
+    local ns=$1 ip=$2 t out h r=()
+    for t in 1 2 3 4 5 6 7 8; do
+        out=$(in_ns "$ns" ping -n -c1 -W1 -t "$t" "$ip" 2>/dev/null)
+        if grep -q 'bytes from' <<<"$out"; then
+            r+=("$(ns_di "$ip")")
+            break
+        fi
+        h=$(sed -nE 's/^From ([0-9a-fA-F.:]+)( [^ ]*)? icmp_seq=[0-9]+ Time (to live exceeded|exceeded).*/\1/p' <<<"$out" | head -n 1)
+        if [[ -z $h ]]; then
+            r+=("?")
+            break
+        fi
+        r+=("$(ns_di "$h")")
+    done
+    echo "${r[*]}"
+}
+
+# prova_strada NS IP "ATTESA": la strada è quella attesa (namespace attraversati)
+prova_strada() {
+    local s
+    s=$(salti "$1" "$2")
+    uguale "strada da $1 verso $2" "$3" "$s"
+}
+
+# ---- Lo script dello studente ----------------------------------------------
+
+# lancia N: ripulisce i namespace e lancia pN.sh da zero, come root, con un tempo
+# massimo. L'uscita va su file: un servizio lasciato in sottofondo terrebbe
+# aperta una pipe e bloccherebbe il correttore.
+LIMITE=${LIMITE:-60}
+lancia() {
+    local f=$L/p$1.sh
+    if [[ ! -f $f ]]; then
+        boccia "p$1.sh esiste" "manca $f"
+        return 1
+    fi
+    pulisci_rete
+    (cd "$L" && timeout "$LIMITE" bash "$f" >"$BASE/uscita" 2>"$BASE/errori" </dev/null)
+    RC=$?
+    if ((RC == 124)); then
+        boccia "p$1.sh finisce entro ${LIMITE}s" "è rimasto appeso: un servizio va lanciato in sottofondo?"
+        return 1
+    fi
+    if ((RC != 0)); then
+        boccia "p$1.sh esce con 0" "codice $RC" "--- stderr ---" "$(tail -n 5 "$BASE/errori")"
+        return 1
+    fi
+    passa "p$1.sh costruisce la rete da zero (codice 0)"
+    sleep "${ATTESA:-0.5}"
+    return 0
+}
+
+# ---- Catture ---------------------------------------------------------------
+
+# cattura_avvia NS INTERFACCIA FILTRO...: tcpdump in sottofondo su file pcap
+cattura_avvia() {
+    local ns=$1 i=$2
+    shift 2
+    CATTURA=$BASE/cattura.pcap
+    rm -f "$CATTURA"
+    ip netns exec "$ns" tcpdump -i "$i" -nn -U -s 0 -w "$CATTURA" "$@" >/dev/null 2>&1 &
+    CATTURA_PID=$!
+    local k
+    for k in 1 2 3 4 5 6 7 8 9 10; do
+        [[ -s $CATTURA ]] && break
+        sleep 0.1
+    done
+    sleep 0.3
+}
+cattura_ferma() {
+    sleep "${1:-0.5}"
+    kill "$CATTURA_PID" 2>/dev/null
+    wait "$CATTURA_PID" 2>/dev/null
+    return 0
+}
+# cattura_leggi OPZIONI...: le righe della cattura, lette da tcpdump
+cattura_leggi() { tcpdump -nn -r "$CATTURA" "$@" 2>/dev/null; }
+
+# righe_previsione FILE: le righe utili di un file di previsione, in forma normale
+righe_previsione() {
+    [[ -f $1 ]] || return 1
+    local r
+    while IFS= read -r r || [[ -n $r ]]; do
+        r=${r%%#*}
+        r=$(norm "$r")
+        [[ -n $r ]] && printf '%s\n' "$r"
+    done <"$1"
+}
+
+# confronta_filo DESCRIZIONE FILE_PREVISIONE ATTESO: confronta la sequenza
+# prevista con quella vista sul filo. Se sbaglia, dice solo da quale riga.
+confronta_filo() {
+    local d=$1 f=$2 visto=$3 previsto i
+    if [[ ! -f $f ]]; then
+        boccia "$d" "manca $(basename "$f")"
+        return 1
+    fi
+    previsto=$(righe_previsione "$f")
+    if [[ $previsto == "$visto" ]]; then
+        passa "$d"
+        return 0
+    fi
+    local -a a b
+    mapfile -t a <<<"$previsto"
+    mapfile -t b <<<"$visto"
+    for ((i = 0; i < ${#a[@]} || i < ${#b[@]}; i++)); do
+        [[ ${a[i]:-} == "${b[i]:-}" ]] || break
+    done
+    boccia "$d" "le prime $i righe coincidono con ciò che passa sul filo; dalla riga $((i + 1)) no" \
+        "il filo ha ${#b[@]} righe, la tua previsione ${#a[@]}"
+    return 1
+}
+
+# ---- Byte a byte -----------------------------------------------------------
+
+# esadecimale: stampa i byte (in un file binario o da stdin) come le righe di
+# un analizzatore: posizione, 16 byte in esadecimale.
+esadecimale() { od -An -tx1 -v -w16 "$@" | awk '{printf "%04x  %s\n", (NR-1)*16, substr($0,2)}'; }

@@ -1,0 +1,102 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Le macchine del lab di reti. Si lancia sul Mac, da studio/lab/reti:
+#
+#   vagrant up                 accende la VM «reti» (Tappa 1, moduli 01-07)
+#   vagrant up reti-b          accende la seconda macchina (moduli 08-09)
+#   vagrant up reti-docker     la VM con Docker per containerlab e kind (Tappa 2)
+#   vagrant ssh reti           si entra; il repository è in ~/formazione_sou
+#   vagrant destroy -f reti    se la VM si rompe: poi vagrant up, e si riparte
+#
+# Il repository dentro le VM non è una cartella condivisa: il provisioning lo
+# clona da GitHub (ramo RETI_RAMO, «main» se non lo indichi), così i tuoi file
+# della palestra li salvi con git dalla VM, come negli altri lab.
+#
+#   RETI_RAMO=lab-reti vagrant up     finché il lab non è su main
+
+RAMO = ENV.fetch("RETI_RAMO", "main")
+REPO = "https://github.com/dnass0/formazione_sou.git"
+
+PACCHETTI = %w[
+  iproute iproute-tc iputils traceroute tcpdump wireshark-cli ethtool
+  nftables conntrack-tools bind-utils dnsmasq dhcp-client
+  nmap-ncat socat curl openssl iperf3 python3 python3-pip
+  nfs-utils autofs chrony firewalld openssh-clients rsync
+  man-db man-pages man-pages-overrides vim-enhanced less git tmux bash-completion
+  ShellCheck python3-scapy
+].join(" ")
+
+# Comune a tutte le macchine: pacchetti, repository, registro del terminale.
+PROVISIONING = <<~SHELL
+  set -e
+  dnf -y -q install epel-release
+  # python3-scapy e ShellCheck arrivano da EPEL; con strict=0 un pacchetto mancante non ferma gli altri.
+  dnf -y -q --setopt=strict=0 install #{PACCHETTI} || true
+  for p in tcpdump dnsmasq nft ncat dhclient chronyc; do
+    command -v $p >/dev/null || echo "ATTENZIONE: manca $p"
+  done
+  python3 -c 'import scapy' 2>/dev/null || echo "Nota: scapy non installato (serve solo nel modulo 23)"
+  # I demoni di sistema non devono rubare le porte ai namespace del lab:
+  # dnsmasq si lancia a mano dentro i namespace, mai come servizio.
+  systemctl disable --now dnsmasq 2>/dev/null || true
+  mandb -q || true
+  if [ ! -d /home/vagrant/formazione_sou ]; then
+    sudo -u vagrant git clone -q -b #{RAMO} #{REPO} /home/vagrant/formazione_sou
+  fi
+  grep -q 'lab.log' /home/vagrant/.bashrc || cat >>/home/vagrant/.bashrc <<'EOF2'
+# Registro del terminale del lab di reti: lo legge Claude con
+#   vagrant ssh reti -c 'tail -n 100 ~/lab.log'
+alias registra='script -f -q -a ~/lab.log'
+EOF2
+SHELL
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "openlogic/rockylinux-9"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 2048
+    vb.cpus = 2
+  end
+
+  # La macchina di lavoro: namespace di rete, catture, quasi tutta la Tappa 1.
+  config.vm.define "reti", primary: true do |m|
+    m.vm.hostname = "reti"
+    # Rete solo-host fra le VM del lab (moduli 08-09)
+    m.vm.network "private_network", ip: "192.168.56.10"
+    # Scheda senza configurazione per nmcli (modulo 09): non si usa per entrare
+    m.vm.network "private_network", ip: "192.168.57.10", auto_config: false,
+      virtualbox__intnet: "lab-reti-nmcli"
+    m.vm.provision "shell", inline: PROVISIONING
+  end
+
+  # La seconda macchina vera: server NFS, chrony, SSH, zone di firewalld.
+  config.vm.define "reti-b", autostart: false do |m|
+    m.vm.hostname = "reti-b"
+    m.vm.network "private_network", ip: "192.168.56.11"
+    m.vm.network "private_network", ip: "192.168.57.11", auto_config: false,
+      virtualbox__intnet: "lab-reti-nmcli"
+    m.vm.provision "shell", inline: PROVISIONING
+  end
+
+  # Tappa 2: Docker per containerlab (topologie grandi) e kind (Kubernetes).
+  config.vm.define "reti-docker", autostart: false do |m|
+    m.vm.hostname = "reti-docker"
+    m.vm.network "private_network", ip: "192.168.56.12"
+    m.vm.provider "virtualbox" do |vb|
+      vb.memory = 6144
+      vb.cpus = 2
+    end
+    m.vm.provision "shell", inline: PROVISIONING
+    m.vm.provision "shell", inline: <<~SHELL
+      set -e
+      dnf -y -q install dnf-plugins-core
+      dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+      dnf -y -q install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+      systemctl enable --now docker
+      usermod -aG docker vagrant
+      # containerlab e kind: si installano nei moduli 10 e 20, dove si spiega cosa sono.
+    SHELL
+  end
+end
