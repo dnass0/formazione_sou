@@ -195,7 +195,7 @@ salti() {
             r+=("$(ns_di "$ip")")
             break
         fi
-        h=$(sed -nE 's/^From ([0-9a-fA-F.:]+)( [^ ]*)? icmp_seq=[0-9]+ Time (to live exceeded|exceeded).*/\1/p' <<<"$out" | head -n 1)
+        h=$(sed -nE 's/^From ([0-9a-fA-F.:]+)(%[^ ]*)?( \([^)]*\))?:? icmp_seq=[0-9]+ Time (to live exceeded|exceeded).*/\1/p' <<<"$out" | head -n 1)
         if [[ -z $h ]]; then
             r+=("?")
             break

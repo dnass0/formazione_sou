@@ -2,6 +2,9 @@
 # shellcheck disable=SC2034,SC2154,SC2153  # variabili condivise con prepara.sh e verifica.sh
 # Modulo 04 — IPv6 di base. Lezione 1: indirizzi che si costruiscono da soli.
 
+# Problemi che leggono la rete lasciata accesa da prepara.sh (verifica.sh li prova per primi)
+VIVE_04_1="4"
+
 # ---- Conti sugli indirizzi IPv6 (per il problema 1) --------------------------
 
 # espandi6 INDIRIZZO: le otto parole, ognuna di quattro cifre esadecimali
@@ -134,7 +137,9 @@ _guasto_04() {
         2) ip -n h2 addr del "2001:db8:$(_g):2::10/64" dev eth0
            ip -n h2 addr add "2001:db8:$(_g):2::10/48" dev eth0
            ip -n h2 route replace default via "2001:db8:$(_g):2::1" 2>/dev/null ;;
-        3) ip -n rt link set lan2 down ;;
+        3) # senza keep_addr_on_down il kernel toglierebbe gli indirizzi IPv6 insieme alla scheda
+           in_ns rt sysctl -qw net.ipv6.conf.lan2.keep_addr_on_down=1
+           ip -n rt link set lan2 down ;;
     esac
 }
 

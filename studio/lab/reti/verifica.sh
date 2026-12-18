@@ -61,6 +61,15 @@ lezione() {
     fi
     local -a prove
     mapfile -t prove < <(declare -F | awk '{print $3}' | grep "^p_${MM}_${LL}_" | sort -t_ -k4,4n)
+    # I problemi che leggono la rete lasciata accesa da prepara.sh (elencati nel
+    # modulo in VIVE_MM_L) vanno per primi: gli altri la cancellano.
+    local vive_var="VIVE_${MM}_${LL}" v
+    local -a vive=() altre=()
+    for p in "${prove[@]}"; do
+        v=" ${!vive_var:-} "
+        if [[ $v == *" ${p##*_} "* ]]; then vive+=("$p"); else altre+=("$p"); fi
+    done
+    prove=("${vive[@]}" "${altre[@]}")
     if [[ -n $solo ]]; then
         if ! declare -F "p_${MM}_${LL}_$solo" >/dev/null; then
             echo "Il problema $solo della lezione $MM.$LL si controlla a mano, con Claude: vedi la lezione." >&2

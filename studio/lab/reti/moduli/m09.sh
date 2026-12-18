@@ -3,6 +3,9 @@
 # Modulo 09 — La rete su RHEL (NetworkManager, nmcli) e prova di tappa.
 # Usa macchina(), dove(), prova_servizio() del modulo 08.
 
+# Problemi che leggono la rete lasciata accesa da prepara.sh (verifica.sh li prova per primi)
+VIVE_09_2="5"
+
 # La scheda della rete interna 192.168.57.0/24: quella che non è né la NAT di
 # Vagrant (10.0.2.x) né la solo-host (192.168.56.x).
 scheda57() {

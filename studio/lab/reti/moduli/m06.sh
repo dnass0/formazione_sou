@@ -2,6 +2,9 @@
 # shellcheck disable=SC2034,SC2154,SC2153  # variabili condivise con prepara.sh e verifica.sh
 # Modulo 06 — DHCP. Lezione 1: un indirizzo a chi lo chiede.
 
+# Problemi che leggono la rete lasciata accesa da prepara.sh (verifica.sh li prova per primi)
+VIVE_06_1="4"
+
 # filo_dhcp FILE_PCAP: una riga «tipo da a» per ogni messaggio DHCP
 filo_dhcp() {
     local mappa

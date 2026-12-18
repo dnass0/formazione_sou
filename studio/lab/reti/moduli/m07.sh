@@ -2,6 +2,10 @@
 # shellcheck disable=SC2034,SC2154,SC2153  # variabili condivise con prepara.sh e verifica.sh
 # Modulo 07 — Nomi e traduzioni. Lezione 1: i nomi (DNS). Lezione 2: le traduzioni (NAT).
 
+# Problemi che leggono la rete lasciata accesa da prepara.sh (verifica.sh li prova per primi)
+VIVE_07_1="3"
+VIVE_07_2="4"
+
 # filo_dns FILE_PCAP: «domanda da a tipo nome» e «risposta da a esito numero»
 filo_dns() {
     local mappa

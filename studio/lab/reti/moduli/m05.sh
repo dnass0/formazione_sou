@@ -2,6 +2,10 @@
 # shellcheck disable=SC2034,SC2154,SC2153  # variabili condivise con prepara.sh e verifica.sh
 # Modulo 05 — TCP e UDP. Lezione 1: le connessioni. Lezione 2: servizi e intestazioni.
 
+# Problemi che leggono la rete lasciata accesa da prepara.sh (verifica.sh li prova per primi)
+VIVE_05_1="2 3"
+VIVE_05_2="4"
+
 # filo_tcp FILE_PCAP: una riga «da a flag» per ogni segmento TCP, con i nomi
 # dei namespace e i flag scritti a parole (SYN, SYN-ACK, ACK, PSH-ACK, FIN-ACK...).
 filo_tcp() {
