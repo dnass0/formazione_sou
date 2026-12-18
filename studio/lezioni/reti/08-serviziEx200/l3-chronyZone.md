@@ -69,6 +69,7 @@ sudo ./prepara.sh 08 3 && cd palestra/m08/l3
 **Situazione.** Su `reti-b` la scheda della rete del lab (`192.168.56.x`) è nella zona predefinita insieme a tutto il resto. Vuoi una zona sua, `laboratorio`, che lasci passare solo ciò che serve: SSH (22 e 2222), NFS e NTP.
 
 > [!info] Il contesto
+> **Lo scenario.** Un server con più schede (la rete degli utenti, quella dei backup, quella di gestione) ha bisogno di regole diverse per ognuna: le zone servono a questo.
 > - **Zona** di firewalld: un insieme di regole legato a delle interfacce o a degli indirizzi sorgente. Un pacchetto viene giudicato dalla zona della sua sorgente, se c'è, altrimenti da quella dell'interfaccia da cui entra.
 > - **Bersaglio** (*target*) della zona: cosa fare con ciò che non è permesso esplicitamente.
 >
@@ -97,6 +98,13 @@ Il correttore su `reti` controlla che SSH sulla 2222, `/mnt/condivisa` e l'ora d
 ## Problema 3 — `risposte.txt`: come ragiona firewalld
 
 **Situazione.** Quattro domande da risolvere con la documentazione locale (`man firewalld.zones`, `man firewalld.zone`, `man firewall-cmd`) e guardando `reti-b`.
+
+> [!info] Il contesto
+> **Lo scenario.** Quando una regola «non funziona», di solito funziona benissimo, ma in un'altra zona: quella che firewalld ha scelto per quel pacchetto. Sapere come sceglie è metà della diagnosi.
+> - **Zona predefinita**: quella che firewalld usa per le interfacce a cui non hai dato una zona.
+> - **Configurazione di sistema e configurazione tua**: firewalld tiene le zone che arrivano con il pacchetto in una cartella, e quelle create o cambiate da te in un'altra, che ha la precedenza.
+>
+> **Perché conta.** Chi cambia a mano i file della cartella di sistema perde le modifiche al primo aggiornamento del pacchetto.
 
 **Compito.** Aggiungi a `risposte.txt`:
 

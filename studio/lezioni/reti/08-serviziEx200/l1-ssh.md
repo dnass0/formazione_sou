@@ -39,7 +39,8 @@ sudo ./prepara.sh 08 1 && cd palestra/m08/l1
 > [!info] Il contesto
 > **Lo scenario.** Spostare SSH su un'altra porta, togliere le password, dare accesso a un fornitore solo con la sua chiave: lavori di ogni settimana su un server, e compiti tipici dell'EX200.
 > - **`sshd`** (*SSH daemon*): il servizio che accetta le connessioni SSH. La sua configurazione è `/etc/ssh/sshd_config`, più i file di `/etc/ssh/sshd_config.d/`.
-> - **Etichetta di porta SELinux**: SELinux permette a un servizio solo le porte con l'etichetta giusta (per SSH, `ssh_port_t`). Si vedono e si cambiano con `semanage port` (pacchetto `policycoreutils-python-utils`).
+> - **SELinux** (*Security-Enhanced Linux*, «Linux con sicurezza rafforzata»): un controllo in più sopra i permessi, che dà a ogni processo, file e porta un'**etichetta** e permette solo le combinazioni previste. A `sshd` sono permesse solo le porte con l'etichetta `ssh_port_t`.
+> - **`semanage`** (*SELinux manage*, «gestisci SELinux»): il comando che vede e cambia queste etichette, per esempio quelle delle porte (`semanage port`). Pacchetto `policycoreutils-python-utils`.
 >
 > **Perché conta.** Cambiare la porta solo in `sshd_config` fa fallire l'avvio di `sshd` (SELinux) o lo rende irraggiungibile (firewalld): e se era l'unico modo per entrare, sei fuori.
 
@@ -66,10 +67,12 @@ getenforce
 **Situazione.** Un fornitore, con l'utente `ospite`, deve entrare su `reti-b` da `reti`, sulla porta 2222 (la 22 resta per voi), e solo con la sua chiave: niente password.
 
 > [!info] Il contesto
-> - **Autenticazione con chiave**: il server conserva la chiave pubblica in `~/.ssh/authorized_keys`; il client dimostra di avere la privata. Lo hai fatto nello Step 6.
-> - **Blocco `Match`**: una sezione di `sshd_config` che vale solo per alcuni utenti, gruppi o indirizzi. Pagina `sshd_config(5)`.
+> **Lo scenario.** Un fornitore esterno deve entrare su un server per fare manutenzione. Gli si dà un utente suo, una porta sua (così si può chiudere senza toccare quella dei colleghi) e niente password: solo la chiave, che non si indovina.
+> - **Autenticazione con chiave**: il server conserva la chiave pubblica in `~/.ssh/authorized_keys`; il client dimostra di avere la privata. Lo hai fatto nello Step 6 ([Capitolo 26](../../../../docs/libro/26-ssh.md)).
+> - **Blocco `Match`** (inglese, «corrispondenza»): una sezione di `sshd_config` che vale solo per gli utenti, i gruppi o gli indirizzi che corrispondono. Pagina `sshd_config(5)`.
+> - **`StrictModes`** («modalità severe»): un'impostazione di `sshd`, accesa di default, che rifiuta le chiavi se la cartella `~/.ssh` o i suoi file sono scrivibili da altri.
 >
-> **Perché conta.** `StrictModes` fa rifiutare a `sshd` le chiavi in cartelle con permessi troppo larghi, e il messaggio lo trovi solo nel journal del server.
+> **Perché conta.** Una porta aperta in un solo dei tre posti che la controllano (`sshd`, SELinux, firewalld) non funziona, e ognuno sbaglia in modo diverso. Una chiave rifiutata per `StrictModes` lascia il messaggio solo nel journal del server.
 
 **Compito.**
 
@@ -101,7 +104,9 @@ Per spegnere la password solo per un utente: `man sshd_config`, cerca `Match`. D
 **Situazione.** Su `reti` c'è la cartella `/srv/da-copiare` (preparata dal kit): file con permessi diversi, uno nascosto, un collegamento simbolico, date vecchie. Va copiata su `reti-b` in `/srv/copia` (di `ospite`), con la connessione del problema 1, conservando permessi, date e collegamenti.
 
 > [!info] Il contesto
+> **Lo scenario.** Spostare il sito su un server nuovo, fare la copia notturna di una cartella, allineare due macchine: `rsync` su SSH è lo strumento di ogni giorno.
 > - **`scp`** (*secure copy*): copia file su SSH. **`rsync`** (*remote sync*): sincronizza, copiando solo le differenze, su SSH. Pagine `scp(1)` e `rsync(1)`.
+> - **Metadati**: le informazioni su un file che non sono il suo contenuto: permessi, proprietario, date, tipo (lo hai visto con l'inode nel [Capitolo 04](../../../../docs/libro/04-file-system-inode-link.md)).
 >
 > **Perché conta.** Una copia che perde le date fa sembrare tutto nuovo ai backup; una che segue i collegamenti invece di copiarli duplica dati o esce dalla cartella.
 

@@ -23,6 +23,26 @@ come_utente() { if [[ $UTENTE != root ]]; then sudo -u "$UTENTE" -H "$@"; else "
 # La scheda della rete solo-host (192.168.56.0/24)
 scheda56() { ip -o -4 addr show | awk '$4 ~ /^192\.168\.56\./ {print $2; exit}'; }
 
+# La zona permanente di un'interfaccia. Su RHEL 9 può stare in due posti: nella
+# configurazione permanente di firewalld, oppure (interfacce gestite da
+# NetworkManager) nell'impostazione connection.zone del profilo attivo.
+zona_permanente() {
+    local z c
+    z=$(firewall-cmd --permanent --get-zone-of-interface="$1" 2>/dev/null)
+    if [[ -z $z || $z == "no zone" ]]; then
+        c=$(nmcli -g GENERAL.CONNECTION device show "$1" 2>/dev/null)
+        [[ -n $c ]] && z=$(nmcli -g connection.zone connection show "$c" 2>/dev/null)
+    fi
+    echo "$z"
+}
+
+# Elenco ordinato di servizi o porte di una zona (permanente se $3 = permanente)
+elenco_zona() {
+    local per=
+    [[ ${3:-} == permanente ]] && per=--permanent
+    firewall-cmd $per --zone="$1" "--list-$2" 2>/dev/null | tr ' ' '\n' | grep -v '^$' | sort | paste -sd' ' -
+}
+
 attivo() { [[ $(systemctl is-active "$1" 2>/dev/null) == active ]]; }
 abilitato() { [[ $(systemctl is-enabled "$1" 2>/dev/null) == enabled ]]; }
 prova_servizio() { # UNITÀ: attivo adesso e all'avvio
@@ -31,6 +51,13 @@ prova_servizio() { # UNITÀ: attivo adesso e all'avvio
 }
 
 # ---- Lezione 1: SSH ----------------------------------------------------------
+
+# Nome, tipo, permessi, data di modifica, dimensione (non per le cartelle: dipende
+# dal file system) e destinazione dei collegamenti di ogni elemento di un albero.
+_elenco_albero() {
+    find . -mindepth 1 \( -type d -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM\n' \) -o \
+        -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM %s %l\n' | sort
+}
 
 prepara_08_1() {
     if [[ $(macchina) == reti ]]; then
@@ -48,7 +75,7 @@ prepara_08_1() {
             touch -d '2025-06-01 12:00' avvia.sh sotto/dato.csv
         )
         chown -R "$UTENTE": /srv/da-copiare
-        (cd /srv/da-copiare && find . -mindepth 1 -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM %s %l\n' | sort) >dati/manifesto.txt
+        (cd /srv/da-copiare && _elenco_albero) >dati/manifesto.txt
         leggimi "Su reti: /srv/da-copiare è pronta (problema 2)."
     else
         leggimi "Su reti-b: niente da preparare; il lavoro lo fai tu."
@@ -66,7 +93,7 @@ p_08_1_1() {
         prova_servizio sshd
         vero "SELinux permette a sshd la porta 2222" bash -c "semanage port -l | awk '\$1 == \"ssh_port_t\"' | grep -qw 2222"
         vero "firewalld lascia passare 2222/tcp, in modo permanente" bash -c \
-            "z=\$(firewall-cmd --get-zone-of-interface=$(scheda56)); firewall-cmd --permanent --zone=\$z --query-port=2222/tcp || firewall-cmd --permanent --zone=\$z --list-services | grep -qw ssh-2222"
+            "firewall-cmd --permanent --zone=\$(firewall-cmd --get-zone-of-interface=$(scheda56)) --query-port=2222/tcp"
         vero "l'utente ospite esiste" id ospite
         uguale "per ospite, niente password" "passwordauthentication no" \
             "$(sshd -T -C user=ospite,host=reti,addr=$RETI 2>/dev/null | grep -i '^passwordauthentication')"
@@ -93,7 +120,7 @@ p_08_1_2() {
     local remoto
     [[ -f $L/dati/manifesto.txt ]] || { boccia "la lezione è preparata su reti" "lancia sudo ./prepara.sh 08 1"; return; }
     remoto=$(come_utente ssh -p 2222 -o BatchMode=yes -o ConnectTimeout=5 ospite@"$RETI_B" \
-        "cd /srv/copia 2>/dev/null && find . -mindepth 1 -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM %s %l\n' | sort")
+        "cd /srv/copia 2>/dev/null && $(declare -f _elenco_albero); _elenco_albero")
     uguale "/srv/copia su reti-b è uguale a /srv/da-copiare: nomi, tipi, permessi, date, dimensioni, collegamenti" \
         "$(cat "$L/dati/manifesto.txt")" "$remoto"
 }
@@ -102,11 +129,12 @@ p_08_1_2() {
 
 prepara_08_2() {
     if [[ $(macchina) == reti-b ]]; then
-        mkdir -p /srv/condivisa /srv/ospiti/anna /srv/ospiti/bruno
+        mkdir -p /srv/condivisa /srv/ospiti/anna /srv/ospiti/bruno /srv/documenti
+        echo "Regolamento del laboratorio: si legge, non si cambia." >/srv/documenti/regolamento.txt
         echo "sono la cartella di anna" >/srv/ospiti/anna/LEGGIMI
         echo "sono la cartella di bruno" >/srv/ospiti/bruno/LEGGIMI
         chmod 1777 /srv/condivisa
-        leggimi "Su reti-b: /srv/condivisa e /srv/ospiti/{anna,bruno} sono pronte."
+        leggimi "Su reti-b: /srv/condivisa, /srv/ospiti/{anna,bruno} e /srv/documenti sono pronte."
     else
         leggimi "Su reti: niente da preparare."
     fi
@@ -152,6 +180,34 @@ p_08_2_2() {
     fi
 }
 
+# I client e le opzioni di un'esportazione, una riga per client: «client opzioni»
+_clienti_export() {
+    # le righe di exportfs -v hanno «cartella client(opzioni)», o la cartella su una riga
+    # e i client sulle righe seguenti
+    exportfs -v 2>/dev/null | tr -d '\n' | sed 's/)/)\n/g' | sed 's/^[[:space:]]*//' |
+        awk -v d="$1" '{ if ($1 ~ /^\//) { cur = $1; c = $2 } else { c = $1 } } cur == d { sub(/\(/, " ", c); sub(/\)$/, "", c); print c }'
+}
+
+p_08_2_3() {
+    dove || return
+    if [[ $(macchina) == reti-b ]]; then
+        local c
+        c=$(_clienti_export /srv/documenti)
+        uguale "/srv/documenti è esportata solo a reti (192.168.56.10)" "192.168.56.10" "$(awk '{print $1}' <<<"$c" | paste -sd' ' -)"
+        vero "in sola lettura" bash -c "grep -q '[ ,]ro\(,\|$\)' <<<'$c'"
+        vero "con tutti gli utenti trasformati nell'utente anonimo (all_squash)" bash -c "grep -qw all_squash <<<'$c'"
+        vero "l'esportazione è scritta in /etc/exports o /etc/exports.d" bash -c "grep -hqs '^/srv/documenti' /etc/exports /etc/exports.d/*.exports"
+    else
+        uguale "/mnt/documenti è montata da reti-b" "$RETI_B:/srv/documenti" \
+            "$(findmnt -no SOURCE /mnt/documenti 2>/dev/null | sed "s/^reti-b:/$RETI_B:/")"
+        vero "montata in sola lettura" bash -c "findmnt -no OPTIONS /mnt/documenti | grep -q '^ro,'"
+        vero "il montaggio è in /etc/fstab, in sola lettura e con l'attesa della rete" bash -c \
+            "awk '\$2 == \"/mnt/documenti\" && \$4 ~ /(^|,)ro(,|$)/ && \$4 ~ /_netdev/' /etc/fstab | grep -q ."
+        uguale "il regolamento si legge" "Regolamento del laboratorio: si legge, non si cambia." "$(cat /mnt/documenti/regolamento.txt 2>/dev/null)"
+        falso "e non si cambia, nemmeno da root" bash -c "echo prova >>/mnt/documenti/regolamento.txt"
+    fi
+}
+
 # ---- Lezione 3: chrony e zone di firewalld -------------------------------
 
 prepara_08_3() { leggimi "Lezione «Sistema»: niente da preparare."; }
@@ -180,12 +236,11 @@ p_08_3_2() {
         i=$(scheda56)
         vero "la zona laboratorio esiste in modo permanente" bash -c "firewall-cmd --permanent --get-zones | grep -qw laboratorio"
         uguale "la scheda $i è nella zona laboratorio (adesso)" laboratorio "$(firewall-cmd --get-zone-of-interface="$i" 2>/dev/null)"
-        uguale "e lo resta dopo il riavvio" laboratorio "$(firewall-cmd --permanent --get-zone-of-interface="$i" 2>/dev/null)"
-        uguale "servizi permanenti della zona" "nfs ntp ssh" \
-            "$(firewall-cmd --permanent --zone=laboratorio --list-services 2>/dev/null | tr ' ' '\n' | grep -v '^$' | sort | paste -sd' ' -)"
-        uguale "porte permanenti della zona" "2222/tcp" "$(firewall-cmd --permanent --zone=laboratorio --list-ports 2>/dev/null)"
-        vero "la configurazione permanente e quella attiva coincidono" bash -c \
-            "[[ \$(firewall-cmd --zone=laboratorio --list-all) == \$(firewall-cmd --permanent --zone=laboratorio --list-all) ]]"
+        uguale "e lo resta dopo il riavvio (firewalld o profilo di NetworkManager)" laboratorio "$(zona_permanente "$i")"
+        uguale "servizi permanenti della zona" "nfs ntp ssh" "$(elenco_zona laboratorio services permanente)"
+        uguale "porte permanenti della zona" "2222/tcp" "$(elenco_zona laboratorio ports permanente)"
+        uguale "servizi attivi adesso, uguali ai permanenti" "nfs ntp ssh" "$(elenco_zona laboratorio services)"
+        uguale "porte attive adesso, uguali alle permanenti" "2222/tcp" "$(elenco_zona laboratorio ports)"
     else
         vero "da reti, ssh sulla 2222 funziona ancora" \
             come_utente ssh -p 2222 -o BatchMode=yes -o ConnectTimeout=5 ospite@"$RETI_B" true

@@ -26,7 +26,7 @@ sudo ./verifica.sh 08 1 1                        # su reti E su reti-b: ognuna c
 | Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
 |---|---|---|---|---|---|
 | [1 — SSH](l1-ssh.md) | Un server SSH su una porta in più, solo con le chiavi; una copia che conserva tutto | 0-2 | Previsioni, Sistema | 1 h | — |
-| [2 — NFS e autofs](l2-nfsAutofs.md) | Una cartella condivisa montata all'avvio, le home montate quando servono | 1-2 | Sistema | 1 h | — |
+| [2 — NFS e autofs](l2-nfsAutofs.md) | Una cartella condivisa montata all'avvio, le home montate quando servono, documenti in sola lettura | 1-3 | Sistema | 1 h | — |
 | [3 — chrony e zone di firewalld](l3-chronyZone.md) | L'ora presa dal vicino, una zona per la rete del lab | 1-3 | Sistema, Risposte | 1 h | — |
 
 ## La teoria

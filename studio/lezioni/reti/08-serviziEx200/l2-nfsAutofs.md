@@ -17,7 +17,7 @@ sudo ./prepara.sh 08 2 && cd palestra/m08/l2
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto la lezione 1; le ipotesi sulle due macchine sono le stesse.
-> - Su `reti-b` il kit ha creato `/srv/condivisa` e `/srv/ospiti/anna`, `/srv/ospiti/bruno`.
+> - Su `reti-b` il kit ha creato `/srv/condivisa`, `/srv/ospiti/anna`, `/srv/ospiti/bruno` e `/srv/documenti`.
 > - I pacchetti `nfs-utils` e `autofs` sono installati dal provisioning; i servizi no: li accendi tu.
 
 ## La mappa
@@ -26,6 +26,7 @@ sudo ./prepara.sh 08 2 && cd palestra/m08/l2
 |---|---|---|---|
 | 1 | Una cartella condivisa, montata all'avvio | Sistema | — |
 | 2 | Le cartelle degli utenti, montate quando servono | Sistema | — |
+| 3 | Documenti in sola lettura, per una sola macchina | Sistema | — |
 
 ---
 
@@ -53,13 +54,19 @@ Il correttore controlla esportazione, servizi e firewall su `reti-b`; montaggio,
 
 <details><summary>Indizio 1</summary>
 
-Sul server: `man exports` per la riga, `man exportfs` per applicarla senza riavviare. Quale servizio di systemd è il server NFS? Da `reti`, quale comando mostra cosa esporta un server (`showmount` funziona solo se passa anche il vecchio protocollo: perché?).
+Due macchine, due lavori: chi deve sapere *cosa* si condivide e *con chi*, e chi deve sapere *dove* metterlo? Comincia dal server, e prova il montaggio a mano dal client prima di pensare al riavvio.
 
 </details>
 
 <details><summary>Indizio 2</summary>
 
-Prima di scrivere `fstab`, monta a mano e controlla con `findmnt`. Poi scrivi la riga e prova con `mount -a`, che legge `fstab` come al riavvio: se dà errore, al riavvio darebbe lo stesso errore.
+Sul server: `man 5 exports` per la forma della riga, `man exportfs` per applicarla senza riavviare il servizio. Quale servizio di systemd è il server NFS (`systemctl list-unit-files | grep nfs`)?
+
+</details>
+
+<details><summary>Indizio 3</summary>
+
+Il montaggio a mano funziona? Allora la riga di `fstab`: `man 5 fstab` per i campi, `man 5 nfs` per le opzioni NFS. Come provi la riga senza riavviare, facendo leggere `fstab` al sistema come al boot? Se lì dà errore, al riavvio darebbe lo stesso errore.
 
 </details>
 
@@ -93,6 +100,37 @@ Prima di scrivere `fstab`, monta a mano e controlla con `findmnt`. Poi scrivi la
 </details>
 
 **Dopo.** Cosa vedi con `ls /rete/ospiti` prima di entrare in una cartella? E con `findmnt` prima e dopo? Che differenza c'è fra una mappa indiretta e una diretta (`/-`)? La userai nella prova di tappa.
+
+---
+
+## Problema 3 — Documenti in sola lettura, per una sola macchina
+
+**Situazione.** Su `reti-b`, in `/srv/documenti`, c'è il regolamento del laboratorio. Deve leggerlo solo `reti`, nessuno deve poterlo cambiare, e sul server nessun utente di `reti` deve contare come se stesso: per il server sono tutti l'utente anonimo.
+
+> [!info] Il contesto
+> **Lo scenario.** Archivi, documentazione, pacchetti da distribuire: dati che molti leggono e nessuno deve cambiare. Una condivisione aperta a tutta la rete e in scrittura è un invito agli errori, e ai ransomware.
+> - **Sola lettura** (*read-only*, `ro`): si può decidere in due posti, sul server (l'esportazione) e sul client (il montaggio). Il server ha l'ultima parola.
+> - **`all_squash`** («schiaccia tutti»): ogni utente del client, non solo root, diventa sul server l'utente anonimo (`nobody`). Il contrario è `no_all_squash`, il comportamento predefinito.
+> - **Esportare a una sola macchina**: al posto della rete si scrive l'indirizzo (o il nome) di un solo client.
+>
+> **Perché conta.** Con `ro` solo sul client basta un montaggio fatto da un'altra parte per scrivere; con l'esportazione a tutta la rete, qualunque macchina nuova legge dati che non dovrebbe.
+
+**Compito.**
+
+- Su `reti-b`: `/srv/documenti` esportata **solo** a `192.168.56.10`, in sola lettura e con tutti gli utenti trasformati nell'utente anonimo, scritta in un file di esportazione.
+- Su `reti`: montata su `/mnt/documenti`, in sola lettura, adesso e da `fstab` (con l'attesa della rete).
+
+Il correttore controlla l'esportazione su `reti-b`; su `reti` il montaggio, la riga di `fstab`, che il regolamento si legga e che non si possa cambiare, nemmeno da root.
+
+**Verifica.** `sudo ../../../verifica.sh 08 2 3`, su tutte e due.
+
+<details><summary>Indizio 1</summary>
+
+Nell'esportazione del problema 1 cosa c'era fra parentesi? `man 5 exports`, sezione sulle opzioni generali e su quelle che mappano gli utenti (*User ID Mapping*).
+
+</details>
+
+**Dopo.** Se l'esportazione dice `rw` e il montaggio `ro`, chi può scrivere? E nel caso opposto? Da `reti-b`, prova a montare la stessa cartella su sé stesso: cosa succede, e perché?
 
 ---
 

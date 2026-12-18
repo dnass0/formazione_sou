@@ -20,7 +20,7 @@ cat dati/variante.txt          # la scheda da configurare e il tuo numero
 > - Lavori su `reti` e su `reti-b`, sulla terza scheda (rete interna `192.168.57.0/24` di VirtualBox, senza DHCP). Il suo nome è in `dati/variante.txt`. **Non toccare** la scheda NAT (quella di `vagrant ssh`) né quella `192.168.56.x` del modulo 08.
 > - Su `reti` il tuo numero è `.20`, su `reti-b` `.21`; in IPv6 `2001:db8:57::20` e `::21`.
 > - Il gateway `192.168.57.1` non esiste: serve solo a esercitarsi, come all'esame.
-> - In AdminLinux (lezione 13) hai creato un profilo spento; qui lo attivi, su una scheda che puoi permetterti di rompere.
+> - Se rompi la configurazione della terza scheda, la VM resta raggiungibile con `vagrant ssh`: è la scheda giusta per sbagliare.
 
 ## La mappa
 
@@ -39,8 +39,10 @@ cat dati/variante.txt          # la scheda da configurare e il tuo numero
 **Situazione.** Prima di cambiare, guardi come NetworkManager vede le schede.
 
 > [!info] Il contesto
-> - **Dispositivo** (*device*): la scheda, per NetworkManager. **Profilo** (*connection*): un insieme di impostazioni che si può attivare su un dispositivo. Un dispositivo può avere più profili, uno solo attivo.
-> - **Keyfile**: il formato dei profili su Rocky 9, file di testo in stile INI. I vecchi file `ifcfg` sono superati.
+> **Lo scenario.** Su ogni server RHEL o Rocky la rete la tiene NetworkManager: è lui che all'avvio accende le schede e dà gli indirizzi. All'EX200 si chiede di configurare indirizzi IPv4 e IPv6 statici e il nome della macchina, in modo che sopravvivano al riavvio.
+> - **NetworkManager** («gestore della rete»): il servizio che configura le schede secondo i profili salvati. **`nmcli`** (*NetworkManager command-line interface*): il comando per parlargli dal terminale. Pagine `nmcli(1)`, `nmcli-examples(7)`, `nm-settings(5)`.
+> - **Dispositivo** (*device*): la scheda, per NetworkManager. **Profilo** (*connection*, «connessione»): un insieme di impostazioni che si può attivare su un dispositivo. Un dispositivo può avere più profili, uno solo attivo.
+> - **Keyfile** («file di chiavi»): il formato dei profili su Rocky 9, file di testo a sezioni con righe `chiave=valore`. I vecchi file `ifcfg` di RHEL 7 e 8 sono superati.
 >
 > **Perché conta.** Una modifica fatta con `ip` sulla macchina vera funziona fino al primo riavvio o alla prima riattivazione del profilo, poi sparisce: è il guasto più beffardo dell'EX200.
 
@@ -50,7 +52,7 @@ cat dati/variante.txt          # la scheda da configurare e il tuo numero
 nmcli general status
 nmcli device status
 nmcli connection show
-nmcli -f GENERAL,IP4 device show eth0
+nmcli -f GENERAL,IP4 device show SCHEDA_NAT     # la scheda con l'indirizzo 10.0.2.x, nella riga prima
 ls -l /etc/NetworkManager/system-connections/
 ip -br addr
 sudo ip addr add 192.168.57.99/24 dev SCHEDA     # la scheda della variante
@@ -67,6 +69,14 @@ nmcli device status
 ## Problema 1 — Un profilo statico, IPv4 e IPv6
 
 **Situazione.** La rete interna non ha DHCP. Su ognuna delle due macchine serve un profilo statico che torni a ogni avvio.
+
+> [!info] Il contesto
+> **Lo scenario.** I server hanno indirizzi statici: un servizio deve stare sempre allo stesso indirizzo, e una rete di server spesso non ha DHCP. Ogni macchina va configurata in modo che si rialzi da sola, uguale, dopo un riavvio.
+> - **Metodo** (`ipv4.method`, `ipv6.method`): come il profilo ottiene gli indirizzi: `auto` (da DHCP o dagli annunci), `manual` (scritti da te), `disabled` e altri.
+> - **Attivazione automatica** (*autoconnect*): il profilo si accende da solo quando il dispositivo è disponibile, anche all'avvio.
+> - **Attivare** un profilo (*up*): applicarlo adesso al dispositivo. Cambiare un profilo non basta a cambiare la scheda.
+>
+> **Perché conta.** Un profilo giusto ma non attivato lascia la scheda com'era fino al prossimo riavvio, e il guasto compare la notte del riavvio, non quando hai sbagliato.
 
 **Compito.** Su ogni macchina, il profilo `lab-statico` sulla scheda della variante:
 
@@ -101,6 +111,14 @@ Hai cambiato il profilo ma `ip addr` mostra ancora i valori vecchi? Un profilo m
 
 **Situazione.** Le due macchine devono avere un nome definitivo e chiamarsi a vicenda per nome sulla rete interna, senza un DNS.
 
+> [!info] Il contesto
+> **Lo scenario.** Molti servizi (posta, Kerberos, certificati, il monitoraggio) usano il nome della macchina: un nome sbagliato o che cambia al riavvio li rompe. In una rete piccola senza DNS, i nomi delle altre macchine si scrivono in `/etc/hosts`.
+> - **Nome host statico**: il nome scritto in `/etc/hostname`, usato a ogni avvio. **`hostnamectl`** (*hostname control*): il comando di systemd che lo legge e lo cambia.
+> - **Nome canonico** e **alias**: in una riga di `/etc/hosts` il primo nome dopo l'indirizzo è quello «ufficiale», gli altri sono soprannomi. Pagina `hosts(5)`.
+> - **FQDN** (*Fully Qualified Domain Name*, «nome di dominio completo»): il nome con il dominio, come `reti.lab.interno`.
+>
+> **Perché conta.** Il nome cambiato solo per la sessione (con `hostname`) sparisce al riavvio; una riga di `hosts` con i nomi nell'ordine sbagliato fa rispondere il nome corto dove serviva quello lungo.
+
 **Compito.** Su ogni macchina:
 
 - il nome host statico è `NOME.lab.interno` (`reti.lab.interno` o `reti-b.lab.interno`);
@@ -122,6 +140,13 @@ Hai cambiato il profilo ma `ip addr` mostra ancora i valori vecchi? Un profilo m
 
 **Situazione.** Su ogni macchina il profilo `lab-statico` deve avere un secondo indirizzo IPv4 e una rotta statica verso una rete di laboratorio che sta «dietro» l'altra macchina.
 
+> [!info] Il contesto
+> **Lo scenario.** Un server con due servizi su due indirizzi, o una rete di laboratorio raggiungibile solo attraverso un'altra macchina: indirizzi in più e rotte statiche vanno scritti nel profilo, non con `ip`, perché tornino al riavvio.
+> - **Impostazione a elenco**: alcune impostazioni dei profili (indirizzi, rotte, DNS) contengono più valori; si possono riscrivere tutte insieme oppure allungare o accorciare di un elemento.
+> - **Rotta statica del profilo** (`ipv4.routes`): una rete di destinazione e il suo next hop (modulo 03), che NetworkManager aggiunge ogni volta che attiva il profilo.
+>
+> **Perché conta.** Una rotta aggiunta con `ip route` funziona fino alla prossima riattivazione del profilo: un collega riavvia la scheda per un altro motivo, e la rete dietro sparisce.
+
 **Compito.** Su ogni macchina, nel profilo `lab-statico` (e attivi adesso):
 
 - un secondo indirizzo `192.168.57.1N/24` (`120` su `reti`, `121` su `reti-b`);
@@ -140,6 +165,13 @@ Le impostazioni che contengono un elenco si possono riscrivere tutte o allungare
 ---
 
 ## Problema 4 — `risposte.txt`: dove stanno le cose
+
+**Situazione.** Tre domande da risolvere guardando la VM e la documentazione locale (`man nmcli`, `man nm-settings`, `ls /etc/NetworkManager`).
+
+> [!info] Il contesto
+> **Lo scenario.** All'esame, e la notte di un guasto, non c'è internet: bisogna sapere dove NetworkManager tiene i profili e come fargli rileggere un file cambiato a mano.
+>
+> **Perché conta.** Un file di profilo cambiato con un editor non vale finché NetworkManager non lo rilegge; e poi va riattivato.
 
 **Compito.** Aggiungi a `risposte.txt`:
 
