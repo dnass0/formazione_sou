@@ -69,6 +69,12 @@ Revisione a effort max (stessa giornata):
 - **09.1.4 rifatto:** due delle tre risposte erano già nelle Previsioni e nel contesto; ora chiede il file del profilo `lab-statico` e i suoi permessi.
 - **Rimandi alla documentazione:** tolte tre affermazioni non verificate (esempi in fondo a `man nft` e in `man dnsmasq`, gli stati ARP in `arp(7)`) e sostituite con sezioni più sicure; tutte le pagine citate restano in `COLLAUDO.md` da verificare sulla VM.
 
+Tappa 2, modulo 10 (VLAN, bonding e STP), stessa giornata, effort max:
+
+- **Tre lezioni scritte** (`l1-leVlan.md`, `l2-bondingLacp.md`, `l3-stp.md`) con 14 problemi: VLAN su uno switch, trunk, etichetta 802.1Q byte a byte, router su un solo cavo; bond active-backup, LACP, guasto multiplo su bond e VLAN; tempesta dimostrativa, anello con STP e radice scelta, previsione delle BPDU, guasto multiplo di STP. Kit in `moduli/m10.sh`.
+- **Collaudo:** il kernel del container non ha VLAN, filtro VLAN né bonding, quindi 10.1 (tranne il Byte a byte) e 10.2 sono da collaudare sulla VM; le letture JSON del kit sono provate su uscite d'esempio. STP (10.3) collaudato tutto, con un modello indipendente di 802.1D per le BPDU attese.
+- **Difetti trovati dal collaudo e corretti:** `nodo` usciva con errore dove IPv6 manca e interrompeva le catene di comandi; il kernel del container stampa male la radice in `ip -d link` (il kit ora legge `/sys/class/net/br0/bridge/`); il correttore STP guardava prima che gli switch scordassero la radice vecchia (*max age*) e prima che le tabelle MAC dimenticassero la strada di prima (in 802.1D fino a 5 minuti: ora le svuota, e la lezione lo spiega).
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me

@@ -1,6 +1,6 @@
 # Reti 10 — VLAN, bonding e STP
 
-Una rete fisica, molte reti logiche: le VLAN 802.1Q separano il traffico sullo stesso cavo, il bonding (LACP) unisce più cavi in uno, STP impedisce che un anello di switch faccia girare i frame per sempre. Si lavora con bridge Linux consapevoli delle VLAN, prima nei namespace e poi con containerlab. Tappa 2, circa 5 ore.
+Una rete fisica, molte reti logiche: le VLAN 802.1Q separano il traffico sullo stesso cavo, il bonding (LACP) unisce più cavi in uno, STP impedisce che un anello di switch faccia girare i frame per sempre. Si lavora con i ponti del kernel Linux, nei namespace della VM «reti». Tappa 2, circa 5 ore.
 
 ## La rete
 
@@ -19,13 +19,13 @@ Una rete fisica, molte reti logiche: le VLAN 802.1Q separano il traffico sullo s
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Le VLAN](l1-leVlan.md) | Due reti sullo stesso switch, un trunk fra due switch, l'etichetta byte a byte, un router con un cavo solo | 0-4 | Previsioni, Costruisci, Byte a byte | 2 h | — |
+| [2 — Bonding e LACP](l2-bondingLacp.md) | Il server che sopravvive al cavo staccato, due cavi usati insieme, una rete con più guasti | 0-3 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
+| [3 — STP](l3-stp.md) | La tempesta, l'anello con la radice scelta da te, i messaggi su ogni cavo, STP che ha deciso male | 0-3 | Previsioni, Costruisci, Previsione del filo, Guasto multiplo | 1,5 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Le VLAN | Due reti sullo stesso switch, un trunk fra due switch, il frame con l'etichetta letto byte per byte | Costruisci, Byte a byte (802.1Q) | — | — |
-| 2 — Bonding e LACP | Due cavi che diventano uno, e il traffico che sopravvive al taglio di un cavo | Costruisci, Guasto | — | — |
-| 3 — STP | L'anello che fa crollare la rete e il protocollo che lo spezza | Previsione del filo (BPDU), Guasto multiplo | — | — |
+Si lavora ancora nei namespace della VM «reti»: il ponte del kernel Linux sa fare VLAN (con il filtro VLAN), bonding e STP 802.1D. containerlab, con le immagini di router e switch veri, arriva nei moduli 12 e 13.
 
 ## La teoria
 

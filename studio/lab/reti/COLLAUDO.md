@@ -61,6 +61,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `bash(1)` | sezione *Lists* (il sottofondo con `&`); `help for` | da verificare sulla VM |
 | `exports(5)` | sezione *User ID Mapping* (`all_squash`), opzione `ro` | da verificare sulla VM |
 | `nfs(5)`, `fstab(5)` | opzioni di montaggio NFS, campi di `fstab` | da verificare sulla VM |
+| `ip-link(8)` | tipo `bridge`: `vlan_filtering`, `stp_state`, `priority`, `hello_time`, `max_age`, `forward_delay` (in centesimi); tipo `vlan`; tipo `bond`: `mode`, `primary`, `miimon`, `lacp_rate` | da verificare sulla VM |
+| `bridge(8)` | oggetto `vlan` (`add`, `del`, `pvid`, `untagged`); `bridge link set` con `cost`, `guard`; stati delle porte | da verificare sulla VM |
+| *Linux Ethernet Bonding Driver HOWTO* | presenza nel pacchetto `kernel-doc` (oppure solo in rete) | da verificare sulla VM |
+| `/sys/class/net/br0/bridge/` | `bridge_id`, `root_id` letti dentro il namespace | da verificare sulla VM (nel container `ip -d link` stampa male la radice: il kit usa questi file) |
 | `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
 
 ## Stato per problema
@@ -129,3 +133,14 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 09.1.4 Risposte | container: giuste passano, `ifcfg` bocciato | — | — |
 | 09.2.1-09.2.4, 09.2.6 Prova di tappa | **non collaudati**, stesso motivo | — | da collaudare sulla VM, con il riavvio; controllare il tempo segnato da `.inizio` |
 | 09.2.5 Prova di tappa (guasto a tempo) | container (con `MACCHINA=reti`): non riparato bocciato, riparato passa | 3, 5 | prova sulla VM |
+| 10.1.0 Previsioni | a mano, con Claude | — | — |
+| 10.1.1 Costruisci | **non collaudato**: il kernel del container non ha né VLAN né il filtro VLAN dei ponti; la lettura delle VLAN di una porta (`bridge -j vlan show`) è provata su un'uscita d'esempio | — | da collaudare sulla VM: giusta passa, ponte senza filtro VLAN bocciato |
+| 10.1.2 Costruisci | **non collaudato**, stesso motivo | — | da collaudare sulla VM: trunk giusto passa, trunk con la VLAN 1 rimasta bocciato; controllare che `tcpdump -e` sulla porta del trunk mostri `vlan N` |
+| 10.1.3 Byte a byte | container: il frame costruito dal kit decifrato a parte con Python (64 byte, TPID, priorità, DEI, VID, checksum IPv4 e ICMP valide) su tre semi | 1, 2, 3 | prova del problema sulla VM |
+| 10.1.4 Costruisci | **non collaudato**, stesso motivo | — | da collaudare sulla VM: router con due interfacce VLAN su un cavo passa, senza inoltro bocciato |
+| 10.2.0 Previsioni | a mano, con Claude | — | — |
+| 10.2.1-10.2.3 | **non collaudati**: il kernel del container non ha il bonding; la lettura JSON dei bond è provata su un'uscita d'esempio | — | da collaudare sulla VM: active-backup con preferito passa, modo predefinito bocciato; LACP dalle due parti passa, LACP da una sola parte bocciato; Guasto: le sei coppie di cause, con il cavo staccato |
+| 10.3.0 Previsioni | container: `dati/tempesta.sh` provato (0 frame ad anello muto, circa 250 000 al secondo dopo un solo ARP, 0 dopo il taglio; cancella tutto alla fine) | — | prova sulla VM con 2 CPU: che la VM resti usabile durante il secondo di tempesta |
+| 10.3.1 Costruisci | container: priorità giuste passano; sw3 più forte di sw2 bocciato | 6, 31, 3, 2 | prova sulla VM |
+| 10.3.2 Previsione del filo | container: BPDU calcolate con un modello indipendente di 802.1D passano, costo sbagliato bocciato | 6, 31, 3, 2 | prova sulla VM (formato STP di `tcpdump -v` 4.99) |
+| 10.3.3 Guasto multiplo | container: le tre coppie di cause, non riparata bocciata, riparata passa (il correttore aspetta che STP sia d'accordo su una radice e svuota le tabelle MAC prima del ping) | 6, 31, 3, 2 | prova sulla VM |

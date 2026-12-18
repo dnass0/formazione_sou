@@ -372,7 +372,7 @@ nodo() {
     for n in "$@"; do
         ip netns add "$n"
         ip -n "$n" link set lo up
-        in_ns "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
+        in_ns "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null || true
     done
 }
 # router NOME...: come nodo, con l'inoltro IPv4 acceso
