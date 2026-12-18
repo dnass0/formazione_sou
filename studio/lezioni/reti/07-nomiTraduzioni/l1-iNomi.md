@@ -18,7 +18,7 @@ cat dati/variante.txt
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto i moduli 03 e 05: indirizzi, rotte, UDP.
 > - **File per namespace:** `ip netns exec NOME` monta ogni file di `/etc/netns/NOME/` al posto del file con lo stesso nome in `/etc/`, solo per i comandi lanciati in quel namespace (`man ip-netns`). Così ogni macchina finta ha i suoi `resolv.conf`, `hosts` e `nsswitch.conf`, e quelli della VM non si toccano.
-> - Il server dei nomi è ancora `dnsmasq`, questa volta come DNS; per fare domande si usa `dig` (pacchetto `bind-utils`, pagina `dig(1)`).
+> - Il server dei nomi è ancora `dnsmasq`, questa volta come DNS. Per fare domande si usa `dig` (*domain information groper*, «chi tasta le informazioni dei domini»; pacchetto `bind-utils`, pagina `dig(1)`), che chiede **solo** al DNS.
 
 ## La mappa
 
@@ -39,7 +39,7 @@ cat dati/variante.txt
 > **Lo scenario.** «Il sito non va» e il sito è acceso: spesso è il nome che si traduce male, o non si traduce. All'EX200 si chiede di configurare la risoluzione dei nomi.
 > - **DNS** (*Domain Name System*, RFC 1034 e 1035): il sistema distribuito che traduce i nomi in indirizzi (e altro). Le domande viaggiano di solito su UDP, porta 53.
 > - **Risolutore** (*resolver*): la parte della libreria C che fa le domande per conto dei programmi; legge `/etc/resolv.conf` per sapere a quale server chiedere.
-> - **`nsswitch.conf`** (*Name Service Switch*): dice in che ordine cercare (per esempio prima `files`, cioè `/etc/hosts`, poi `dns`). `getent` interroga esattamente come i programmi; `dig` invece chiede solo al DNS.
+> - **`nsswitch.conf`** (*Name Service Switch*, «commutatore dei servizi di nomi»): dice in che ordine cercare (per esempio prima `files`, cioè `/etc/hosts`, poi `dns`). `getent` (*get entries*, «prendi le voci») interroga esattamente come i programmi, seguendo quell'ordine; `dig` invece chiede solo al DNS.
 >
 > **Perché conta.** `ping nome` e `dig nome` possono dare risposte diverse: chi non lo sa conclude che il DNS è guasto quando è il file `hosts`, o il contrario.
 
@@ -72,8 +72,8 @@ sudo ip netns del prova; sudo rm -r /etc/netns/prova
 
 > [!info] Il contesto
 > **Lo scenario.** Una cattura sulla porta 53 dice subito se il problema è la domanda (nome sbagliato, tipo sbagliato) o la risposta (server che dice «non esiste»).
-> - **Record** e **tipo**: il DNS non conserva solo indirizzi. **A** è un indirizzo IPv4, **AAAA** un IPv6, **PTR** (*pointer*) un nome a partire da un indirizzo, **CNAME** un alias, **MX** il server di posta.
-> - **Risoluzione inversa**: per sapere il nome di `a.b.c.d` si chiede un PTR per il nome `d.c.b.a.in-addr.arpa`, con le cifre al contrario.
+> - **Record** e **tipo**: il DNS non conserva solo indirizzi. **A** (*address*) è un indirizzo IPv4; **AAAA** un IPv6 (quattro volte A: 128 bit invece di 32); **PTR** (*pointer*, «puntatore») un nome a partire da un indirizzo; **CNAME** (*canonical name*, «nome canonico») un alias che rimanda al nome vero; **MX** (*mail exchanger*) il server di posta di un dominio.
+> - **Risoluzione inversa**: per sapere il nome di `a.b.c.d` si chiede un PTR per il nome `d.c.b.a.in-addr.arpa`, con i numeri al contrario. `in-addr` sta per *Internet address*; `arpa` è il dominio riservato all'infrastruttura di internet, e il nome viene da ARPANET, la rete da cui internet è nata.
 > - **Esito** (*RCODE*): `NOERROR` (tutto bene, anche se le risposte sono zero), `NXDOMAIN` (*non-existent domain*, il nome non esiste), `SERVFAIL`, `REFUSED`.
 >
 > **Perché conta.** «Il nome non esiste» e «il server non risponde» sono guasti diversi: il primo è un errore nei dati, il secondo nella rete o nel servizio.
@@ -136,11 +136,17 @@ Un nome che non esiste: quante risposte ha la sezione *ANSWER*? E l'esito?
 
 <details><summary>Indizio 1</summary>
 
-`man dnsmasq`: cerca le scelte che aggiungono un indirizzo per un nome (e il suo inverso), un alias, un record di posta. Quale scelta dice che un dominio «è locale»?
+Comincia da un solo nome: `dnsmasq` in `dns` che risponde per `web.lab.interno`, e `dig` da `cli` che lo chiede direttamente al server. Poi aggiungi un record alla volta, e dopo ognuno chiedilo con `dig` indicando il tipo.
 
 </details>
 
 <details><summary>Indizio 2</summary>
+
+In `man dnsmasq` ogni tipo di record ha la sua scelta: cercale con le sigle dei tipi (`cname`, `mx`) e con la parola *host*. Per il dominio: cosa vuol dire, nel manuale, che un dominio è «locale»?
+
+</details>
+
+<details><summary>Indizio 3</summary>
 
 Il correttore dice che `dns` risponde con il file `hosts` della VM? `dnsmasq` di suo legge due file di sistema: quali, e come gli dici di non farlo?
 

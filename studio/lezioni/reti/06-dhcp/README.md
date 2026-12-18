@@ -5,14 +5,15 @@ Come fa una macchina appena accesa, senza indirizzo, a chiederne uno? Con il DHC
 ## La rete
 
 ```text
-  LAN 1 (client)                     LAN 2 (server)
- +------+     +----+              +-------+
- | cli1 |--+  |    |              |       |
- +------+  +--| sw |----+  +------| relay |-------+------+
- +------+  +--|    |    |  |      |  (r)  |       | srv  |  dnsmasq
- | cli2 |--+  +----+    +--+      +-------+       +------+
+   LAN 1 (client)                              LAN 2 (server)
+ +------+                                        +------+
+ | cli1 |--+                                     | srv  |  dnsmasq
+ +------+  |   +----+       +---------+          +--+---+
+           +---+ sw +-------+ r       +-------------+
+ +------+  |   +----+       | (relay) |
+ | cli2 |--+                +---------+
  +------+
-   DISCOVER -> OFFER -> REQUEST -> ACK
+     DISCOVER -> OFFER -> REQUEST -> ACK   (UDP 68 <-> 67)
 ```
 
 ## Le lezioni

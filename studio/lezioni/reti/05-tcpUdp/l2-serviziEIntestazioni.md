@@ -18,7 +18,7 @@ cat dati/variante.txt
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto la lezione 1.
 > - `prepara.sh` lascia accesa la rete del problema 3; quella del Guasto (problema 4) si accende con il comando di `dati/variante.txt`. I problemi 2 e 3 cancellano le reti accese.
-> - I servizi che lanci in uno script devono restare vivi dopo la fine dello script: vanno in sottofondo.
+> - I servizi che lanci in uno script devono restare vivi dopo la fine dello script. Un programma lanciato in **sottofondo** (*background*) non viene aspettato dalla shell: lo script passa alla riga dopo e può finire, mentre il programma continua. Come si chiede a bash, lo trovi in `man bash`, sezione *Lists*. Alcuni server, come `dnsmasq`, vanno in sottofondo da soli (sono **demoni**, modulo 04); `ncat` no.
 
 ## La mappa
 
@@ -39,7 +39,7 @@ cat dati/variante.txt
 > **Lo scenario.** Le intestazioni di trasporto sono quelle che firewall, bilanciatori e NAT leggono e riscrivono. Saperle leggere a mano serve quando un apparato fa qualcosa di strano a un campo preciso.
 > - **Numero di sequenza**: il numero del primo byte di dati del segmento; nel SYN è il punto di partenza scelto a caso.
 > - **Finestra** (*window*): quanti byte chi scrive è pronto a ricevere.
-> - **Opzioni TCP**: campi facoltativi dopo i primi 20 byte, per esempio la dimensione massima del segmento (MSS). Per questo l'intestazione TCP ha una lunghezza scritta dentro di sé.
+> - **Opzioni TCP**: campi facoltativi dopo i primi 20 byte, per esempio la **MSS** (*Maximum Segment Size*, la dimensione massima dei dati che chi scrive vuole ricevere in un segmento). Per questo l'intestazione TCP ha una lunghezza scritta dentro di sé.
 >
 > **Perché conta.** Chi prende la lunghezza dell'intestazione per 20 fissi legge le opzioni come se fossero dati.
 
@@ -106,13 +106,19 @@ Il campo lunghezza di UDP conta solo i dati o anche l'intestazione? Quanti byte 
 
 <details><summary>Indizio 1</summary>
 
-`man ncat`: come lo fai ascoltare invece che collegarsi? Come gli dici di non uscire dopo la prima connessione? E come gli fai eseguire un comando per ogni connessione, collegandone l'uscita al client?
+Comincia a mano, nel namespace `server`, con `ncat` in ascolto, e collegati dal client due volte di fila. Cosa succede alla seconda connessione? E cosa riceve il client, se nessuno scrive dalla parte del server?
 
 </details>
 
 <details><summary>Indizio 2</summary>
 
-Il servizio parte ma il correttore non lo trova? Lo script finisce: cosa succede a un programma lanciato in primo piano, o a uno lanciato in sottofondo che tiene aperto il terminale del correttore?
+Ti servono tre cose da `ncat`: che non esca dopo la prima connessione, che a ogni connessione lanci un comando il cui output va al client, e che ascolti su un solo indirizzo. In `man ncat`, sotto quali sezioni le cercheresti?
+
+</details>
+
+<details><summary>Indizio 3</summary>
+
+Il servizio funziona a mano ma il correttore non lo trova? Cosa fa lo script quando arriva alla riga di `ncat`: aspetta o va avanti? E cosa succede a `ncat` quando lo script finisce?
 
 </details>
 

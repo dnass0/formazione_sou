@@ -43,23 +43,24 @@ cat dati/variante.txt
 >
 > **Perché conta.** Un servizio in ascolto su `127.0.0.1` funziona dalla macchina stessa e da nessun'altra: con `curl` in locale sembra tutto a posto.
 
-**Compito.** Per ogni riga scrivi **prima** cosa ti aspetti, poi lanciala.
+**Compito.** Per ogni riga scrivi **prima** cosa ti aspetti, poi lanciala. Le due righe con `sleep 300 |` tengono aperto per cinque minuti lo standard input di `ncat` (così non si chiude da solo) e lo lanciano in sottofondo (`&`): la shell torna subito al prompt mentre `ncat` resta vivo.
 
 ```sh
 sudo ip netns add t; sudo ip -n t link set lo up
 sudo ip netns exec t ss -tln
-sudo ip netns exec t ncat -l 127.0.0.1 7000 &
+sleep 300 | sudo ip netns exec t ncat -l 127.0.0.1 7000 &
 sudo ip netns exec t ss -tlnp
-sudo ip netns exec t ncat 127.0.0.1 7000 </dev/null &
+sleep 300 | sudo ip netns exec t ncat 127.0.0.1 7000 &
 sudo ip netns exec t ss -tn
-sudo ip netns exec t ncat 127.0.0.1 7001; echo $?
+sudo ip netns exec t ncat 127.0.0.1 7001 </dev/null; echo $?
 sudo ip netns exec t ss -uln
-sudo ip netns del t
+sudo ip netns pids t
+sudo ip netns pids t | sudo xargs kill; sudo ip netns del t
 ```
 
 **Verifica.** A mano, con Claude.
 
-**Dopo.** Che porta ha il client, e chi l'ha scelta? Perché il socket in ascolto e quello collegato hanno la stessa porta locale ma sono due socket diversi? Che errore dà la connessione a `7001`, e chi lo produce?
+**Dopo.** Che porta ha il client, e chi l'ha scelta? Nell'uscita di `ss -tn` la connessione compare due volte: perché? Perché il socket in ascolto e quello collegato del server hanno la stessa porta locale ma sono due socket diversi? Che errore dà la connessione a `7001`, e chi lo produce? Cosa elenca `ip netns pids`, e perché i processi vanno fermati prima di cancellare il namespace?
 
 ---
 
@@ -148,7 +149,7 @@ Per i socket in ascolto le colonne `Recv-Q` e `Send-Q` non vogliono dire ciò ch
 **Situazione.** Dal client provi quattro porte TCP del server (in `dati/variante.txt`). Ognuna si comporta in modo diverso: una accetta, una rifiuta con un segmento TCP, una non risponde affatto, una risponde con un messaggio ICMP.
 
 > [!info] Il contesto
-> **Lo scenario.** È ciò che fa uno scanner di porte come `nmap` (e il tuo port scanner dello Step 5): dal comportamento deduce cosa c'è dall'altra parte.
+> **Lo scenario.** È ciò che fa uno scanner di porte come `nmap` (*Network Mapper*, «cartografo della rete»), e il tuo port scanner dello Step 5: dal comportamento deduce cosa c'è dall'altra parte.
 > - **Aperta**: un programma ascolta. **Chiusa**: nessuno ascolta, il kernel risponde con RST. **Scartata** (*drop*): un filtro butta il SYN senza dire niente. **Rifiutata** (*reject*): un filtro risponde con un messaggio ICMP di errore.
 >
 > **Perché conta.** Un timeout porta a cercare un firewall, un RST un servizio spento: scambiarli fa perdere ore.

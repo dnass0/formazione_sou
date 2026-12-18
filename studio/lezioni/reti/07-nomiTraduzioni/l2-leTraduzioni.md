@@ -20,6 +20,24 @@ cat dati/variante.txt
 > - «Internet» qui è la rete `203.0.113.0/24`, un blocco riservato alla documentazione (RFC 5737), con la macchina `esterno`. **`esterno` non ha mai rotte verso le reti private**, come un server vero su internet.
 > - Le regole si scrivono con `nft` (pacchetto `nftables`, pagina `nft(8)`), lo strumento che sta sotto firewalld. Qui basta la parte NAT; il resto è il modulo 14.
 
+> [!info] Il viaggio di un pacchetto in un router Linux
+> Il kernel fa passare ogni pacchetto da alcuni punti fissi, i **ganci** (*hook*). In ogni gancio possono essere appese delle regole.
+>
+> ```text
+>   entra da un'interfaccia
+>        |
+>   [prerouting] --> decisione di instradamento --> [forward] --> [postrouting] --> esce
+>                         |                                             ^
+>                         v                                             |
+>                     [input] --> processo locale --> [output] ---------+
+> ```
+>
+> - **netfilter** (*net*, rete, e *filter*, filtro): la parte del kernel che offre i ganci. **nftables** (*netfilter tables*) è il modo di oggi per scriverci regole, con il comando `nft`.
+> - **Tabella** (*table*): un contenitore di catene, con un nome e una famiglia (`ip` per IPv4, `ip6`, `inet` per tutte e due).
+> - **Catena** (*chain*): un elenco di regole, in ordine. Una catena **base** è legata a un gancio, ha un **tipo** (`filter` per filtrare, `nat` per tradurre) e una **priorità** (un numero: in uno stesso gancio, le catene con il numero più basso passano prima).
+> - **Regola** (*rule*): una condizione sul pacchetto (per esempio l'interfaccia d'uscita) e un'azione da fare se è vera.
+> - La **decisione di instradamento** è il momento in cui il kernel guarda la tabella delle rotte e sceglie l'interfaccia d'uscita (modulo 03): prima di lì l'uscita non si conosce ancora, dopo sì.
+
 ## La mappa
 
 | # | Problema | Tipo | Stato |
@@ -73,15 +91,14 @@ Sul cavo esterno, che indirizzo sorgente ha la richiesta? A chi risponde `estern
 **Compito.** `p2.sh` costruisce da zero (valori in `dati/variante.txt`):
 
 ```text
-   LAN 10.V.1.0/24 (switch sw)                     «internet» 203.0.113.0/24
- +------+                                                  
- | pc1  |--+     +----------------------+                 +-----------+
- | .11  |  |     | nat                  |                 | esterno   |
- +------+  +-sw--+ dentro .1  fuori .1  +-----------------+ eth0 .E   |
- +------+  |     | masquerade           |   203.0.113.1   +-----------+
- | pc2  |--+     +----------------------+
- | .12  |
- +------+
+     LAN 10.V.1.0/24                                    «internet» 203.0.113.0/24
+ +-----------+
+ | pc1 .11   +--+
+ +-----------+  |   +----+     +---------------------------+     +--------------+
+                +---+ sw +-----+ dentro .1 nat  fuori .1   +-----+ eth0 .E      |
+ +-----------+  |   +----+     |      (masquerade)         |     | esterno      |
+ | pc2 .12   +--+              +---------------------------+     +--------------+
+ +-----------+                        203.0.113.1
 ```
 
 - Lo switch `sw` (un ponte) unisce `pc1`, `pc2` e `nat`; `pc1` e `pc2` hanno `nat` come gateway.
@@ -93,11 +110,17 @@ Sul cavo esterno, che indirizzo sorgente ha la richiesta? A chi risponde `estern
 
 <details><summary>Indizio 1</summary>
 
-In `man nft` cerca come si crea una tabella, una catena con un gancio (*hook*) di tipo `nat`, e l'azione di mascheramento. In quale momento del viaggio del pacchetto va fatta la traduzione della sorgente: prima o dopo aver deciso l'interfaccia d'uscita?
+La regola deve dire «se il pacchetto esce da `fuori`, cambiagli la sorgente». In quale punto del viaggio (riquadro qui sopra) l'interfaccia d'uscita è già decisa?
 
 </details>
 
 <details><summary>Indizio 2</summary>
+
+`man nft`: in fondo alla pagina ci sono esempi di tabelle e catene; cerca poi la parola *masquerade*. Scrivi una riga alla volta e dopo ognuna guarda il risultato con l'elenco di tutte le regole.
+
+</details>
+
+<details><summary>Indizio 3</summary>
 
 Il ping esce ma non torna? Cattura su `fuori`: che sorgente ha la richiesta? Se è ancora `10.V.1.x`, la regola non scatta: su quale interfaccia l'hai legata?
 
@@ -120,12 +143,12 @@ Il ping esce ma non torna? Cattura su `fuori`: che sorgente ha la richiesta? Se 
 **Compito.** `p3.sh` costruisce da zero:
 
 ```text
-   LAN 10.V.1.0/24                                   «internet»
- +------------+       +------------------------+       +-------------+
- | web        |       | nat                    |       | esterno     |
- | eth0 .80   +-------+ dentro .1   fuori .1   +-------+ eth0 .E     |
- +------------+       | 203.0.113.1:PF -> web:80|      +-------------+
-                      +------------------------+
+     LAN 10.V.1.0/24                                    «internet» 203.0.113.0/24
+ +-------------+     +----------------------------+     +--------------+
+ | web         |     | nat                        |     | esterno      |
+ | eth0 .80    +-----+ dentro .1        fuori .1  +-----+ eth0 .E      |
+ +-------------+     |  203.0.113.1:PF  -->  web:80|     +--------------+
+                     +----------------------------+
 ```
 
 - Namespace `web`, `nat`, `esterno`; `web` ha `nat` come gateway; `esterno` nessuna rotta verso la LAN.
@@ -136,7 +159,7 @@ Il ping esce ma non torna? Cattura su `fuori`: che sorgente ha la richiesta? Se 
 
 <details><summary>Indizio 1</summary>
 
-Questa volta la traduzione riguarda la destinazione: va fatta prima o dopo la decisione di instradamento? Quale gancio di `nft` arriva prima? `man nft`, cerca l'azione per la destinazione.
+Questa volta la traduzione riguarda la destinazione. Se il kernel decidesse la strada guardando ancora `203.0.113.1`, dove manderebbe il pacchetto? Quindi la traduzione va fatta prima o dopo la decisione di instradamento? Poi `man nft`, cerca l'azione per la destinazione.
 
 </details>
 

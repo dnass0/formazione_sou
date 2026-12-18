@@ -17,7 +17,7 @@ cat dati/variante.txt dati/LEGGIMI
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto i moduli 02, 03 e 05: broadcast, router, UDP.
-> - Il server è `dnsmasq` (pagina `dnsmasq(8)`), il client è `dhclient` (pacchetto `dhcp-client`, pagina `dhclient(8)`): su Rocky NetworkManager usa un client DHCP suo, ma nei namespace si usa `dhclient`.
+> - Il server è `dnsmasq` (lo hai usato nel modulo 04 per gli annunci IPv6; pagina `dnsmasq(8)`), il client è `dhclient` (*DHCP client*, pacchetto `dhcp-client`, pagina `dhclient(8)`). Tutti e due, appena hanno fatto il loro lavoro iniziale, diventano demoni: il comando torna e il programma resta in sottofondo. Su Rocky NetworkManager usa un client DHCP suo, ma nei namespace si usa `dhclient`.
 > - **Regola di sicurezza del lab:** prima di lanciare `dhclient` nel namespace `NOME`, crea il file `/etc/netns/NOME/resolv.conf` (anche vuoto). `ip netns exec` lo monta al posto di `/etc/resolv.conf` solo dentro il namespace; senza, `dhclient` riscrive il `resolv.conf` della VM. Il perché lo vedrai nel modulo 07.
 > - `dnsmasq` prima di offrire un indirizzo controlla con un ping che nessuno lo usi: ogni richiesta dura qualche secondo.
 
@@ -115,15 +115,16 @@ Il server, quando risponde, sa già quale indirizzo darà al client: può mandar
 **Compito.** `p2.sh` costruisce da zero (valori in `dati/variante.txt`):
 
 ```text
-                    namespace sw (ponte br0)
-          +------------------------------------------+
-          |   sw-srv          sw-cli1        sw-cli2 |
-          +-----+----------------+---------------+---+
-                |                |               |
-          +-----+-----+    +-----+-----+   +-----+------------+
-          | srv .1/24 |    | cli1 DHCP |   | cli2 DHCP        |
-          | dnsmasq   |    |           |   | MAC della varian.|
-          +-----------+    +-----------+   +------------------+
+                     namespace sw (ponte br0)
+        +---------------------------------------------+
+        |    sw-srv            sw-cli1        sw-cli2 |
+        +------+------------------+--------------+----+
+               |                  |              |
+        +------+------+    +------+------+ +-----+-------+
+        | srv         |    | cli1        | | cli2        |
+        | eth0 .1/24  |    | eth0 (DHCP) | | eth0 (DHCP) |
+        | dnsmasq     |    |             | | MAC fisso   |
+        +-------------+    +-------------+ +-------------+
 ```
 
 - Lo switch `sw` con il ponte `br0` e le porte `sw-srv`, `sw-cli1`, `sw-cli2`; ogni macchina ha `eth0`.
@@ -135,13 +136,19 @@ Il server, quando risponde, sa già quale indirizzo darà al client: può mandar
 
 <details><summary>Indizio 1</summary>
 
-`man dnsmasq`: quali scelte servono per fargli fare solo DHCP (niente DNS), su una sola interfaccia, con un intervallo e una durata? Come gli dai una prenotazione per MAC?
+Prima il server da solo: lancia `dnsmasq` in `srv` con il minimo che ti sembra necessario e guarda cosa dice e su quali porte ascolta (`ss`). Fa anche cose che non gli hai chiesto? Ascolta anche dove non dovrebbe?
 
 </details>
 
 <details><summary>Indizio 2</summary>
 
-`dnsmasq` parte ma i client non ricevono niente? Lancia `dhclient` a mano con la scelta che lo fa parlare, e cattura su `sw-srv`: dove si ferma la conversazione?
+`man dnsmasq` ha una sezione di esempi e, per ogni scelta, la forma lunga e quella corta. Cerca le parole *range*, *host* e *router*: che forma hanno, e cosa vuole ognuna?
+
+</details>
+
+<details><summary>Indizio 3</summary>
+
+`dnsmasq` parte ma i client non ricevono niente? Lancia `dhclient` a mano in modo che racconti cosa fa, e cattura su `sw-srv`: dove si ferma la conversazione?
 
 </details>
 
