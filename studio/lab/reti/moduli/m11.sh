@@ -105,6 +105,7 @@ _due_guasti_11() { case $DUE in 0) echo "icmp-router icmp-server" ;; 1) echo "ic
 prepara_11_1() {
     serve python3 python3
     serve tracepath iputils
+    serve ethtool ethtool
     pulisci_rete
     variante "Problema 1: a - r - b; LAN 1 10.$X.1.0/24 (a .10, r .1), LAN 2 10.$X.2.0/24 (r .1, b .10)." \
         "  Il collegamento r-b ha MTU $MT (tutti e due i capi). Da a partono, uno dopo l'altro:" \
@@ -158,9 +159,13 @@ p_11_1_2() {
 _guasto_11_1() {
     local x=10.$X n i g
     _catena_mtu "$x" 1000
+    # Schede senza «offload» (TSO, GSO, GRO), come schede che non le hanno: con le
+    # offload accese una veth lascia passare blocchi più grandi della sua MTU, e il
+    # guasto «mtu» si nasconderebbe.
     for n in client r1 r2 server; do
         for i in $(ip -n "$n" -o link show | awk -F': ' '$2 != "lo" {sub("@.*", "", $2); print $2}'); do
             ip -n "$n" link set "$i" alias "lab-$VSEME"
+            ip netns exec "$n" ethtool -K "$i" tso off gso off gro off >/dev/null 2>&1
         done
     done
     _servizio_download server 5000 200000

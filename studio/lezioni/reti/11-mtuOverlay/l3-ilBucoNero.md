@@ -121,7 +121,7 @@ In `man nft` cerca come si legge e si cambia un'opzione di TCP, e come si chiede
 > [!info] Il contesto
 > **Lo scenario.** In un cluster di container il nodo aggiunto ieri ha l'MTU di fabbrica. I suoi container parlano con tutti tranne che con quelli di un altro nodo sbagliato, e solo per i trasferimenti grandi. È un guasto che si vede a coppie.
 > - **Nessuno avvisa**: in una rete sovrapposta le macchine sono sullo stesso strato 2. Fra loro non c'è un router che possa mandare un ICMP, e un frame troppo grande per il VTEP lo scarta il ponte, in silenzio.
-> - **Offload** («scarico»): funzioni con cui la scheda di rete, invece del kernel, spezza in segmenti un blocco grande di dati quando lo manda, o riunisce i segmenti quando li riceve. Le schede virtuali di Linux le hanno, e possono far passare blocchi più grandi dell'MTU dove una scheda vera non lo farebbe. Per questo nelle macchine di questa rete il kit le ha spente: ogni segmento TCP viaggia come un pacchetto a sé.
+> - **Offload** (lezione 1, problema 3): anche qui il kit le ha spente sulle quattro macchine, così ogni segmento TCP viaggia come un pacchetto a sé.
 >
 > **Perché conta.** Il sintomo dipende dalla coppia di macchine. Chi prova da una macchina sola vede «a volte funziona», e il guasto sembra casuale.
 
