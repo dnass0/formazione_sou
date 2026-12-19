@@ -25,7 +25,7 @@ Una rete fisica, molte reti logiche: le VLAN 802.1Q separano il traffico sullo s
 | [2 — Bonding e LACP](l2-bondingLacp.md) | Il server che sopravvive al cavo staccato, due cavi usati insieme, una rete con più guasti | 0-3 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
 | [3 — STP](l3-stp.md) | La tempesta, l'anello con la radice scelta da te, i messaggi su ogni cavo, STP che ha deciso male | 0-3 | Previsioni, Costruisci, Previsione del filo, Guasto multiplo | 1,5 h | — |
 
-Si lavora ancora nei namespace della VM «reti»: il ponte del kernel Linux sa fare VLAN (con il filtro VLAN), bonding e STP 802.1D. containerlab, con le immagini di router e switch veri, arriva nei moduli 12 e 13.
+Si lavora ancora nei namespace della VM «reti»: il ponte del kernel Linux sa fare VLAN (con il filtro VLAN), bonding e STP 802.1D. Anche nei moduli 12 e 13 i router restano namespace, con FRRouting acceso dal kit.
 
 ## La teoria
 

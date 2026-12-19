@@ -148,6 +148,8 @@ pulisci_rete() {
     for ns in $(ip netns list 2>/dev/null | awk '{print $1}'); do
         for p in $(ip netns pids "$ns" 2>/dev/null); do kill -9 "$p" 2>/dev/null; done
         ip netns del "$ns" 2>/dev/null
+        # le cartelle di FRRouting del namespace, se il kit le aveva create (moduli 12 e 13)
+        if [[ -d /run/frr/$ns || -f /etc/frr/$ns/.lab ]]; then frr_ferma "$ns"; fi
     done
     rm -rf /etc/netns
     rm -f /var/lib/dhclient/lab-*.leases /tmp/lab-reti-*.leases 2>/dev/null
@@ -392,4 +394,72 @@ cavo() {
     # «dev» davanti al nome: un'interfaccia chiamata per esempio «a» non va letta come «address»
     ip -n "$1" link set dev "$2" up
     ip -n "$4" link set dev "$5" up
+}
+
+# ---- FRRouting nei namespace (moduli 12 e 13) ---------------------------------
+# Ogni namespace ha i suoi demoni di FRRouting: file e socket stanno in
+# /etc/frr/NS e /run/frr/NS (il «pathspace» di FRR), e vtysh -N NS parla con loro.
+
+# La cartella dei demoni: /usr/libexec/frr su Rocky, /usr/lib/frr su Debian
+frr_dir() {
+    local d
+    for d in /usr/libexec/frr /usr/lib/frr; do
+        if [[ -x $d/zebra ]]; then
+            echo "$d"
+            return 0
+        fi
+    done
+    return 1
+}
+
+# frr_avvia NS [DEMONE...]: zebra più i demoni dati (di default ospfd), dentro NS
+frr_avvia() {
+    local ns=$1 dir d i
+    shift
+    [[ $ns =~ ^[A-Za-z0-9_-]+$ ]] || { echo "Nome di namespace non valido: $ns" >&2; return 1; }
+    dir=$(frr_dir) || { echo "Manca FRRouting (pacchetto frr): rilancia il provisioning" >&2; return 1; }
+    esiste_ns "$ns" || { echo "Il namespace $ns non esiste" >&2; return 1; }
+    install -d -o frr -g frr -m 0755 "/run/frr/$ns" "/etc/frr/$ns"
+    : >"/etc/frr/$ns/.lab"
+    [[ -f /etc/frr/$ns/vtysh.conf ]] || install -o frr -g frr -m 0640 /dev/null "/etc/frr/$ns/vtysh.conf"
+    for d in zebra "${@:-ospfd}"; do
+        [[ -x $dir/$d ]] || { echo "Manca il demone $d" >&2; return 1; }
+        [[ -f /run/frr/$ns/$d.pid ]] && kill -0 "$(cat "/run/frr/$ns/$d.pid")" 2>/dev/null && continue
+        # -d: in sottofondo; -N: il pathspace; -P 0: niente porta TCP per la console
+        ip netns exec "$ns" "$dir/$d" -d -N "$ns" -P 0 </dev/null >/dev/null 2>&1 || { echo "$d non parte in $ns" >&2; return 1; }
+        if [[ $d == zebra ]]; then
+            for i in $(seq 1 50); do
+                [[ -S /run/frr/$ns/zserv.api ]] && break
+                sleep 0.1
+            done
+        fi
+    done
+    for i in $(seq 1 50); do
+        vtysh -N "$ns" -c 'show version' >/dev/null 2>&1 && return 0
+        sleep 0.1
+    done
+    echo "vtysh non risponde in $ns" >&2
+    return 1
+}
+
+# frr_ferma NS: spegne i demoni di NS e cancella le sue cartelle
+frr_ferma() {
+    local ns=$1 f
+    [[ $ns =~ ^[A-Za-z0-9_-]+$ ]] || return 1
+    for f in /run/frr/"$ns"/*.pid; do
+        [[ -f $f ]] && kill "$(cat "$f")" 2>/dev/null
+    done
+    sleep 0.3
+    [[ -f /etc/frr/$ns/.lab ]] && rm -rf "/etc/frr/$ns"
+    rm -rf "/run/frr/$ns"
+    return 0
+}
+
+# frr_conf NS RIGA...: righe di configurazione, come scritte dopo «configure terminal»
+frr_conf() {
+    local ns=$1 r
+    local -a a=(-c 'configure terminal')
+    shift
+    for r in "$@"; do a+=(-c "$r"); done
+    vtysh -N "$ns" "${a[@]}" >/dev/null
 }

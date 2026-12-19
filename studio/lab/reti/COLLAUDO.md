@@ -9,6 +9,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - `vagrant up` con la box `openlogic/rockylinux-9`: che il provisioning installi tutti i pacchetti (in particolare `python3-scapy` e `ShellCheck` da EPEL, `dhcp-client`, `wireshark-cli`, `man-pages-overrides`) e cloni il repository.
 - Rocky 9 ha iputils 20210202 e bash 5.1: i messaggi di `ping` («From ... Time to live exceeded») e di `tracepath` letti dal correttore vanno ricontrollati.
 - Nomi delle schede delle VM (`eth0`/`eth1`/`eth2` oppure `enp0s3`/`enp0s8`/`enp0s9`).
+- FRRouting (moduli 12 e 13): che il pacchetto `frr` si installi; che `frr.sh avvia NOME` accenda `zebra` e `ospfd` dentro un namespace con il *pathspace* (`-N NOME`) e senza porta TCP (`-P 0`), con SELinux attivo; che `vtysh -N NOME` li raggiunga; che `zebra` scriva le rotte con `proto ospf`; che `ip ospf passive` e `default-information originate always` siano accettati da FRR 8.5.
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -74,6 +75,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `nft(8)` | opzioni di TCP (`tcp option maxseg size`) e MTU della rotta (`rt mtu`), sezioni sulle espressioni delle intestazioni e del routing | da verificare sulla VM |
 | `tcp(7)`, `ip(7)` | MSS, scoperta dell'MTU del percorso | da verificare sulla VM (pacchetto `man-pages`) |
 | `ethtool(8)` | `-K` con `tso`, `gso`, `gro` | da verificare sulla VM |
+| `vtysh(1)`, `ospfd(8)`, `zebra(8)` | presenza nel pacchetto `frr`; l'opzione `-N` (*pathspace*) | da verificare sulla VM |
+| manuale di FRR (docs.frrouting.org) | capitolo OSPFv2: `ip ospf passive`, `ip ospf priority`, `ip ospf cost`, `ip ospf network point-to-point`, `area ... range`, `default-information originate` | da verificare per la versione di Rocky (FRR 8.5) |
+| RFC 2328 | sezione 9.4 (elezione del DR) | — |
 
 ## Stato per problema
 
@@ -155,7 +159,7 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 11.1.0 Previsioni | container: righe provate (MTU 1500, frammenti da 1500 e 21 byte, errore locale con DF, `tracepath` con pmtu 1400) | — | prova sulla VM (messaggi di iputils 20210202) |
 | 11.1.1 Previsione del filo | container: frammenti calcolati da un modello a parte passano, primo frammento senza «altri» bocciato | 9, 13, 21, 5, 41 | prova sulla VM (formato di `tcpdump -v`; che nel namespace del router non ci sia il riassemblaggio di conntrack) |
 | 11.1.2 Costruisci | container: MTU giuste passano, transito a 1400 da una parte sola bocciato | 9, 13, 21, 5, 41 | prova sulla VM |
-| 11.1.3 Guasto multiplo | container: le tre coppie di cause, non riparata bocciata, riparata passa | 9, 13, 21, 5, 41 | prova sulla VM |
+| 11.1.3 Guasto multiplo | container: le tre coppie di cause, non riparata bocciata, riparata a metà bocciata, riparata passa; il download si blocca prima della riparazione solo con le offload spente (il kit le spegne) | 9, 13, 21, 5, 41 | prova sulla VM; che `ethtool -K` spenga TSO, GSO e GRO sulle veth di Rocky |
 | 11.2.0 Previsioni | container: righe provate (due coppie di ARP, VXLAN sul cavo, MTU 1500 senza interfaccia esterna, un ping in quattro frammenti esterni) | — | prova sulla VM (l'iproute2 di Ubuntu stampa anche `fan-map`, quello di Rocky no) |
 | 11.2.1 Costruisci (GRE) | **non collaudato**: il kernel del container non ha `ip_gre` | — | da collaudare sulla VM: GRE giusto passa, senza rotta verso il tunnel bocciato; controllare il formato `GREv0` di `tcpdump` e il TTL `inherit` in `ip -d link` |
 | 11.2.2 Costruisci (VXLAN) | container: giusto passa; VNI diversi, host a 1500, VTEP senza interfaccia esterna con host a 1500 bocciati; VTEP a 1500 con host a 1450 passa | 9, 13, 21, 5, 41 | prova sulla VM; che con il VTEP senza interfaccia esterna il kernel 5.14 mandi l'ICMP «frammentazione necessaria» a nome della destinazione, come il 6.18 del container |
@@ -165,3 +169,15 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 11.3.1 Costruisci | container: blocco dell'MSS su r1 passa, senza blocco bocciato | 9, 13, 21, 5, 41 | prova sulla VM |
 | 11.3.2 Guasto multiplo | container: non riparata bocciata, riparata passa, con le coppie (a2 b2), (a1 b2), (a2 b1) | 9, 13, 21, 5, 41 | prova sulla VM; che `ethtool -K` spenga TSO, GSO e GRO sulle veth di Rocky (con le offload accese il guasto si nasconde) |
 | 11.3.3 Risposte | container: MSS giusti passano, IPv6 come IPv4 bocciato, con le MTU 1500, 1280, 9000 e 1400 | 9, 13, 21, 5, 41 | — |
+| 12.1.0 Previsioni | **non collaudato**: nel container non c'è FRRouting | — | prova sulla VM: lo stato Full, la rotta `proto ospf`, il vicino che sparisce dopo il cambio dei tempi |
+| 12.1.1 Previsione del filo | **non collaudato** con FRR; il lettore degli Hello è provato su pacchetti OSPF costruiti a mano e letti con `tcpdump` 4.99.4 (DR e BDR, BDR senza DR, area diversa dalla 0, tempi, lista dei vicini, ultimo Hello per router) | — | da collaudare sulla VM: previsione giusta passa, DR sbagliato bocciato, sui quattro schemi di priorità; che l'elezione esca uguale con le `eth0` accese insieme |
+| 12.1.2 Costruisci | **non collaudato** con FRR; costruzione della rete, rotte e strade provate con un FRR finto e rotte `proto ospf` scritte a mano | 7 | da collaudare sulla VM: priorità giuste passano, LAN non passive bocciate; che lo spegni e riaccendi delle `eth0` rifaccia l'elezione |
+| 12.1.3 Guasto multiplo | **non collaudato** con FRR; i guasti e il segno sulle interfacce provati con FRR finto | 7 | da collaudare sulla VM: le dieci coppie di cause, non riparata bocciata, riparata passa |
+| 12.2.0 Previsioni | **non collaudato** | — | prova sulla VM (le due strade di pari costo in `ip route`) |
+| 12.2.1 Risposte | **non collaudato** con FRR; la rete dei cinque router e la lettura della strada provate con rotte scritte a mano | 7 | da collaudare sulla VM: strade giuste passano, una strada sbagliata bocciata |
+| 12.2.2 Costruisci | **non collaudato** con FRR; il quadrato e la lettura delle strade provati con rotte scritte a mano | 7 | da collaudare sulla VM: costi giusti passano, costi uguali sulla diagonale e sulla strada di r2 bocciati; i tempi di ricalcolo dopo un cavo spento |
+| 12.2.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le tre coppie di cause |
+| 12.3.0 Previsioni | **non collaudato** (il container non ha nemmeno le interfacce `dummy`) | — | prova sulla VM |
+| 12.3.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: riassunto giusto passa, senza riassunto bocciato |
+| 12.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM: default annunciata passa, OSPF verso `isp` bocciato; che FRR annunci la default anche senza «always» partendo da una rotta del kernel |
+| 12.3.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le quattro coppie di cause |

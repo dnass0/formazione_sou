@@ -79,7 +79,12 @@ Tappa 2, modulo 11 (MTU e reti sovrapposte), stessa giornata, effort max:
 
 - **Tre lezioni scritte** (`l1-mtuFrammentazione.md`, `l2-iTunnel.md`, `l3-ilBucoNero.md`) con 14 problemi: il pacchetto troppo grande, la previsione dei frammenti su due cavi, tre collegamenti con tre MTU, il download che si blocca (guasto multiplo fra ICMP del router, ICMP del server e MTU del transito); tunnel GRE, VXLAN fra due sedi, un frame VXLAN byte per byte, il conto dei byte; il blocco dell'MSS, il buco nero in una rete sovrapposta, l'MSS giusto. Kit in `moduli/m11.sh`.
 - **Collaudo:** tutto nel container tranne il GRE (il kernel non ha `ip_gre`), con i semi 9, 13, 21, 5 e 41: soluzioni giuste passano, ingenue bocciate.
-- **Difetti trovati dal collaudo e corretti:** il servizio di download serviva una connessione alla volta, e una connessione rimasta appesa nel buco nero bloccava quelle arrivate dopo la riparazione (ora ogni connessione ha il suo filo e al massimo 15 secondi); nella rete VXLAN del guasto le offload delle schede virtuali facevano passare i segmenti troppo grandi e nascondevano il guasto (il kit le spegne); due risposte del problema 11.2.4 e la formula di 11.3.3 erano scritte in chiaro nel kit (ora solo impronte).
+- **Difetti trovati dal collaudo e corretti:** il servizio di download serviva una connessione alla volta, e una connessione rimasta appesa nel buco nero bloccava quelle arrivate dopo la riparazione (ora ogni connessione ha il suo filo e al massimo 15 secondi); nelle reti dei guasti 11.1.3 e 11.3.2 le offload delle schede virtuali facevano passare i blocchi troppo grandi e nascondevano il guasto «mtu» (il download funzionava lo stesso: il kit ora le spegne, e la lezione 1 spiega cosa sono); due risposte del problema 11.2.4 e la formula di 11.3.3 erano scritte in chiaro nel kit (ora solo impronte).
+
+Tappa 2, modulo 12 (OSPF), notte fra il 18 e il 19, effort max:
+
+- **Tre lezioni scritte** (`l1-iVicini.md`, `l2-laStradaPiuCorta.md`, `l3-areeEAnnunci.md`) con 12 problemi: due router che si riconoscono, la previsione degli Hello su un cavo comune, il DR scelto con le priorità, i vicini che non si parlano (guasto multiplo fra tempi, area, MTU, maschera e interfaccia passiva); le rotte quando un cavo cade, le strade previste su carta, i costi scelti per la strada e le riserve, il traffico che sbaglia strada; gli annunci di due aree, il riassunto, la rotta di default verso internet, aree e annunci sbagliati. Kit in `moduli/m12.sh`; `frr.sh` accende FRRouting in un namespace; `frr` aggiunto al provisioning.
+- **Collaudo:** nel container non c'è FRRouting e l'installazione non era permessa, quindi tutto il modulo è da collaudare sulla VM. Il correttore guarda soprattutto il kernel (rotte `proto ospf`, strade a TTL crescente) e gli Hello catturati, non le uscite di `vtysh`, che cambiano fra le versioni. Il lettore degli Hello è provato su pacchetti costruiti a mano; la costruzione delle reti e i controlli di rotte e strade sono provati con un FRR finto e rotte scritte a mano.
 
 ## Cose che devo fare io
 
@@ -114,4 +119,8 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
 - 11.2.4: le domande sono quelle che i problemi 2 e 3 non danno già (GRE, VXLAN su IPv6, trasporto necessario per tenere 1500 dentro).
 - 11.3.0: la rete delle Previsioni si accende con `prepara.sh 11 3 --prova`.
+- Modulo 12: FRRouting acceso dal kit dentro i namespace (`frr.sh`, un *pathspace* per router), non containerlab: si resta con gli strumenti della Tappa 1; nel modulo 10 e nel 12 tolto l'annuncio di containerlab.
+- 12.1: tempi di Hello 1 s e di vicino morto 4 s su ogni interfaccia OSPF, come nella lezione STP; il correttore spegne e riaccende insieme le `eth0` dei tre router dopo lo script, così l'elezione del DR non dipende dall'ordine in cui lo script accende i router.
+- 12.2.1: costi potenze di due, così nessuna destinazione ha due strade dello stesso costo e la previsione ha una sola risposta giusta.
+- 12.3: le LAN di `r3` sono interfacce `dummy`; il kit annuncia la default con «always», così i guasti `default` e `statica` danno sintomi diversi.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.
