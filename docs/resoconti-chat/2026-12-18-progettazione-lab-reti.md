@@ -86,12 +86,18 @@ Tappa 2, modulo 12 (OSPF), notte fra il 18 e il 19, effort max:
 - **Tre lezioni scritte** (`l1-iVicini.md`, `l2-laStradaPiuCorta.md`, `l3-areeEAnnunci.md`) con 12 problemi: due router che si riconoscono, la previsione degli Hello su un cavo comune, il DR scelto con le priorità, i vicini che non si parlano (guasto multiplo fra tempi, area, MTU, maschera e interfaccia passiva); le rotte quando un cavo cade, le strade previste su carta, i costi scelti per la strada e le riserve, il traffico che sbaglia strada; gli annunci di due aree, il riassunto, la rotta di default verso internet, aree e annunci sbagliati. Kit in `moduli/m12.sh`; `frr.sh` accende FRRouting in un namespace; `frr` aggiunto al provisioning.
 - **Collaudo:** nel container non c'è FRRouting e l'installazione non era permessa, quindi tutto il modulo è da collaudare sulla VM. Il correttore guarda soprattutto il kernel (rotte `proto ospf`, strade a TTL crescente) e gli Hello catturati, non le uscite di `vtysh`, che cambiano fra le versioni. Il lettore degli Hello è provato su pacchetti costruiti a mano; la costruzione delle reti e i controlli di rotte e strade sono provati con un FRR finto e rotte scritte a mano.
 
+Tappa 2, modulo 13 (BGP), stessa notte, effort max:
+
+- **Tre lezioni scritte** (`l1-laSessione.md`, `l2-lePolitiche.md`, `l3-quandoVaStorto.md`) con 11 problemi: la prima sessione, la previsione dei messaggi fra due AS, una catena di tre organizzazioni, le sessioni che non si aprono (guasto multiplo fra AS, indirizzo, politica e annuncio); due fornitori senza politiche, l'uscita preferita e niente transito, l'entrata preferita, le politiche rovinate; un dirottamento dal vivo, come sceglie BGP, un incidente con due cause. Kit in `moduli/m13.sh`; i fornitori della lezione 2 li costruisce `dati/fornitori.sh`, che lo script dello studente lancia per primo.
+- **Collaudo:** come per il modulo 12, tutto da collaudare sulla VM. Il lettore dei messaggi BGP è provato su pacchetti costruiti a mano; reti, rotte e strade con un FRR finto.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
 - [ ] **Portare su GitHub il ramo `lab-reti`**: la sessione automatica non aveva i permessi di scrittura (errore 403). Ricollegare GitHub a Claude (https://claude.ai/customize/connectors?auth_start=github&auth_start_force=1, oppure installare la Claude GitHub App sul repository) e far ripartire il lavoro, oppure recuperare i commit dal file `lab-reti.bundle` (`git fetch lab-reti.bundle lab-reti:lab-reti`, poi `git push origin lab-reti`).
 - [ ] `RETI_RAMO=lab-reti vagrant up` da `studio/lab/reti`: controllare che il provisioning installi tutto (in particolare `python3-scapy`, `ShellCheck`, `dhcp-client`, `wireshark-cli`, `policycoreutils-python-utils`).
 - [ ] Collaudare sulla VM i problemi segnati «da collaudare» in `studio/lab/reti/COLLAUDO.md`: tutto il modulo 04 (il kernel del contenitore aveva IPv6 spento) e i problemi «Sistema» dei moduli 08 e 09 (servono systemd, SELinux, firewalld, NetworkManager e le due VM).
+- [ ] Collaudare sulla VM i moduli 12 e 13 (FRRouting), cominciando da `sudo ./frr.sh avvia r1` in un namespace di prova: nel contenitore FRR non c'era, e tutto il resto dipende da quel passo.
 - [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
 - [ ] Verificare sulla VM tutte le pagine di `man` elencate in `COLLAUDO.md` (regola del CLAUDE.md: prima di indicarle).
 - [ ] Ricontrollare la colonna «Voci di blueprint» sul PDF ufficiale degli argomenti del CCNA v2.0: il sito di Cisco non era raggiungibile dalla sessione.
@@ -113,7 +119,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Moduli 12-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10 e 11 sono scritti.
+- Moduli 14-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-13 sono scritti.
 - 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
 - 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
@@ -123,4 +129,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 12.1: tempi di Hello 1 s e di vicino morto 4 s su ogni interfaccia OSPF, come nella lezione STP; il correttore spegne e riaccende insieme le `eth0` dei tre router dopo lo script, così l'elezione del DR non dipende dall'ordine in cui lo script accende i router.
 - 12.2.1: costi potenze di due, così nessuna destinazione ha due strade dello stesso costo e la previsione ha una sola risposta giusta.
 - 12.3: le LAN di `r3` sono interfacce `dummy`; il kit annuncia la default con «always», così i guasti `default` e `statica` danno sintomi diversi.
+- Modulo 13: numeri di AS privati (RFC 6996) o di documentazione (RFC 5398); tempi BGP della lezione (keepalive 3 s, hold 9 s, nuovo tentativo dopo 1 s).
+- 13.2: i fornitori non sono dello studente: li costruisce `dati/fornitori.sh`, che il suo script lancia per primo; «internet» ha una macchina `web`, così le risposte ICMP delle prove di strada sanno dove tornare.
+- 13.3: lo studente amministra anche `isp-b`; il correttore fa riannunciare a `intruso` il pezzo di rete di azienda, così la riparazione deve essere il filtro di `isp-b` e non un ritocco a `intruso`.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.

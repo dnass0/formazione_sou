@@ -1,6 +1,6 @@
 # Reti 13 — BGP
 
-Il protocollo che tiene insieme internet: BGP (*Border Gateway Protocol*) scambia rotte fra reti di organizzazioni diverse (sistemi autonomi) secondo politiche, non secondo il costo. Si incontra nel cloud (VPN e collegamenti dedicati verso AWS), nei data center e in Kubernetes (Calico, MetalLB). FRRouting nei namespace. Tappa 2, circa 5 ore.
+Il protocollo che tiene insieme internet: BGP (*Border Gateway Protocol*) scambia rotte fra reti di organizzazioni diverse (sistemi autonomi) secondo politiche, non secondo il costo. Si incontra nel cloud (VPN e collegamenti dedicati verso AWS), nei data center e in Kubernetes (Calico, MetalLB). FRRouting nei namespace della VM «reti». Tappa 2, circa 5 ore.
 
 ## La rete
 
@@ -15,13 +15,13 @@ Il protocollo che tiene insieme internet: BGP (*Border Gateway Protocol*) scambi
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — La sessione](l1-laSessione.md) | La prima sessione, i messaggi fra due AS, tre organizzazioni in fila, le sessioni che non si aprono | 0-3 | Previsioni, Previsione del filo, Costruisci, Guasto multiplo | 2 h | — |
+| [2 — Le politiche](l2-lePolitiche.md) | Due fornitori senza politiche, l'uscita preferita e niente transito, l'entrata preferita, le politiche rovinate | 0-3 | Previsioni, Costruisci, Guasto multiplo | 2 h | — |
+| [3 — Quando va storto](l3-quandoVaStorto.md) | Un dirottamento dal vivo, come sceglie BGP, un incidente con due cause | 0-2 | Previsioni, Risposte, Guasto multiplo | 1 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — La sessione | Due sistemi autonomi che si parlano: OPEN, KEEPALIVE, UPDATE | Previsione del filo, Costruisci | — | — |
-| 2 — Le politiche | Due fornitori, una strada preferita, filtri sugli annunci | Costruisci, Guasto | — | — |
-| 3 — Quando va storto | Annunci sbagliati, sessioni che cadono, una rotta dirottata | Guasto multiplo | — | — |
+I router sono namespace della VM «reti», con FRRouting acceso dal kit (`frr.sh avvia NOME bgpd`).
 
 ## La teoria
 

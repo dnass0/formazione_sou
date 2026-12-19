@@ -78,6 +78,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `vtysh(1)`, `ospfd(8)`, `zebra(8)` | presenza nel pacchetto `frr`; l'opzione `-N` (*pathspace*) | da verificare sulla VM |
 | manuale di FRR (docs.frrouting.org) | capitolo OSPFv2: `ip ospf passive`, `ip ospf priority`, `ip ospf cost`, `ip ospf network point-to-point`, `area ... range`, `default-information originate` | da verificare per la versione di Rocky (FRR 8.5) |
 | RFC 2328 | sezione 9.4 (elezione del DR) | — |
+| `bgpd(8)` | presenza nel pacchetto `frr` | da verificare sulla VM |
+| manuale di FRR (docs.frrouting.org) | capitolo BGP: *Route Selection*, `bgp ebgp-requires-policy`, `timers bgp`, `neighbor ... timers connect`, `advertised-routes`, `clear ip bgp`; capitoli *Filtering* e *Route Maps*: `ip prefix-list`, `set local-preference`, `set as-path prepend` | da verificare per FRR 8.5 |
+| RFC 4271, 8212, 6996, 5398 | sezione 9.1 della 4271 (scelta della strada); le altre per gli AS privati e di documentazione e la regola sulle politiche | — |
 
 ## Stato per problema
 
@@ -181,3 +184,14 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 12.3.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: riassunto giusto passa, senza riassunto bocciato |
 | 12.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM: default annunciata passa, OSPF verso `isp` bocciato; che FRR annunci la default anche senza «always» partendo da una rotta del kernel |
 | 12.3.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le quattro coppie di cause |
+| 13.1.0 Previsioni | **non collaudato**: nel container non c'è FRRouting | — | prova sulla VM: OPEN, KEEPALIVE e UPDATE nella cattura, la NOTIFICATION dopo il cambio di AS |
+| 13.1.1 Previsione del filo | **non collaudato** con FRR; il lettore dei messaggi BGP è provato su pacchetti costruiti a mano e letti con `tcpdump` 4.99.4 (OPEN con AS, hold e identificativo, UPDATE con AS path di 4 byte e next hop, keepalive e fine della tabella scartati) | — | da collaudare sulla VM: previsione giusta passa, AS path sbagliato bocciato; che FRR non rimandi a `r2` le strade imparate da lui |
+| 13.1.2 Costruisci | **non collaudato** con FRR; catena, rotte e strade provate con FRR finto e rotte `proto bgp` scritte a mano | 11 | da collaudare sulla VM: catena giusta passa, AS sbagliato bocciato; che `clear ip bgp *` faccia ripartire le sessioni in pochi secondi |
+| 13.1.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause |
+| 13.2.0 Previsioni | **non collaudato** | — | prova sulla VM (`advertised-routes`, la scelta fra due strade pari) |
+| 13.2.1 Costruisci | **non collaudato** con FRR; fornitori, azienda, strade e controllo del transito provati con rotte scritte a mano | 11 | da collaudare sulla VM: preferenza e filtro giusti passano, senza filtro bocciato |
+| 13.2.2 Costruisci | **non collaudato** | — | da collaudare sulla VM: allungamento verso `isp-b` passa, verso `isp-a` bocciato |
+| 13.2.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause; che FRR rilegga da solo le strade ricevute quando cambia una route-map in entrata |
+| 13.3.0 Previsioni | **non collaudato** | — | prova sulla VM |
+| 13.3.1 Risposte | **non collaudato** sulla VM; la variante e la strada vincente provate a parte | 11 | prova sulla VM |
+| 13.3.2 Guasto multiplo | **non collaudato**; la rete con `intruso` e i filtri provata con FRR finto | 11 | da collaudare sulla VM: le tre coppie di cause |
