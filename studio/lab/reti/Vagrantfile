@@ -5,7 +5,7 @@
 #
 #   vagrant up                 accende la VM «reti» (Tappa 1, moduli 01-07)
 #   vagrant up reti-b          accende la seconda macchina (moduli 08-09)
-#   vagrant up reti-docker     la VM con Docker per containerlab e kind (Tappa 2)
+#   vagrant up reti-docker     la VM con Docker e kind (Tappa 2)
 #   vagrant ssh reti           si entra; il repository è in ~/formazione_sou
 #   vagrant destroy -f reti    se la VM si rompe: poi vagrant up, e si riparte
 #
@@ -83,7 +83,7 @@ Vagrant.configure("2") do |config|
     m.vm.provision "shell", inline: PROVISIONING
   end
 
-  # Tappa 2: Docker per containerlab (topologie grandi) e kind (Kubernetes).
+  # Tappa 2: Docker e kind (Kubernetes), per il modulo 20.
   config.vm.define "reti-docker", autostart: false do |m|
     m.vm.hostname = "reti-docker"
     m.vm.network "private_network", ip: "192.168.56.12"
@@ -99,7 +99,13 @@ Vagrant.configure("2") do |config|
       dnf -y -q install docker-ce docker-ce-cli containerd.io docker-compose-plugin
       systemctl enable --now docker
       usermod -aG docker vagrant
-      # containerlab e kind: si installano nei moduli 10 e 20, dove si spiega cosa sono.
+      # kind (Kubernetes in Docker) e kubectl, per il modulo 20: versioni fissate qui
+      KIND=v0.33.0 KUBECTL=v1.37.0
+      curl -fsSLo /usr/local/bin/kind "https://kind.sigs.k8s.io/dl/$KIND/kind-linux-amd64" && chmod +x /usr/local/bin/kind || echo "ATTENZIONE: kind non scaricato"
+      curl -fsSLo /usr/local/bin/kubectl "https://dl.k8s.io/release/$KUBECTL/bin/linux/amd64/kubectl" && chmod +x /usr/local/bin/kubectl || echo "ATTENZIONE: kubectl non scaricato"
+      # un cluster kind con più nodi vuole più osservatori di file di quanti ne dà Rocky
+      printf '%s\\n' fs.inotify.max_user_watches=524288 fs.inotify.max_user_instances=512 >/etc/sysctl.d/90-kind.conf
+      sysctl -q --system
     SHELL
   end
 end

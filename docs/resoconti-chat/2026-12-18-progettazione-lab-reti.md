@@ -126,6 +126,11 @@ Tappa 2, modulo 19 (Prestazioni), 20/12, effort max:
 - **Collaudo:** nel container non c'è netem, quindi le lezioni 1 e 2 sono da collaudare sulla VM, tranne i conti di 19.1.2 (tre semi, confrontati con un calcolo a parte) e il lettore dei giri. La lezione 3 tutta nel container: 19.3.1 con quattro soluzioni (giusta passa; senza QoS, per porta, senza marcatura bocciate), 19.3.2 con tutte e sei le coppie di cause.
 - **Difetti trovati dal collaudo e corretti:** con 3 Mbit/s garantiti alla classe della videochiamata e 4 Mbit/s di traffico marcato, la videochiamata perdeva pacchetti anche con la QoS giusta, perché la priorità di HTB decide solo chi prende la banda avanzata: ora la garanzia è di 5 Mbit/s, e l'indizio 3 di 19.3.1 porta lo studente proprio lì. I pacchetti rimasti in coda da una prova precedente falsavano la misura dopo una riparazione: ora ogni prova ha un numero suo. Il conto di `mbit_con_la_finestra` non teneva conto della banda del collegamento.
 
+Tappa 2, modulo 20 (Reti dei container e Kubernetes), 20/12, effort max:
+
+- **Tre lezioni scritte** (`l1-daiNamespaceADocker.md`, `l2-kubernetesConKind.md`, `l3-entrareEChiudere.md`) con 10 problemi: la rete di un container vero, la rete di Docker rifatta a mano con i namespace (ponte, veth, masquerade, porta pubblicata), le risposte lette dalla rete che Docker ha costruito; nodi, pod, Service e kube-proxy in un cluster kind, la previsione dei SYN che arrivano al nodo di un pod (da pod, da NodePort sul nodo giusto e su quello sbagliato), un servizio con due repliche e un NodePort; le NetworkPolicy, un ingresso descritto con la Gateway API, l'applicazione a tre strati chiusa, le politiche del collega (DNS, etichetta, porta, uscita). Kit in `moduli/m20.sh`, con i pod `agnhost` dei test di Kubernetes; kind 0.33.0 e kubectl 1.37.0 aggiunti al provisioning di `reti-docker`.
+- **Collaudo:** nel container Docker non era acceso e kind non c'era: collaudati qui solo 20.1.1 (semi 7 e 44: giusta passa, senza masquerade e senza porta pubblicata bocciate) e 20.3.1; il resto è da collaudare sulla VM `reti-docker`, cominciando dal controllo che kindnet applichi le NetworkPolicy.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
@@ -136,6 +141,7 @@ Tappa 2, modulo 19 (Prestazioni), 20/12, effort max:
 - [ ] Collaudare sulla VM i moduli 15 (named e unbound) e 17 (WireGuard e IPsec): nel contenitore mancavano i programmi o il supporto del kernel.
 - [ ] Collaudare sulla VM le lezioni 2 e 3 del modulo 18 (HAProxy), cominciando da `haproxy -c -f` sulle tre configurazioni del kit.
 - [ ] Collaudare sulla VM le lezioni 1 e 2 del modulo 19 (netem), dopo aver controllato che `modprobe sch_netem` funzioni.
+- [ ] Collaudare il modulo 20 nella VM `reti-docker` (`vagrant up reti-docker`), cominciando dal controllo che kindnet applichi le NetworkPolicy (problema 0 della lezione 3).
 - [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
 - [ ] Verificare sulla VM tutte le pagine di `man` elencate in `COLLAUDO.md` (regola del CLAUDE.md: prima di indicarle).
 - [ ] Ricontrollare la colonna «Voci di blueprint» sul PDF ufficiale degli argomenti del CCNA v2.0: il sito di Cisco non era raggiungibile dalla sessione.
@@ -157,7 +163,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Moduli 20-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-19 sono scritti.
+- Moduli 21-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-20 sono scritti.
 - 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
 - 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
@@ -188,4 +194,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 19.1.1: la finestra iniziale di `srv` (4 o 10 segmenti) la decide la variante con `initcwnd` sulla rotta; i byte da mandare sono scelti perché l'ultimo giro non tocchi la finestra di ricezione iniziale di `cli`, così la previsione ha una risposta sola.
 - 19.2: il correttore spegne le offload delle schede dopo lo script dello studente: con le offload accese netem perderebbe blocchi di decine di segmenti invece di un segmento.
 - 19.3: la videochiamata e il flusso già marcato fanno 2 Mbit/s ciascuno, e il backup ha otto connessioni: così una coda per flusso (fq_codel) non basta, e serve una garanzia.
+- Modulo 20: niente Ingress con ingress-nginx, ritirato a marzo 2026: la lezione 3 legge le risorse della Gateway API senza installare un controller (le versioni e le immagini dei controller cambiano troppo in fretta per un lab da collaudare a distanza); le NetworkPolicy le applica kindnet, da verificare.
+- 20.2: kind e kubectl si installano dal provisioning (il README del modulo diceva «nel modulo 20»), con versioni fissate nel `Vagrantfile`; `prepara.sh` crea il cluster `lab` se non c'è e passa la configurazione di kubectl all'utente `vagrant`.
+- 20.2.1: il pod `web` e il pod `client` sono fissati su nodi diversi (dalla variante), così il filo ha una risposta sola.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.

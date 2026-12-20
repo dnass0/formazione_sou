@@ -13,6 +13,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - WireGuard e IPsec (modulo 17): che il modulo del kernel `wireguard` si carichi (in RHEL 9 è un'anteprima tecnologica, *Technology Preview*) e che `wireguard-tools` si installi; che `ip xfrm` accetti `rfc4106(gcm(aes))` dentro un namespace; che esista `/proc/net/xfrm_stat`.
 - HAProxy (modulo 18): che il pacchetto `haproxy` si installi e che la sua versione (2.4 o successiva) accetti le configurazioni del kit (`_cfg18_prova`, `_cfg18`, `_cfg18_tls` in `moduli/m18.sh`, provabili con `haproxy -c -f`); che si accenda dentro un namespace con SELinux attivo; che il manuale di configurazione sia in `/usr/share/doc/haproxy/`.
 - netem e BBR (modulo 19): che `kernel-modules-extra` del kernel acceso si installi e che `modprobe sch_netem` funzioni (altrimenti `vagrant reload reti`); che `tcp_bbr` si carichi quando un namespace lo chiede; che `fq_codel` ci sia.
+- Docker e kind (modulo 20, VM `reti-docker`): che il provisioning scarichi kind 0.33.0 e kubectl 1.37.0 (versioni fissate nel `Vagrantfile`); che `kind create cluster` funzioni con SELinux attivo e con i limiti di inotify del provisioning; che kube-proxy di kind lavori con iptables (le righe `KUBE-SERVICES`); che **kindnet applichi le NetworkPolicy** (altrimenti la lezione 3 va fatta con un'altra rete, per esempio Calico, creando il cluster senza la rete predefinita); che l'immagine `registry.k8s.io/e2e-test-images/agnhost:2.47` si scarichi e abbia `netexec`, `connect` e `pause`; che Docker scriva le sue regole con iptables-nft (visibili con `nft list ruleset`).
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -111,6 +112,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `tcp(7)` | `tcp_rmem`, `tcp_wmem`, `tcp_window_scaling`, `tcp_congestion_control`, `tcp_available_congestion_control`, `tcp_no_metrics_save` | da verificare sulla VM |
 | `ip-route(8)` | `initcwnd`, `congctl` | da verificare sulla VM |
 | RFC 5681 (paragrafo 3.1), 6928, 7323, 9438, 2474, 3246, 8290 | partenza lenta, finestra iniziale, scala della finestra, CUBIC, DSCP, EF, fq_codel | — |
+| `docker-run(1)`, `docker-network(1)`, `docker-inspect(1)`, `nsenter(1)` | `-p`, le reti `bridge` e definite dall'utente, i formati di `inspect`; `nsenter -t PID -n` | da verificare sulla VM `reti-docker` (le pagine di Docker arrivano con `docker-ce`?) |
+| documentazione di Docker (docs.docker.com) | *Networking overview*, il server DNS incorporato (*embedded DNS server*) | in rete |
+| documentazione di Kubernetes (kubernetes.io) e della Gateway API (gateway-api.sigs.k8s.io) | *Services, Load Balancing, and Networking*, `externalTrafficPolicy`, *Network Policies*, *Gateway API*; la specifica di HTTPRoute (prefissi e pesi) | in rete; `kubectl explain` sulla VM |
 
 ## Stato per problema
 
@@ -283,3 +287,13 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 19.3.0 Previsioni | container: la coda di mille pacchetti (intorno a un secondo di ritardo sotto carico) | — | prova sulla VM con fq_codel, che nel container manca |
 | 19.3.1 Costruisci | container: giusta passa; senza QoS, con la classificazione per porta invece che per DSCP, senza marcatura in `srv` bocciate | 7 | prova sulla VM |
 | 19.3.2 Guasto multiplo | container: le sei coppie di cause, non riparate bocciate e riparate passano | 1, 11, 23, 35, 47, 58 | prova sulla VM |
+| 20.1.0 Previsioni | **non collaudato**: nel container Docker non è acceso | — | prova sulla VM `reti-docker` |
+| 20.1.1 Costruisci | container: giusta passa; senza masquerade e senza la porta pubblicata bocciate | 7, 44 | prova sulla VM |
+| 20.1.2 Risposte | **non collaudato**: le risposte si leggono da Docker | — | da collaudare sulla VM `reti-docker`: risposte giuste passano, sbagliate bocciate; che il capo della veth si trovi dal numero di `iflink` |
+| 20.2.0 Previsioni | **non collaudato**: kind | — | prova sulla VM `reti-docker` |
+| 20.2.1 Previsione del filo | **non collaudato** | — | da collaudare sulla VM `reti-docker`: il filo dei tre casi (pod verso pod senza NAT, NodePort sul nodo senza web con la sorgente cambiata nel nodo, NodePort sul nodo con web visto prima della traduzione), su due semi (web sui due nodi) |
+| 20.2.2 Costruisci | **non collaudato** | — | da collaudare sulla VM `reti-docker`: giusta passa; selettore sbagliato, porta di destinazione sbagliata, una replica sola bocciate |
+| 20.3.0 Previsioni | **non collaudato** | — | prova sulla VM `reti-docker`: prima di tutto, che le politiche blocchino davvero |
+| 20.3.1 Risposte | container: risposte giuste passano, sbagliate bocciate | 12 | — |
+| 20.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM `reti-docker`: giusta passa; senza DNS, senza la negazione di partenza, con `api` aperto a tutti bocciate |
+| 20.3.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM `reti-docker`: le sei coppie di cause |

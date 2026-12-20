@@ -1,6 +1,6 @@
 # Reti 20 — Reti dei container e Kubernetes
 
-Un container è un processo in un namespace di rete: esattamente ciò che costruisci dal modulo 01. Qui si va dai namespace a mano a Docker (bridge, NAT, porte pubblicate), poi a Kubernetes con kind: il CNI, i Service, kube-proxy, l'Ingress e le NetworkPolicy. Si lavora nella VM `reti-docker`. Tappa 2, circa 8 ore.
+Un container è un processo in un namespace di rete: esattamente ciò che costruisci dal modulo 01. Qui si va dai namespace a mano a Docker (bridge, NAT, porte pubblicate), poi a Kubernetes con kind: il CNI, i Service, kube-proxy, la Gateway API e le NetworkPolicy. Si lavora nella VM `reti-docker`. Tappa 2, circa 8 ore.
 
 ## La rete
 
@@ -13,18 +13,18 @@ Un container è un processo in un namespace di rete: esattamente ciò che costru
  |  |  bridge / CNI            |   (regole di kube-proxy) |
  |  +-------------+------------+                          |
  +----------------|-----------------------------------------+
-                  Ingress --> Service --> pod
+                  Gateway --> Service --> pod
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Dai namespace a Docker](l1-daiNamespaceADocker.md) | La rete di un container vero, la rete di Docker rifatta a mano, le risposte sulla rete che Docker ha costruito | 0-2 | Previsioni, Costruisci, Risposte | 2,5 h | — |
+| [2 — Kubernetes con kind](l2-kubernetesConKind.md) | Nodi, pod, Service e kube-proxy, chi arriva al nodo di un pod, un servizio con due repliche | 0-2 | Previsioni, Previsione del filo, Costruisci | 2,5 h | — |
+| [3 — Entrare da fuori e chiudere](l3-entrareEChiudere.md) | Le NetworkPolicy, un ingresso con la Gateway API, l'applicazione a tre strati chiusa, le politiche del collega | 0-3 | Previsioni, Risposte, Costruisci, Guasto multiplo | 3 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Dai namespace a Docker | Rifare a mano la rete di un container, poi leggere quella di Docker | Costruisci, Risposte | — | — |
-| 2 — Kubernetes con kind | Pod, Service, DNS del cluster, cosa fa kube-proxy | Costruisci, Previsione del filo | — | — |
-| 3 — Ingress e NetworkPolicy | Entrare da fuori, poi chiudere tutto tranne il necessario | Costruisci, Guasto multiplo | — | — |
+Si lavora nella VM `reti-docker` (`vagrant up reti-docker`): il provisioning installa Docker, kind e kubectl. Il problema 1 della lezione 1 usa solo i namespace, e si fa anche nella VM «reti». Ingress non c'è: il suo controller più diffuso, ingress-nginx, è stato ritirato a marzo 2026, e la lezione 3 usa la Gateway API.
 
 ## La teoria
 

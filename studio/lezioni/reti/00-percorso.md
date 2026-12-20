@@ -41,7 +41,7 @@ Si va nell'ordine dei numeri: ogni modulo usa ciò che hanno costruito i precede
 | 17 | [VPN](17-vpn/README.md) | 2 | SCOR: VPN · ENCOR: IPsec · ANS-C01: VPN | Previsione del filo | 5 h | — |
 | 18 | [HTTP, proxy e bilanciatori](18-httpProxy/README.md) | 2 | CKA: Ingress · ANS-C01: bilanciatori · CCNA Automation: HTTP | Previsione del filo | 6 h | — |
 | 19 | [Prestazioni](19-prestazioni/README.md) | 2 | ENCOR: QoS · ANS-C01: prestazioni | — | 5 h | — |
-| 20 | [Reti dei container e Kubernetes](20-containerKubernetes/README.md) | 2 | CKA: Services & Networking · CKS: NetworkPolicy | — | 8 h | — |
+| 20 | [Reti dei container e Kubernetes](20-containerKubernetes/README.md) | 2 | CKA: Services & Networking (Gateway API, CoreDNS) · CKS: NetworkPolicy | Previsione del filo | 8 h | — |
 | 21 | [Reti cloud](21-retiCloud/README.md) | 2 | ANS-C01: VPC, instradamento, connettività | — | 6 h | — |
 | 22 | [Sicurezza di rete](22-sicurezza/README.md) | 2 | CCNA: sicurezza · SCOR · CKS | Attacco e difesa | 8 h | — |
 | 23 | [Automazione](23-automazione/README.md) | 2 | CCNA Automation 200-901 · CCNA: automazione | — | 6 h | — |
