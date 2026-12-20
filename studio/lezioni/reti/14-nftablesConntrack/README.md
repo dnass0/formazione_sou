@@ -7,22 +7,23 @@ Sotto firewalld e sotto Docker c'è netfilter: tabelle, catene, ganci (hook) e i
 ```text
   pacchetto in arrivo
         |
-   [prerouting] --> decisione di instradamento --> [forward] --> [postrouting] --> fuori
-        |                                                              ^
-        v                                                              |
-     [input] --> processo locale --> [output] -------------------------+
-   conntrack: NEW, ESTABLISHED, RELATED, INVALID
+   [prerouting] ---> decisione di instradamento ---> [forward] ---> [postrouting] ---> fuori
+                              |                                           ^
+                              v                                           |
+                          [input] ---> processo locale ---> [output] -----+
+
+  conntrack: new, established, related, invalid
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Tabelle, catene, regole](l1-tabelleCateneRegole.md) | Come si legge una catena, il firewall di un server, il firewall del collega | 0-2 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
+| [2 — Lo stato delle connessioni](l2-loStatoDelleConnessioni.md) | Cosa ricorda il kernel, il firewall di un router con la DMZ, la strada che si stringe, il router che lascia passare troppo o troppo poco | 0-3 | Previsioni, Costruisci, Guasto multiplo | 2 h | — |
+| [3 — Chi scrive le regole](l3-chiScriveLeRegole.md) | Due tabelle sullo stesso gancio, le regole di firewalld e di Docker, le tabelle in più | 0-2 | Previsioni, Risposte, Guasto multiplo | 1,5 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Tabelle, catene, regole | Un firewall per un router: solo ciò che serve, il resto scartato | Costruisci, Guasto | — | — |
-| 2 — Lo stato delle connessioni | Le risposte che passano, il protocollo che apre una seconda connessione | Previsione del filo, Costruisci | — | — |
-| 3 — Chi scrive le regole | Le regole di firewalld e di Docker lette e spiegate | Risposte, Guasto multiplo | — | — |
+Si lavora nei namespace della VM «reti»; per il problema 1 della lezione 3 servono anche firewalld sulla VM «reti» e Docker sulla VM «reti-docker».
 
 ## La teoria
 

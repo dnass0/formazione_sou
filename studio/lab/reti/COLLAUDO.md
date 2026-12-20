@@ -81,6 +81,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `bgpd(8)` | presenza nel pacchetto `frr` | da verificare sulla VM |
 | manuale di FRR (docs.frrouting.org) | capitolo BGP: *Route Selection*, `bgp ebgp-requires-policy`, `timers bgp`, `neighbor ... timers connect`, `advertised-routes`, `clear ip bgp`; capitoli *Filtering* e *Route Maps*: `ip prefix-list`, `set local-preference`, `set as-path prepend` | da verificare per FRR 8.5 |
 | RFC 4271, 8212, 6996, 5398 | sezione 9.1 della 4271 (scelta della strada); le altre per gli AS privati e di documentazione e la regola sulle politiche | — |
+| `nft(8)` | tabelle e famiglie, catene base (tipo, gancio, priorità con i nomi `filter` e `dstnat`, politica), regole e maniglie, `insert`, `flush`, verdetti, espressioni *meta* (`iif`), espressioni `ct` (`state`, `status dnat`) | da verificare sulla VM |
+| `conntrack(8)` | `-L` con `-p tcp`, `udp`, `icmp` | da verificare sulla VM |
+| `firewalld(1)` | la tabella che firewalld scrive in nftables | da verificare sulla VM |
+| documentazione di Docker | *Packet filtering and firewalls*, la catena `DOCKER-USER` | in rete (docs.docker.com) |
 
 ## Stato per problema
 
@@ -195,3 +199,13 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 13.3.0 Previsioni | **non collaudato** | — | prova sulla VM |
 | 13.3.1 Risposte | **non collaudato** sulla VM; la variante e la strada vincente provate a parte | 11 | prova sulla VM |
 | 13.3.2 Guasto multiplo | **non collaudato**; la rete con `intruso` e i filtri provata con FRR finto | 11 | da collaudare sulla VM: le tre coppie di cause |
+| 14.1.0 Previsioni | container: righe provate (il primo verdetto decide, contatori, maniglie, `insert`, politica drop sulla catena vuota) | — | prova sulla VM (nftables 1.0 di Rocky) |
+| 14.1.1 Costruisci | container: firewall giusto passa; politica accept, rifiuto invece di silenzio, senza loopback bocciati | 101, 512, 158 | prova sulla VM |
+| 14.1.2 Guasto multiplo | container: non riparata bocciata, riparata con le regole passa, tabella rifatta da capo bocciata; coppie (ordine politica), (lo porta) | 101, 512, 158 | prova sulla VM; le altre coppie |
+| 14.2.0 Previsioni | container: rete e servizi provati; `conntrack -L` no (il container non ha `conntrack-tools`) | — | prova sulla VM con `conntrack` |
+| 14.2.1 Costruisci | container: router giusto passa; senza le risposte e con la DMZ aperta verso la LAN bocciati | 101, 512, 158 | prova sulla VM |
+| 14.2.2 Costruisci | container: con `related` sul collegamento stretto (`isp`–`dc`) passa; senza `related` (l'upload si blocca: 0 byte) e senza il collegamento stretto bocciati | 101, 512, 158 | prova sulla VM |
+| 14.2.3 Guasto multiplo | container: non riparata bocciata, riparata passa; coppie (dmz risposte), (dmz inoltro), (dmz errori) | 101, 512, 158 | prova sulla VM; le coppie con `inoltro` ed `errori` insieme |
+| 14.3.0 Previsioni | container: righe provate (l'accept di una tabella non salva dal drop di un'altra sullo stesso gancio) | — | prova sulla VM |
+| 14.3.1 Risposte | container: risposte giuste passano, «accept» bocciato | 101 | prova sulla VM, con firewalld su «reti» e Docker su «reti-docker»: che la tabella si chiami `inet firewalld` e la catena `DOCKER-USER` |
+| 14.3.2 Guasto multiplo | container: non riparata bocciata, riparata passa; le tre coppie di tabelle | 101, 512, 158 | prova sulla VM |
