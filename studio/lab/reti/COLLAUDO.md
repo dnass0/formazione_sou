@@ -11,6 +11,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - Nomi delle schede delle VM (`eth0`/`eth1`/`eth2` oppure `enp0s3`/`enp0s8`/`enp0s9`).
 - FRRouting (moduli 12 e 13): che il pacchetto `frr` si installi; che `frr.sh avvia NOME` accenda `zebra` e `ospfd` dentro un namespace con il *pathspace* (`-N NOME`) e senza porta TCP (`-P 0`), con SELinux attivo; che `vtysh -N NOME` li raggiunga; che `zebra` scriva le rotte con `proto ospf`; che `ip ospf passive` e `default-information originate always` siano accettati da FRR 8.5.
 - WireGuard e IPsec (modulo 17): che il modulo del kernel `wireguard` si carichi (in RHEL 9 è un'anteprima tecnologica, *Technology Preview*) e che `wireguard-tools` si installi; che `ip xfrm` accetti `rfc4106(gcm(aes))` dentro un namespace; che esista `/proc/net/xfrm_stat`.
+- HAProxy (modulo 18): che il pacchetto `haproxy` si installi e che la sua versione (2.4 o successiva) accetti le configurazioni del kit (`_cfg18_prova`, `_cfg18`, `_cfg18_tls` in `moduli/m18.sh`, provabili con `haproxy -c -f`); che si accenda dentro un namespace con SELinux attivo; che il manuale di configurazione sia in `/usr/share/doc/haproxy/`.
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -99,6 +100,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ip-xfrm(8)` | `state` (`spi`, `mode tunnel`, `aead`), `policy` (`dir out`, `in`, `fwd`, `tmpl`), le statistiche con `-s` | da verificare sulla VM |
 | documento di WireGuard (*WireGuard: Next Generation Kernel Network Tunnel*, J. A. Donenfeld) | i tipi e le dimensioni dei messaggi, il pacchetto vuoto mandato dieci secondi dopo l'ultimo ricevuto, i ritentativi della stretta di mano ogni cinque secondi | da verificare: il sito di WireGuard non era raggiungibile dal container |
 | RFC 4303, RFC 4106 | ESP; AES-GCM in ESP | — |
+| `curl(1)` (modulo 18) | `-v`, `-I`, `-L`, `-d`, `-X`, `-H`, `-u`, `-o`, `-w` con `http_code`, `http_version` e `redirect_url`, `--http1.0`, `--http1.1`, `--http2`, `--parallel` e il paragrafo sull'attesa della multiplazione (vicino a `--parallel-immediate`), `--resolve`, `-c` e `-b` | da verificare sulla VM (curl 7.76) |
+| `ncat(1)` | `--no-shutdown` | da verificare sulla VM |
+| `haproxy(1)` e il manuale di configurazione (`/usr/share/doc/haproxy/configuration.txt`) | lancio come demone e controllo del file; i capitoli sui proxy (`mode`), sulle opzioni di ascolto (`ssl`, `crt`, `alpn`), sulle opzioni dei server (`check`, `inter`, `fall`, `rise`, `cookie`), sulle ACL (`path_beg`, `ssl_fc`); `option httpchk`, `http-check expect`, `option forwardfor`, `cookie ... insert`, `http-request redirect`; *PROXY protocol*; il socket delle statistiche e `show stat` (in `management.txt`) | da verificare sulla VM |
+| RFC 9110 (capitolo 15), 9112, 9113, 9114, 9000 (capitolo 14), 7301, 7838 | codici di stato, HTTP/1.1, HTTP/2, HTTP/3, QUIC e la dimensione dei datagrammi, ALPN, Alt-Svc | — |
 
 ## Stato per problema
 
@@ -251,3 +256,14 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 17.3.0 Previsioni | **non collaudato** | — | prova sulla VM: dopo `conntrack -D` il primo ping dall'ufficio si perde, sei secondi dopo passa e `gwA` vede `casa` su una porta nuova |
 | 17.3.1 Costruisci | container: la rete di casa (NAT, i due tempi di conntrack, primo salto in `modem`); il NAT con un flusso UDP emulato in Python, con un solo pacchetto a 10,2 secondi come quello che WireGuard manda da solo: la porta resta la stessa, a 15 secondi l'ufficio raggiunge ancora casa, a 25 no | — | da collaudare sulla VM con WireGuard: soluzione giusta passa; senza il pacchetto che tiene vivo il NAT, o con un intervallo di 25 secondi, bocciata |
 | 17.3.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le tre coppie di cause |
+| 18.1.0 Previsioni | container: tutte le righe (la connessione persistente che dura i 10 secondi del server, HTTP/1.0 che chiude, `400` senza `Host`, HEAD, `401` e Basic, `api.lab` con l'intestazione `Host`) | — | prova sulla VM: `ncat --no-shutdown` di nmap-ncat 7.92 |
+| 18.1.1 Previsione del filo | container: i tre giri danno il filo atteso; previsione giusta passa, «tutto su una connessione» bocciata | 3, 101, 40 (i tre giri) | prova sulla VM con curl 7.76: che con `--http1.0` non chieda di tenere aperta la connessione |
+| 18.1.2 Riga | container: riga giusta passa (con il nome dato a curl, e con l'intestazione `Host`); senza JSON fra i formati, con l'indirizzo e senza `Host`, con il corpo stampato bocciate | 3, 101, 40 | prova sulla VM |
+| 18.2.0 Previsioni | **non collaudato**: nel container non c'è HAProxy | — | prova sulla VM; che `show stat` dia lo stato nel campo 18 |
+| 18.2.1 Costruisci | container, con un bilanciatore finto in Python al posto di HAProxy: soluzione giusta passa, senza controllo di salute bocciata | 7 | da collaudare sulla VM con HAProxy: giusta passa; senza controlli, e con il TLS aperto su `lb` con una chiave copiata, bocciate |
+| 18.2.2 Costruisci | container, con il bilanciatore finto: giusta passa; con il solo controllo TCP, senza cookie, senza `X-Forwarded-For` bocciate | 7 | da collaudare sulla VM con HAProxy |
+| 18.2.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause, e i sintomi attesi (`503` per tutti con `salute`, `504` su `/rapporto` con `tempo`, `404` su `/api/stato` con `percorso`) |
+| 18.3.0 Previsioni | **non collaudato** | — | prova sulla VM: `h2` scelto con ALPN, `alt-svc`, `x-forwarded-proto`, la versione della richiesta che arriva al server |
+| 18.3.1 Previsione del filo | container: il lettore delle connessioni e dell'ALPN, con un TLS finto senza HTTP/2 (i casi in HTTP/1.1 e il rinvio danno le righe attese) | — | da collaudare sulla VM con HAProxy: che curl 7.76 con `--parallel` e HTTP/2 apra una sola connessione |
+| 18.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM: giusta passa; senza ALPN, senza rinvio, con un rinvio `302` bocciate |
+| 18.3.3 Risposte | container: risposte giuste passano, sbagliate bocciate; la cattura costruita dal kit letta da `tcpdump` | 7, 99 | prova sulla VM: cosa riconosce `tshark` nella cattura |

@@ -114,6 +114,12 @@ Tappa 2, modulo 17 (VPN), 20/12, effort max:
 - **Collaudo:** il kernel del container non ha WireGuard né i tipi ESP di xfrm, quindi il modulo è da collaudare sulla VM. Provati qui: le reti delle sedi e di casa, il lettore dei messaggi WireGuard su una cattura costruita a mano, il NAT del router di casa con un flusso UDP emulato in Python.
 - **Difetti trovati nella rilettura e corretti:** l'attesa di 15 secondi in 17.3 non bastava, perché WireGuard manda da solo un pacchetto vuoto dieci secondi dopo l'ultimo pacchetto ricevuto, e il NAT resta aperto altri dieci (confermato con il flusso emulato: a 15 secondi l'ufficio raggiunge ancora casa, a 25 no); ora il correttore aspetta 25 secondi e controlla tutti e due i tempi di conntrack, altrimenti con il solo tempo dei flussi senza risposta a 10 secondi passerebbe anche il client senza keepalive. Il tunnel di 17.1 aveva il keepalive, che fa la stretta di mano appena acceso: tolto, così la stretta di mano si vede sul filo.
 
+Tappa 2, modulo 18 (HTTP, proxy e bilanciatori), 20/12, effort max:
+
+- **Tre lezioni scritte** (`l1-httpAMano.md`, `l2-proxyEBilanciatori.md`, `l3-httpsHttp2Http3.md`) con 11 problemi: richieste scritte a mano con `ncat` e `curl`, la previsione delle connessioni, richieste e codici di un giro di comandi `curl`, una riga per un'API con nome senza DNS, autenticazione e JSON; un bilanciatore acceso, lo strato 4 con il TLS che passa fino ai server, lo strato 7 con percorsi, cookie e controllo di salute HTTP, il bilanciatore del collega (salute, tempo, percorso, inoltro); la terminazione del TLS e HTTP/2 sul bilanciatore, la previsione delle connessioni con HTTP/1.1 e HTTP/2, il bilanciatore in HTTPS con il rinvio, HTTP/3 e QUIC da una cattura. Kit in `moduli/m18.sh`, con un server HTTP/1.1 in Python che fa sia il sito della lezione 1 sia i tre server dietro il bilanciatore; `haproxy` aggiunto al provisioning.
+- **Collaudo:** la lezione 1 tutta nel container (semi 3, 101 e 40, che coprono i tre giri): giuste passano, ingenue bocciate. Le lezioni 2 e 3 usano HAProxy, che nel container non c'è: la logica dei correttori dei problemi 18.2.1 e 18.2.2 è provata con un bilanciatore finto in Python (giusta passa, ogni ingenua bocciata nel controllo giusto), il lettore delle connessioni di 18.3.1 con un TLS finto, il problema 18.3.3 per intero; il resto è da collaudare sulla VM.
+- **Difetto trovato e corretto:** la configurazione delle Previsioni della lezione 2 era identica alla soluzione del problema 2; ora è più semplice (tre server a turno, controllo TCP), e i suoi limiti sono proprio ciò che il problema 2 chiede di superare.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
@@ -122,6 +128,7 @@ Tappa 2, modulo 17 (VPN), 20/12, effort max:
 - [ ] Collaudare sulla VM i problemi segnati «da collaudare» in `studio/lab/reti/COLLAUDO.md`: tutto il modulo 04 (il kernel del contenitore aveva IPv6 spento) e i problemi «Sistema» dei moduli 08 e 09 (servono systemd, SELinux, firewalld, NetworkManager e le due VM).
 - [ ] Collaudare sulla VM i moduli 12 e 13 (FRRouting), cominciando da `sudo ./frr.sh avvia r1` in un namespace di prova: nel contenitore FRR non c'era, e tutto il resto dipende da quel passo.
 - [ ] Collaudare sulla VM i moduli 15 (named e unbound) e 17 (WireGuard e IPsec): nel contenitore mancavano i programmi o il supporto del kernel.
+- [ ] Collaudare sulla VM le lezioni 2 e 3 del modulo 18 (HAProxy), cominciando da `haproxy -c -f` sulle tre configurazioni del kit.
 - [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
 - [ ] Verificare sulla VM tutte le pagine di `man` elencate in `COLLAUDO.md` (regola del CLAUDE.md: prima di indicarle).
 - [ ] Ricontrollare la colonna «Voci di blueprint» sul PDF ufficiale degli argomenti del CCNA v2.0: il sito di Cisco non era raggiungibile dalla sessione.
@@ -143,7 +150,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Moduli 18-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-17 sono scritti.
+- Moduli 19-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-18 sono scritti.
 - 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
 - 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
@@ -167,4 +174,8 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 17.2: IPsec con le SA e le politiche scritte a mano con `ip xfrm`, senza IKE (Libreswan o strongSwan): si vede cosa fa il kernel, e non serve un demone per namespace; IKE resta una domanda del «Dopo». Il README prevedeva IKEv2.
 - 17.1: la Previsione del filo (la forma speciale del modulo nella mappa) è nella lezione 1, sui messaggi di WireGuard; le Previsioni di quella lezione catturano solo un ping dopo la stretta di mano, per non anticiparla.
 - 17.3: il router di casa dimentica i flussi UDP dopo 10 secondi (tutti e due i tempi di conntrack), più in fretta dei router veri, per non aspettare minuti a ogni prova.
+- Modulo 18: il bilanciatore è HAProxy (strato 4 e 7 con lo stesso programma); nginx compare solo nel contesto. Le lezioni 2 e 3 sono scambiate rispetto al README (prima i bilanciatori, poi HTTP/2 e HTTP/3), perché HTTP/2 si accende sul bilanciatore.
+- 18.1: il nome `www.lab` è nel file hosts del namespace `cli` (`/etc/netns/cli/hosts`), `api.lab` no, così il problema 2 chiede di dare il nome senza DNS.
+- 18.2.1: lo strato 4 è un passaggio del TLS: ogni server ha un certificato suo, e il correttore controlla che il certificato ricevuto sia quello del server che risponde, così la soluzione non può essere uno strato 7 con la chiave copiata.
+- 18.3.3: HTTP/3 si studia su una cattura costruita dal kit (intestazioni vere, contenuto casuale), perché il `curl` di Rocky 9 non lo parla e HAProxy di Rocky forse non ha QUIC.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.

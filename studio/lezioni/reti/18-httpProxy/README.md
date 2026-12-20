@@ -5,22 +5,26 @@ Il protocollo che usano quasi tutti i servizi: HTTP/1.1 in chiaro, HTTP/2 a flus
 ## La rete
 
 ```text
-                 +-------------------+     +------+
-  client ------> |  bilanciatore     |---->| web1 |
-                 |  L4 (TCP) o L7    |---->| web2 |
-                 |  (HTTP, TLS)      |---->| web3 |   controlli di salute
-                 +-------------------+     +------+
+                                     +------+
+                                .--->| web1 |  /, /eco, /salute, /rapporto
+ +-----+       +-------------+  |    +------+
+ | cli |------>| lb: HAProxy |--+--->| web2 |
+ +-----+       | strato 4/7  |  |    +------+
+               +-------------+  '--->| web3 |  e anche /api/
+                                     +------+
 ```
+
+Nella lezione 1 `cli` parla direttamente con `web`, il sito del kit (`www.lab` e `api.lab`).
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — HTTP a mano](l1-httpAMano.md) | Richieste scritte a mano, le connessioni riusate di un giro di comandi, una riga per un'API | 0-2 | Previsioni, Previsione del filo, Riga | 1,5 h | — |
+| [2 — Proxy e bilanciatori](l2-proxyEBilanciatori.md) | Un bilanciatore acceso, lo strato 4 con il TLS che passa, lo strato 7 con percorsi, cookie e salute, il bilanciatore del collega | 0-3 | Previsioni, Costruisci, Guasto multiplo | 2,5 h | — |
+| [3 — HTTPS, HTTP/2 e HTTP/3](l3-httpsHttp2Http3.md) | La terminazione del TLS, quante connessioni con HTTP/1.1 e HTTP/2, il bilanciatore in HTTPS, HTTP/3 da una cattura | 0-3 | Previsioni, Previsione del filo, Costruisci, Risposte | 2 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — HTTP a mano | Richieste scritte a mano, intestazioni, codici, connessioni riusate | Previsione del filo, Riga | — | — |
-| 2 — HTTP/2 e HTTP/3 | Flussi, QUIC su UDP, cosa cambia per il firewall | Risposte, Costruisci | — | — |
-| 3 — Proxy e bilanciatori | Un reverse proxy, un bilanciatore L4 e uno L7, un server che muore | Costruisci, Guasto multiplo | — | — |
+Si lavora nei namespace della VM «reti», con `curl`, `ncat`, `openssl`, `socat` e HAProxy (pacchetto `haproxy`). I server sono un piccolo programma del kit in Python. HTTP/3 si studia su una cattura, perché il `curl` di Rocky 9 non lo parla.
 
 ## La teoria
 
