@@ -15,13 +15,13 @@ Il lucchetto del browser: TLS cifra la connessione e il certificato dice chi c'�
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — La catena di fiducia](l1-laCatenaDiFiducia.md) | Un certificato e chi lo firma, un'autorità di certificazione tua, un certificato da leggere | 0-2 | Previsioni, Costruisci, Risposte | 1,5 h | — |
+| [2 — La stretta di mano](l2-laStrettaDiMano.md) | Cosa si vede sul filo, i messaggi in chiaro di TLS 1.2 e 1.3, il servizio che i client rifiutano | 0-2 | Previsioni, Previsione del filo, Guasto multiplo | 2 h | — |
+| [3 — mTLS](l3-mtls.md) | Il server che chiede chi sei, solo i client con il certificato giusto, nessuno entra più | 0-2 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — La catena di fiducia | Una CA, un certificato per il servizio, il client che si fida | Costruisci, Risposte | — | — |
-| 2 — La stretta di mano | TLS 1.3 sul filo: cosa si vede e cosa no | Previsione del filo, Guasto | — | — |
-| 3 — mTLS | Solo i client con il certificato giusto entrano | Costruisci, Guasto multiplo | — | — |
+Si lavora nei namespace della VM «reti», con `openssl`, `curl` e il servizio HTTPS del kit.
 
 ## La teoria
 

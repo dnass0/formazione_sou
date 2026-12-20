@@ -90,6 +90,9 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `dnssec-keygen(8)`, `dnssec-signzone(8)`, `dnssec-dsfromkey(8)` | chiavi KSK e ZSK, firma «smart» con `-S`, date con `-s` ed `-e`, file `dsset-` | da verificare sulla VM (pacchetto `bind-dnssec-utils`) |
 | `dig(1)` | `+norecurse`, `+dnssec`, `+cd`, i flag `aa`, `ra`, `ad` | da verificare sulla VM |
 | RFC 1035 sezione 5, RFC 2308, RFC 4033-4035, RFC 9156 | formato delle zone, cache negativa, DNSSEC, minimizzazione | — |
+| `openssl-req(1)`, `openssl-x509(1)`, `openssl-verify(1)`, `openssl-s_client(1)`, `openssl-s_server(1)`, `openssl-pkey(1)`, `x509v3_config(5)` | `-addext`, `-extfile`, `-untrusted`, `-purpose`, `-showcerts`, `-tls1_2`/`-tls1_3`, `-Verify`, `-verify_return_error`, `-cert_chain`, `-www` | da verificare sulla VM (su Rocky 9 le pagine sono nella sezione `1ossl`/`5ossl`) |
+| `curl(1)` | `--resolve`, `--cacert`, `--cert`, `--key`, `--tlsv1.2`, `--tls-max` | da verificare sulla VM |
+| RFC 5246 (sezione 7.3), RFC 8446 (sezione 2, appendice D.4) | messaggi di TLS 1.2 e 1.3, modo di compatibilità | — |
 
 ## Stato per problema
 
@@ -223,3 +226,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 15.3.0 Previsioni | **non collaudato** | — | prova sulla VM: `ad`, SERVFAIL per il record falsificato, la risposta con `+cd` |
 | 15.3.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: zona firmata con il DS al registro passa, senza DS bocciata; che unbound accetti un DS come ancora |
 | 15.3.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause |
+| 16.1.0 Previsioni | container: righe provate (verifica con e senza l'intermedia, curl senza e con la radice, il nome al posto dell'indirizzo, la catena mandata dal server) | — | prova sulla VM (OpenSSL 3.0 o 3.2 di Rocky) |
+| 16.1.1 Costruisci | container: PKI giusta passa; certificato firmato dalla radice, senza SAN, intermedia senza `pathlen:0`, durata di 825 giorni bocciati | 3, 101, 158, 40 | prova sulla VM |
+| 16.1.2 Risposte | container: lettura giusta passa, scadenza sbagliata bocciata; chiavi RSA ed EC, CA e non CA | 3, 101, 158, 40 | prova sulla VM |
+| 16.2.0 Previsioni | container: in TLS 1.2 si leggono sul filo il nome e le CA, in TLS 1.3 solo il nome (SNI) | — | prova sulla VM |
+| 16.2.1 Previsione del filo | container: previsione giusta passa, «certificato in chiaro anche in TLS 1.3» bocciato; il lettore dei record ricompone i flussi TCP | 3, 101, 158, 40 | prova sulla VM: che curl e il TLS di Python mandino il `change_cipher_spec` di compatibilità in TLS 1.3 |
+| 16.2.2 Guasto multiplo | container: non riparata bocciata, riparata passa; coppie (catena scaduto), (catena versione), (catena nome), (nome versione) | 3, 101, 158, 40 | prova sulla VM; la coppia (scaduto versione) |
+| 16.3.0 Previsioni | container: senza certificato l'avviso «certificate required», con il certificato si entra, le CA accettate dal server | — | prova sulla VM |
+| 16.3.1 Costruisci | container: mTLS giusto passa; senza la verifica del client e con un certificato del client per server bocciati | 3, 101, 158, 40 | prova sulla VM |
+| 16.3.2 Guasto multiplo | container: non riparata bocciata, riparata passa; coppie (ca catena), (catena scaduto), (eku scaduto), (catena eku) | 3, 101, 158, 40 | prova sulla VM; le altre coppie |
