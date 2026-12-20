@@ -155,6 +155,12 @@ Tappa 2, modulo 24 (Osservabilità), 20/12, effort max:
 - **Collaudo:** lezione 1 tutta nel container (semi 7 e 44), con le risposte calcolate a parte in `awk`; lezione 2: i programmi del kit e il Guasto nel container (semi 7, 44 e 101), bpftrace sulla VM.
 - **Difetti trovati dal collaudo e corretti:** il server lento leggeva piano con un buffer piccolo, e così ritrasmetteva anche lui: ora è lento perché chiude tardi, e non ritrasmette. Il correttore del Guasto trovava a volte una ritrasmissione anche verso un server sano, quando le copie di `copia` e la prova passavano insieme dal router: ora ferma `copia` durante la misura e prende il minimo di tre trasferimenti.
 
+Tappa 2, modulo 25 (Prova finale), 20/12, effort max:
+
+- **La prova scritta** (`l1-laProva.md`), in due parti, senza indizi e senza Claude. Parte 1, tre ore: `p1.sh` costruisce da zero due sedi (VLAN 10 e 20 su un trunk con il router su un braccio, DHCP e DNS con dnsmasq, NAT), un VPC fatto in casa (EIP uno a uno, NAT per la sottorete privata), un tunnel VXLAN con la MTU giusta e il firewall con stato di `rb`; quattro compiti, ognuno controllato rilanciando `p1.sh` da zero. Parte 2, novanta minuti: la rete di un cliente (un ISP con un collegamento a MTU 1400, firewall e NAT, un bilanciatore, due server, il database, DNS e DHCP) con tre guasti in strati diversi, scelti dal seme fra otto (`vlan`, `rotta`, `icmp`, `nat`, `stato`, `dns`, `servizio`, `dhcp`); diagnosi in `risposte.txt` e riparazione sul posto. I servizi del cliente leggono la configurazione in `/etc/lab-cliente/` e si riavviano con uno script del kit, come servizi veri.
+- **Collaudo:** nel container, che non ha le VLAN, su una copia del kit (fuori dal repository) e con una soluzione senza trunk: parte 1 sui semi 7 e 44, parte 2 sui semi 1, 2 e 3, che coprono tutti i guasti tranne `vlan`. Le VLAN sono da collaudare sulla VM.
+- **Difetti trovati e corretti:** l'interfaccia esterna di `fw` si chiamava `inet`, che in nftables è una parola riservata: dalla riga di comando non si poteva scrivere una regola senza virgolette doppie dentro le singole, una trappola che non c'entrava niente con la prova; ora si chiama `fuori`. Il correttore chiedeva un indirizzo DHCP a nome di `pc` e così gli cambiava la configurazione: ora lo interroga con uno script di `dhclient` che non fa niente, e controlla a parte che `pc` abbia davvero l'uscita giusta. La `iproute2` di Ubuntu scrive un JSON rotto per le VXLAN: il correttore legge l'uscita di testo, che va bene anche su Rocky. Il correttore salva e rimette il `resolv.conf` della VM, se un `dhclient` lanciato in un namespace senza il suo lo riscrive.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
@@ -168,6 +174,7 @@ Tappa 2, modulo 24 (Osservabilità), 20/12, effort max:
 - [ ] Collaudare il modulo 20 nella VM `reti-docker` (`vagrant up reti-docker`), cominciando dal controllo che kindnet applichi le NetworkPolicy (problema 0 della lezione 3).
 - [ ] Collaudare la lezione 3 del modulo 21 con un conto AWS vero (budget, `terraform apply`, `terraform destroy`), dopo aver ricontrollato le condizioni del piano gratuito.
 - [ ] Collaudare sulla VM la lezione 3 del modulo 22 (Suricata), cominciando dalle Previsioni.
+- [ ] Collaudare sulla VM le parti con le VLAN della prova finale (modulo 25: compito 1 e il guasto `vlan` del compito 5), che nel contenitore mancavano; poi provarla una volta per intero, a tempo, prima di darla per buona.
 - [ ] Collaudare sulla VM la lezione 2 del modulo 24 (bpftrace), cominciando da `ls /usr/share/bpftrace/tools/` e da `tcpconnect.bt`.
 - [ ] Collaudare sulla VM il modulo 23: la scansione ARP con Scapy (23.1.2) e tutta la lezione 3 (Ansible su `reti` e `reti-b`), dopo aver dato a `vagrant` l'accesso con la chiave a tutte e due le macchine («Prima di cominciare» della lezione).
 - [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
@@ -191,7 +198,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Modulo 25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-24 sono scritti.
+- Tutti i moduli del lab (01-25) sono scritti; quelli della Tappa 2 vanno collaudati sulla VM dove `COLLAUDO.md` lo dice.
 - 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
 - 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
@@ -233,4 +240,5 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 23.2: il controller, «carico» durante le prove del correttore, risponde `429` a ogni quarta richiesta di ogni token, così anche un programma lento deve saper aspettare; a mano si vede solo il limite di cinque richieste al secondo.
 - 23.3: Ansible lavora su due VM vere invece che sui namespace (il README lo diceva già); la VLAN 70 e la VLAN 80 stanno sopra la scheda del modulo 09 senza toccarne il profilo. Il correttore toglie i profili del progetto prima di ogni prova, così un gestore che non scatta perché il file c'era già non falsa il risultato. Il progetto del collega usa modelli di file di NetworkManager e gestori, la stessa tecnica che può servire nel problema 1: viene dopo, come gli altri Guasti.
 - 24.2: le perdite del Guasto sono fatte con nftables (`numgen random`) invece che con netem, così il Guasto si collauda anche senza netem e si trova con gli strumenti dei moduli 14 e 19; il punto (router o server) cambia con il seme.
+- 25: la prova finale non usa OSPF né WireGuard (FRRouting e WireGuard non si potevano provare nel container, e una prova senza Claude deve funzionare al primo colpo): il tunnel è una VXLAN e le rotte sono statiche. Il guasto multiplo è su una rete diversa da quella della parte 1, così il kit non contiene la soluzione della parte 1. Durata scesa da 6 a 5 ore.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.

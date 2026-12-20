@@ -1,21 +1,21 @@
 # Reti 25 — Prova finale
 
-La prova che chiude il lab: una rete grande da costruire da un disegno, servizi da mettere in piedi, guasti multipli da trovare a tempo. Si fa **senza indizi e senza Claude**, con la sola documentazione locale; dopo, si guardano insieme i compiti bocciati, prevedendo perché. Tappa 2, circa 6 ore.
+La prova che chiude il lab: una rete grande da costruire da un disegno, servizi da mettere in piedi, guasti multipli da trovare a tempo. Si fa **senza indizi e senza Claude**, con la sola documentazione locale; dopo, si guardano insieme i compiti bocciati, prevedendo perché. Tappa 2, circa 5 ore (tre ore la prima parte, novanta minuti la seconda, più la lettura).
 
 ## La rete
 
 ```text
-  (il disegno della rete arriva con la prova: due sedi, un VPC fatto in casa,
-   servizi, un tunnel, guasti nascosti in strati diversi)
+  parte 1 (p1.sh, da zero)                       parte 2 (il kit, con tre guasti)
+  a1, a2 -- swa ==VLAN== ra ===VXLAN=== rb -- w   utente -- isp -- fw -- lb -- app1, app2
+                          \            /    \ db                    |  \      db, dns (VLAN 61)
+                           +-- inet --+-- ext                       pc (DHCP)
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
-
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — La prova | Costruire, servire, riparare, a tempo | Prova senza Claude | — | — |
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — La prova](l1-laProva.md) | Due sedi da costruire con uno script (VLAN, DHCP, DNS, NAT, un VPC, un tunnel VXLAN, un firewall con stato); poi la rete di un cliente con tre guasti in strati diversi, a tempo | 1-5 | Prova senza Claude: Costruisci, Guasto multiplo | 5 h | — |
 
 ## La teoria
 
