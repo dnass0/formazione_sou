@@ -12,13 +12,13 @@ Nel modulo 07 il DNS era un servizio a cui chiedere. Qui lo costruisci tutto: un
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — La gerarchia](l1-laGerarchia.md) | Una domanda a ogni livello, il giro del risolutore, il server dei nomi dell'azienda | 0-2 | Previsioni, Previsione del filo, Costruisci | 1,5 h | — |
+| [2 — Ricorsione e cache](l2-ricorsioneECache.md) | La memoria del risolutore, il risolutore costruito da te, la risoluzione che non arriva in fondo | 0-2 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
+| [3 — DNSSEC](l3-dnssec.md) | Una zona firmata e una risposta falsa, la firma della zona e il DS al registro, le firme che non tornano | 0-2 | Previsioni, Costruisci, Guasto multiplo | 2 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — La gerarchia | Una radice, un dominio e un server autoritativo costruiti da te | Costruisci, Previsione del filo | — | — |
-| 2 — Ricorsione e cache | Il risolutore che ricorda, il TTL, le risposte negative | Costruisci, Guasto | — | — |
-| 3 — DNSSEC | Firmare una zona e accorgersi di una risposta falsa | Costruisci, Guasto multiplo | — | — |
+I server sono namespace della VM «reti», con `named` (BIND) per le zone e `unbound` come risolutore, accesi dal kit o da te.
 
 ## La teoria
 

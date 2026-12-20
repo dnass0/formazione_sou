@@ -85,6 +85,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `conntrack(8)` | `-L` con `-p tcp`, `udp`, `icmp` | da verificare sulla VM |
 | `firewalld(1)` | la tabella che firewalld scrive in nftables | da verificare sulla VM |
 | documentazione di Docker | *Packet filtering and firewalls*, la catena `DOCKER-USER` | in rete (docs.docker.com) |
+| `named(8)`, `named.conf(5)`, `named-checkconf(8)`, `named-checkzone(8)` | opzioni `-c`, `-4`, `-g`; `options`, `listen-on`, `recursion`, `zone` | da verificare sulla VM (pacchetto `bind`) |
+| `unbound(8)`, `unbound.conf(5)`, `unbound-checkconf(8)` | `interface`, `access-control`, `root-hints`, `qname-minimisation`, `module-config`, `trust-anchor-file`, `username`, `chroot` | da verificare sulla VM (pacchetto `unbound`) |
+| `dnssec-keygen(8)`, `dnssec-signzone(8)`, `dnssec-dsfromkey(8)` | chiavi KSK e ZSK, firma «smart» con `-S`, date con `-s` ed `-e`, file `dsset-` | da verificare sulla VM (pacchetto `bind-dnssec-utils`) |
+| `dig(1)` | `+norecurse`, `+dnssec`, `+cd`, i flag `aa`, `ra`, `ad` | da verificare sulla VM |
+| RFC 1035 sezione 5, RFC 2308, RFC 4033-4035, RFC 9156 | formato delle zone, cache negativa, DNSSEC, minimizzazione | — |
 
 ## Stato per problema
 
@@ -209,3 +214,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 14.3.0 Previsioni | container: righe provate (l'accept di una tabella non salva dal drop di un'altra sullo stesso gancio) | — | prova sulla VM |
 | 14.3.1 Risposte | container: risposte giuste passano, «accept» bocciato | 101 | prova sulla VM, con firewalld su «reti» e Docker su «reti-docker»: che la tabella si chiami `inet firewalld` e la catena `DOCKER-USER` |
 | 14.3.2 Guasto multiplo | container: non riparata bocciata, riparata passa; le tre coppie di tabelle | 101, 512, 158 | prova sulla VM |
+| 15.1.0 Previsioni | **non collaudato**: nel container non ci sono `named` e `unbound` | — | prova sulla VM: rimandi senza `aa`, risposta con `aa`, REFUSED per la ricorsione |
+| 15.1.1 Previsione del filo | **non collaudato** con named e unbound; il lettore del filo è provato su pacchetti DNS costruiti a mano e letti con `tcpdump` 4.99.4 (domande con e senza `rd`, rimandi, risposta con autorità, NXDOMAIN) | — | da collaudare sulla VM: previsione giusta passa, `aa` sbagliato bocciato; che unbound, con la minimizzazione spenta, chieda il nome intero a ogni livello |
+| 15.1.2 Costruisci | **non collaudato**; le letture di `dig` (esito, flag, risposte, TTL) provate su risposte vere di dnsmasq autoritativo | — | da collaudare sulla VM: zona giusta passa, server con ricorsione bocciato, TTL sbagliato bocciato; che named parta come root nel namespace con i file in `/run/lab-dns` |
+| 15.2.0 Previsioni | **non collaudato** | — | prova sulla VM (il TTL che scende, la cache negativa) |
+| 15.2.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: risolutore giusto passa, aperto a tutti bocciato |
+| 15.2.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le cinque coppie di cause |
+| 15.3.0 Previsioni | **non collaudato** | — | prova sulla VM: `ad`, SERVFAIL per il record falsificato, la risposta con `+cd` |
+| 15.3.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: zona firmata con il DS al registro passa, senza DS bocciata; che unbound accetti un DS come ancora |
+| 15.3.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause |

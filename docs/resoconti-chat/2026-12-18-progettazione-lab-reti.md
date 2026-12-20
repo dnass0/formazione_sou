@@ -98,6 +98,11 @@ Tappa 2, modulo 14 (nftables e conntrack), 20/12, effort max:
 - **Difetto trovato dal collaudo e corretto:** in 14.2.2 il collegamento stretto arrivava direttamente a `est`, che allora annunciava un MSS piccolo: l'upload passava anche senza lasciar entrare gli ICMP «related», e il problema non metteva alla prova niente. Ora il collegamento stretto è fra due router (`isp` e il nuovo `dc`), e senza `related` l'upload si blocca.
 - **Scoperto nel collaudo:** con i semi vicini il generatore delle varianti dà spesso la stessa variante (per esempio in 14.3 i semi da 100 a 123 danno gli stessi guasti); sui semi da 1 a 1000, che `prepara.sh` sceglie a caso, le varianti escono in proporzioni giuste. Annotato, non corretto: cambiare il generatore cambierebbe le varianti di tutti i moduli già collaudati.
 
+Tappa 2, modulo 15 (DNS a fondo), 20/12, effort max:
+
+- **Tre lezioni scritte** (`l1-laGerarchia.md`, `l2-ricorsioneECache.md`, `l3-dnssec.md`) con 9 problemi: una domanda a ogni livello di una gerarchia finta (radice, `lab.`, `azienda.lab.`), la previsione del giro del risolutore, il server autoritativo dell'azienda con named; la cache e il TTL, il risolutore con unbound, la risoluzione che non arriva in fondo (accesso, suggerimenti della radice, colla, delega zoppa); una zona firmata e un record falsificato, la firma della zona con il DS consegnato al registro, le firme che non tornano (scadute, modificate, DS sbagliato, ancora sbagliata). Kit in `moduli/m15.sh`; `bind`, `bind-dnssec-utils` e `unbound` aggiunti al provisioning; gli script `dati/gerarchia.sh` e `dati/registro.sh` costruiscono la parte del kit.
+- **Collaudo:** nel container non ci sono named e unbound, quindi tutto è da collaudare sulla VM. Provati qui: il lettore del filo DNS su pacchetti costruiti a mano, le letture delle uscite di `dig` su risposte vere di dnsmasq, la costruzione della rete, le zone e gli script generati.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
@@ -126,7 +131,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Moduli 15-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-14 sono scritti.
+- Moduli 16-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-15 sono scritti.
 - 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
 - 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
@@ -142,4 +147,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 14.1 e 14.2: «riparata sul posto» si controlla con la maniglia della tabella di nftables, salvata da `prepara.sh` in `dati/.tabella` (cancellare e rifare la tabella cambia la maniglia).
 - 14.2: l'attaccante «sul collegamento del fornitore» è `isp` con una rotta verso le reti private, aggiunta dal correttore solo durante la prova; nella Previsione del filo prevista dal README si è preferito un problema sull'upload e gli ICMP «related», più vicino ai guasti veri.
 - 14.3: le domande su firewalld e Docker si rispondono guardando le VM vere; il guasto si prova nei namespace con tabelle che imitano quelle lasciate da altri programmi.
+- Modulo 15: named e unbound girano come root dentro il loro namespace, con i file in `/run/lab-dns/NOME`, per non scontrarsi con i permessi della home e con i file di sistema; nella lezione si dice che su un server vero li avvia systemd con il loro utente.
+- 15.1: il risolutore del kit ha la minimizzazione dei nomi spenta, così la previsione del giro ha una risposta sola; le domande per altri nomi (per esempio quelle sulla radice) non si contano.
+- 15.3: l'ancora del risolutore è la chiave di `lab.` e la radice finta non è firmata: la catena resta di due anelli (`lab.` e `azienda.lab.`), con il DS che si consegna al registro.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.
