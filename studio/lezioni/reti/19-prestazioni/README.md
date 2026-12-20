@@ -5,22 +5,23 @@ Perché un trasferimento va piano anche se la banda c'è: latenza, perdite, fine
 ## La rete
 
 ```text
-  +--------+        +---------------------------+        +--------+
-  | client |--------| r: tc netem               |--------| server |   iperf3
-  +--------+        |    ritardo 80 ms, 1% perse|        +--------+
-                    |    coda con priorità      |
-                    +---------------------------+
+            10.X.19.0/24                  10.X.91.0/24
+ +-----+ eth0        cli +---+ srv            eth0 +-----+
+ | cli |-----------------| r |---------------------| srv |   iperf3, il backup
+ +-----+ .10          .1 +---+ .1              .10 +-----+
+                           |
+                tc: netem (ritardo, perdite, banda), HTB (classi e priorità)
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Latenza e finestra](l1-latenzaEFinestra.md) | Lo stesso trasferimento vicino e lontano, i giri della partenza lenta, i conti di banda, ritardo e finestra | 0-2 | Previsioni, Previsione del filo, Risposte | 1,5 h | — |
+| [2 — Congestione](l2-congestione.md) | CUBIC e BBR su una linea che perde, il backup che deve stare nella notte, il backup lento | 0-2 | Previsioni, Costruisci, Guasto multiplo | 2 h | — |
+| [3 — Code e priorità](l3-codeEPriorita.md) | La coda che si allunga, la videochiamata davanti al backup con HTB e DSCP, la QoS del collega | 0-2 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Latenza e finestra | Lo stesso file su una rete vicina e su una lontana | Previsione del filo, Risposte | — | — |
-| 2 — Congestione | CUBIC contro BBR su una rete che perde pacchetti | Costruisci, Risposte | — | — |
-| 3 — Code e priorità | La telefonata che non deve soffrire per il backup | Costruisci, Guasto multiplo | — | — |
+Si lavora nei namespace della VM «reti», con `tc` (netem e HTB), `iperf3`, `ss`, `ping` e nftables per la marcatura. netem è nel pacchetto `kernel-modules-extra`, installato dal provisioning.
 
 ## La teoria
 

@@ -12,6 +12,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - FRRouting (moduli 12 e 13): che il pacchetto `frr` si installi; che `frr.sh avvia NOME` accenda `zebra` e `ospfd` dentro un namespace con il *pathspace* (`-N NOME`) e senza porta TCP (`-P 0`), con SELinux attivo; che `vtysh -N NOME` li raggiunga; che `zebra` scriva le rotte con `proto ospf`; che `ip ospf passive` e `default-information originate always` siano accettati da FRR 8.5.
 - WireGuard e IPsec (modulo 17): che il modulo del kernel `wireguard` si carichi (in RHEL 9 è un'anteprima tecnologica, *Technology Preview*) e che `wireguard-tools` si installi; che `ip xfrm` accetti `rfc4106(gcm(aes))` dentro un namespace; che esista `/proc/net/xfrm_stat`.
 - HAProxy (modulo 18): che il pacchetto `haproxy` si installi e che la sua versione (2.4 o successiva) accetti le configurazioni del kit (`_cfg18_prova`, `_cfg18`, `_cfg18_tls` in `moduli/m18.sh`, provabili con `haproxy -c -f`); che si accenda dentro un namespace con SELinux attivo; che il manuale di configurazione sia in `/usr/share/doc/haproxy/`.
+- netem e BBR (modulo 19): che `kernel-modules-extra` del kernel acceso si installi e che `modprobe sch_netem` funzioni (altrimenti `vagrant reload reti`); che `tcp_bbr` si carichi quando un namespace lo chiede; che `fq_codel` ci sia.
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -104,6 +105,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `ncat(1)` | `--no-shutdown` | da verificare sulla VM |
 | `haproxy(1)` e il manuale di configurazione (`/usr/share/doc/haproxy/configuration.txt`) | lancio come demone e controllo del file; i capitoli sui proxy (`mode`), sulle opzioni di ascolto (`ssl`, `crt`, `alpn`), sulle opzioni dei server (`check`, `inter`, `fall`, `rise`, `cookie`), sulle ACL (`path_beg`, `ssl_fc`); `option httpchk`, `http-check expect`, `option forwardfor`, `cookie ... insert`, `http-request redirect`; *PROXY protocol*; il socket delle statistiche e `show stat` (in `management.txt`) | da verificare sulla VM |
 | RFC 9110 (capitolo 15), 9112, 9113, 9114, 9000 (capitolo 14), 7301, 7838 | codici di stato, HTTP/1.1, HTTP/2, HTTP/3, QUIC e la dimensione dei datagrammi, ALPN, Alt-Svc | — |
+| `tc(8)`, `tc-netem(8)`, `tc-htb(8)`, `tc-u32(8)` | `qdisc` e `class` con `-s`; netem `delay`, `loss`, `rate`; HTB `rate`, `ceil`, `prio`, `default`; u32 `match ip tos`/`dsfield` | da verificare sulla VM |
+| `iperf3(1)` | `-s`, `-D`, `-c`, `-R`, `-t`, `-w`, `-P`, `-J` | da verificare sulla VM |
+| `ss(8)` | `-t`, `-i`, `-n`, i filtri sulle porte; nell'uscita `rtt`, `cwnd`, `ssthresh`, `retrans`, `rwnd_limited`, `sndbuf_limited` | da verificare sulla VM (iproute2 di Rocky 9) |
+| `tcp(7)` | `tcp_rmem`, `tcp_wmem`, `tcp_window_scaling`, `tcp_congestion_control`, `tcp_available_congestion_control`, `tcp_no_metrics_save` | da verificare sulla VM |
+| `ip-route(8)` | `initcwnd`, `congctl` | da verificare sulla VM |
+| RFC 5681 (paragrafo 3.1), 6928, 7323, 9438, 2474, 3246, 8290 | partenza lenta, finestra iniziale, scala della finestra, CUBIC, DSCP, EF, fq_codel | — |
 
 ## Stato per problema
 
@@ -267,3 +274,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 18.3.1 Previsione del filo | container: il lettore delle connessioni e dell'ALPN, con un TLS finto senza HTTP/2 (i casi in HTTP/1.1 e il rinvio danno le righe attese) | — | da collaudare sulla VM con HAProxy: che curl 7.76 con `--parallel` e HTTP/2 apra una sola connessione |
 | 18.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM: giusta passa; senza ALPN, senza rinvio, con un rinvio `302` bocciate |
 | 18.3.3 Risposte | container: risposte giuste passano, sbagliate bocciate; la cattura costruita dal kit letta da `tcpdump` | 7, 99 | prova sulla VM: cosa riconosce `tshark` nella cattura |
+| 19.1.0 Previsioni | **non collaudato**: nel container non c'è netem | — | prova sulla VM: RTT di 100 ms; con `-w 64K` intorno a 5 Mbit/s |
+| 19.1.1 Previsione del filo | container: il lettore dei giri, su una cattura costruita a mano | — | da collaudare sulla VM con netem: giri che raddoppiano partendo da 4 e da 10 segmenti, e che la finestra di ricezione iniziale di `cli` non fermi l'ultimo giro; previsione sbagliata bocciata; due semi, uno per finestra iniziale |
+| 19.1.2 Risposte | container: risposte giuste passano (confrontate con un calcolo a parte, compreso il caso in cui la finestra supera la banda), sbagliate bocciate | 5, 17, 333 | — |
+| 19.2.0 Previsioni | **non collaudato**: netem | — | prova sulla VM: CUBIC con l'1% di perdite molto sotto i 50 Mbit/s, BBR vicino |
+| 19.2.1 Costruisci | **non collaudato**: netem | — | da collaudare sulla VM: con BBR in `srv` passa, con CUBIC bocciata; confermare la soglia di 20 Mbit/s su due semi |
+| 19.2.2 Guasto multiplo | **non collaudato**: netem | — | da collaudare sulla VM: le sei coppie; che con ogni guasto il backup resti sotto i 10 Mbit/s e che, riparato, superi i 40 |
+| 19.3.0 Previsioni | container: la coda di mille pacchetti (intorno a un secondo di ritardo sotto carico) | — | prova sulla VM con fq_codel, che nel container manca |
+| 19.3.1 Costruisci | container: giusta passa; senza QoS, con la classificazione per porta invece che per DSCP, senza marcatura in `srv` bocciate | 7 | prova sulla VM |
+| 19.3.2 Guasto multiplo | container: le sei coppie di cause, non riparate bocciate e riparate passano | 1, 11, 23, 35, 47, 58 | prova sulla VM |

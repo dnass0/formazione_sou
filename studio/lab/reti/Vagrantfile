@@ -37,6 +37,9 @@ PROVISIONING = <<~SHELL
     command -v $p >/dev/null || echo "ATTENZIONE: manca $p"
   done
   python3 -c 'import scapy' 2>/dev/null || echo "Nota: scapy non installato (serve solo nel modulo 23)"
+  # netem (modulo 19) è in kernel-modules-extra, che deve essere quello del kernel acceso
+  dnf -y -q install "kernel-modules-extra-$(uname -r)" 2>/dev/null || dnf -y -q install kernel-modules-extra || true
+  modprobe sch_netem 2>/dev/null || echo "Nota: netem non si carica con questo kernel (serve nel modulo 19): riavvia la VM con  vagrant reload reti"
   # I demoni di sistema non devono rubare le porte ai namespace del lab:
   # dnsmasq si lancia a mano dentro i namespace, mai come servizio.
   systemctl disable --now dnsmasq 2>/dev/null || true
