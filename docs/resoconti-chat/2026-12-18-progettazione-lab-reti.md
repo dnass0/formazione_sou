@@ -137,6 +137,12 @@ Tappa 2, modulo 21 (Reti cloud), 20/12, effort max:
 - **Collaudo:** le lezioni 1 e 2 nel container, su due semi per i Costruisci e su tutte e sei le coppie di cause per i Guasti. La lezione 3 con una CLI di AWS e un Terraform finti, che rispondono con dati preparati: giusti passano, sbagliati bocciati; con il conto vero è tutta da collaudare.
 - **Difetto trovato e corretto:** il correttore di 21.3.2 accettava solo le rotte e le regole dei security group scritte dentro le loro risorse; ora accetta anche le risorse a parte, che la documentazione di Terraform oggi consiglia.
 
+Tappa 2, modulo 22 (Sicurezza di rete), 20/12, effort max:
+
+- **Tre lezioni scritte** (`l1-attacchiAlloStrato2.md`, `l2-serviziFloodEDns.md`, `l3-vedere.md`) con 10 problemi: l'attacco ARP (uomo nel mezzo) e il DHCP abusivo, con le difese sullo switch in nftables (come la *Dynamic ARP Inspection* e il *DHCP snooping* degli switch); una scansione e un Redis aperto, il SYN flood con sorgenti false e le connessioni tenute ferme, una risposta DNS falsa in una cattura; Suricata al lavoro, le regole per gli attacchi della lezione 2, l'IDS del collega. Gli attacchi sono programmi Python del kit (socket grezzi, senza scapy) e rifiutano di partire fuori dai namespace del lab. `suricata` aggiunto al provisioning.
+- **Collaudo:** le lezioni 1 e 2 nel container (semi 7 e 44 per la 1, seme 7 per la 2): difese giuste passano, ingenue bocciate. La lezione 3 è da collaudare sulla VM.
+- **Difetti trovati dal collaudo e corretti:** il SYN flood del kit, mandato alla massima velocità, riempiva anche la tabella di conntrack di `srv`, e allora la difesa giusta (il limite per sorgente usa conntrack) bocciava il cliente: ora il flood è di duemila SYN al secondo, abbastanza per la coda dei SYN, e la questione è una domanda del «Dopo» (`synproxy`). Il server del sito chiudeva dopo dieci secondi le connessioni ferme, e l'esaurimento non riusciva: ora aspetta un minuto, come molti server veri. `nuovo` chiedeva l'indirizzo con il `resolv.conf` della macchina, e `dhclient` lo riscriveva: ora ha il suo (`/etc/netns/nuovo/resolv.conf`), come i client del modulo 06. Nel container una prova di prima della correzione aveva riscritto il `resolv.conf`, che ho rimesso a posto.
+
 ## Cose che devo fare io
 
 - [ ] Rispondere alle domande del grill-me
@@ -149,6 +155,7 @@ Tappa 2, modulo 21 (Reti cloud), 20/12, effort max:
 - [ ] Collaudare sulla VM le lezioni 1 e 2 del modulo 19 (netem), dopo aver controllato che `modprobe sch_netem` funzioni.
 - [ ] Collaudare il modulo 20 nella VM `reti-docker` (`vagrant up reti-docker`), cominciando dal controllo che kindnet applichi le NetworkPolicy (problema 0 della lezione 3).
 - [ ] Collaudare la lezione 3 del modulo 21 con un conto AWS vero (budget, `terraform apply`, `terraform destroy`), dopo aver ricontrollato le condizioni del piano gratuito.
+- [ ] Collaudare sulla VM la lezione 3 del modulo 22 (Suricata), cominciando dalle Previsioni.
 - [ ] Rifare sulla VM almeno un giro dei problemi già collaudati nel contenitore (Ubuntu, iputils 20240117, bash 5.2): su Rocky ci sono iputils 20210202 e bash 5.1.
 - [ ] Verificare sulla VM tutte le pagine di `man` elencate in `COLLAUDO.md` (regola del CLAUDE.md: prima di indicarle).
 - [ ] Ricontrollare la colonna «Voci di blueprint» sul PDF ufficiale degli argomenti del CCNA v2.0: il sito di Cisco non era raggiungibile dalla sessione.
@@ -170,7 +177,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - Nel modulo 08 le prove si lanciano su tutte e due le VM: ognuna controlla la sua parte (niente chiavi di servizio fra le VM). Il repository nelle VM è clonato da GitHub dal provisioning, non condiviso con il Mac.
 - Il problema 1 del modulo 09 configura la terza scheda (rete interna di VirtualBox) su entrambe le VM, per poter provare il ping fra le due.
 - Ore: modulo 08 3 h e modulo 09 3 h (prova inclusa), per restare a 25,5 h in tutto.
-- Moduli 22-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-21 sono scritti.
+- Moduli 23-25 (Tappa 2): solo README con mappa, disegno e lezioni previste; lezioni, problemi e kit da scrivere in una sessione successiva. I moduli 10-22 sono scritti.
 - 11.1.1: il ping della variante non supera mai 1500 byte, così si frammenta in un punto solo; il caso con due frammentazioni è una domanda del «Dopo».
 - 11.2.1: il correttore del GRE guarda solo il primo salto, non tutta la strada: con il TTL esterno ereditato, che è il predefinito di Linux, il salto di `gwB` non risponde, e lo studente lo scopre nel «Dopo».
 - 11.2.2: il correttore chiede che passino senza frammenti i ping grandi quanto l'MTU degli host (RFC 7348, sezione 4.3), così l'MTU giusta dentro il VXLAN la trova lo studente.
@@ -205,5 +212,7 @@ Scelte fatte da solo nella sessione automatica (da confermare):
 - 20.2: kind e kubectl si installano dal provisioning (il README del modulo diceva «nel modulo 20»), con versioni fissate nel `Vagrantfile`; `prepara.sh` crea il cluster `lab` se non c'è e passa la configurazione di kubectl all'utente `vagrant`.
 - 20.2.1: il pod `web` e il pod `client` sono fissati su nodi diversi (dalla variante), così il filo ha una risposta sola.
 - Modulo 21: nel VPC fatto in casa le tabelle di instradamento delle sottoreti sono tabelle di Linux scelte con `ip rule` dalla sorgente, che è ciò che fa il router implicito di AWS; l'internet gateway traduce uno a uno, e nessuna istanza ha l'Elastic IP sulla scheda, come in AWS.
+- Modulo 22: zero trust e NetworkPolicy, previsti dal README per la lezione 3, restano nei moduli 16 e 20 e tornano in una domanda del «Dopo»; la lezione 3 è tutta sull'IDS. Le difese di strato 2 sono regole di nftables nella famiglia `bridge` sullo switch, scritte con i legami già noti (gli switch veri li imparano dal DHCP).
+- 22.3: Suricata gira nel router `gw`, sull'interfaccia verso internet, invece che su una porta specchio: nel lab vede lo stesso traffico, e non servono le azioni di `tc` per copiare i pacchetti.
 - 21.3: su AWS vero solo risorse senza costo (VPC, sottoreti, internet gateway, tabelle, security group); il NAT gateway e le istanze restano una domanda del «Dopo». Il budget (al massimo 5 USD, con un'email) è un problema a sé, prima di Terraform. Regione `eu-central-1`, perché `eu-south-1` (Milano) va attivata a mano nel conto.
 - Restano dal resoconto precedente: la seconda scheda si dichiara dentro la VM o altrove; ripasso settimanale, mensile e recupero; `vagrant halt` forzato; porte nella lezione 04; issue #1; PDF Typst o LaTeX; idea per la lezione 02; rilettura del glossario.

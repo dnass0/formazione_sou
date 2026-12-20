@@ -25,7 +25,7 @@ PACCHETTI = %w[
   nmap-ncat socat curl openssl iperf3 python3 python3-pip
   nfs-utils autofs chrony firewalld openssh-clients rsync policycoreutils-python-utils
   man-db man-pages man-pages-overrides vim-enhanced less git tmux bash-completion
-  ShellCheck python3-scapy frr bind bind-dnssec-utils unbound wireguard-tools haproxy
+  ShellCheck python3-scapy frr bind bind-dnssec-utils unbound wireguard-tools haproxy suricata
 ].join(" ")
 
 # Comune a tutte le macchine: pacchetti, repository, registro del terminale.

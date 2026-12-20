@@ -15,6 +15,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - netem e BBR (modulo 19): che `kernel-modules-extra` del kernel acceso si installi e che `modprobe sch_netem` funzioni (altrimenti `vagrant reload reti`); che `tcp_bbr` si carichi quando un namespace lo chiede; che `fq_codel` ci sia.
 - Docker e kind (modulo 20, VM `reti-docker`): che il provisioning scarichi kind 0.33.0 e kubectl 1.37.0 (versioni fissate nel `Vagrantfile`); che `kind create cluster` funzioni con SELinux attivo e con i limiti di inotify del provisioning; che kube-proxy di kind lavori con iptables (le righe `KUBE-SERVICES`); che **kindnet applichi le NetworkPolicy** (altrimenti la lezione 3 va fatta con un'altra rete, per esempio Calico, creando il cluster senza la rete predefinita); che l'immagine `registry.k8s.io/e2e-test-images/agnhost:2.47` si scarichi e abbia `netexec`, `connect` e `pause`; che Docker scriva le sue regole con iptables-nft (visibili con `nft list ruleset`).
 - Terraform e la CLI di AWS (modulo 21): che `vagrant provision reti --provision-with cloud` installi Terraform dal repository di HashiCorp e la CLI di AWS versione 2 in `/usr/local/bin`; che il correttore, lanciato con `sudo`, trovi le credenziali di `aws configure` dell'utente `vagrant` (lancia la CLI con `sudo -u` e la sua cartella); che i nomi degli attributi dello stato di Terraform letti dal correttore (`cidr_block`, `map_public_ip_on_launch`, `route`, `ingress`, e le risorse a parte `aws_route`, `aws_security_group_rule`, `aws_vpc_security_group_ingress_rule`) siano quelli del provider di AWS attuale.
+- Suricata (modulo 22): che il pacchetto `suricata` di EPEL si installi; che si accenda dentro il namespace `gw` con `--af-packet=inet`, `-S`, `-l` e `--set vars.address-groups.HOME_NET=...`; che `suricata.log` scriva «engine started»; che `eve.json` abbia le allerte con `signature_id`, `src_ip`, `dest_ip`, `dest_port`.
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -117,6 +118,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | documentazione di Docker (docs.docker.com) | *Networking overview*, il server DNS incorporato (*embedded DNS server*) | in rete |
 | documentazione di Kubernetes (kubernetes.io) e della Gateway API (gateway-api.sigs.k8s.io) | *Services, Load Balancing, and Networking*, `externalTrafficPolicy`, *Network Policies*, *Gateway API*; la specifica di HTTPRoute (prefissi e pesi) | in rete; `kubectl explain` sulla VM |
 | `ip-rule(8)` | le regole `from` e le tabelle numerate | da verificare sulla VM |
+| `nft(8)` (modulo 22) | la famiglia `bridge`, le espressioni `arp` ed `ether`, `ct count` in un insieme dinamico | da verificare sulla VM |
+| `tcp(7)` | `tcp_syncookies`, `tcp_max_syn_backlog` | da verificare sulla VM |
+| `nstat(8)` | i contatori `TcpExtListenDrops` e `TcpExtTCPReqQFullDrop` | da verificare sulla VM |
+| documentazione di Suricata (docs.suricata.io) | *Rules*: la forma delle regole, `flags`, `detection_filter`, `sid` e `rev`; `suricata -T` | in rete |
+| RFC 4987; articoli 615-ter e 617-quater del codice penale | SYN flood e difese; accesso abusivo e intercettazione | — |
 | documentazione di AWS (docs.aws.amazon.com) e di Terraform (developer.hashicorp.com, *AWS Provider* sul Terraform Registry) | VPC, tabelle di instradamento, internet gateway, NAT gateway, security group, NACL (ordine delle regole, porte effimere); AWS Budgets (*Creating a cost budget*, *Budget actions*); `aws budgets create-budget help`; i prezzi di Amazon VPC | in rete |
 
 ## Stato per problema
@@ -311,3 +317,13 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 21.3.1 Sistema | container, con una CLI di AWS finta: budget giusto passa | — | da collaudare con il conto vero: budget giusto passa; senza budget, con 10 USD, senza email bocciati |
 | 21.3.2 Costruisci | container, con stati di Terraform finti: giusto passa (con le rotte e le regole dentro le risorse e a parte); 22 aperta a tutti, `lab-db` per indirizzo, privata verso internet, tabella non associata bocciati | — | da collaudare con il conto vero e Terraform: un `apply` vero |
 | 21.3.3 Sistema | container, con la CLI finta: dopo il destroy passa, senza bocciato | — | da collaudare con il conto vero |
+| 22.1.0 Previsioni | container: l'attacco ARP (per vittima e gateway compare il MAC di attaccante) e il DHCP abusivo che vince | — | prova sulla VM |
+| 22.1.1 Attacco e difesa | container: la difesa sullo switch passa; nessuna difesa, il blocco di tutto l'ARP di attaccante, la voce statica solo su vittima bocciati | 7, 44 | prova sulla VM |
+| 22.1.2 Attacco e difesa | container: il blocco delle risposte DHCP dalle porte non fidate passa; nessuna difesa e il blocco di tutto il DHCP bocciati | 7, 44 | prova sulla VM |
+| 22.2.0 Previsioni | container: la scansione trova 22, 443, 6379 e 9100; senza SYN cookie il cliente non entra durante il flood | — | prova sulla VM: i contatori di `nstat` |
+| 22.2.1 Attacco e difesa | container: giusta passa; il solo blocco della 6379, il blocco di tutto tranne la 443, un firewall che chiude anche `lo` bocciati | 7 | prova sulla VM |
+| 22.2.2 Attacco e difesa | container: SYN cookie e limite per sorgente insieme passano; uno dei due da solo bocciato; senza difese il sito risponde zero volte su tre a ogni attacco | 7 | prova sulla VM (il ritmo del flood del kit, duemila SYN al secondo, è scelto per non riempire la tabella di conntrack) |
+| 22.2.3 Risposte | container: giuste passano, sbagliate bocciate; la cattura letta con `tcpdump -vvv` | 7 | prova con `tshark` sulla VM |
+| 22.3.0 Previsioni | **non collaudato**: nel container non c'è Suricata | — | prova sulla VM |
+| 22.3.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: regole giuste passano; senza soglie (falsi positivi su `cli`), con la soglia della scansione troppo alta, senza la regola di Redis bocciate |
+| 22.3.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause |
