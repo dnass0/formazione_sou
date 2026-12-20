@@ -10,6 +10,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - Rocky 9 ha iputils 20210202 e bash 5.1: i messaggi di `ping` («From ... Time to live exceeded») e di `tracepath` letti dal correttore vanno ricontrollati.
 - Nomi delle schede delle VM (`eth0`/`eth1`/`eth2` oppure `enp0s3`/`enp0s8`/`enp0s9`).
 - FRRouting (moduli 12 e 13): che il pacchetto `frr` si installi; che `frr.sh avvia NOME` accenda `zebra` e `ospfd` dentro un namespace con il *pathspace* (`-N NOME`) e senza porta TCP (`-P 0`), con SELinux attivo; che `vtysh -N NOME` li raggiunga; che `zebra` scriva le rotte con `proto ospf`; che `ip ospf passive` e `default-information originate always` siano accettati da FRR 8.5.
+- WireGuard e IPsec (modulo 17): che il modulo del kernel `wireguard` si carichi (in RHEL 9 è un'anteprima tecnologica, *Technology Preview*) e che `wireguard-tools` si installi; che `ip xfrm` accetti `rfc4106(gcm(aes))` dentro un namespace; che esista `/proc/net/xfrm_stat`.
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -93,6 +94,11 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `openssl-req(1)`, `openssl-x509(1)`, `openssl-verify(1)`, `openssl-s_client(1)`, `openssl-s_server(1)`, `openssl-pkey(1)`, `x509v3_config(5)` | `-addext`, `-extfile`, `-untrusted`, `-purpose`, `-showcerts`, `-tls1_2`/`-tls1_3`, `-Verify`, `-verify_return_error`, `-cert_chain`, `-www` | da verificare sulla VM (su Rocky 9 le pagine sono nella sezione `1ossl`/`5ossl`) |
 | `curl(1)` | `--resolve`, `--cacert`, `--cert`, `--key`, `--tlsv1.2`, `--tls-max` | da verificare sulla VM |
 | RFC 5246 (sezione 7.3), RFC 8446 (sezione 2, appendice D.4) | messaggi di TLS 1.2 e 1.3, modo di compatibilità | — |
+| `wg(8)` | `genkey`, `pubkey`, `set`, `show`, `showconf`; per i vicini `endpoint`, `allowed-ips` e `persistent-keepalive`, con la frase sul NAT | da verificare sulla VM (pacchetto `wireguard-tools`) |
+| `ip-link(8)` | il tipo `wireguard` | da verificare sulla VM |
+| `ip-xfrm(8)` | `state` (`spi`, `mode tunnel`, `aead`), `policy` (`dir out`, `in`, `fwd`, `tmpl`), le statistiche con `-s` | da verificare sulla VM |
+| documento di WireGuard (*WireGuard: Next Generation Kernel Network Tunnel*, J. A. Donenfeld) | i tipi e le dimensioni dei messaggi, il pacchetto vuoto mandato dieci secondi dopo l'ultimo ricevuto, i ritentativi della stretta di mano ogni cinque secondi | da verificare: il sito di WireGuard non era raggiungibile dal container |
+| RFC 4303, RFC 4106 | ESP; AES-GCM in ESP | — |
 
 ## Stato per problema
 
@@ -235,3 +241,13 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 16.3.0 Previsioni | container: senza certificato l'avviso «certificate required», con il certificato si entra, le CA accettate dal server | — | prova sulla VM |
 | 16.3.1 Costruisci | container: mTLS giusto passa; senza la verifica del client e con un certificato del client per server bocciati | 3, 101, 158, 40 | prova sulla VM |
 | 16.3.2 Guasto multiplo | container: non riparata bocciata, riparata passa; coppie (ca catena), (catena scaduto), (eku scaduto), (catena eku) | 3, 101, 158, 40 | prova sulla VM; le altre coppie |
+| 17.1.0 Previsioni | **non collaudato**: il kernel del container non ha WireGuard | — | prova sulla VM: nessuna stretta di mano prima del primo ping, poi sì; pacchetti UDP di 128 byte per un ping; MTU di `wg0` 1420 |
+| 17.1.1 Previsione del filo | container: il lettore dei messaggi WireGuard, su una cattura costruita a mano con i cinque tipi | — | da collaudare sulla VM: il filo dei tre casi (stretta di mano cominciata da chi manda, nessuna stretta nuova nel secondo, una sola iniziazione senza risposta nel terzo) e che nessun ritentativo cada nella cattura del terzo caso; previsione sbagliata bocciata |
+| 17.1.2 Costruisci | **non collaudato**: la rete delle sedi sì (container), WireGuard no | — | da collaudare sulla VM: soluzione giusta passa; senza le rotte, o con gli indirizzi consentiti della sola rete del tunnel, bocciata; due semi |
+| 17.1.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le tre coppie di cause, non riparata bocciata e riparata passa |
+| 17.2.0 Previsioni | **non collaudato**: il kernel del container non ha i tipi ESP di xfrm | — | prova sulla VM: le quattro SA e le sei politiche, ESP con gli SPI della variante, i contatori |
+| 17.2.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: soluzione giusta passa; senza le politiche `fwd`, o con gli SPI scambiati, bocciata; due semi |
+| 17.2.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause; i motivi di scarto in `/proc/net/xfrm_stat` per ognuna |
+| 17.3.0 Previsioni | **non collaudato** | — | prova sulla VM: dopo `conntrack -D` il primo ping dall'ufficio si perde, sei secondi dopo passa e `gwA` vede `casa` su una porta nuova |
+| 17.3.1 Costruisci | container: la rete di casa (NAT, i due tempi di conntrack, primo salto in `modem`); il NAT con un flusso UDP emulato in Python, con un solo pacchetto a 10,2 secondi come quello che WireGuard manda da solo: la porta resta la stessa, a 15 secondi l'ufficio raggiunge ancora casa, a 25 no | — | da collaudare sulla VM con WireGuard: soluzione giusta passa; senza il pacchetto che tiene vivo il NAT, o con un intervallo di 25 secondi, bocciata |
+| 17.3.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le tre coppie di cause |
