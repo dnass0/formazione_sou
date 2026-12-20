@@ -8,6 +8,7 @@
 #   vagrant up reti-docker     la VM con Docker e kind (Tappa 2)
 #   vagrant ssh reti           si entra; il repository è in ~/formazione_sou
 #   vagrant destroy -f reti    se la VM si rompe: poi vagrant up, e si riparte
+#   vagrant provision reti --provision-with cloud   Terraform e la CLI di AWS (modulo 21)
 #
 # Il repository dentro le VM non è una cartella condivisa: il provisioning lo
 # clona da GitHub (ramo RETI_RAMO, «main» se non lo indichi), così i tuoi file
@@ -72,6 +73,18 @@ Vagrant.configure("2") do |config|
     m.vm.network "private_network", ip: "192.168.57.10", auto_config: false,
       virtualbox__intnet: "lab-reti-nmcli"
     m.vm.provision "shell", inline: PROVISIONING
+    # Solo a richiesta, per il modulo 21:  vagrant provision reti --provision-with cloud
+    m.vm.provision "cloud", type: "shell", run: "never", inline: <<~SHELL
+      set -e
+      # Terraform dal repository di HashiCorp, la CLI di AWS (versione 2) dal sito di AWS
+      dnf -y -q install dnf-plugins-core unzip
+      dnf config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+      dnf -y -q install terraform
+      cd /tmp && curl -fsSLo awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+      unzip -q -o awscliv2.zip && ./aws/install --update && rm -rf aws awscliv2.zip
+      terraform version | head -n 1
+      /usr/local/bin/aws --version
+    SHELL
   end
 
   # La seconda macchina vera: server NFS, chrony, SSH, zone di firewalld.

@@ -14,6 +14,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 - HAProxy (modulo 18): che il pacchetto `haproxy` si installi e che la sua versione (2.4 o successiva) accetti le configurazioni del kit (`_cfg18_prova`, `_cfg18`, `_cfg18_tls` in `moduli/m18.sh`, provabili con `haproxy -c -f`); che si accenda dentro un namespace con SELinux attivo; che il manuale di configurazione sia in `/usr/share/doc/haproxy/`.
 - netem e BBR (modulo 19): che `kernel-modules-extra` del kernel acceso si installi e che `modprobe sch_netem` funzioni (altrimenti `vagrant reload reti`); che `tcp_bbr` si carichi quando un namespace lo chiede; che `fq_codel` ci sia.
 - Docker e kind (modulo 20, VM `reti-docker`): che il provisioning scarichi kind 0.33.0 e kubectl 1.37.0 (versioni fissate nel `Vagrantfile`); che `kind create cluster` funzioni con SELinux attivo e con i limiti di inotify del provisioning; che kube-proxy di kind lavori con iptables (le righe `KUBE-SERVICES`); che **kindnet applichi le NetworkPolicy** (altrimenti la lezione 3 va fatta con un'altra rete, per esempio Calico, creando il cluster senza la rete predefinita); che l'immagine `registry.k8s.io/e2e-test-images/agnhost:2.47` si scarichi e abbia `netexec`, `connect` e `pause`; che Docker scriva le sue regole con iptables-nft (visibili con `nft list ruleset`).
+- Terraform e la CLI di AWS (modulo 21): che `vagrant provision reti --provision-with cloud` installi Terraform dal repository di HashiCorp e la CLI di AWS versione 2 in `/usr/local/bin`; che il correttore, lanciato con `sudo`, trovi le credenziali di `aws configure` dell'utente `vagrant` (lancia la CLI con `sudo -u` e la sua cartella); che i nomi degli attributi dello stato di Terraform letti dal correttore (`cidr_block`, `map_public_ip_on_launch`, `route`, `ingress`, e le risorse a parte `aws_route`, `aws_security_group_rule`, `aws_vpc_security_group_ingress_rule`) siano quelli del provider di AWS attuale.
 
 ## Pagine di manuale citate, da verificare sulla VM
 
@@ -115,6 +116,8 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `docker-run(1)`, `docker-network(1)`, `docker-inspect(1)`, `nsenter(1)` | `-p`, le reti `bridge` e definite dall'utente, i formati di `inspect`; `nsenter -t PID -n` | da verificare sulla VM `reti-docker` (le pagine di Docker arrivano con `docker-ce`?) |
 | documentazione di Docker (docs.docker.com) | *Networking overview*, il server DNS incorporato (*embedded DNS server*) | in rete |
 | documentazione di Kubernetes (kubernetes.io) e della Gateway API (gateway-api.sigs.k8s.io) | *Services, Load Balancing, and Networking*, `externalTrafficPolicy`, *Network Policies*, *Gateway API*; la specifica di HTTPRoute (prefissi e pesi) | in rete; `kubectl explain` sulla VM |
+| `ip-rule(8)` | le regole `from` e le tabelle numerate | da verificare sulla VM |
+| documentazione di AWS (docs.aws.amazon.com) e di Terraform (developer.hashicorp.com, *AWS Provider* sul Terraform Registry) | VPC, tabelle di instradamento, internet gateway, NAT gateway, security group, NACL (ordine delle regole, porte effimere); AWS Budgets (*Creating a cost budget*, *Budget actions*); `aws budgets create-budget help`; i prezzi di Amazon VPC | in rete |
 
 ## Stato per problema
 
@@ -297,3 +300,14 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 20.3.1 Risposte | container: risposte giuste passano, sbagliate bocciate | 12 | — |
 | 20.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM `reti-docker`: giusta passa; senza DNS, senza la negazione di partenza, con `api` aperto a tutti bocciate |
 | 20.3.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM `reti-docker`: le sei coppie di cause |
+| 21.1.0 Previsioni | container: le righe provate sulla rete del kit | — | prova sulla VM |
+| 21.1.1 Costruisci | container: giusta passa; con una tabella sola per le due sottoreti, e con l'Elastic IP sulla scheda di `web`, bocciate | 5, 77 | prova sulla VM |
+| 21.1.2 Guasto multiplo | container: le sei coppie di cause, non riparate bocciate e riparate passano | 1, 9, 18, 27, 36, 46 | prova sulla VM |
+| 21.2.0 Previsioni | container: la rete delle Previsioni e i dieci collegamenti | — | prova sulla VM |
+| 21.2.1 Costruisci | container: giusta passa; NACL con lo stato, NACL senza le risposte in entrata, 22 aperta a tutti bocciate | 5, 61 | prova sulla VM |
+| 21.2.2 Risposte | container: le due varianti della NACL (regola dell'ufficio a 90 e a 110), giuste passano e sbagliate bocciate | 1, 31 | — |
+| 21.2.3 Guasto multiplo | container: le sei coppie di cause, non riparate bocciate e riparate passano | 1, 2, 3, 4, 5, 20 | prova sulla VM |
+| 21.3.0 Previsioni | **non collaudato**: serve un conto AWS | — | prova con il conto vero |
+| 21.3.1 Sistema | container, con una CLI di AWS finta: budget giusto passa | — | da collaudare con il conto vero: budget giusto passa; senza budget, con 10 USD, senza email bocciati |
+| 21.3.2 Costruisci | container, con stati di Terraform finti: giusto passa (con le rotte e le regole dentro le risorse e a parte); 22 aperta a tutti, `lab-db` per indirizzo, privata verso internet, tabella non associata bocciati | — | da collaudare con il conto vero e Terraform: un `apply` vero |
+| 21.3.3 Sistema | container, con la CLI finta: dopo il destroy passa, senza bocciato | — | da collaudare con il conto vero |

@@ -22,13 +22,13 @@ Condizioni controllate sul sito di AWS il 18/12/2026, da ricontrollare prima del
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Un VPC fatto in casa](l1-unVpcFattoInCasa.md) | Il router del VPC con una tabella per sottorete, internet gateway ed Elastic IP, NAT gateway, il VPC del collega | 0-2 | Previsioni, Costruisci, Guasto multiplo | 2 h | — |
+| [2 — Security group e NACL](l2-securityGroupENacl.md) | Con stato e senza stato, i filtri del VPC, una NACL da leggere, i filtri del collega | 0-3 | Previsioni, Costruisci, Risposte, Guasto multiplo | 2 h | — |
+| [3 — AWS vero](l3-awsVero.md) | Il budget prima di tutto, lo stesso VPC in Terraform, poi distrutto e controllato | 0-3 | Previsioni, Sistema, Costruisci (Terraform), Sistema | 2 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Un VPC fatto in casa | Sottoreti pubbliche e private, gateway e tabelle con i namespace | Costruisci, Guasto | — | — |
-| 2 — Security group e NACL | Filtri con stato e senza stato, ricostruiti con nftables | Costruisci, Risposte | — | — |
-| 3 — AWS vero | Lo stesso VPC in Terraform, controllato con la CLI di AWS, poi distrutto | Costruisci (Terraform) | — | — |
+Le lezioni 1 e 2 si fanno nei namespace della VM «reti». La lezione 3 usa un conto AWS tuo, Terraform e la CLI di AWS, che si installano con `vagrant provision reti --provision-with cloud`; crea solo risorse che non costano (niente istanze, niente Elastic IP, niente NAT gateway).
 
 ## La teoria
 

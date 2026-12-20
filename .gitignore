@@ -29,3 +29,9 @@ studio/lab/reti/palestra/*/*/.seme
 studio/lab/reti/palestra/*/*/.esiti
 studio/lab/reti/.vagrant/
 studio/lab/reti/palestra/*/*/.inizio
+# Palestra di reti, modulo 21: lo stato e i plugin di Terraform non vanno mai su git
+# (lo stato contiene gli identificativi delle risorse e del conto AWS)
+studio/lab/reti/palestra/m21/*/terraform/.terraform/
+studio/lab/reti/palestra/m21/*/terraform/terraform.tfstate*
+studio/lab/reti/palestra/m21/*/terraform/*.tfplan
+studio/lab/reti/palestra/m21/*/terraform/*.tfvars
