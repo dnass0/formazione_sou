@@ -45,7 +45,7 @@ Si va nell'ordine dei numeri: ogni modulo usa ciò che hanno costruito i precede
 | 21 | [Reti cloud](21-retiCloud/README.md) | 2 | ANS-C01: VPC, instradamento, connettività | — | 6 h | — |
 | 22 | [Sicurezza di rete](22-sicurezza/README.md) | 2 | CCNA: sicurezza · SCOR · CKS | Attacco e difesa | 8 h | — |
 | 23 | [Automazione](23-automazione/README.md) | 2 | CCNA Automation 200-901 · CCNA: automazione (REST, JSON, Ansible) | — | 8 h | — |
-| 24 | [Osservabilità](24-osservabilita/README.md) | 2 | ENCOR: NetFlow e telemetria · ANS-C01: flow log | — | 4 h | — |
+| 24 | [Osservabilità](24-osservabilita/README.md) | 2 | ENCOR: NetFlow e telemetria · ANS-C01: flow log · CCNA: SNMP | — | 4,5 h | — |
 | 25 | [Prova finale](25-provaFinale/README.md) | 2 | tutte | Prova senza Claude | 6 h | — |
 
 Stati: ✅ fatto · ⏳ in corso · — da fare. I tempi sono un ordine di grandezza: se un problema apre un dubbio vero, il dubbio viene prima del tempo.

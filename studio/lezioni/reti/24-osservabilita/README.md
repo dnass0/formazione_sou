@@ -1,23 +1,27 @@
 # Reti 24 — Osservabilità
 
-Una rete che non si vede non si ripara: chi ha parlato con chi (flow log, NetFlow/IPFIX), quanto (metriche delle interfacce, contatori del kernel), con quali ritardi, e un primo sguardo a eBPF, che fa domande al kernel mentre lavora. Tappa 2, circa 4 ore.
+Una rete che non si vede non si ripara: chi ha parlato con chi (flow log, NetFlow/IPFIX), quanto (metriche delle interfacce, contatori del kernel), con quali ritardi, e un primo sguardo a eBPF, che fa domande al kernel mentre lavora. Tappa 2, circa 4 ore e mezza.
 
 ## La rete
 
 ```text
-  router --(flussi)--> raccoglitore --> «chi ha parlato con chi»
-  interfacce --(contatori)--> metriche --> grafici e allarmi
-  kernel --(eBPF)--> «quali connessioni apre quel processo»
+  lezione 1                                    lezione 2
+  +-----+     +---+     +-----+                +-----+      +------+
+  | cli |-----| r |-----| srv |                | app |------| inet |   bpftrace, sulla VM:
+  +-----+ lan +-+-+ dmz +-----+                +-----+      +------+   vede tutti i namespace
+                | gest                         +-----+     +---+---- s1
+              +-+---+   legge /metrics         | cli |-----| r |---- s2
+              | mon |   (Prometheus)           +-----+     +---+---- s3
+              +-----+
+  e dati/flussi.log: una notte di flow log di una VPC
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
-
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Flussi e contatori | Chi ha consumato la banda stanotte | Costruisci, Risposte | — | — |
-| 2 — Primo sguardo a eBPF | Domande al kernel senza fermarlo | Risposte, Guasto | — | — |
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Flussi e contatori](l1-flussiEContatori.md) | Chi ha consumato la banda stanotte, dai flow log di una VPC; un esportatore dei contatori di un router per Prometheus | 0-2 | Previsioni, Risposte, Costruisci | 2,5 h | — |
+| [2 — Primo sguardo a eBPF](l2-primoSguardoAEbpf.md) | Quale processo apre quali connessioni, quanto portano; le copie che vanno piano, fra un guasto di rete e un server lento | 0-2 | Previsioni, Risposte, Guasto | 2 h | — |
 
 ## La teoria
 
