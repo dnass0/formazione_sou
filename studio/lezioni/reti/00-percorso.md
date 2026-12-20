@@ -44,7 +44,7 @@ Si va nell'ordine dei numeri: ogni modulo usa ciò che hanno costruito i precede
 | 20 | [Reti dei container e Kubernetes](20-containerKubernetes/README.md) | 2 | CKA: Services & Networking (Gateway API, CoreDNS) · CKS: NetworkPolicy | Previsione del filo | 8 h | — |
 | 21 | [Reti cloud](21-retiCloud/README.md) | 2 | ANS-C01: VPC, instradamento, connettività | — | 6 h | — |
 | 22 | [Sicurezza di rete](22-sicurezza/README.md) | 2 | CCNA: sicurezza · SCOR · CKS | Attacco e difesa | 8 h | — |
-| 23 | [Automazione](23-automazione/README.md) | 2 | CCNA Automation 200-901 · CCNA: automazione | — | 6 h | — |
+| 23 | [Automazione](23-automazione/README.md) | 2 | CCNA Automation 200-901 · CCNA: automazione (REST, JSON, Ansible) | — | 8 h | — |
 | 24 | [Osservabilità](24-osservabilita/README.md) | 2 | ENCOR: NetFlow e telemetria · ANS-C01: flow log | — | 4 h | — |
 | 25 | [Prova finale](25-provaFinale/README.md) | 2 | tutte | Prova senza Claude | 6 h | — |
 

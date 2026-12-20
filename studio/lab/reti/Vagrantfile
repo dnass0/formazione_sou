@@ -26,6 +26,7 @@ PACCHETTI = %w[
   nfs-utils autofs chrony firewalld openssh-clients rsync policycoreutils-python-utils
   man-db man-pages man-pages-overrides vim-enhanced less git tmux bash-completion
   ShellCheck python3-scapy frr bind bind-dnssec-utils unbound wireguard-tools haproxy suricata
+  ansible-core ansible-collection-ansible-posix
 ].join(" ")
 
 # Comune a tutte le macchine: pacchetti, repository, registro del terminale.

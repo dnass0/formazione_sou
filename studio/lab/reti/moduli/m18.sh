@@ -157,7 +157,7 @@ _attendi_porta() {
 # Le parole della variante: utente, parola d'ordine, numero del rapporto, ETag
 _parole18() {
     local -a u=(ufficio contabile magazzino tecnico) p=(girasole tramonto scoglio lanterna)
-    caso 4; UTENTE=${u[$C]}
+    caso 4; UTENTEWEB=${u[$C]}
     caso 4; PAROLA=${p[$C]}
     caso 90; PAROLA+=$((C + 10))
     caso 900; RAPPORTO=$((C + 100))
@@ -183,7 +183,7 @@ _rete_18_1() {
 _sito18() {
     mkdir -p /run/lab-web
     rm -f /run/lab-web/sito.log
-    printf '%s\n' "utente=$UTENTE" "parola=$PAROLA" "rapporto=$RAPPORTO" "etag=$ETAG" >/run/lab-web/sito.conf
+    printf '%s\n' "utente=$UTENTEWEB" "parola=$PAROLA" "rapporto=$RAPPORTO" "etag=$ETAG" >/run/lab-web/sito.conf
     _web18 web sito sito 80
     _attendi_porta web 80
 }
@@ -200,9 +200,9 @@ _giro18() {
                "curl -s -X DELETE http://www.lab/listino" \
                "curl -s -L -d 'nome=prova' http://www.lab/modulo" ;;
         *) printf '%s\n' "curl -s http://www.lab/vecchia" \
-               "curl -s -u $UTENTE:sbagliata http://www.lab/riservato" \
+               "curl -s -u $UTENTEWEB:sbagliata http://www.lab/riservato" \
                "curl -s http://www.lab/nulla http://www.lab/" \
-               "curl -s -I -u $UTENTE:$PAROLA http://www.lab/riservato http://www.lab/listino" ;;
+               "curl -s -I -u $UTENTEWEB:$PAROLA http://www.lab/riservato http://www.lab/listino" ;;
     esac
 }
 
@@ -212,7 +212,7 @@ prepara_18_1() {
     _rete_18_1
     _sito18
     variante "Le reti cominciano con 10.$X: cli è 10.$X.18.20, web è 10.$X.18.10 (www.lab, e anche api.lab)." \
-        "Utente e parola d'ordine dei due siti: $UTENTE e $PAROLA; il rapporto del problema 2 è il numero $RAPPORTO." \
+        "Utente e parola d'ordine dei due siti: $UTENTEWEB e $PAROLA; il rapporto del problema 2 è il numero $RAPPORTO." \
         "Il giro di comandi del problema 1 è in dati/giro.txt."
     _giro18 | nl -w1 -s'. ' >dati/giro.txt
     leggimi "Rete accesa: cli (10.$X.18.20) e web (10.$X.18.10), con il sito del kit sulla porta 80 di web." \

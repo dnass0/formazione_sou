@@ -1,27 +1,29 @@
 # Reti 23 — Automazione
 
-La rete descritta e controllata da programmi: socket in Python, pacchetti costruiti a mano con Scapy, API REST (lo stile delle interfacce web dei dispositivi e del cloud), Ansible per configurare più macchine allo stesso modo. Tappa 2, circa 6 ore.
+La rete descritta e controllata da programmi: socket in Python, pacchetti costruiti a mano con Scapy, API REST (lo stile delle interfacce web dei dispositivi e del cloud), Ansible per configurare più macchine allo stesso modo. Tappa 2, circa 8 ore.
 
 ## La rete
 
 ```text
-  python / ansible
-        |
-        +--> socket TCP e UDP ---------> servizi del lab
-        +--> Scapy: pacchetti a mano ---> namespace del lab
-        +--> API REST (JSON su HTTP) ---> un controller finto
-        +--> ssh ------------------------> reti, reti-b
+  lezione 1          lezione 2               lezione 3
+  +-----+            +-----+  HTTP + JSON    +------+   ssh    +--------+
+  | cli |--- TCP --->| cli |---------------->| reti |--------->| reti-b |
+  +--+--+    srv     +-----+   ctrl:8080     +--+---+          +---+----+
+     | ARP                     (API REST)       |   VLAN 70 e 80   |
+  +--+--------------+                           +--- sopra la 192.168.57.0/24
+  | sw: LAN 10.X.24 |
+  +-----------------+
 ```
 
 ## Le lezioni
 
-Le lezioni di questo modulo sono previste e verranno scritte, collaudate e aggiunte al kit dopo la Tappa 1. Ognuna avrà da 3 a 6 problemi.
+| Lezione | Il caso pratico | Problemi | Forme | Tempo | Stato |
+|---|---|---|---|---|---|
+| [1 — Socket e Scapy](l1-socketEScapy.md) | Un server TCP a righe che regge più clienti e i clienti che sbagliano; una scansione ARP della LAN con i pacchetti fatti a mano | 0-2 | Previsioni, Costruisci | 2,5 h | — |
+| [2 — Un'API REST](l2-unApiRest.md) | L'API di un controller finto esplorata con `curl`, poi un programma idempotente che porta il dispositivo nello stato voluto e regge i `429` | 0-2 | Previsioni, Risposte, Costruisci | 2,5 h | — |
+| [3 — Ansible](l3-ansible.md) | La VLAN 70 delle due VM descritta una volta sola, che corregge la deriva; il progetto guasto di un collega | 0-2 | Previsioni, Costruisci, Guasto | 3 h | — |
 
-| Lezione | Il caso pratico | Forme previste | Tempo | Stato |
-|---|---|---|---|---|
-| 1 — Socket e Scapy | Un client e un server in Python, un pacchetto costruito campo per campo | Costruisci, Byte a byte | — | — |
-| 2 — API REST | Leggere e cambiare la configurazione di un dispositivo finto via HTTP | Costruisci, Risposte | — | — |
-| 3 — Ansible | La configurazione di rete di due VM descritta una volta sola | Costruisci, Guasto | — | — |
+È la prima volta che il lab chiede di scrivere Python: la lezione 1 dice cosa leggere prima. La lezione 3 lavora sulle due VM vere, come i moduli 08 e 09, e si corregge da `reti`.
 
 ## La teoria
 
