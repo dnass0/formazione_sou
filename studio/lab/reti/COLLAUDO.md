@@ -6,6 +6,9 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 
 ## Da verificare sulla VM, per tutti i moduli
 
+- **Fatto il 21/12 sulla VM** (Rocky 9.8, kernel 5.14.0-741, bash 5.1.8, iputils 20210202, tcpdump 4.99.0, iproute 6.17): il provisioning installa tutti i pacchetti; la box usa l'utente `rocky` (non `vagrant`), corretto in `Vagrantfile` e nelle lezioni; dopo il primo `vagrant up` serve `vagrant reload reti` perché `kernel-modules-extra` porta un kernel nuovo (poi `netem` si carica); le schede si chiamano `eth0`, `eth1`, `eth2`.
+- **Guasto trovato e corretto il 21/12:** sul kernel di Rocky 9 `ip link add eth0 netns X type veth ...` fallisce con «File exists», perché il nome della prima estremità si controlla nel namespace da cui si lancia il comando (e la VM ha già `eth0`, `eth1`, `eth2`). Il kit ora crea i cavi con `ip -n X link add ...`. Lo studente può incontrare lo stesso errore: nel problema 01.1.4 c'è un indizio in più.
+
 - `vagrant up` con la box `openlogic/rockylinux-9`: che il provisioning installi tutti i pacchetti (in particolare `python3-scapy` e `ShellCheck` da EPEL, `dhcp-client`, `wireshark-cli`, `man-pages-overrides`) e cloni il repository.
 - Rocky 9 ha iputils 20210202 e bash 5.1: i messaggi di `ping` («From ... Time to live exceeded») e di `tracepath` letti dal correttore vanno ricontrollati.
 - Nomi delle schede delle VM (`eth0`/`eth1`/`eth2` oppure `enp0s3`/`enp0s8`/`enp0s9`).
@@ -145,10 +148,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | Problema | Collaudato dove | Semi provati | Cosa manca |
 |---|---|---|---|
 | 01.1.0 Previsioni | a mano, con Claude | — | — |
-| 01.1.1 Costruisci | container: giusta passa, senza `lo` accesa bocciata | 7, 123 | prova sulla VM |
-| 01.1.2 Risposte | container: giuste passano, due sbagliate bocciate | 7, 123 | prova sulla VM |
-| 01.1.3 Riga | container: filtro giusto passa, filtro solo `icmp` bocciato | 7, 123 | prova sulla VM |
-| 01.1.4 Costruisci | container: giusta passa, con inoltro e rotte (alfa raggiunge beta) bocciata | 7, 123 | prova sulla VM |
+| 01.1.1 Costruisci | container: giusta passa, senza `lo` accesa bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 7, 123; VM: 7, 123 | — |
+| 01.1.2 Risposte | container: giuste passano, due sbagliate bocciate; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 7, 123; VM: 7, 123 | — |
+| 01.1.3 Riga | container: filtro giusto passa, filtro solo `icmp` bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 7, 123; VM: 7, 123 | — |
+| 01.1.4 Costruisci | container: giusta passa, con inoltro e rotte (alfa raggiunge beta) bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 7, 123; VM: 7, 123 | — |
 | 02.1.0 Previsioni | a mano, con Claude | — | — |
 | 02.1.1 Costruisci | container: giusta passa, porte fuori dal ponte bocciata | 5, 77 | prova sulla VM |
 | 02.1.2 Byte a byte | container: lettura giusta passa, mittente e cercato scambiati bocciata; il seme 5 dà una risposta ARP, il 77 una richiesta | 5, 77 | prova sulla VM |

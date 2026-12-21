@@ -18,7 +18,7 @@ _switch() {
         ip netns add "$n"
         ip -n "$n" link set lo up
         in_ns "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
-        ip link add eth0 netns "$n" type veth peer name "sw-$n" netns sw
+        ip -n "$n" link add eth0 type veth peer name "sw-$n" netns sw
         ip -n "$n" link set eth0 address "$(mac_da 2 "$m" "$k")"
         ip -n "$n" addr add "$pre.$((10 + k))/24" dev eth0
         ip -n "$n" link set eth0 up
@@ -63,14 +63,14 @@ _rete_02_3() {
     for p in $(_ordine_porte); do
         k=$((k + 1))
         if ((p == 3)); then
-            ip link add uplink netns armadio type veth peer name "porta$k" netns sw
+            ip -n armadio link add uplink type veth peer name "porta$k" netns sw
             ip -n armadio link set uplink master br1
             ip -n armadio link set uplink up
         else
             n=h$p
             ip netns add "$n"
             in_ns "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
-            ip link add eth0 netns "$n" type veth peer name "porta$k" netns sw
+            ip -n "$n" link add eth0 type veth peer name "porta$k" netns sw
             ip -n "$n" link set eth0 address "$(mac_da 3 "$M1" "$p")"
             ip -n "$n" addr add "$pre.$((10 + p))/24" dev eth0
             ip -n "$n" link set eth0 up
@@ -82,7 +82,7 @@ _rete_02_3() {
         n=h$p
         ip netns add "$n"
         in_ns "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
-        ip link add eth0 netns "$n" type veth peer name "a-$p" netns armadio
+        ip -n "$n" link add eth0 type veth peer name "a-$p" netns armadio
         ip -n "$n" link set eth0 address "$(mac_da 3 "$M1" "$p")"
         ip -n "$n" addr add "$pre.$((10 + p))/24" dev eth0
         ip -n "$n" link set eth0 up
@@ -216,7 +216,7 @@ prepara_02_2() {
     x=$(_nome_intruso)
     ip netns add "$x"
     in_ns "$x" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
-    ip link add eth0 netns "$x" type veth peer name "sw-ospite" netns sw
+    ip -n "$x" link add eth0 type veth peer name "sw-ospite" netns sw
     ip -n "$x" link set eth0 address "$(mac_da 2 "$((M2 + 1))" 77)"
     ip -n "$x" addr add "$pre.$((10 + DOP))/24" dev eth0
     ip -n "$x" link set eth0 up

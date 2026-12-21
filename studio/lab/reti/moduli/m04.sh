@@ -107,8 +107,8 @@ _rete_04() {
     g=$(_g)
     for n in h1 h2 rt; do ip netns add "$n"; ip -n "$n" link set lo up; done
     in_ns rt sysctl -qw net.ipv6.conf.all.forwarding=1
-    ip link add eth0 netns h1 type veth peer name lan1 netns rt
-    ip link add eth0 netns h2 type veth peer name lan2 netns rt
+    ip -n h1 link add eth0 type veth peer name lan1 netns rt
+    ip -n h2 link add eth0 type veth peer name lan2 netns rt
     ip -n rt addr add "2001:db8:$g:1::1/64" dev lan1
     ip -n rt addr add "2001:db8:$g:2::1/64" dev lan2
     ip -n h2 addr add "2001:db8:$g:2::10/64" dev eth0

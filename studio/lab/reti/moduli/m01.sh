@@ -17,7 +17,7 @@ _rete_01() {
     ip netns add beta
     ip -n alfa link set lo up
     ip -n beta link set lo up
-    ip link add veth-a netns alfa type veth peer name veth-b netns beta
+    ip -n alfa link add veth-a type veth peer name veth-b netns beta
     ip -n alfa link set veth-a address "$(mac_da 1 "$VMAC" 10)"
     ip -n beta link set veth-b address "$(mac_da 1 "$VMAC" 20)"
     ip -n alfa addr add "10.$V1A.$V1B.1/24" dev veth-a

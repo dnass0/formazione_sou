@@ -243,13 +243,13 @@ _rete_10_lacp() {
     for n in srv sw cli; do ip netns add "$n"; ip -n "$n" link set lo up; done
     ip -n srv link add bond0 type bond mode 802.3ad lacp_rate fast miimon 100
     ip -n sw link add bond0 type bond mode 802.3ad lacp_rate fast miimon 100
-    ip link add eth0 netns srv type veth peer name p0 netns sw
-    ip link add eth1 netns srv type veth peer name p1 netns sw
+    ip -n srv link add eth0 type veth peer name p0 netns sw
+    ip -n srv link add eth1 type veth peer name p1 netns sw
     for n in eth0 eth1; do ip -n srv link set "$n" master bond0; done
     for n in p0 p1; do ip -n sw link set "$n" master bond0; done
     ip -n sw link add br0 type bridge vlan_filtering 1
     ip -n sw link set bond0 master br0
-    ip link add eth0 netns cli type veth peer name sw-cli netns sw
+    ip -n cli link add eth0 type veth peer name sw-cli netns sw
     ip -n sw link set sw-cli master br0
     bridge -n sw vlan del dev bond0 vid 1
     bridge -n sw vlan add dev bond0 vid "$VA"
@@ -432,14 +432,14 @@ for n in $N; do
     ip netns exec "$n" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 2>/dev/null
 done
 for i in 1 2 3; do ip -n "tempesta$i" link add br0 type bridge; ip -n "tempesta$i" link set br0 up; done
-cavo() { ip link add "$2" netns "$1" type veth peer name "$4" netns "$3"
+cavo() { ip -n "$1" link add "$2" type veth peer name "$4" netns "$3"
          ip -n "$1" link set "$2" master br0; ip -n "$3" link set "$4" master br0
          ip -n "$1" link set "$2" up; ip -n "$3" link set "$4" up; }
 cavo tempesta1 p2 tempesta2 p1
 cavo tempesta2 p3 tempesta3 p2
 cavo tempesta3 p1 tempesta1 p3
 ip -n tempesta1 link set p3 down          # l'anello per ora è aperto
-ip link add eth0 netns tempesta-h type veth peer name ph netns tempesta1
+ip -n tempesta-h link add eth0 type veth peer name ph netns tempesta1
 ip -n tempesta1 link set ph master br0; ip -n tempesta1 link set ph up
 ip -n tempesta-h addr add 192.0.2.1/24 dev eth0; ip -n tempesta-h link set eth0 up
 contatore() { ip -n tempesta2 -s link show p1 | awk '/RX:/ {getline; print $2; exit}'; }
@@ -483,7 +483,7 @@ _ponte_stp() { # NS PRIORITÀ MAC
     ip -n "$1" link set br0 up
 }
 _cavo_stp() { # NS1 PORTA1 NS2 PORTA2 COSTO
-    ip link add "$2" netns "$1" type veth peer name "$4" netns "$3"
+    ip -n "$1" link add "$2" type veth peer name "$4" netns "$3"
     ip -n "$1" link set "$2" master br0; ip -n "$3" link set "$4" master br0
     bridge -n "$1" link set dev "$2" cost "$5"; bridge -n "$3" link set dev "$4" cost "$5"
     ip -n "$1" link set "$2" up; ip -n "$3" link set "$4" up

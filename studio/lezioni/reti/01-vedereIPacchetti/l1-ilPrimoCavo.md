@@ -227,6 +227,12 @@ Due interfacce in due namespace diversi possono chiamarsi tutte e due `eth0`? Pe
 
 </details>
 
+<details><summary>Indizio 1 bis (se <code>ip</code> risponde «File exists»)</summary>
+
+Quale namespace ha già un'interfaccia chiamata `eth0`? Guarda `ip link` nella VM. E da quale namespace stai lanciando il comando che crea il cavo? Sul kernel di Rocky 9 il nome della prima estremità si controlla lì, prima che il cavo arrivi a destinazione.
+
+</details>
+
 <details><summary>Indizio 2</summary>
 
 Prima di lanciare il ping da `alfa` a `beta`, guarda `ip -n alfa route`. Quali reti conosce `alfa`? Cosa farà il kernel di `alfa` con un pacchetto per un indirizzo che non è in nessuna di quelle reti?

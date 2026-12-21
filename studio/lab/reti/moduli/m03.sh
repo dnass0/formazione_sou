@@ -253,9 +253,9 @@ for n in a r1 r2 b; do
 done
 
 # i tre cavi
-ip link add eth0 netns a type veth peer name lan1 netns r1
-ip link add tr netns r1 type veth peer name tr netns r2
-ip link add lan2 netns r2 type veth peer name eth0 netns b
+ip -n a link add eth0 type veth peer name lan1 netns r1
+ip -n r1 link add tr type veth peer name tr netns r2
+ip -n r2 link add lan2 type veth peer name eth0 netns b
 
 # LAN 1
 ip -n a addr add $x.1.10/24 dev eth0

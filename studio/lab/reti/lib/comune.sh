@@ -388,7 +388,7 @@ router() {
 # cavo NS1 IF1 IP1/P NS2 IF2 IP2/P: un cavo veth acceso, con gli indirizzi
 # (un indirizzo «-» lascia l'interfaccia senza IP)
 cavo() {
-    ip link add "$2" netns "$1" type veth peer name "$5" netns "$4"
+    ip -n "$1" link add "$2" type veth peer name "$5" netns "$4"
     if [[ $3 != - ]]; then ip -n "$1" addr add "$3" dev "$2"; fi
     if [[ $6 != - ]]; then ip -n "$4" addr add "$6" dev "$5"; fi
     # «dev» davanti al nome: un'interfaccia chiamata per esempio «a» non va letta come «address»
