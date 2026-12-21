@@ -42,6 +42,8 @@ PROVISIONING = <<~SHELL
   m=$(mancano); [ -z "$m" ] || dnf -y -q upgrade $m >/dev/null 2>&1 || true
   m=$(mancano); [ -z "$m" ] || dnf -y -q reinstall $m >/dev/null 2>&1 || true
   mandb -q || true
+  # se l'aggiornamento ha toccato NetworkManager, il demone ancora acceso è il vecchio: nmcli lo segnala
+  systemctl try-restart NetworkManager || true
   for p in tcpdump dnsmasq nft ncat dhclient chronyc; do
     command -v $p >/dev/null || echo "ATTENZIONE: manca $p"
   done
@@ -52,6 +54,8 @@ PROVISIONING = <<~SHELL
   # I demoni di sistema non devono rubare le porte ai namespace del lab:
   # dnsmasq si lancia a mano dentro i namespace, mai come servizio.
   systemctl disable --now dnsmasq 2>/dev/null || true
+  # La box spegne remote-fs.target, che RHEL accende: senza, i montaggi NFS di fstab non partono all'avvio.
+  systemctl enable remote-fs.target
   mandb -q || true
   if [ ! -d /home/rocky/formazione_sou ]; then
     sudo -u rocky git clone -q -b #{RAMO} #{REPO} /home/rocky/formazione_sou

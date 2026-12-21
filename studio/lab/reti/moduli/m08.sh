@@ -219,19 +219,32 @@ p_08_2_3() {
 
 prepara_08_3() { leggimi "Lezione «Sistema»: niente da preparare."; }
 
+# Il testo che chronyd legge davvero: chrony.conf e i file nominati da confdir e include.
+# Su Rocky 9 chrony.conf non nomina /etc/chrony.d: un file lì dentro non conta.
+# shellcheck disable=SC2013  # le cartelle di confdir e i modelli di include vanno spezzati in parole
+_conf_chrony() {
+    local d f
+    cat /etc/chrony.conf 2>/dev/null
+    for d in $(awk '$1 == "confdir" {for (i = 2; i <= NF; i++) print $i}' /etc/chrony.conf 2>/dev/null); do
+        for f in "$d"/*.conf; do [[ -f $f ]] && cat "$f"; done
+    done
+    for f in $(awk '$1 == "include" {print $2}' /etc/chrony.conf 2>/dev/null); do [[ -f $f ]] && cat "$f"; done
+}
+_chrony_dice() { _conf_chrony | grep -Eq "$1"; }
+_fonti_chrony() { _conf_chrony | awk '$1 == "server" || $1 == "pool" {print $2}' | sort -u | paste -sd' ' -; }
+
 p_08_3_1() {
     dove || return
     if [[ $(macchina) == reti-b ]]; then
         prova_servizio chronyd
-        vero "chrony serve l'ora alla rete 192.168.56.0/24" bash -c "grep -Eqs '^allow[[:space:]]+192\.168\.56\.0/24' /etc/chrony.conf /etc/chrony.d/*.conf"
-        vero "e la serve anche senza internet (strato locale)" bash -c "grep -Eqs '^local([[:space:]]|$)' /etc/chrony.conf /etc/chrony.d/*.conf"
+        vero "chrony serve l'ora alla rete 192.168.56.0/24" _chrony_dice '^allow[[:space:]]+192\.168\.56\.0/24'
+        vero "e la serve anche senza internet (strato locale)" _chrony_dice '^local([[:space:]]|$)'
         vero "chronyd ascolta sulla porta UDP 123" bash -c "ss -Hulnp '( sport = :123 )' | grep -q chronyd"
         vero "firewalld lascia passare ntp, in modo permanente" bash -c \
             "firewall-cmd --permanent --zone=\$(firewall-cmd --get-zone-of-interface=$(scheda56)) --list-services | grep -qw ntp"
     else
         prova_servizio chronyd
-        vero "reti usa come fonte solo reti-b" bash -c \
-            "[[ \$(grep -Ehs '^(server|pool)[[:space:]]' /etc/chrony.conf /etc/chrony.d/*.conf | awk '{print \$2}' | sort -u | paste -sd' ' -) =~ ^($RETI_B|reti-b)\$ ]]"
+        vero "reti usa come fonte solo reti-b" bash -c "[[ '$(_fonti_chrony)' =~ ^($RETI_B|reti-b)\$ ]]"
         vero "reti-b è la fonte scelta (^* in chronyc sources)" bash -c "chronyc -n sources | grep -Eq '^\^\*[[:space:]]+$RETI_B'"
     fi
 }
