@@ -151,6 +151,8 @@ pulisci_rete() {
         # le cartelle di FRRouting del namespace, se il kit le aveva create (moduli 12 e 13)
         if [[ -d /run/frr/$ns || -f /etc/frr/$ns/.lab ]]; then frr_ferma "$ns"; fi
     done
+    # demoni del kit rimasti senza namespace (se il namespace è stato cancellato a mano)
+    pkill -f -- '-pf /run/lab-reti-|--pid-file=/run/lab-reti-' 2>/dev/null
     rm -rf /etc/netns
     rm -f /var/lib/dhclient/lab-*.leases /tmp/lab-reti-*.leases 2>/dev/null
     return 0

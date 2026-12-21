@@ -214,6 +214,12 @@ p_04_1_4() {
         done
     done
     uguale "riparata sul posto, non rifatta da capo" si "$ok"
+    # dopo una riparazione appena fatta, h1 aspetta il prossimo annuncio di rt (ogni 10 s)
+    # (e il suo indirizzo nuovo finisce il controllo dei doppioni, DAD, prima di servire)
+    for i in $(seq 1 30); do
+        [[ -n $(ip -n h1 -6 route show default 2>/dev/null) && -n $(ip -n h1 -6 addr show dev eth0 scope global -tentative 2>/dev/null) ]] && break
+        sleep 0.5
+    done
     prova_raggiunge h1 "2001:db8:$g:2::10" h2
     a=$(ip -n h1 -6 -o addr show dev eth0 scope global 2>/dev/null | awk '{print $4}' | head -n 1)
     [[ -n $a ]] && prova_raggiunge h2 "${a%%/*}" h1
