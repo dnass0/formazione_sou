@@ -1,0 +1,518 @@
+Script started on 2026-12-21 12:14:13+01:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="75" LINES="23"]
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ k[Kmkdir p1
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ cd p1
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git init
+[?2004lInizializzato repository Git vuoto in /home/dnasso/formazione_sou/studio/lab/gitPractice/palestra/l01/p1/.git/
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ touch file:te[K[K[K:tes[K[K[K[K[K[K[K[K[K test_merge1[C[1Perge1[1Perge1Merge1[C[C[C[C[C.[K
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 0L, 0B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[2;1H[94m~                                                                          [3;1H~                                                                          [4;1H~                                                                          [5;1H~                                                                          [6;1H~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H0,0-1[9CTut[1;1H[?25h[27m[23m[29m[m[H[2J[?25l[2;1H[94m~                                                                          [3;1H~                                                                          [4;1H~                                                                          [5;1H~                                                                          [6;1H~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H0,0-1[9CTut"testMerge1" 0L, 0B[1;1H[?25h[?25l[23;48Hi[1;1H[23;48H [1;1H[23;1H[1m-- INSERISCI --[m[23;16H[K[23;58H0,1[11CTut[1;1H[?25h[?25l#[23;58H1,2[1;2H[?25h[?25lQ[23;60H3[1;3H[?25h[?25lU[23;60H4[1;4H[?25h[?25le[23;60H5[1;5H[?25h[?25ls[23;60H6[1;6H[?25h[?25lt[23;60H7[1;7H[?25h[?25lo[23;60H8[1;8H[?25h[?25l[1;7H[K[23;60H7[1;7H[?25h[?25l[1;6H[K[23;60H6[1;6H[?25h[?25l[1;5H[K[23;60H5[1;5H[?25h[?25l[1;4H[K[23;60H4[1;4H[?25h[?25l[1;3H[K[23;60H3[1;3H[?25h[?25lu[23;60H4[1;4H[?25h[?25le[23;60H5[1;5H[?25h[?25ls[23;60H6[1;6H[?25h[?25lt[23;60H7[1;7H[?25h[?25lo[23;60H8[1;8H[?25h[?25l[23;60H9[1;9H[?25h[?25lè[23;60H11-10[1;10H[?25h[?25l[23;61H2-11[1;11H[?25h[?25lu[23;61H3-12[1;12H[?25h[?25ln[23;61H4-13[1;13H[?25h[?25l[23;61H5-14[1;14H[?25h[?25lf[23;61H6-15[1;15H[?25h[?25li[23;61H7-16[1;16H[?25h[?25ll[23;61H8-17[1;17H[?25h[?25le[23;61H9-18[1;18H[?25h[?25l[23;60H20-19[1;19H[?25h[?25ld[23;61H1-20[1;20H[?25h[?25li[23;61H2-21[1;21H[?25h[?25l[23;61H3-22[1;22H[?25h[?25lt[23;61H4-23[1;23H[?25h[?25le[23;61H5-24[1;24H[?25h[?25ls[23;61H6-25[1;25H[?25h[?25lt[23;61H7-26[1;26H[?25h[?25l[23;61H8-27[1;27H[?25h[?25lp[23;61H9-28[1;28H[?25h[?25le[23;60H30-29[1;29H[?25h[?25lr[23;61H1-30[1;30H[?25h[?25l[23;61H2-31[1;31H[?25h[?25ll[23;61H3-32[1;32H[?25h[?25la[23;61H4-33[1;33H[?25h[?25l[23;61H5-34[1;34H[?25h[?25l[23;61H4-33[1;33H[?25h[?25l[1;32H[K[23;61H3-32[1;32H[?25h[?25l[1;31H[K[23;61H2-31[1;31H[?25h[?25li[23;61H3-32[1;32H[?25h[?25ll[23;61H4-33[1;33H[?25h[?25l[23;61H5-34[1;34H[?25h[?25lp[23;61H6-35[1;35H[?25h[?25lr[23;61H7-36[1;36H[?25h[?25li[23;61H8-37[1;37H[?25h[?25lm[23;61H9-38[1;38H[?25h[?25lo[23;60H40-39[1;39H[?25h[?25l[23;61H1-40[1;40H[?25h[?25le[23;61H2-41[1;41H[?25h[?25ls[23;61H3-42[1;42H[?25h[?25le[23;61H4-43[1;43H[?25h[?25lr[23;61H5-44[1;44H[?25h[?25lc[23;61H6-45[1;45H[?25h[?25li[23;61H7-46[1;46H[?25h[?25lz[23;61H8-47[1;47H[?25h[?25li[23;61H9-48[1;48H[?25h[?25lo[23;60H50-49[1;49H[?25h[?25l[23;61H1-50[1;50H[?25h[?25l[23;61H0-49[1;49H[?25h[?25l[23;61H1-50[1;50H[?25h[?25ld[23;61H2-51[1;51H[?25h[?25le[23;61H3-52[1;52H[?25h[?25ll[23;61H4-53[1;53H[?25h[?25ll[23;61H5-54[1;54H[?25h[?25la[23;61H6-55[1;55H[?25h[?25l[23;61H7-56[1;56H[?25h[?25l[23;61H6-55[1;55H[?25h[?25l[1;54H[K[23;61H5-54[1;54H[?25h[?25l[1;53H[K[23;61H4-53[1;53H[?25h[?25l[1;52H[K[23;61H3-52[1;52H[?25h[?25l[1;51H[K[23;61H2-51[1;51H[?25h[?25l[1;50H[K[23;61H1-50[1;50H[?25h[?25ld[23;61H2-51[1;51H[?25h[?25li[23;61H3-52[1;52H[?25h[?25l[23;61H4-53[1;53H[?25h[?25lG[23;61H5-54[1;54H[?25h[?25li[23;61H6-55[1;55H[?25h[?25lt[23;61H7-56[1;56H[?25h[?25l,[23;61H8-57[1;57H[?25h[?25l[23;61H9-58[1;58H[?25h[?25ln[23;60H60-59[1;59H[?25h[?25le[23;61H1-60[1;60H[?25h[?25ll[23;61H2-61[1;61H[?25h[?25ll[23;61H3-62[1;62H[?25h[?25la[23;61H4-63[1;63H[?25h[?25l[23;61H5-64[1;64H[?25h[?25lt[23;61H6-65[1;65H[?25h[?25lr[23;61H7-66[1;66H[?25h[?25la[23;61H8-67[1;67H[?25h[?25lc[23;61H9-68[1;68H[?25h[?25lk[23;60H70-69[1;69H[?25h[?25l[23;61H1-70[1;70H[?25h[?25lE[23;61H2-71[1;71H[?25h[?25lx[23;61H3-72[1;72H[?25h[?25lt[23;61H4-73[1;73H[?25h[?25lr[23;61H5-74[1;74H[?25h[?25la[23;61H6-75[1;75H[?25h[?25l.[23;61H7-76[2;1H[?25h[?25l[2;1H[K[23;58H2,1    [2;1H[?25h[?25l[3;1H[K[23;58H3[3;1H[?25h[?25l#[23;60H2[3;2H[?25h[?25lr[23;60H3[3;3H[?25h[?25li[23;60H4[3;4H[?25h[?25lg[23;60H5[3;5H[?25h[?25la[23;60H6[3;6H[?25h[?25l[23;60H7[3;7H[?25h[?25ld[23;60H8[3;8H[?25h[?25li[23;60H9[3;9H[?25h[?25l[23;60H10[3;10H[?25h[?25lp[23;61H1[3;11H[?25h[?25lr[23;61H2[3;12H[?25h[?25lo[23;61H3[3;13H[?25h[?25lv[23;61H4[3;14H[?25h[?25la[23;61H5[3;15H[?25h[?25l[23;61H6[3;16H[?25h[?25l1[23;61H7[3;17H[?25h[?25l[4;1H[K[23;58H4,1 [4;1H[?25h[?25l#[23;60H2[4;2H[?25h[?25lr[23;60H3[4;3H[?25h[?25li[23;60H4[4;4H[?25h[?25lg[23;60H5[4;5H[?25h[?25la[23;60H6[4;6H[?25h[?25l[23;60H7[4;7H[?25h[?25ld[23;60H8[4;8H[?25h[?25li[23;60H9[4;9H[?25h[?25l[23;60H10[4;10H[?25h[?25lp[23;61H1[4;11H[?25h[?25lr[23;61H2[4;12H[?25h[?25lo[23;61H3[4;13H[?25h[?25lv[23;61H4[4;14H[?25h[?25la[23;61H5[4;15H[?25h[?25l[23;61H6[4;16H[?25h[?25l2[23;61H7[4;17H[?25h[?25l[5;1H[K[23;58H5,1 [5;1H[?25h[?25l#[23;60H2[5;2H[?25h[?25lr[23;60H3[5;3H[?25h[?25li[23;60H4[5;4H[?25h[?25lg[23;60H5[5;5H[?25h[?25la[23;60H6[5;6H[?25h[?25l[23;60H7[5;7H[?25h[?25ld[23;60H8[5;8H[?25h[?25li[23;60H9[5;9H[?25h[?25l[23;60H10[5;10H[?25h[?25lè[23;61H2-11[5;11H[?25h[?25lp[23;61H3-12[5;12H[?25h[?25lr[23;61H4-13[5;13H[?25h[?25lo[23;61H5-14[5;14H[?25h[?25lv[23;61H6-15[5;15H[?25h[?25l[5;14H[K[23;61H5-14[5;14H[?25h[?25l[5;13H[K[23;61H4-13[5;13H[?25h[?25l[5;12H[K[23;61H3-12[5;12H[?25h[?25l[5;11H[K[23;61H2-11[5;11H[?25h[?25l[5;10H[K[23;61H0   [5;10H[?25h[?25lp[23;61H1[5;11H[?25h[?25lr[23;61H2[5;12H[?25h[?25lo[23;61H3[5;13H[?25h[?25lv[23;61H4[5;14H[?25h[?25la[23;61H5[5;15H[?25h[?25l[23;61H6[5;16H[?25h[?25l3[23;61H7[5;17H[?25h[23;1H[K[5;16H[?25l[23;48H^[[5;16H[23;48H  [5;17H[23;58H5,16[10CTut[5;16H[?25h[?25l[23;48H:[5;16H[23;48H[K[23;1H:[?25hwq[?25l[?2004l[>4;m"testMerge1" 5L, 129B scritti[23;2t[23;1t
+[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git commit -m "Commit 1, prima del me[K[K[K b[K[K[K[Ki creare i due branc h."
+[?2004lSul branch master
+
+Commit iniziale
+
+File non tracciati:
+  (usa "git add <file>..." per includere l'elemento fra quelli di cui verrà eseguito il commit)
+	[31mtestMerge1[m
+
+non è stato aggiunto nulla al commit ma sono presenti file non tracciati (usa "git add" per tracciarli)
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add .
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add .commit -m "Commit 1, prima di creare i due branch."[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cvim testMerge1 [K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "Commit 1, prima di creare i due branch."
+[?2004l[master (commit radice) 9f182c7] Commit 1, prima di creare i due branch.
+ 1 file changed, 5 insertions(+)
+ create mode 100644 testMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git push[K[K[K[K[K[K[K[Kgit branch test1
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 5L, 129B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2
+#riga di prova 3[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,16[10CTut[5;16H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2
+#riga di prova 3[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,16[10CTut"testMerge1" 5L, 129B[5;16H[?25h[?25l[23;48H~@k[5;16H[23;48H   [4;16H[23;58H4[4;16H[?25h[?25l[23;48H~@k[4;16H[23;48H   [5;16H[23;58H5[5;16H[?25h[?25l[23;48H~@k[5;16H[23;48H   [5;16H[?25h[?25l[23;48Hi[5;16H[23;48H [5;16H[23;1H[1m-- INSERISCI --[m[23;16H[K[23;58H5,16[10CTut[5;16H[?25h[?25l[23;61H7[5;17H[?25h[?25l[96m,[m[23;61H8[5;18H[?25h[?25l[96m [m[23;61H9[5;19H[?25h[?25l[96mm[m[23;60H20[5;20H[?25h[?25l[96mo[m[23;61H1[5;21H[?25h[?25l[96md[m[23;61H2[5;22H[?25h[?25l[96mi[m[23;61H3[5;23H[?25h[?25l[96mf[m[23;61H4[5;24H[?25h[?25l[96mi[m[23;61H5[5;25H[?25h[?25l[96mc[m[23;61H6[5;26H[?25h[?25l[96ma[m[23;61H7[5;27H[?25h[?25l[96mt[m[23;61H8[5;28H[?25h[?25l[96ma[m[23;61H9[5;29H[?25h[?25l[96m [m[23;60H30[5;30H[?25h[?25l[96md[m[23;61H1[5;31H[?25h[?25l[96mu[m[23;61H2[5;32H[?25h[?25l[96mr[m[23;61H3[5;33H[?25h[?25l[96ma[m[23;61H4[5;34H[?25h[?25l[96mn[m[23;61H5[5;35H[?25h[?25l[96mt[m[23;61H6[5;36H[?25h[?25l[96me[m[23;61H7[5;37H[?25h[?25l[96m [m[23;61H8[5;38H[?25h[?25l[96mt[m[23;61H9[5;39H[?25h[?25l[96me[m[23;60H40[5;40H[?25h[?25l[5;39H[K[23;60H39[5;39H[?25h[?25l[5;38H[K[23;61H8[5;38H[?25h[?25l[5;37H[K[23;61H7[5;37H[?25h[?25l[5;36H[K[23;61H6[5;36H[?25h[?25l[5;35H[K[23;61H5[5;35H[?25h[?25l[5;34H[K[23;61H4[5;34H[?25h[?25l[5;33H[K[23;61H3[5;33H[?25h[?25l[5;32H[K[23;61H2[5;32H[?25h[?25l[5;31H[K[23;61H1[5;31H[?25h[?25l[5;30H[K[23;61H0[5;30H[?25h[?25l[96mn[m[23;61H1[5;31H[?25h[?25l[96me[m[23;61H2[5;32H[?25h[?25l[96ml[m[23;61H3[5;33H[?25h[?25l[96m [m[23;61H4[5;34H[?25h[?25l[96mb[m[23;61H5[5;35H[?25h[?25l[96mr[m[23;61H6[5;36H[?25h[?25l[96ma[m[23;61H7[5;37H[?25h[?25l[96mn[m[23;61H8[5;38H[?25h[?25l[96mc[m[23;61H9[5;39H[?25h[?25l[96mh[m[23;60H40[5;40H[?25h[?25l[96m [m[23;61H1[5;41H[?25h[?25l[96mt[m[23;61H2[5;42H[?25h[?25l[96me[m[23;61H3[5;43H[?25h[?25l[96ms[m[23;61H4[5;44H[?25h[?25l[96mt[m[23;61H5[5;45H[?25h[?25l[96m [m[23;61H6[5;46H[?25h[?25l[96m1[m[23;61H7[5;47H[?25h[?25l[96m.[m[23;61H8[5;48H[?25h[?25l[5;47H[K[23;61H7[5;47H[?25h[?25l[96m"[m[23;61H8[5;48H[?25h[?25l[23;61H7[5;47H[?25h[?25l[23;61H6[5;46H[?25h[?25l[23;61H5[5;45H[?25h[?25l[23;61H4[5;44H[?25h[?25l[23;61H3[5;43H[?25h[?25l[23;61H2[5;42H[?25h[?25l[23;61H1[5;41H[?25h[?25l[23;61H0[5;40H[?25h[?25l[23;61H1[5;41H[?25h[?25l[96m"test 1"[m[23;61H2[5;42H[?25h[?25l[23;61H7[5;47H[?25h[?25l[23;61H8[5;48H[?25h[?25l[23;61H9[5;49H[?25h[?25l[23;61H8[5;48H[?25h[?25l[23;61H7[5;47H[?25h[?25l[96m1"[m[5;48H[K[23;61H6[5;46H[?25h[?25l[23;61H7[5;47H[?25h[?25l[23;61H8[5;48H[?25h[23;1H[K[5;47H[?25l[23;48H^[[5;47H[23;48H  [5;48H[23;58H5,47[10CTut[5;47H[?25h[?25l[23;48H:[5;47H[23;48H[K[23;1H:[?25hwq[?25l[?2004l[>4;m"testMerge1" 5L, 160B scritti[23;2t[23;1t
+[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master
+[?2004lM	testMerge1
+Si è già su 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 5L, 160B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2
+#riga di prova 3, modificata nel branch "test1"[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,47[10CTut[5;47H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2
+#riga di prova 3, modificata nel branch "test1"[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,47[10CTut"testMerge1" 5L, 160B[5;47H[?25h[?25l[23;48Hi[5;47H[23;48H [5;47H[23;1H[1m-- INSERISCI --[m[23;16H[K[23;58H5,47[10CTut[5;47H[?25h[?25l[96m"[m[5;47H[K[23;61H6[5;46H[?25h[?25l[96m"[m[5;46H[K[23;61H5[5;45H[?25h[?25l[96m"[m[5;45H[K[23;61H4[5;44H[?25h[?25l[96m"[m[5;44H[K[23;61H3[5;43H[?25h[?25l[96m"[m[5;43H[K[23;61H2[5;42H[?25h[?25l[5;42H[K[23;61H1[5;41H[?25h[?25l[96m"[m[5;41H[K[23;61H0[5;40H[?25h[?25l[96m"[m[5;40H[K[23;60H39[5;39H[?25h[?25l[96m"[m[5;39H[K[23;61H8[5;38H[?25h[?25l[96m"[m[5;38H[K[23;61H7[5;37H[?25h[?25l[96m"[m[5;37H[K[23;61H6[5;36H[?25h[?25l[96m"[m[5;36H[K[23;61H5[5;35H[?25h[?25l[96m"[m[5;35H[K[23;61H4[5;34H[?25h[?25l[96m"[m[5;34H[K[23;61H3[5;33H[?25h[?25l[96m"[m[5;33H[K[23;61H2[5;32H[?25h[?25l[96m"[m[5;32H[K[23;61H1[5;31H[?25h[?25l[96m"[m[5;31H[K[23;61H0[5;30H[?25h[?25l[96m"[m[5;30H[K[23;60H29[5;29H[?25h[?25l[96m"[m[5;29H[K[23;61H8[5;28H[?25h[?25l[96m"[m[5;28H[K[23;61H7[5;27H[?25h[?25l[96m"[m[5;27H[K[23;61H6[5;26H[?25h[?25l[96m"[m[5;26H[K[23;61H5[5;25H[?25h[?25l[96m"[m[5;25H[K[23;61H4[5;24H[?25h[?25l[96m"[m[5;24H[K[23;61H3[5;23H[?25h[?25l[96m"[m[5;23H[K[23;61H2[5;22H[?25h[?25l[96m"[m[5;22H[K[23;61H1[5;21H[?25h[?25l[96m"[m[5;21H[K[23;61H0[5;20H[?25h[?25l[96m"[m[5;20H[K[23;60H19[5;19H[?25h[?25l[96m"[m[5;19H[K[23;61H8[5;18H[?25h[?25l[96m"[m[5;18H[K[23;61H7[5;17H[?25h[?25l[23;61H8[5;18H[?25h[?25l[5;17H[K[23;61H7[5;17H[?25h[23;1H[K[5;16H[?25l[23;48H^[[5;16H[23;48H  [5;17H[23;58H5,16[10CTut[5;16H[?25h[?25l[23;48H:[5;16H[23;48H[K[23;1H:[?25hwq[?25l[?2004l[>4;m"testMerge1" 5L, 129B scritti[23;2t[23;1t
+[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch[K[K[K[K[K[K[K[K[K[Kgit sw[Kwitch twst[K[K[Kest1
+[?2004lSi è passati al branch 'test1'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=  master[m[m
+* [32mtest1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git[K[K[Kvim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 5L, 129B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2
+#riga di prova 3[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,16[10CTut[5;16H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2
+#riga di prova 3[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,16[10CTut"testMerge1" 5L, 129B[5;16H[?25h[?25l[23;48Hi[5;16H[23;48H [5;16H[23;1H[1m-- INSERISCI --[m[23;16H[K[23;58H5,16[10CTut[5;16H[?25h[?25l[96m,3[m[23;61H7[5;17H[?25h[?25l[96m3[m[5;17H[K[23;61H6[5;16H[?25h[?25l[23;61H7[5;17H[?25h[?25l[96m [m[23;61H8[5;18H[?25h[?25l[96m-[m[23;61H9[5;19H[?25h[?25l[96m-[m[23;60H20[5;20H[?25h[?25l[96m>[m[23;61H1[5;21H[?25h[?25l[5;20H[K[23;61H0[5;20H[?25h[?25l[5;19H[K[23;60H19[5;19H[?25h[?25l[5;18H[K[23;61H8[5;18H[?25h[?25l[5;17H[K[23;61H7[5;17H[?25h[?25l[5;16H[K[23;61H6[5;16H[?25h[?25l[96m [m[23;61H7[5;17H[?25h[?25l[5;16H[K[23;61H6[5;16H[?25h[?25l[96m3[m[23;61H7[5;17H[?25h[?25l[96m [m[23;61H8[5;18H[?25h[?25l[96mM[m[23;61H9[5;19H[?25h[?25l[96mO[m[23;60H20[5;20H[?25h[?25l[96mD[m[23;61H1[5;21H[?25h[?25l[96mI[m[23;61H2[5;22H[?25h[?25l[96mF[m[23;61H3[5;23H[?25h[?25l[96mI[m[23;61H4[5;24H[?25h[?25l[96mC[m[23;61H5[5;25H[?25h[?25l[96mA[m[23;61H6[5;26H[?25h[?25l[96m [m[23;61H7[5;27H[?25h[?25l[96mB[m[23;61H8[5;28H[?25h[?25l[96mR[m[23;61H9[5;29H[?25h[?25l[96mA[m[23;60H30[5;30H[?25h[?25l[96mN[m[23;61H1[5;31H[?25h[?25l[96mC[m[23;61H2[5;32H[?25h[?25l[96mH[m[23;61H3[5;33H[?25h[?25l[96m [m[23;61H4[5;34H[?25h[?25l[96mT[m[23;61H5[5;35H[?25h[?25l[96mE[m[23;61H6[5;36H[?25h[?25l[96mS[m[23;61H7[5;37H[?25h[?25l[96mT[m[23;61H8[5;38H[?25h[?25l[96m1[m[23;61H9[5;39H[?25h[?25l[5;38H[K[23;61H8[5;38H[?25h[?25l[5;37H[K[23;61H7[5;37H[?25h[?25l[5;36H[K[23;61H6[5;36H[?25h[?25l[5;35H[K[23;61H5[5;35H[?25h[?25l[5;34H[K[23;61H4[5;34H[?25h[?25l[96m"[m[23;61H5[5;35H[?25h[?25l[96mt[m[23;61H6[5;36H[?25h[?25l[96me[m[23;61H7[5;37H[?25h[?25l[96ms[m[23;61H8[5;38H[?25h[?25l[96mt[m[23;61H9[5;39H[?25h[?25l[96m1[m[23;60H40[5;40H[?25h[?25l[96m"[m[23;61H1[5;41H[?25h[23;1H[K[5;40H[?25l[23;48H^[[5;40H[23;48H  [5;41H[23;58H5,40[10CTut[5;40H[?25h[?25l[23;48H:[5;40H[23;48H[K[23;1H:[?25hwq[?25l[?2004l[>4;m"testMerge1" 5L, 153B scritti[23;2t[23;1t
+[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master 
+[?2004lM	testMerge1
+Si è passati al branch 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git brah[Knch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git[K[K[Kgit branch test2
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git swiot[K[Ktch test2
+[?2004lM	testMerge1
+Si è passati al branch 'test2'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=  master[m[m
+  test1[m[m
+* [32mtest2[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 5L, 153B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2
+#riga di prova 3 MODIFICA BRANCH "test1"[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,40[10CTut[5;40H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2
+#riga di prova 3 MODIFICA BRANCH "test1"[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,40[10CTut"testMerge1" 5L, 153B[5;40H[?25h[?25l[23;48Hi[5;40H[23;48H [5;40H[23;1H[1m-- INSERISCI --[m[23;16H[K[23;58H5,40[10CTut[5;40H[?25h[?25l[96m"[m[5;40H[K[23;60H39[5;39H[?25h[23;1H[K[5;38H[?25l[23;48H^[[5;38H[23;48H  [5;39H[23;58H5,38[10CTut[5;38H[?25h[?25l[23;48H^[[5;38H[23;48H  [5;38H[23;48H^[[5;38H[23;48H  [5;38H[?25h[?25l[23;48H:[5;38H[23;48H[K[23;1H:[?25hq1[?25l[23;3H[K[23;3H[?25h![?25l[?2004l[>4;m[23;2t[23;1t[23;1H[K[23;1H[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch test1
+[?2004lfatal: a branch named 'test1' already exists
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ gti[K[K[Kgit switch test1
+[?2004lM	testMerge1
+Si è passati al branch 'test1'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch -d test2
+[?2004lBranch test2 eliminato (era 9f182c7).
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=  master[m[m
+* [32mtest1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master
+[?2004lM	testMerge1
+Si è passati al branch 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch test2
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch bran[K[K[K[Ktest2
+[?2004lM	testMerge1
+Si è passati al branch 'test2'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 5L, 153B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2
+#riga di prova 3 MODIFICA BRANCH "test1"[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,38[10CTut[5;38H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2
+#riga di prova 3 MODIFICA BRANCH "test1"[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,38[10CTut"testMerge1" 5L, 153B[5;38H[?25h[?25l[23;48H^[[5;38H[23;48H  [5;38H[23;48H^[[5;38H[23;48H  [5;38H[?25h[?25l[23;48H:[5;38H[23;1H[K[23;1H:[?25hwq[?25l[23;3H[K[23;3H[?25h[?25l[23;2H[K[23;2H[?25hq![?25l[?2004l[>4;m[23;2t[23;1t[23;1H[K[23;1H[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master
+[?2004lM	testMerge1
+Si è passati al branch 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ òs
+[?2004lbash: òs: comando non trovato
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat testMerge1 
+[?2004l#Questo è un file di test per il primo esercizio di Git, nella track Extra.
+
+#riga di prova 1
+#riga di prova 2
+#riga di prova 3 MODIFICA BRANCH "test1"
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git status
+[?2004lSul branch master
+Modifiche non nell'area di staging per il commit:
+  (usa "git add <file>..." per aggiornare gli elementi di cui sarà eseguito il commit)
+  (usa "git restore <file>..." per scartare le modifiche nella directory di lavoro)
+	[31mmodificato:             testMerge1[m
+
+nessuna modifica aggiunta al commit (usa "git add" e/o "git commit -a")
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+  test2[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log --onl[Keline ---[Kgraph --all
+[?2004l[?1h=* [33m9f182c7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;32mtest2[m[33m, [m[1;32mtest1[m[33m)[m Commit 1, prima di creare i due br[m [33m[m[33m[m[1;36m[m[33m[m[1;32m[m[33m[m[1;32m[m[33m[m[1;32m[m[33m[manch.[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git st[Kwitch test1
+[?2004lM	testMerge1
+Si è passati al branch 'test1'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git status
+[?2004lSul branch test1
+Modifiche non nell'area di staging per il commit:
+  (usa "git add <file>..." per aggiornare gli elementi di cui sarà eseguito il commit)
+  (usa "git restore <file>..." per scartare le modifiche nella directory di lavoro)
+	[31mmodificato:             testMerge1[m
+
+nessuna modifica aggiunta al commit (usa "git add" e/o "git commit -a")
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add
+[?2004lNon è stato specificato nulla, non è stato aggiunto nulla.
+[33mhint: Maybe you wanted to say 'git add .'?[m
+[33mhint: Disable this message with "git config set advice.addEmptyPathspec false"[m
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add .
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git commit [K -m "TE[K[KBranch 1"[K, prima modifica"[K."[K[K"
+[?2004l[test1 ffa1323] Branch 1, prima modifica
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master
+[?2004lSi è passati al branch 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat testMerge1 
+[?2004l#Questo è un file di test per il primo esercizio di Git, nella track Extra.
+
+#riga di prova 1
+#riga di prova 2
+#riga di prova 3
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log --oneline --graph --all [K
+[?2004l[?1h=* [33mffa1323[m[33m ([m[1;32mtest1[m[33m)[m Branch 1, prima modifica[m
+* [33m9f182c7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;32mtest2[m[33m)[m Commit 1, prima di creare i due branch.[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch -d test [K2
+[?2004lBranch test2 eliminato (era 9f182c7).
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git mer[K[K[K[K[K[K[Kgit switch master
+[?2004lSi è già su 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls[K[Kgit branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git merge test1
+[?2004lAggiornamento di 9f182c7..ffa1323
+Fast-forward
+ testMerge1 | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git reset --hard 9f182c7git [K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kgit reflog
+[?2004l[?1h=[33mffa1323[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;32mtest1[m[33m)[m HEAD@{0}: merge test1: Fast-forward[m
+[33m9f182c7[m HEAD@{1}: checkout: moving from master to master[m
+[33m9f182c7[m HEAD@{2}: checkout: moving from test1 to master[m
+[33mffa1323[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;32mtest1[m[33m)[m HEAD@{3}: commit: Branch 1, prima modifica[m
+[33m9f182c7[m HEAD@{4}: checkout: moving from master to test1[m
+[33m9f182c7[m HEAD@{5}: checkout: moving from test2 to master[m
+[33m9f182c7[m HEAD@{6}: checkout: moving from master to test2[m
+[33m9f182c7[m HEAD@{7}: checkout: moving from test1 to master[m
+[33m9f182c7[m HEAD@{8}: checkout: moving from test2 to test1[m
+[33m9f182c7[m HEAD@{9}: checkout: moving from master to test2[m
+[33m9f182c7[m HEAD@{10}: checkout: moving from test1 to master[m
+[33m9f182c7[m HEAD@{11}: checkout: moving from master to test1[m
+[33m9f182c7[m HEAD@{12}: checkout: moving from master to master[m
+[33m9f182c7[m HEAD@{13}: commit (initial): Commit 1, prima di creare i due branch[m [33m[m.[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git reset --hard 9f182c7
+[?2004lHEAD ora si trova a 9f182c7 Commit 1, prima di creare i due branch.
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git [K[K[K[Kls testMerge1 
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat testMerge1 
+[?2004l#Questo è un file di test per il primo esercizio di Git, nella track Extra.
+
+#riga di prova 1
+#riga di prova 2
+#riga di prova 3
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git commit -m "commit su Master."
+[?2004lSul branch master
+non c'è nulla di cui eseguire il commit, l'albero di lavoro è pulito
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cle[K[K[Kls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git st[Kwitch[K[K[K[K[K[Kmerge test1
+[?2004lAggiornamento di 9f182c7..ffa1323
+Fast-forward
+ testMerge1 | 2 [32m+[m[31m-[m
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git merge test1[5Pbranch[5Pclear[3Plsgit commit -m "commit su Master."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[18Pcat testMerge1 [1Pls[C[C[C[C[C[C[C[C[C[C[C[C[4Pgit branchreset --hard 9f182c7
+[?2004lHEAD ora si trova a 9f182c7 Commit 1, prima di creare i due branch.
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch test [K1
+[?2004lSi è passati al branch 'test1'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat testMerge1 
+[?2004l#Questo è un file di test per il primo esercizio di Git, nella track Extra.
+
+#riga di prova 1
+#riga di prova 2
+#riga di prova 3 MODIFICA BRANCH "test1"
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master
+[?2004lSi è passati al branch 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git [K[K[K[Kcat testMerge1 
+[?2004l#Questo è un file di test per il primo esercizio di Git, nella track Extra.
+
+#riga di prova 1
+#riga di prova 2
+#riga di prova 3
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 5L, 129B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2
+#riga di prova 3[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,16[10CTut[5;16H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2
+#riga di prova 3[m
+[94m~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [10;1H~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,16[10CTut"testMerge1" 5L, 129B[5;16H[?25h[?25l[23;48H~@k[5;16H[23;48H   [5;16H[?25h[?25l[23;48H~@k[5;16H[23;48H   [5;16H[?25h[?25l[23;48Hi[5;16H[23;48H [5;16H[23;1H[1m-- INSERISCI --[m[23;16H[K[23;58H5,16[10CTut[5;16H[?25h[?25l[23;61H7[5;17H[?25h[?25l[96m,[m[23;61H8[5;18H[?25h[?25l[96m [m[23;61H9[5;19H[?25h[?25l[96mm[m[23;60H20[5;20H[?25h[?25l[96mo[m[23;61H1[5;21H[?25h[?25l[96md[m[23;61H2[5;22H[?25h[?25l[96mi[m[23;61H3[5;23H[?25h[?25l[96mf[m[23;61H4[5;24H[?25h[?25l[96mi[m[23;61H5[5;25H[?25h[?25l[96mc[m[23;61H6[5;26H[?25h[?25l[96ma[m[23;61H7[5;27H[?25h[?25l[96m [m[23;61H8[5;28H[?25h[?25l[96mM[m[23;61H9[5;29H[?25h[?25l[96mA[m[23;60H30[5;30H[?25h[?25l[96mS[m[23;61H1[5;31H[?25h[?25l[96mT[m[23;61H2[5;32H[?25h[?25l[96mE[m[23;61H3[5;33H[?25h[?25l[96mR[m[23;61H4[5;34H[?25h[?25l[96m.[m[23;61H5[5;35H[?25h[23;1H[K[5;34H[?25l[23;48H^[[5;34H[23;48H  [5;35H[23;58H5,34[10CTut[5;34H[?25h[?25l[23;48H:[5;34H[23;48H[K[23;1H:[?25hwq[?25l[?2004l[>4;m"testMerge1" 5L, 147B scritti[23;2t[23;1t
+[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git commit -m "MODIFICA MASTER."
+[?2004lSul branch master
+Modifiche non nell'area di staging per il commit:
+  (usa "git add <file>..." per aggiornare gli elementi di cui sarà eseguito il commit)
+  (usa "git restore <file>..." per scartare le modifiche nella directory di lavoro)
+	[31mmodificato:             testMerge1[m
+
+nessuna modifica aggiunta al commit (usa "git add" e/o "git commit -a")
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add
+[?2004lNon è stato specificato nulla, non è stato aggiunto nulla.
+[33mhint: Maybe you wanted to say 'git add .'?[m
+[33mhint: Disable this message with "git config set advice.addEmptyPathspec false"[m
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add .
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add .[Kcommit -m "MODIFICA MASTER."
+[?2004l[master ce30054] MODIFICA MASTER.
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git status
+[?2004lSul branch master
+non c'è nulla di cui eseguire il commit, l'albero di lavoro è pulito
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch test[K[K[K[K[K[K[K[K[K[K[K[K merge test [K1
+[?2004lMerge automatico di testMerge1 in corso
+CONFLITTO (contenuto): conflitto di merge in testMerge1
+Merge automatico fallito; risolvi i conflitti ed esegui il commit
+del risultato.
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git status
+[?2004lSul branch master
+Hai dei percorsi non sottoposti a merge.
+  (risolvi i conflitti ed esegui "git commit")
+  (usa "git merge --abort" per interrompere il merge)
+
+Percorsi non sottoposti a merge:
+  (usa "git add <file>..." per contrassegnare il conflitto come risolto)
+	[31mentrambi modificati: testMerge1[m
+
+nessuna modifica aggiunta al commit (usa "git add" e/o "git commit -a")
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git status
+[?2004lSul branch master
+Hai dei percorsi non sottoposti a merge.
+  (risolvi i conflitti ed esegui "git commit")
+  (usa "git merge --abort" per interrompere il merge)
+
+Percorsi non sottoposti a merge:
+  (usa "git add <file>..." per contrassegnare il conflitto come risolto)
+	[31mentrambi modificati: testMerge1[m
+
+nessuna modifica aggiunta al commit (usa "git add" e/o "git commit -a")
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git branch
+[?2004l[?1h=* [32mmaster[m[m
+  test1[m[m
+[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ vim testMerge1 
+[?2004l[?1049h[22;0;0t[>4;2m[?1h=[?2004h[?1004h[1;23r[?12h[?12l[22;2t[22;1t[27m[23m[29m[m[H[2J[?25l[23;1H"testMerge1" 9L, 223B[2;1H▽[6n[2;1H  [3;1HPzz\[0%m[6n[3;1H           [1;1H[>c]10;?]11;?[1;1H[34m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[m[2;1H[K[3;1H[34m#riga di prova 1[m[3;17H[K[4;1H[34m#riga di prova 2[m
+<<<<<<< HEAD
+[34m#riga di prova 3, modifica MASTER.[m
+=======
+[34m#riga di prova 3 MODIFICA BRANCH "test1"[m
+>>>>>>> test1
+[94m~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,12[10CTut[5;12H[?25h[27m[23m[29m[m[H[2J[?25l[1;1H[96m#Questo è[1;10H un file di test per il primo esercizio di Git, nella track Extra.[3;1H#riga di prova 1
+#riga di prova 2[m
+<<<<<<< HEAD
+[96m#riga di prova 3, modifica MASTER.[m
+=======
+[96m#riga di prova 3 MODIFICA BRANCH "test1"[m
+>>>>>>> test1
+[94m~                                                                          [11;1H~                                                                          [12;1H~                                                                          [13;1H~                                                                          [14;1H~                                                                          [15;1H~                                                                          [16;1H~                                                                          [17;1H~                                                                          [18;1H~                                                                          [19;1H~                                                                          [20;1H~                                                                          [21;1H~                                                                          [22;1H~                                                                          [m[23;58H5,12[10CTut"testMerge1" 9L, 223B[5;12H[?25h[?25l[23;48H~@k[5;12H[23;48H   [6;12H[23;58H6[6;12H[?25h[?25l[23;48H~@k[6;12H[23;48H   [7;7H[23;58H7,7 [7;7H[?25h[?25l[23;48H~@k[7;7H[23;48H   [6;12H[23;58H6,12[6;12H[?25h[?25l[23;48H~@k[6;12H[23;48H   [5;12H[23;58H5[5;12H[?25h[?25l[23;48H~@k[5;12H[23;48H   [5;12H[?25h[?25l[23;48H~@k[5;12H[23;48H   [6;12H[23;58H6[6;12H[?25h[?25l[23;48H~@k[6;12H[23;48H   [6;13H[23;61H3[6;13H[?25h[?25l[23;48H~@k[6;13H[23;48H   [6;14H[23;61H4[6;14H[?25h[?25l[23;48H~@k[6;14H[23;48H   [6;15H[23;61H5[6;15H[?25h[?25l[23;48H~@k[6;15H[23;48H   [6;16H[23;61H6[6;16H[?25h[?25l[23;48H~@k[6;16H[23;48H   [6;17H[23;61H7[6;17H[?25h[?25l[23;48H~@k[6;17H[23;48H   [6;18H[23;61H8[6;18H[?25h[?25l[23;48H~@k[6;18H[23;48H   [7;7H[23;58H7,7 [7;7H[?25h[?25l[23;48H~@k[7;7H[23;48H   [8;18H[23;58H8,18[8;18H[?25h[?25l[23;48H~@k[8;18H[23;48H   [9;13H[23;58H9,13[9;13H[?25h[?25l[23;48H~@k[9;13H[23;48H   [8;18H[23;58H8,18[8;18H[?25h[?25l[23;48H~@k[8;18H[23;48H   [7;7H[23;58H7,7 [7;7H[?25h[?25l[23;48H~@k[7;7H[23;48H   [8;18H[23;58H8,18[8;18H[?25h[?25l[23;48H~@k[8;18H[23;48H   [9;13H[23;58H9,13[9;13H[?25h[?25l[23;48H~@k[9;13H[23;48H   [8;18H[23;58H8,18[8;18H[?25h[?25l[23;48H~@k[8;18H[23;48H   [7;7H[23;58H7,7 [7;7H[?25h[?25l[23;48H~@k[7;7H[23;48H   [6;18H[23;58H6,18[6;18H[?25h[?25l[23;48H~@k[6;18H[23;48H   [5;12H[23;58H5,12[5;12H[?25h[?25l[23;48H5[5;12H[?25h[?25l[23;49Hj[5;12H[23;48H  [9;13H[23;58H9,13[9;13H[?25h[?25l[23;48H~@k[9;13H[23;48H   [8;18H[23;58H8,18[8;18H[?25h[?25l[23;48H~@k[8;18H[23;48H   [7;7H[23;58H7,7 [7;7H[?25h[?25l[23;48H~@k[7;7H[23;48H   [6;18H[23;58H6,18[6;18H[?25h[?25l[23;48H~@k[6;18H[23;48H   [5;12H[23;58H5,12[5;12H[?25h[?25l[23;48Hd[5;12H[?25h[?25l[23;49H6[5;12H[?25h[?25l[23;50Hj[5;12H[23;1H5 righe in meno[23;16H[K[4;1H
+[94m~                                                                          [6;1H~                                                                          [7;1H~                                                                          [8;1H~                                                                          [9;1H~                                                                          [m[23;58H4,1[11CTut[23;58H[K[23;58H4,1[11CTut[4;1H[?25h[?25l[23;48H~@k[4;1H[23;48H   [4;1H[?25h[?25l[23;48Ho[4;1H[23;48H [5;2H[23;1H[1m-- INSERISCI --[m[23;58H[K[23;58H5,2[11CTut[5;1H[96m#[m[5;2H[K[5;2H[?25h[?25l[96mr[m[23;60H3[5;3H[?25h[?25l[96mi[m[23;60H4[5;4H[?25h[?25l[96mg[m[23;60H5[5;5H[?25h[?25l[96ma[m[23;60H6[5;6H[?25h[?25l[96m [m[23;60H7[5;7H[?25h[?25l[96md[m[23;60H8[5;8H[?25h[?25l[96mi[m[23;60H9[5;9H[?25h[?25l[96m [m[23;60H10[5;10H[?25h[?25l[96mp[m[23;61H1[5;11H[?25h[?25l[96mr[m[23;61H2[5;12H[?25h[?25l[96mo[m[23;61H3[5;13H[?25h[?25l[96mv[m[23;61H4[5;14H[?25h[?25l[96ma[m[23;61H5[5;15H[?25h[?25l[96m [m[23;61H6[5;16H[?25h[?25l[96m3[m[23;61H7[5;17H[?25h[?25l[96m [m[23;61H8[5;18H[?25h[?25l[96mM[m[23;61H9[5;19H[?25h[?25l[96mE[m[23;60H20[5;20H[?25h[?25l[5;19H[K[23;60H19[5;19H[?25h[?25l[5;18H[K[23;61H8[5;18H[?25h[?25l[96mR[m[23;61H9[5;19H[?25h[?25l[96mI[m[23;60H20[5;20H[?25h[?25l[96mS[m[23;61H1[5;21H[?25h[?25l[96mO[m[23;61H2[5;22H[?25h[?25l[96mL[m[23;61H3[5;23H[?25h[?25l[96mU[m[23;61H4[5;24H[?25h[?25l[96mZ[m[23;61H5[5;25H[?25h[?25l[96mI[m[23;61H6[5;26H[?25h[?25l[96mO[m[23;61H7[5;27H[?25h[?25l[96mN[m[23;61H8[5;28H[?25h[?25l[96mE[m[23;61H9[5;29H[?25h[?25l[96m [m[23;60H30[5;30H[?25h[?25l[96mM[m[23;61H1[5;31H[?25h[?25l[96mE[m[23;61H2[5;32H[?25h[?25l[96mR[m[23;61H3[5;33H[?25h[?25l[96mG[m[23;61H4[5;34H[?25h[?25l[96mE[m[23;61H5[5;35H[?25h[?25l[96m:[m[23;61H6[5;36H[?25h[?25l[5;35H[K[23;61H5[5;35H[?25h[?25l[96m.[m[23;61H6[5;36H[?25h[23;1H[K[5;35H[?25l[23;48H^[[5;35H[23;48H  [5;36H[23;58H5,35[10CTut[5;35H[?25h[?25l[23;48H:[5;35H[23;48H[K[23;1H:[?25hwq[?25l[?2004l[>4;m"testMerge1" 5L, 148B scritti[23;2t[23;1t
+[?1004l[?2004l[?1l>[?25h[>4;m[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git add testMerge1 
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git commit -m "RI[K[KRisoluzione conflitto."
+[?2004l[master 48faedf] Risoluzione conflitto.
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ../../verifica.[K.sh 01 1
+[?2004lbash: ../../verifica.sh: File o directory non esistente
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ exit
+[?2004lexit
+
+Script done on 2026-12-21 12:41:36+01:00 [COMMAND_EXIT_CODE="127"]
+Script started on 2026-12-21 12:43:20+01:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="75" LINES="23"]
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ cd p1
+[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls
+[?2004ltestMerge1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ../../ [K../verifica.sh 01 1
+[?2004lProblema 1 — Il primo conflitto
+  ok    nella storia di HEAD c'è un commit di merge
+  ok    i due rami del merge erano davvero in conflitto
+  ok    nessun marcatore di conflitto rimasto nei file
+  ok    nessun merge a metà, niente da aggiungere o committare
+  ok    sessione-p1.txt contiene il conflitto e il messaggio di merge fallito
+  ok    sessione-p1.txt mostra anche la risoluzione
+
+Passate: 6  Fallite: 0
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat .git/HEAD
+[?2004lref: refs/heads/master
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ sw[K[Kswitch[K[K[K[K[K[Kswitch test1
+[?2004lbash: switch: comando non trovato
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch tst[K[Kest1
+[?2004lSi è passati al branch 'test1'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat .git/HEAD
+[?2004lref: refs/heads/test1
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git switch master
+[?2004lSi è passati al branch 'master'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ cat .git/index
+[?2004lDIRC      k)��k)��  �  ��  ��  �  �   ���3�]���>�?޳�B� 
+testMerge1        TREE    1 0
+9"j����g��a�љ��ڝռ;��Y�c�B�qGY}]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls .git
+[?2004lCOMMIT_EDITMSG  description  [0m[01;34mhooks[0m  [01;34minfo[0m  [01;34mobjects[0m    [01;34mrefs[0m
+config          HEAD         index  [01;34mlogs[0m  ORIG_HEAD
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ ls -l g[K.git
+[?2004ltotale 32
+-rw-r--r--.  1 dnasso dnasso   23 21 dic 12.41 COMMIT_EDITMSG
+-rw-r--r--.  1 dnasso dnasso   92 21 dic 12.27 config
+-rw-r--r--.  1 dnasso dnasso   73 21 dic 12.14 description
+-rw-r--r--.  1 dnasso dnasso   23 21 dic 12.47 HEAD
+drwxr-xr-x.  2 dnasso dnasso 4096 21 dic 12.14 [0m[01;34mhooks[0m
+-rw-r--r--.  1 dnasso dnasso  145 21 dic 12.47 index
+drwxr-xr-x.  2 dnasso dnasso   21 21 dic 12.14 [01;34minfo[0m
+drwxr-xr-x.  3 dnasso dnasso   30 21 dic 12.16 [01;34mlogs[0m
+drwxr-xr-x. 21 dnasso dnasso 4096 21 dic 12.41 [01;34mobjects[0m
+-rw-r--r--.  1 dnasso dnasso   41 21 dic 12.37 ORIG_HEAD
+drwxr-xr-x.  4 dnasso dnasso   31 21 dic 12.14 [01;34mrefs[0m
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clearls -l .git[3P.git[2Pclearat .git/indexgit switch master[4Pcat .git/HEADgit switch test1[3Pcat .git/HEADgit switch master[4Pcat .git/HEADgit switch test1[4P[C[C[C[C[C[C[C[C[C[C[C[Ccat .git/HEAD../../../verifica.sh 01 1[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kcd p1[1Pexit../../verifica.sh 01 1git commit -m "Risoluzione conflitto."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[19Padd testMerge1 [4Pvim[C[C[C[C[C[C[C[C[C[C[C[C[5Pgit branchstatus[5Pcleargit statusbranchmerge test1[10Pcleargit statuscommit -m "MODIFICA MASTER."add .[K[Kcommit -m "MODIFICA MASTER."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[17Pvim testMerge1 cat[C[C[C[C[C[C[C[C[C[C[C[Cgit switch master[2Pcat testMerge1 ls[Kgit switch test1ls[Kgit reset --hard 9f182c7[9Pmerge test1reset --hard 9f182c7ls[Kgit switch test1ls[Kcat testMerge1 git switch master[2Pcat testMerge1 vim[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "MODIFICA MASTER."add[K .commit -m "MODIFICA MASTER."status[K[5Pcleargit merge test1[5Pbranchstatus[5Pcleargit statusbranchvim testMerge1 [4@git add[C[C[C[C[C[C[C[C[C[C[C[Ccommit -m "Risoluzione conflitto."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[16P../../verifica.sh 01 1exit[Kcd p1[3Pls../../../verifica.sh 01 1[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[12Pcat .git/HEAD[1Pswitch test1[4@git [C[C[C[C[C[C[C[C[C[C[C[C[3Pcat .git/HEADgit switch master[3Pcat .git/indexlear[Kls .git-l .git[5Pclear[Kgit status
+[?2004lSul branch master
+non c'è nulla di cui eseguire il commit, l'albero di lavoro è pulito
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git status[5Pclearls -l .git[3P.git[2Pclearat .git/indexgit switch master[4Pcat .git/HEADgit switch test1[4P[C[C[C[C[C[C[C[C[C[C[C[Ccat .git/HEAD../../../verifica.sh 01 1[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kcd p1[1Pexit../../verifica.sh 01 1git commit -m "Risoluzione conflitto."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[19Padd testMerge1 [4Pvim[C[C[C[C[C[C[C[C[C[C[C[C[5Pgit branchstatus[5Pcleargit statusbranchmerge test1[10Pcleargit statuscommit -m "MODIFICA MASTER."add .[K[Kcommit -m "MODIFICA MASTER."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[17Pvim testMerge1 cat[C[C[C[C[C[C[C[C[C[C[C[Cgit switch master[2Pcat testMerge1 ls[Kgit switch test1ls[Kgit reset --hard 9f182c7[9Pmerge test1[5Pbranch[5Pclear[3Plsgit commit -m "commit su Master."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[18Pcat testMerge1 [1Pls[C[C[C[C[C[C[C[C[C[C[C[C[1@cat[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "commit su Master."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[18Pcat testMerge1 [1Pls[C[C[C[C[C[C[C[C[C[C[C[C[4Pgit branchreset --hard 9f182c7flog[Kset --hard 9f182c7flog[Kbranchmerge test1[5Pbranchswitch masterbranch -d test2log --oneline --graph --all[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[16Pcat testMerge1 git log --oneline --graph --all[12Pbranch -d test2[2Pswitch master[7Pbranchmerge test1[5Pbranchreflogset --hard 9f182c7branch[Kls testMerge1 [1@cat[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "commit su Master."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cls[Kcleargit branchmerge test1reset --hard 9f182c7ls[Kgit switch test1ls[Kcat testMerge1 git switch master[2Pcat testMerge1 vim[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "MODIFICA MASTER."add[K .commit -m "MODIFICA MASTER."status[K[5Pcleargit merge test1[5Pbranchstatus[5Pcleargit statusbranchvim testMerge1 [4@git add[C[C[C[C[C[C[C[C[C[C[C[Ccommit -m "Risoluzione conflitto."[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[16P../../verifica.sh 01 1exit[Kcd p1[3Pls../../../verifica.sh 01 1[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[12Pcat .git/HEAD[1Pswitch test1[4@git [C[C[C[C[C[C[C[C[C[C[C[C[3Pcat .git/HEADgit switch master[3Pcat .git/indexlear[Kls .git-l .git[5Pcleargit status[Kgit log
+[?2004l[?1h=[33mcommit 48faedf78692c54470bf74e041463d319e555401[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
+Merge: ce30054 ffa1323[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:41:08 2026 +0100[m
+[m
+    Risoluzione conflitto.[m
+[m
+[33mcommit ce3005476fbf929b3acb0266261fdeb64a9931b3[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:36:53 2026 +0100[m
+[m
+    MODIFICA MASTER.[m
+[m
+[33mcommit ffa1323c3cb34a47541f10ab2499b08e1c45e82f[m[33m ([m[1;32mtest1[m[33m)[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:26:53 2026 +0100[m
+[m
+    Branch 1, prima modifica[m
+[m
+[33mcommit 9f182c7a0aacc6ce2d55c5576464acdc8768af5b[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:16:20 2026 +0100[m
+:[K[K[K:[K[K:[K[K[7mNo next tag  (press RETURN)[27m[23;1H[K[K:[K[K:[K[K:[K[K:[K[K:[K[K:[K[K:[K[K [KESCESC[Kqq[K:[K[K:[K[K[m
+:[K[K [KESCESC[KESCESC[K [KESCESC[KESCESC[K    Commit 1, prima di creare i due branch.[m
+:[K[K [KESCESC[K^J^J[K:[K[K [K::[Kww[K:[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log
+[?2004l[?1h=[33mcommit 48faedf78692c54470bf74e041463d319e555401[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
+Merge: ce30054 ffa1323[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:41:08 2026 +0100[m
+[m
+    Risoluzione conflitto.[m
+[m
+[33mcommit ce3005476fbf929b3acb0266261fdeb64a9931b3[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:36:53 2026 +0100[m
+[m
+    MODIFICA MASTER.[m
+[m
+[33mcommit ffa1323c3cb34a47541f10ab2499b08e1c45e82f[m[33m ([m[1;32mtest1[m[33m)[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:26:53 2026 +0100[m
+[m
+    Branch 1, prima modifica[m
+[m
+[33mcommit 9f182c7a0aacc6ce2d55c5576464acdc8768af5b[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:16:20 2026 +0100[m
+:[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log
+[?2004l[?1h=[33mcommit 48faedf78692c54470bf74e041463d319e555401[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
+Merge: ce30054 ffa1323[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:41:08 2026 +0100[m
+[m
+    Risoluzione conflitto.[m
+[m
+[33mcommit ce3005476fbf929b3acb0266261fdeb64a9931b3[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:36:53 2026 +0100[m
+[m
+    MODIFICA MASTER.[m
+[m
+[33mcommit ffa1323c3cb34a47541f10ab2499b08e1c45e82f[m[33m ([m[1;32mtest1[m[33m)[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:26:53 2026 +0100[m
+[m
+    Branch 1, prima modifica[m
+[m
+[33mcommit 9f182c7a0aacc6ce2d55c5576464acdc8768af5b[m[m
+Author: Domenico Nasso <domenico.nasso@sourcesense.com>[m
+Date:   Mon Dec 21 12:16:20 2026 +0100[m
+:[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ clear
+[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log --one-line --.all[K[K[K[Kall
+[?2004lfatal: argomento non riconosciuto: --one-line
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log --one-line --all[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K--h
+[?2004lfatal: argomento non riconosciuto: --h
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log help
+[?2004lfatal: argomento 'help' ambiguo: revisione sconosciuta o percorso non nell'albero di lavoro.
+Usa '--' per separare i percorsi dalle revisioni, come segue:
+'git <comando> [<revisione>...] -- [<file>...]'
+]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ git log --help
+[?2004l[?1049h[22;0;0t[?1h=GIT-LOG(1)                      Git Manual                     GIT-LOG(1)[m
+[m
+[1mNAME[0m[m
+       git-log - Show commit logs[m
+[m
+[1mSYNOPSIS[0m[m
+       [1mgit log [22m[[4m<options>[24m] [[4m<revision-range>[24m] [[[1m--[22m] [4m<path>[24m...][m
+[m
+[1mDESCRIPTION[0m[m
+       Shows the commit logs.[m
+[m
+       List commits that are reachable by following the [1mparent [22mlinks from[m
+       the given commit(s), but exclude commits that are reachable from[m
+       the one(s) given with a [4m^[24m in front of them. The output is given in[m
+       reverse chronological order by default.[m
+[m
+       You can think of this as a set operation. Commits reachable from[m
+       any of the commits given on the command line form a set, and then[m
+       commits reachable from any of the ones given with [4m^[24m in front are[m
+       subtracted from that set. The remaining commits are what comes out[m
+       in the command’s output. Various other options and paths[m
+       parameters can be used to further limit the result.[m
+[7m Manual page git-log(1) line 1 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 2 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Thus, the following command:[m
+[7m Manual page git-log(1) line 3 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 4 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           $ git log foo bar ^baz[m
+[7m Manual page git-log(1) line 5 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 6 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       means "list all the commits which are reachable from [4mfoo[24m or [4mbar[24m,[m
+[7m Manual page git-log(1) line 7 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       but not from [4mbaz[24m".[m
+[7m Manual page git-log(1) line 8 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 9 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       A special notation "[4m<commit1>[24m[1m..[4m[22m<commit2>[24m" can be used as a[m
+[7m Manual page git-log(1) line 10 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       short-hand for "[1m^[4m[22m<commit1>[24m [4m<commit2>[24m". For example, either of the[m
+[7m Manual page git-log(1) line 11 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       following may be used interchangeably:[m
+[7m Manual page git-log(1) line 12 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 13 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           $ git log origin..HEAD[m
+[7m Manual page git-log(1) line 14 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           $ git log HEAD ^origin[m
+[7m Manual page git-log(1) line 15 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 16 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Another special notation is "[4m<commit1>[24m[1m...[4m[22m<commit2>[24m" which is[m
+[7m Manual page git-log(1) line 17 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       useful for merges. The resulting set of commits is the symmetric[m
+[7m Manual page git-log(1) line 18 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       difference between the two operands. The following two commands[m
+[7m Manual page git-log(1) line 19 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       are equivalent:[m
+[7m Manual page git-log(1) line 20 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 21 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           $ git log A B --not $(git merge-base --all A B)[m
+[7m Manual page git-log(1) line 22 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           $ git log A...B[m
+[7m Manual page git-log(1) line 23 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 24 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       The command takes options applicable to the [1mgit-rev-list[22m(1)[m
+[7m Manual page git-log(1) line 25 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       command to control what is shown and how, and options applicable[m
+[7m Manual page git-log(1) line 26 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       to the [1mgit-diff[22m(1) command to control how the changes each commit[m
+[7m Manual page git-log(1) line 27 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       introduces are shown.[m
+[7m Manual page git-log(1) line 28 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 29 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mOPTIONS[0m[m
+[7m Manual page git-log(1) line 30 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--follow[0m[m
+[7m Manual page git-log(1) line 31 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           Continue listing the history of a file beyond renames (works[m
+[7m Manual page git-log(1) line 32 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           only for a single file).[m
+[7m Manual page git-log(1) line 33 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 34 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       [1m--no-decorate[22m, [1m--decorate[22m[[1m=[22m([1mshort[22m|[1mfull[22m|[1mauto[22m|[1mno[22m)][m
+[7m Manual page git-log(1) line 35 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           Print out the ref names of any commits that are shown.[m
+[7m Manual page git-log(1) line 36 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           Possible values are:[m
+[7m Manual page git-log(1) line 37 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
+[7m Manual page git-log(1) line 38 (press h for help or q to quit)[27m[K[K[?1l>[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p1[?2004h[dnasso@localhost p1]$ 

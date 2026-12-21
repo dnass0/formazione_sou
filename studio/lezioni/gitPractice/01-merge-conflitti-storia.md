@@ -17,10 +17,10 @@ cd studio/lab/gitPractice && ./prepara.sh 01 && cd palestra/l01
 
 | # | Problema | Esercizio dell'Academy | Tipo | Stato |
 |---|---|---|---|---|
-| 1 | Il primo conflitto | 1 | Repository, Sessione | — |
-| 2 | Due remote per lo stesso progetto (più 2s e 2a, facoltativi) | — (aggiunto) | Repository, Script | — |
-| 3 | Un file da cancellare dalla storia | 2 | Repository | — |
-| 4 | Vince l'altro ramo | 3 | Repository | — |
+| 1 | Il primo conflitto | 1 | Repository, Sessione | ✅ |
+| 2 | Due remote per lo stesso progetto (più 2s e 2a, facoltativi) | — (aggiunto) | Repository, Script | ✅ (2s e 2a da fare) |
+| 3 | Un file da cancellare dalla storia | 2 | Repository | ✅ |
+| 4 | Vince l'altro ramo | 3 | Repository | ⏳ (passato; «Dopo» da fare) |
 | 5 | `foo.yaml` | 4 | Repository, Sessione, Risposte a parole | — |
 
 ---
@@ -246,6 +246,86 @@ fruit:
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 1 — 21/12/2026
+
+Sulla VM Rocky; identità di Git impostata con `--global` (nome, e-mail, `init.defaultBranch master`), comandi dati da Claude su richiesta. Sessione registrata con `script -faq sessione-p1.txt`, chiusa con `exit`. Repository `p1` con il file `testMerge1` e il ramo `test1`; `verifica.sh 01 1` passato al primo lancio fuori da `script`.
+
+Errori e cosa me li ha fatti capire:
+
+- `git branch test1` creato ma non raggiunto: la modifica fatta «su `test1`» era su `master`, non committata. Lo ha capito da solo; `git status`, `git branch` e `git log --oneline --graph --all` hanno mostrato un solo commit con tre etichette sopra e `M testMerge1` portato da `git switch`: una modifica non committata non è di nessun ramo e segue lo `switch`.
+- Creato `test2` per avere il secondo lato del conflitto: il secondo lato è `master` stesso, perché il merge si fa da lì.
+- Merge lanciato con il commit solo su `test1`: *fast-forward*, `master` spostato in avanti, nessun conflitto (previsto giusto: «Git unisce da solo»). Tornato indietro con `git reset --hard 9f182c7`; spiegati hash, `git reflog` e `ORIG_HEAD`.
+- Secondo fast-forward: `git commit` su `master` senza aver cambiato il file («non c'è nulla di cui eseguire il commit»). Capito rileggendo il messaggio di Git.
+- `../../verifica.sh` lanciato da `p1` dentro `script`: «File o directory non esistente». Non è colpa di `script` ma della directory corrente della shell figlia (`cd p1` vale solo per lei); dopo `exit` la madre era ancora in `l01`.
+
+> **D1.** Da quale versione viene ciascuna metà dei marcatori, e perché c'è scritto `HEAD` e non `master`?
+> **R.** «`HEAD` è il puntatore dove si trovava prima della biforcazione»; `=======` «dice dove sta `master`». ❌ Spiegato su richiesta: `HEAD` è la posizione attuale (`ref: refs/heads/master`, quindi `ce30054`), sopra `=======` la versione del ramo corrente, sotto quella del ramo unito; la base compare solo con `merge.conflictStyle=diff3`.
+
+> **D2.** Durante il conflitto, come sapeva Git di essere a metà merge?
+> **R.** «Stava nello status del file»: giusto a metà (l'indice tiene tre versioni del file in conflitto). Dopo l'indizio sui file `MERGE_` in `.git`: «contiene il secondo genitore» ◐. È `.git/MERGE_HEAD`, con l'hash del commit unito; il primo genitore è `HEAD`.
+
+> **D3.** A metà conflitto, come torni a prima del merge, e cosa succede a `MERGE_HEAD`, indice e file?
+> **R.** «`git reset`»: da solo lascia i marcatori nel file; con `--hard` funziona ma butta ogni modifica non committata. ◐ Il comando apposta è `git merge --abort`, suggerito da `git status` durante il conflitto.
+
+> **D4.** Genitori del commit di merge e ordine?
+> **R.** Prima `master`, poi `test1`. ✅ Il primo è `HEAD` al momento del merge, il secondo `MERGE_HEAD`.
+
+### Problema 2 — 21/12/2026
+
+Sessione in `sessione-p2.txt` (il primo `script` senza trattino aveva scritto nel file `faq`). `verifica.sh 01 2` bocciava «il remote backup punta a remoti/secondo.git» con un `backup` giusto ma relativo (`../remoti/secondo.git`): difetto del correttore, che risolveva il percorso dalla cartella di lancio invece che da `p2`. Corretto e collaudato (giusto passa; `backup` sbagliato e `backup` assente bocciati); poi 5/5.
+
+Errori e cosa me li ha fatti capire:
+
+- Previsione dei rami: non sapeva come vederli; con `git branch`, `git branch -a`, `git ls-remote`: 3 rami sul server, 1 suo nel clone.
+- `git branch` lanciato in `remoti/` risponde `* main`: Git sale fino a `formazione_sou`. Stesso errore dopo, con `git push` lanciato da `clone/`.
+- `git init --bare secondo` senza il suffisso `.git` chiesto dal compito: corretto prima di lanciare.
+- `git remote add` composto copiando tutta la `SYNOPSIS` (`-t`, `--mirror=fetch`, nome sbagliato): spiegata la grammatica di `[ ]`, `< >`, `( | )`. Previsto che `--mirror=fetch` copiasse da `p2` verso il server: è il contrario (`man git-remote`, righe 56–59).
+- Previsto che `git push --mirror` dal clone desse uno specchio («`devel` arriva come ramo», «non arriva niente in più»): con `git ls-remote` sui due server ha visto i `refs/remotes/origin/...` e `devel` non fra i rami. Sorgente giusta: `origine.git` o un `clone --mirror`.
+- `git push --mirror backup` dal clone nudo: `backup` esiste solo in `p2`; poi due destinazioni (`backup` e percorso), lette come refspec.
+
+> **D1.** Commit nuovo su `devel` del server, nessun `fetch`: dove stanno `devel` e `origin/devel`, e cosa li riallinea?
+> **R.** Un commit di distanza ✅; «clone, pull o fetch, che cancellerebbe i nuovi dati». ◐ `fetch` sposta solo i promemoria, non cancella niente e non tocca i rami propri; spiegato su richiesta passo per passo.
+
+> **D2.** Ramo cancellato sul primo server, specchio rifatto: cosa succede su `secondo.git`?
+> **R.** «Rimane, il mirror non si aggiorna da solo»; con l'indizio sulle righe `[deleted]`: viene cancellato. ◐
+
+> **D3.** Commit fatto solo su `secondo.git`, specchio rifatto: cosa succede?
+> **R.** Prima «rimane» (domanda fraintesa, chiesto di non contarla); poi: si perde. ✅
+
+### Problema 3 — 21/12/2026
+
+Sessione in `sessione-p3.txt`. `verifica.sh 01 3` passato al primo lancio (11/11).
+
+Errori e cosa me li ha fatti capire:
+
+- `git log -- credenziali.env` senza `--all`: due commit, rami non chiari; con `--all --graph`: tre commit, su `master` e `devel`.
+- Commit che **cambiano** il file contro commit che lo **contengono**: arrivato da solo a cinque, dopo la domanda su `ca2d374` e `d6b196f`.
+- `filter-repo` non usabile «perché siamo su rami separati»: il motivo è che sulla VM non è installato (non fa parte di Git).
+- Fra `--tree-filter` e `--index-filter` «credo il primo»: spiegata la differenza (file estratti su disco contro solo indice) e il perché di `--ignore-unmatch`.
+- `HEAD` in fondo riscrive solo `master` ✅; composizione del comando in tre tentativi: segnaposto `filename` rimasto, `--tag-name-filter` senza il comando (`cat` spiegato su richiesta), poi giusto.
+- Numeri di riga del manuale presi da Claude a 100 colonne: sul terminale a 75 non corrispondevano; da qui in poi la ricerca con `/`.
+- `refs/original/` letti come «nuovi»: confrontando gli hash, sono i commit vecchi. I tre comandi della `CHECKLIST` dati su richiesta («dimmi tu»), con il perché dell'ordine; copiati dal manuale con gli a capo, avvisato prima di lanciarli.
+
+> **D1.** Perché è cambiato anche l'hash di `ca2d374`, che non toccava il file?
+> **R.** «L'hash si calcola da quello prima» ◐: giusto il genitore; precisato che `7cdb3f3` non cambia e che anche l'albero di `ca2d374` era diverso.
+
+> **D2.** Cosa vede al `pull` un collega con un clone vecchio?
+> **R.** «Storie completamente diverse, non coincide nulla» ◐: in comune resta `7cdb3f3`; rami divergenti, e un merge rimetterebbe la password nella storia.
+
+> **D3.** Cosa serve per sostituire la storia su GitHub, e perché cambiare la password?
+> **R.** Password: «non sappiamo chi l'ha scaricata» ✅; server: rifiuta perché non è un fast-forward ✅, l'opzione per forzare non trovata (data da Claude: `--force`, o `--mirror` dal repository pulito). ◐
+
+### Problema 4 — 21/12/2026
+
+Senza registrazione (non richiesta dall'Academy per questo esercizio). `verifica.sh 01 4` passato al primo lancio (7/7). Il confronto iniziale dei rami con la base è stato saltato. Domande del «Dopo» rimandate al 22/12.
+
+Errori e cosa me li ha fatti capire:
+
+- «Se uso `ort` stando su `feature` dà priorità a quello», `git merge -s`: `ort` è già la strategia predefinita e il merge va fatto da `master`; serve un'opzione della strategia, non un'altra strategia (`man git-merge`, `-s` e `-X`, `MERGE STRATEGIES`).
+- «La strategia `theirs` per `ort`»: è un'opzione (`-X theirs`); spiegato che `-s ours` butta via tutto l'altro ramo e che una strategia `theirs` non esiste.
+- `git merge --strategy-option=theirs` senza il ramo da unire; poi `--into-name feature`, che cambia solo il messaggio: con la `SYNOPSIS` (`[<commit>...]`) il comando giusto.
+- Previsione prima del lancio giusta: nessuna fermata, merge con due genitori.
 
 
 ---

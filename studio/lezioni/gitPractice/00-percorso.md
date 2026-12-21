@@ -13,7 +13,7 @@ Un lab veloce sui quattro esercizi Git dell'Academy (merge, conflitti e riscritt
 
 | # | Lezione | Il caso pratico | Tipo | Durata | Stato |
 |---|---|---|---|---|---|
-| 01 | [Merge, conflitti e storia](01-merge-conflitti-storia.md) | I quattro esercizi Git dell'Academy, più due remote e il loro specchio | Repository, Script, Risposte a parole | 3 ore | — |
+| 01 | [Merge, conflitti e storia](01-merge-conflitti-storia.md) | I quattro esercizi Git dell'Academy, più due remote e il loro specchio | Repository, Script, Risposte a parole | 3 ore | ⏳ |
 
 Stati: ✅ fatto · ⏳ in corso · — da fare.
 

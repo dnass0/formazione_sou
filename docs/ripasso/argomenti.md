@@ -8,7 +8,81 @@ aliases:
 
 Il metodo è in [README](README.md). Esiti: ✅ al primo colpo, ◐ giusta dopo uno o più indizi, ❌ risposta chiesta o lasciata. La fonte `lezione` indica un errore registrato durante una lezione, un problema, un esercizio, un test o un'interrogazione.
 
-Il registro è diviso in **aree** (`## Linux`, `## Scripting`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
+Il registro è diviso in **aree** (`## Linux`, `### Git
+
+#### `git branch` crea l'etichetta ma non sposta; le modifiche non committate seguono `git switch`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (modifica fatta «su `test1`» rimasta non committata su `master`; capito da solo con `git status` e il log)
+- **Forme usate:** —
+
+#### Fast-forward: senza un commit su entrambi i rami non c'è biforcazione, né merge a tre vie, né conflitto
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`)
+- **Forme usate:** —
+
+#### `HEAD` è la posizione attuale (il ramo corrente), non la base; marcatori: sopra il ramo corrente, sotto quello unito
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1, D1
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione»; spiegato su richiesta)
+- **Forme usate:** aperta, metà dei marcatori e perché `HEAD` (2026-12-21)
+
+#### Annullare un merge a metà: `git merge --abort` (non `git reset` da solo, che lascia i marcatori)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1 D3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ lezione («`git reset`», senza `--hard`; il comando era nell'output di `git status`)
+- **Forme usate:** aperta, cambiare idea durante il conflitto (2026-12-21)
+
+#### `push --mirror` manda i riferimenti di chi lo lancia: dal clone porta i `refs/remotes/`; sorgente giusta un `clone --mirror`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (previsto «`devel` arriva come ramo, niente in più»; visto con `git ls-remote`)
+- **Forme usate:** previsione, `git push --mirror backup` da `p2` (2026-12-21)
+
+#### `fetch` va dal remote verso di me e sposta solo i promemoria `origin/…`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D1 · `man git-remote` (`--mirror=fetch`)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `p2` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati»)
+- **Forme usate:** aperta, direzione di `--mirror=fetch`; aperta, commit nuovo sul server senza `fetch` (2026-12-21)
+
+#### Specchio: niente di più e niente di meno (rami cancellati e commit fatti solo sullo specchio spariscono)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D2, D3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ lezione (ramo cancellato: «rimane», poi con le righe `[deleted]`: cancellato; commit solo sullo specchio: si perde)
+- **Forme usate:** aperta, ramo cancellato sul primo server; aperta, commit fatto solo sul secondo (2026-12-21)
+
+#### Leggere la `SYNOPSIS`: `[ ]` facoltativo, `< >` segnaposto, `( | )` alternative
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`git remote add` con tutte le opzioni facoltative copiate)
+- **Forme usate:** —
+
+#### Commit che cambiano un file (`git log -- file`) contro commit che lo contengono (fotografia completa)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ lezione (prima solo i commit di `git log -- file`; con la domanda su `ca2d374`: cinque)
+- **Forme usate:** aperta, quali commit contengono `credenziali.env` (2026-12-21)
+
+#### Riscrivere la storia: `filter-branch --index-filter … --tag-name-filter cat -- --all`, poi `refs/original`, reflog, `gc --prune=now`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando)
+- **Forme usate:** —
+
+#### Hash a catena: il commit dipende da albero e genitore; riscrittura e push forzato
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3, D1–D3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ lezione (genitore sì, albero no; `pull` di un clone vecchio; `--force` non trovato)
+- **Forme usate:** aperta, perché cambia `ca2d374`; aperta, `pull` del collega; aperta, sostituire la storia su GitHub (2026-12-21)
+
+#### Strategia (`-s`) contro opzione della strategia (`-X`): `-X theirs` vince solo nei conflitti, `-s ours` butta tutto l'altro ramo
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P4
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`-s ort` pensato per dare priorità; «strategia `theirs`»; ramo da unire dimenticato, poi `--into-name`)
+- **Forme usate:** —
+
+## Scripting`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
 
 Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 07/12. Gli altri argomenti entrano man mano.
 
@@ -102,9 +176,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Superblocco in posizione fissa dentro la partizione
 - **Fonte:** [resoconto 26/11](../resoconti-chat/2026-11-26-confronto-admin-guide.md)
-- **Livello:** 0 · **Prossima:** 2026-12-03
-- **Esiti:** 2026-11-26 ◐ lezione
-- **Forme usate:** aperta (2026-11-26)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-11-26 ◐ lezione · 2026-12-21 ✅ quotidiano
+- **Forme usate:** aperta (2026-11-26); crocette, `mount` di ext4: inode 2, offset fisso, `fstab`, tabella delle partizioni (2026-12-21)
 
 #### File di dispositivo: `/dev/null` a caratteri, major e minor
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D12 · [resoconto 30/11](../resoconti-chat/2026-11-30-lab-scripting-01-2.md)
@@ -116,9 +190,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Campo `Device:` di `stat`: major e minor in esadecimale e in decimale
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
-- **Livello:** 0 · **Prossima:** 2026-12-02
-- **Esiti:** 2026-11-25 ❌ lezione (`802×256`)
-- **Forme usate:** calcolo per `sda2` 8:2 (2026-11-25)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-25 ❌ lezione (`802×256`) · 2026-12-21 ◐ quotidiano («29h» a caso; dopo l'indizio su `0802`: divisione `fd`|`00` giusta; `fd` convertito con `f`=10, poi `f`=16; con «la cifra più alta di base 10 è 9»: 253, verifica 253 × 256 = 64768 ✅)
+- **Forme usate:** calcolo per `sda2` 8:2 (2026-11-25); calcolo inverso da `fd00h/64768d` (LVM) a major e minor (2026-12-21)
 
 #### Dove sta la tabella delle partizioni (settore 0, non file system né `fstab`)
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
@@ -128,9 +202,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Partizione: intervallo contiguo, inizio per tradurre e dimensione per i confini
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
-- **Livello:** 0 · **Prossima:** 2026-12-02
-- **Esiti:** 2026-11-25 ◐ lezione
-- **Forme usate:** blocco 100 di `sda2` (2026-11-25)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-11-25 ◐ lezione · 2026-12-21 ◐ quotidiano (2048 + 100 ✅, «lo fa il file system» invece del kernel; contiguità e controllo dei limiti esplicitati dopo l'indizio, già accennati nella prima risposta)
+- **Forme usate:** blocco 100 di `sda2` (2026-11-25); aperta, perché bastano inizio e dimensione e a cosa serve ciascuno per il settore 100 di `sda1` (2026-12-21)
 
 #### Allineamento a 1 MiB (inizio al settore 2048)
 - **Fonte:** [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md)
@@ -216,9 +290,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `chage`: `-d` (ultimo cambio) contro `-W` (preavviso)
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-14 ❌ lezione (`chage -d 5` per impostare 5 giorni di preavviso; errore notato da solo, effetto previsto giusto) · 2026-12-15 ❌ quotidiano (scelto di nuovo `-d 10` per il preavviso)
-- **Forme usate:** pratica su `test1`; aperta, effetto di `-d 5` con età massima 90 (2026-12-14); crocette, avviso 10 giorni prima per `luigi` (2026-12-15)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-14 ❌ lezione (`chage -d 5` per impostare 5 giorni di preavviso; errore notato da solo, effetto previsto giusto) · 2026-12-15 ❌ quotidiano (scelto di nuovo `-d 10` per il preavviso) · 2026-12-21 ◐ quotidiano (`-d` = ultimo cambio ✅, `-W` ✅; «non potrà più entrare», dopo l'indizio su `-I`: entra e deve cambiarla)
+- **Forme usate:** pratica su `test1`; aperta, effetto di `-d 5` con età massima 90 (2026-12-14); crocette, avviso 10 giorni prima per `luigi` (2026-12-15); trova l'errore, collega che lancia `chage -d 7 marco` per l'avviso (2026-12-21)
 
 #### Il sale: stessa password, hash diversi
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
@@ -334,9 +408,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### VirtualBox: NAT (un router per VM) contro Rete con NAT (router condiviso); inoltro di porta = voce fissa nella tabella NAT
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ quotidiano (prima «in NAT semplice non escono su internet»; dopo l'indizio su `10.0.2.15` uguale per tutte: un router per VM; inoltro: «non so», poi dopo la spiegazione della tabella NAT: nessuna voce per le connessioni da fuori)
-- **Forme usate:** aperta, perché le VM non si vedono in NAT e perché dal Mac serve l'inoltro (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-14 ◐ quotidiano (prima «in NAT semplice non escono su internet»; dopo l'indizio su `10.0.2.15` uguale per tutte: un router per VM; inoltro: «non so», poi dopo la spiegazione della tabella NAT: nessuna voce per le connessioni da fuori) · 2026-12-18 ❌ lezione («la VM esce su internet con il port forwarding») · 2026-12-21 ✅ quotidiano (uscita per traduzione, inoltro solo in entrata)
+- **Forme usate:** aperta, perché le VM non si vedono in NAT e perché dal Mac serve l'inoltro (2026-12-14); crocette, `curl` dalla VM e regola «Mac 2222 → VM 22» (2026-12-21)
+
+#### Rete NAT di VirtualBox irraggiungibile dal Mac (non ne è membro); host-only: Mac (`vboxnet0`) e VM nella stessa rete
+- **Fonte:** [resoconto 18/12](../resoconti-chat/2026-12-18-lab-track1vagrant.md)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ quotidiano (prima «servono le tabelle NAT configurate» e «con host-only cambia protocollo»; dopo l'indizio del router di casa: il Mac non è nella rete; membri della host-only «Mac e vbox», precisato: Mac e VM)
+- **Forme usate:** aperta, `ping 10.0.2.15` dal Mac e cosa cambia con la host-only (2026-12-21)
 
 #### Porta chiusa (SYN → RST, subito) contro filtrata con DROP (nessuna risposta, timeout)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](../libro/16-fondamenti-networking.md)
@@ -557,6 +637,43 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 1 · **Prossima:** 2026-12-31
 - **Esiti:** 2026-12-17 ✅ quotidiano
 - **Forme usate:** previsione, `for i in 1 2 3`, `let n=2+3`, `m=2+3` (2026-12-17)
+
+
+#### Directory corrente per processo: `cd` nella shell figlia di `script` non cambia la madre
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`../../verifica.sh` da `p1` dentro `script`: «il correttore non va con `script` attivo»)
+- **Forme usate:** —
+
+#### Gestore di `trap`: parte quando finisce il comando esterno in corso
+- **Fonte:** [resoconto 18/12](../resoconti-chat/2026-12-18-trap-scmirroring.md)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, `SIGUSR1` durante `sleep 30` (2026-12-21)
+
+#### Trappola su EXIT: la lancia `exit`, il codice d'uscita resta quello già scelto
+- **Fonte:** [resoconto 18/12](../resoconti-chat/2026-12-18-trap-scmirroring.md)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ quotidiano (righe stampate giuste; previsto `echo $?` = 0 perché «l'`echo` della trappola riscrive il codice»; dopo l'indizio su chi lancia il gestore: 3)
+- **Forme usate:** previsione, `trap 'echo "trappola: $?"' EXIT`, `false`, `exit 3` (2026-12-21)
+
+#### `kill` + `wait`: `kill` solo consegna, `wait` fa finire A dopo B (niente orfano adottato da PID 1, codice raccolto)
+- **Fonte:** [resoconto 18/12](../resoconti-chat/2026-12-18-trap-scmirroring.md)
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ quotidiano (`kill` non garantisce la fine ✅; «con `wait` ce ne accorgeremmo»; dopo gli indizi: A finisce prima, punto in più dopo il prompt; orfano «padre di se stesso», poi PID 1)
+- **Forme usate:** aperta, collega che toglie `wait $pid` dallo script 07 (2026-12-21)
+
+#### `wait`: solo figli propri (altrimenti 127), raccoglie lo zombie e il codice
+- **Fonte:** [resoconto 18/12](../resoconti-chat/2026-12-18-trap-scmirroring.md)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, `wait` su un PID non figlio (2026-12-21)
+
+#### Comandi asincroni senza job control ignorano `SIGINT` e `SIGQUIT`
+- **Fonte:** [resoconto 18/12](../resoconti-chat/2026-12-18-trap-scmirroring.md)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-21 ✅ quotidiano
+- **Forme usate:** crocette, Ctrl+C con un blocco `{ …; } &` (2026-12-21)
 
 ### Testo e byte
 

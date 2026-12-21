@@ -82,13 +82,14 @@ p1() {
 # I riferimenti pubblicati da un repository nudo: rami ed etichette, con il commit.
 riferimenti() { git -C "$1" for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags; }
 altri_riferimenti() { git -C "$1" for-each-ref --format='%(refname)' | grep -v -E '^refs/(heads|tags)/'; }
+# Un percorso relativo in un remote vale dalla cartella del repository: chi chiama fa prima cd lì.
 percorso() { local u=${1#file://}; [[ -d $u ]] && (cd "$u" && pwd -P); }
 
 p2() {
     local r=$L/p2 o=$L/remoti/origine.git d=$L/remoti/secondo.git u
     echo "Problema 2 — Due remote per lo stesso progetto"
     if ! e_repo "$r" || [[ ! -d $o ]]; then boccia "esistono $r e $o" "lancia ./prepara.sh 01 2"; return; fi
-    uguale "origin punta ancora al primo server" "$(percorso "$o")" "$(percorso "$(git -C "$r" remote get-url origin 2>/dev/null)")"
+    uguale "origin punta ancora al primo server" "$(percorso "$o")" "$(cd "$r" && percorso "$(git remote get-url origin 2>/dev/null)")"
     if [[ $(git -C "$d" rev-parse --is-bare-repository 2>/dev/null) == true ]]; then
         passa "remoti/secondo.git esiste ed è un repository nudo"
     else
@@ -99,7 +100,7 @@ p2() {
     if [[ -z $u ]]; then
         boccia "nel clone p2 c'è un remote chiamato backup" "guarda git remote -v"
     else
-        uguale "il remote backup punta a remoti/secondo.git" "$(percorso "$d")" "$(percorso "$u")"
+        uguale "il remote backup punta a remoti/secondo.git" "$(percorso "$d")" "$(cd "$r" && percorso "$u")"
     fi
     uguale "secondo.git ha gli stessi rami ed etichette di origine.git, sugli stessi commit" \
         "$(riferimenti "$o")" "$(riferimenti "$d")"
