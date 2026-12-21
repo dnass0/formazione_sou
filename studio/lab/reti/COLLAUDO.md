@@ -184,10 +184,10 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 05.2.3 Riga | container: filtro di `ss` per stato e porta passa, `grep` (conta anche CLOSE-WAIT) bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 4, 91; VM: 4, 91 | — |
 | 05.2.4 Guasto | container: le quattro cause provate, non riparata bocciata, riparata passa; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 4, 91, 6, 2; VM: 6, 4, 2, 1 (i quattro guasti) | — |
 | 06.1.0 Previsioni | a mano, con Claude | — | — |
-| 06.1.1 Previsione del filo | container: DORA (client nuovo) e Request-Ack (client che ricorda) passano, sequenze sbagliate bocciate | 8, 21 | prova sulla VM (`dhclient` 4.4 di Rocky: messaggio di INIT-REBOOT) |
-| 06.1.2 Costruisci | container: giusta passa, senza prenotazione bocciata | 8, 21, 7, 4 | prova sulla VM |
-| 06.1.3 Costruisci | container: giusta passa, senza rotta di ritorno sul server bocciata | 8, 21, 7, 4 | prova sulla VM |
-| 06.1.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa | 8, 21, 7, 4 | prova sulla VM |
+| 06.1.1 Previsione del filo | container: DORA (client nuovo) e Request-Ack (client che ricorda) passano, sequenze sbagliate bocciate; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — le concessioni del client ora in /var/lib/dhclient: da /tmp SELinux nega «map» e dhclient ripartiva sempre con DORA | 8, 21; VM: 8 (client nuovo), 21 (client che ricorda) | — |
+| 06.1.2 Costruisci | container: giusta passa, senza prenotazione bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — durata accettata fino a 660 s: dhclient-script di Rocky aggiunge 60 s | 8, 21, 7, 4; VM: 8, 21 | — |
+| 06.1.3 Costruisci | container: giusta passa, senza rotta di ritorno sul server bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 8, 21, 7, 4; VM: 8, 21 | — |
+| 06.1.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 8, 21, 7, 4; VM: 3, 2, 1, 4 (i quattro guasti) | — |
 | 07.1.0 Previsioni | a mano, con Claude | — | — |
 | 07.1.1 Previsione del filo | container: giusta passa, nome inverso non rovesciato bocciato | 12, 40 | prova sulla VM (formato delle righe DNS di `tcpdump` 4.99) |
 | 07.1.2 Costruisci | container: giusta passa, senza `local` e con il file hosts bocciata | 12, 40 | prova sulla VM |

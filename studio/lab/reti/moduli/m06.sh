@@ -18,9 +18,11 @@ filo_dhcp() {
 
 # dhcp_client NS: chiede un indirizzo con dhclient, senza toccare il resolv.conf della VM
 dhcp_client() {
+    # le concessioni in /var/lib/dhclient: SELinux non lascia rileggere a dhclient un file in /tmp
+    # (nega «map»), e al riavvio il client ripartirebbe da zero invece di chiedere il suo vecchio indirizzo
     mkdir -p "/etc/netns/$1"
     [[ -f /etc/netns/$1/resolv.conf ]] || echo "# resolv.conf del namespace $1 (lab di reti)" >"/etc/netns/$1/resolv.conf"
-    ip netns exec "$1" timeout "${2:-20}" dhclient -1 -pf "/run/lab-reti-$1.pid" -lf "/tmp/lab-reti-$1.leases" eth0 >/dev/null 2>&1
+    ip netns exec "$1" timeout "${2:-20}" dhclient -1 -pf "/run/lab-reti-$1.pid" -lf "/var/lib/dhclient/lab-reti-$1.leases" eth0 >/dev/null 2>&1
 }
 
 variante_06_1() {
@@ -48,7 +50,8 @@ prepara_06_1() {
         "Problema 2: rete $x.6.0/24, srv .1; intervallo .$INI-.$FIN, durata 10 minuti; cli2 ha il MAC $(mac_da 6 "$MC" 2) e la prenotazione .$RIS." \
         "Problema 3: LAN 1 = $x.1.0/24 (cli, r .1), LAN 2 = $x.2.0/24 (srv .10, r .1); intervallo per la LAN 1: .$INI-.$FIN." \
         "Problema 4: la rete del guasto si accende con  sudo ./prepara.sh 06 1 --seme $VSEME --guasto  (strato qualsiasi)."
-    leggimi "Prima di lanciare dhclient in un namespace NOME, crea /etc/netns/NOME/resolv.conf: altrimenti dhclient riscrive il resolv.conf della VM."
+    leggimi "Prima di lanciare dhclient in un namespace NOME, crea /etc/netns/NOME/resolv.conf: altrimenti dhclient riscrive il resolv.conf della VM." \
+        "Se dai a dhclient un file delle concessioni (-lf), mettilo in /var/lib/dhclient/: da /tmp SELinux non glielo lascia rileggere."
     if [[ ${PREPARA_OPZ:-} == --guasto ]]; then
         _rete_06_relay "$x"
         _guasto_06 "$x"
@@ -94,7 +97,7 @@ p_06_1_2() {
         uguale "$n: rotta di default ricevuta dal server" "$x.6.1" "$(ip -n "$n" route show default 2>/dev/null | awk '{print $3}' | head -n 1)"
     done
     lft=$(ip -n cli1 -4 -o addr show dev eth0 2>/dev/null | sed -n 's/.*valid_lft \([0-9]*\)sec.*/\1/p' | head -n 1)
-    vero "la concessione dura 10 minuti (validità fra 500 e 600 secondi)" test "${lft:-0}" -gt 500 -a "${lft:-0}" -le 600
+    vero "la concessione dura 10 minuti (validità fra 500 e 660 secondi: dhclient-script di Rocky aggiunge 60 s)" test "${lft:-0}" -gt 500 -a "${lft:-0}" -le 660
     prova_raggiunge cli1 "$x.6.1" srv
 }
 
@@ -160,7 +163,7 @@ p_06_1_4() {
     # il correttore chiede un indirizzo da zero
     ip netns exec cli dhclient -x -pf /run/lab-reti-cli.pid >/dev/null 2>&1
     ip -n cli addr flush dev eth0 2>/dev/null
-    rm -f /tmp/lab-reti-cli.leases
+    rm -f /var/lib/dhclient/lab-reti-cli.leases
     dhcp_client cli 15
     vero "cli riceve un indirizzo nell'intervallo della LAN 1" _in_intervallo cli "$x.1" "$INI" "$FIN"
     prova_raggiunge cli "$x.2.10" srv
