@@ -430,13 +430,17 @@ p_16_3_1() {
 
 _guasto_16_3() {
     local d=$1 g t p=$L/dati/pki
-    for g in $GUASTI3; do
-        case $g in
-            ca) t=$(mktemp -d); _ca "$t" radice; cp "$t/radice.crt" "$d/fiducia.pem"; rm -rf "$t" ;;
-            eku) _foglia "$p" client intermedia serverAuth DNS:client.lab ;;
-            scaduto) _foglia "$p" client intermedia clientAuth DNS:client.lab scaduto ;;
-        esac
-    done
+    if [[ " $GUASTI3 " == *" ca "* ]]; then
+        t=$(mktemp -d); _ca "$t" radice; cp "$t/radice.crt" "$d/fiducia.pem"; rm -rf "$t"
+    fi
+    # eku e scaduto cambiano lo stesso certificato: un solo certificato con
+    # tutte e due, altrimenti il secondo cancellerebbe il primo
+    local uso=clientAuth scad=""
+    [[ " $GUASTI3 " == *" eku "* ]] && uso=serverAuth
+    [[ " $GUASTI3 " == *" scaduto "* ]] && scad=scaduto
+    if [[ $uso == serverAuth || -n $scad ]]; then
+        _foglia "$p" client intermedia "$uso" DNS:client.lab $scad
+    fi
     # catena: il file del client ha solo il suo certificato, senza l'intermedia
     if [[ $GUASTI3 == *catena* ]]; then cp "$p/client.crt" "$p/client.pem"
     else cat "$p/client.crt" "$p/intermedia.crt" >"$p/client.pem"; fi
