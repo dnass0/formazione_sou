@@ -116,7 +116,7 @@ Nel terzo caso c'è un rinvio: verso quale porta? E cosa offre `curl` con ALPN q
 > **Lo scenario.** È il primo lavoro su ogni sito che va in produzione: il certificato sul bilanciatore, HTTP rimandato a HTTPS, HTTP/2 acceso.
 > - **Rinvio permanente**: `301 Moved Permanently` o `308 Permanent Redirect`; il browser lo ricorda. Con `308` il client deve ripetere la richiesta con lo stesso metodo (un `POST` resta un `POST`).
 >
-> **Perché conta.** Un rinvio sbagliato fa un giro infinito fra HTTP e HTTPS; un ALPN dimenticato lascia tutti i client su HTTP/1.1 senza che nessuno se ne accorga.
+> **Perché conta.** Un rinvio sbagliato fa un giro infinito fra HTTP e HTTPS; un ALPN che non offre `h2` lascia tutti i client su HTTP/1.1 senza che nessuno se ne accorga. HAProxy dalla versione 2.8, se sul `bind` HTTPS non scrivi `alpn`, offre da solo `h2,http/1.1` (`/usr/share/doc/haproxy/configuration.txt`, parola chiave `alpn`); molti altri server, e le versioni più vecchie, no.
 
 **Compito.** `p2.sh` fa tutto quello che faceva il tuo `p2.sh` della lezione 2 (rete, server, bilanciatore di strato 7 con le stesse regole), e in più:
 

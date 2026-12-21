@@ -516,7 +516,8 @@ _tls_chi18() {
     o=$(printf 'GET / HTTP/1.1\r\nHost: www.lab\r\nConnection: close\r\n\r\n' |
         ip netns exec cli timeout 5 openssl s_client -connect "10.$X.18.1:443" -servername www.lab \
             -CAfile /run/lab-web/tls/radice.crt -verify_return_error -brief -ign_eof 2>&1)
-    printf '%s %s\n' "$(sed -n 's/^Peer certificate: O = \([a-z0-9]*\),.*/\1/p' <<<"$o" | head -n 1)" \
+    # OpenSSL 3.0 stampa «O = web1, CN = …», dalla 3.2 «O=web1, CN=…»
+    printf '%s %s\n' "$(sed -n 's/^Peer certificate: O *= *\([a-z0-9]*\),.*/\1/p' <<<"$o" | head -n 1)" \
         "$(grep -E '^web[123]$' <<<"$o" | tail -n 1)"
 }
 
