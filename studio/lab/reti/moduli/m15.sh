@@ -349,11 +349,15 @@ variante_15_3() {
 # (le crea se mancano); lascia FILE.signed e dsset-ZONA.
 _firma() {
     local z=$1 d=$2 f=$3
-    if ! ls "$d"/K"$z".+*.key >/dev/null 2>&1; then
+    # i file delle chiavi si chiamano K<zona>+<algoritmo>+<id>.key, e la zona
+    # finisce già con il punto (Klab.+013+20895.key)
+    if ! ls "$d"/K"$z"+*.key >/dev/null 2>&1; then
         dnssec-keygen -q -K "$d" -a ECDSAP256SHA256 -f KSK "$z" >/dev/null
         dnssec-keygen -q -K "$d" -a ECDSAP256SHA256 "$z" >/dev/null
     fi
-    (cd "$d" && dnssec-signzone -q -S -K "$d" -d "$d" -o "$z" ${4:+-s "$4"} ${5:+-e "$5"} -f "$f.signed" "$f" >/dev/null 2>&1)
+    # con le date date (firme già scadute) serve -P: senza, dnssec-signzone
+    # ricontrolla la zona firmata, la trova scaduta e non scrive niente
+    (cd "$d" && dnssec-signzone -q -S ${4:+-P} -K "$d" -d "$d" -o "$z" ${4:+-s "$4"} ${5:+-e "$5"} -f "$f.signed" "$f" >/dev/null 2>&1)
 }
 
 # La gerarchia firmata: lab. firmata dal kit (il suo DS è l'ancora del risolutore);
@@ -373,7 +377,11 @@ _gerarchia_firmata() { # [auth]
     fi
     _registro_lab
     _named tld lab. lab.zona.signed
-    _unbound ris "$d/dsset-lab."
+    # l'ancora è del risolutore: una copia sua del DS di lab., che il registro
+    # non riscrive quando rifirma lab.
+    mkdir -p "$(_dir15 ris)"
+    cp "$d/dsset-lab." "$(_dir15 ris)/ancora-lab"
+    _unbound ris "$(_dir15 ris)/ancora-lab"
     sleep 1
 }
 # _registro_lab: rifà la zona lab. con i DS che ha ricevuto (file ds-azienda) e la rifirma
@@ -469,7 +477,7 @@ _guasto_15_3() {
                 dnssec-keygen -q -K "$tmp" -a ECDSAP256SHA256 -f KSK azienda.lab. >/dev/null
                 dnssec-dsfromkey "$tmp"/Kazienda.lab.+*.key >"$dt/ds-azienda" 2>/dev/null
                 rm -rf "$tmp"; _registro_lab; _ricarica tld ;;
-            ancora) sed -i -E 's/([0-9A-F]{8})$/00000000/' "$dt/dsset-lab."
+            ancora) sed -i -E 's/([0-9A-F]{8})$/00000000/' "$(_dir15 ris)/ancora-lab"
                     kill "$(cat "$(_dir15 ris)/unbound.pid")" 2>/dev/null; sleep 0.5
                     ip netns exec ris unbound -c "$(_dir15 ris)/unbound.conf" </dev/null >/dev/null 2>&1 ;;
         esac

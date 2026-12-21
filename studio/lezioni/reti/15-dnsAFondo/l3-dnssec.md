@@ -48,7 +48,7 @@ cat dati/variante.txt
 sudo ip netns exec cli dig @10.X.53.3 www.azienda.lab +dnssec +norecurse   # cosa c'è in più nella risposta?
 sudo ip netns exec cli dig @10.X.53.3 azienda.lab DNSKEY +norecurse         # quante chiavi? cosa dicono i numeri 256 e 257?
 sudo ip netns exec cli dig @10.X.53.2 azienda.lab DS +norecurse             # chi pubblica il DS di azienda.lab.?
-sudo cat /run/lab-dns/tld/dsset-lab.                                         # l'ancora del risolutore
+sudo cat /run/lab-dns/ris/ancora-lab                                         # l'ancora del risolutore: una copia del DS di lab.
 sudo ip netns exec cli dig www.azienda.lab                                   # c'è il flag ad?
 sudo sed -i 's/80\.P$/80.250/' /run/lab-dns/auth/azienda.zona.signed         # posta ha un indirizzo falso, con la firma vecchia
 sudo kill -HUP $(sudo cat /run/lab-dns/auth/named.pid)
