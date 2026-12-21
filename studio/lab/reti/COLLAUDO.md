@@ -176,13 +176,13 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 04.1.3 Costruisci | **non collaudato**, stesso motivo; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | —; VM: 9, 44 | — |
 | 04.1.4 Guasto | **non collaudato**, stesso motivo; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — il correttore ora aspetta l'annuncio di rt e la fine del DAD (fino a 15 s) | —; VM: 2, 5, 3, 1 (i quattro guasti) | — |
 | 05.1.0 Previsioni | a mano, con Claude | — | — |
-| 05.1.1 Previsione del filo | container: sequenza giusta (11 segmenti) passa, chiusura in tre bocciata | 4, 91 | prova sulla VM (server e client in Python con pause fisse: controllare che la sequenza resti stabile anche lì) |
-| 05.1.2 Risposte | container: letture con `ss` passano, porta del server al posto dell'effimera bocciata | 4, 91 | prova sulla VM |
-| 05.1.3 Risposte | container: misure dal client con `ncat` passano, «rifiutata» scambiata per «scartata» bocciata | 4, 91 | prova sulla VM |
-| 05.2.1 Byte a byte | container: lettura giusta (Python) passa, lunghezza UDP senza intestazione bocciata | 4, 91 | prova sulla VM |
-| 05.2.2 Costruisci | container: giusta passa, servizio in ascolto su tutti gli indirizzi bocciato | 4, 91 | prova sulla VM con `ncat` di Rocky (`-c`, eco UDP con `-e /bin/cat`) |
-| 05.2.3 Riga | container: filtro di `ss` per stato e porta passa, `grep` (conta anche CLOSE-WAIT) bocciato | 4, 91 | prova sulla VM |
-| 05.2.4 Guasto | container: le quattro cause provate, non riparata bocciata, riparata passa | 4, 91, 6, 2 | prova sulla VM; manca la prova «rete rifatta da capo» (stesso meccanismo del 03.3.2, collaudato lì) |
+| 05.1.1 Previsione del filo | container: sequenza giusta (11 segmenti) passa, chiusura in tre bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — 05.1.2: l'ascolto UDP del kit ora è un socket Python (ncat 7.92 rifiuta -k con -u) | 4, 91; VM: 4, 91 | — |
+| 05.1.2 Risposte | container: letture con `ss` passano, porta del server al posto dell'effimera bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — 05.1.2: l'ascolto UDP del kit ora è un socket Python (ncat 7.92 rifiuta -k con -u) | 4, 91; VM: 4, 91 | — |
+| 05.1.3 Risposte | container: misure dal client con `ncat` passano, «rifiutata» scambiata per «scartata» bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — 05.1.2: l'ascolto UDP del kit ora è un socket Python (ncat 7.92 rifiuta -k con -u) | 4, 91; VM: 4, 91 | — |
+| 05.2.1 Byte a byte | container: lettura giusta (Python) passa, lunghezza UDP senza intestazione bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 4, 91; VM: 4, 91 | — |
+| 05.2.2 Costruisci | container: giusta passa, servizio in ascolto su tutti gli indirizzi bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 4, 91; VM: 4, 91 | — |
+| 05.2.3 Riga | container: filtro di `ss` per stato e porta passa, `grep` (conta anche CLOSE-WAIT) bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 4, 91; VM: 4, 91 | — |
+| 05.2.4 Guasto | container: le quattro cause provate, non riparata bocciata, riparata passa; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 4, 91, 6, 2; VM: 6, 4, 2, 1 (i quattro guasti) | — |
 | 06.1.0 Previsioni | a mano, con Claude | — | — |
 | 06.1.1 Previsione del filo | container: DORA (client nuovo) e Request-Ack (client che ricorda) passano, sequenze sbagliate bocciate | 8, 21 | prova sulla VM (`dhclient` 4.4 di Rocky: messaggio di INIT-REBOOT) |
 | 06.1.2 Costruisci | container: giusta passa, senza prenotazione bocciata | 8, 21, 7, 4 | prova sulla VM |

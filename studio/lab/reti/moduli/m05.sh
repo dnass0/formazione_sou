@@ -74,7 +74,9 @@ prepara_05_1() {
     _coppia "$x"
     # problema 2: servizi diversi sul server
     ip netns exec server setsid ncat -l -k 127.0.0.1 "$PL" </dev/null >/dev/null 2>&1 &
-    ip netns exec server setsid ncat -u -l -k "$PU" </dev/null >/dev/null 2>&1 &
+    # ncat 7.92 di Rocky non tiene aperto l'ascolto UDP con -k: un socket UDP fermo, in Python
+    ip netns exec server setsid python3 -c "import socket, time
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.bind(('0.0.0.0', $PU)); time.sleep(100000)" </dev/null >/dev/null 2>&1 &
     ip netns exec server setsid python3 -c "import socket, time
 s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('0.0.0.0', $PB)); s.listen($BL)
 c = []
