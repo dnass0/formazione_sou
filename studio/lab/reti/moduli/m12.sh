@@ -95,6 +95,28 @@ ospf_attendi() {
 
 # prova_strada_entro SECONDI NS IP "ATTESA": come prova_strada, ma lascia a OSPF il
 # tempo di ricalcolare le rotte (riprova finché la strada è quella attesa)
+# ospf_stabile MAX NS...: aspetta (fino a MAX secondi) che le rotte OSPF dei router
+# dati restino uguali per 7 secondi di fila. Quando la rete cambia spesso FRR
+# rimanda i ricalcoli (SPF), fino a 5 s l'uno dall'altro: le prime rotte che
+# compaiono non sono per forza quelle finali.
+ospf_stabile() {
+    local fine=$((SECONDS + $1)) ns ora prima='' fermo=0
+    shift
+    while ((SECONDS < fine)); do
+        ora=''
+        for ns in "$@"; do ora+="$ns $(ip -n "$ns" route show proto ospf 2>/dev/null)"$'\n'; done
+        if [[ $ora == "$prima" ]]; then
+            fermo=$((fermo + 1))
+            ((fermo >= 7)) && return 0
+        else
+            fermo=0
+        fi
+        prima=$ora
+        sleep 1
+    done
+    return 1
+}
+
 prova_strada_entro() {
     local fine=$((SECONDS + $1)) s
     while :; do
@@ -284,8 +306,16 @@ p_12_1_2() {
     uguale "il BDR scritto negli Hello è r$BDR2" "$x.0.$BDR2" "$(campo_hello " $riga" bdr)"
     riga=$(grep "^$x\.0\.$MAI2 " <<<"$righe")
     uguale "r$MAI2 non può mai diventare DR (priorità 0)" 0 "$(campo_hello " $riga" prio)"
+    # sulle LAN i tempi sono quelli di fabbrica (un Hello ogni 10 s): si ascoltano
+    # le tre LAN insieme per 11 secondi, così un Hello, se c'è, si vede di sicuro
+    local -a pid=()
     for n in 1 2 3; do
-        ospf_cattura "r$n" lan 2 "$BASE/lan$n.pcap"
+        cattura_avvia "r$n" lan "$BASE/lan$n.pcap" ip proto 89
+        pid+=("$CATTURA_PID")
+    done
+    sleep 11
+    kill "${pid[@]}" 2>/dev/null; wait "${pid[@]}" 2>/dev/null
+    for n in 1 2 3; do
         uguale "nessun pacchetto OSPF verso la LAN di r$n" 0 "$(tcpdump -nn -r "$BASE/lan$n.pcap" 2>/dev/null | wc -l)"
     done
     prova_raggiunge h1 "$x.3.10" "h3"
@@ -457,7 +487,7 @@ p_12_2_1() {
         pulisci_rete
         return
     fi
-    sleep 2
+    ospf_stabile 60 r1 r2 r3 r4 r5 || nota "le rotte OSPF cambiavano ancora dopo 60 secondi"
     for n in 2 3 4 5; do
         v=$(leggi_risposta "strada_r$n")
         if [[ -z $v ]]; then boccia "strada_r$n" "manca la riga «strada_r$n: ...» in risposte.txt"; continue; fi
@@ -624,7 +654,8 @@ p_12_3_2() {
     uguale "r1 non impara la sua stessa uscita da OSPF" no "$(rotta_ospf r1 default)"
     vero "r3 raggiunge internet (192.0.2.1)" raggiunge r3 192.0.2.1
     vero "h1 raggiunge internet (192.0.2.1)" raggiunge h1 192.0.2.1
-    ospf_cattura r1 isp 3 "$BASE/isp.pcap"
+    # verso isp i tempi sarebbero quelli di fabbrica (un Hello ogni 10 s): 11 secondi
+    ospf_cattura r1 isp 11 "$BASE/isp.pcap"
     uguale "nessun pacchetto OSPF verso isp" 0 "$(tcpdump -nn -r "$BASE/isp.pcap" 2>/dev/null | wc -l)"
     _controlla_riassunto
 }
