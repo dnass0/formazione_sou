@@ -153,12 +153,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 01.1.3 Riga | container: filtro giusto passa, filtro solo `icmp` bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 7, 123; VM: 7, 123 | — |
 | 01.1.4 Costruisci | container: giusta passa, con inoltro e rotte (alfa raggiunge beta) bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 7, 123; VM: 7, 123 | — |
 | 02.1.0 Previsioni | a mano, con Claude | — | — |
-| 02.1.1 Costruisci | container: giusta passa, porte fuori dal ponte bocciata | 5, 77 | prova sulla VM |
-| 02.1.2 Byte a byte | container: lettura giusta passa, mittente e cercato scambiati bocciata; il seme 5 dà una risposta ARP, il 77 una richiesta | 5, 77 | prova sulla VM |
-| 02.1.3 Risposte | container: giuste passano, centesimi al posto dei secondi bocciati | 5, 77 | prova sulla VM; se dietro l'armadio comparisse un MAC in più (quello del ponte `br1`), avvisare |
-| 02.2.1 Previsione del filo | container: previsione giusta passa, «il terzo vede tutto» bocciata | 5, 77 | prova sulla VM (formato delle righe ARP di `tcpdump -e`) |
-| 02.2.2 Costruisci | container: giusta passa, senza le voci in `h3` bocciata | 5, 77 | prova sulla VM |
-| 02.2.3 Risposte | container: giuste passano, MAC del legittimo bocciato | 5, 77 | prova sulla VM, con `arping` di Rocky |
+| 02.1.1 Costruisci | container: giusta passa, porte fuori dal ponte bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
+| 02.1.2 Byte a byte | container: lettura giusta passa, mittente e cercato scambiati bocciata; il seme 5 dà una risposta ARP, il 77 una richiesta; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
+| 02.1.3 Risposte | container: giuste passano, centesimi al posto dei secondi bocciati; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
+| 02.2.1 Previsione del filo | container: previsione giusta passa, «il terzo vede tutto» bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
+| 02.2.2 Costruisci | container: giusta passa, senza le voci in `h3` bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
+| 02.2.3 Risposte | container: giuste passano, MAC del legittimo bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
 | 03.1.0 Previsioni | a mano, con Claude | — | — |
 | 03.1.1 Risposte | container: risposte calcolate a parte con Python passano, `numero_host` con rete e broadcast bocciato | 3, 58 | prova sulla VM |
 | 03.1.2 Byte a byte | container: lettura giusta (calcolata a parte con Python) passa, lunghezza dell'intestazione in parole bocciata; checksum sbagliata nel seme 3, giusta nel 58 | 3, 58 | prova sulla VM |
