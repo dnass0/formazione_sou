@@ -115,8 +115,11 @@ p_09_2_1() {
     dove || return
     _tempo
     if [[ $(macchina) == reti-b ]]; then
-        vero "/srv/prova è esportata solo a 192.168.57.0/24, in sola lettura" bash -c \
-            "exportfs -v | tr -d '\n' | sed 's/)/)\n/g' | grep -E '^/srv/prova[[:space:]]+192\.168\.57\.0/24\(' | grep -q '[(,]ro[,)]' && ! exportfs -v | grep -A1 '^/srv/prova' | grep -q '192\.168\.56\.'"
+        local c
+        c=$(_clienti_export /srv/prova)   # del modulo 08: «client opzioni», una riga per client
+        uguale "/srv/prova è esportata solo alla rete 192.168.57.0/24 e a reti (192.168.56.10)" "192.168.56.10 192.168.57.0/24" \
+            "$(awk '{print $1}' <<<"$c" | LC_ALL=C sort | paste -sd' ' -)"
+        vero "in sola lettura per tutti e due" bash -c "[[ -n '$c' ]] && ! grep -v '[ ,]ro\(,\|$\)' <<<'$c' | grep -q ."
         vero "c'è il file /srv/prova/esame.txt" test -f /srv/prova/esame.txt
         prova_servizio nfs-server
         vero "nfs passa nella zona della scheda $(scheda57), in modo permanente" bash -c \

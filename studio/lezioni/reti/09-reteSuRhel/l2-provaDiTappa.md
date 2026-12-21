@@ -20,13 +20,14 @@ sudo ./prepara.sh 09 2 --seme N --guasto           # N è in dati/variante.txt
 > [!info] Le ipotesi
 > - Le due VM sono come le hai lasciate alla fine dei moduli 08 e 09.1: le configurazioni fatte lì restano e non vanno rotte.
 > - `reti` è `192.168.57.20`, `reti-b` è `192.168.57.21` sulla rete interna, con i profili della lezione 1.
+> - Il client NFS di Linux, se raggiunge con NFS 4.1 o 4.2 lo stesso server da due indirizzi, riusa la connessione che ha già (`nfs(5)`, opzione `max_connect`). `reti` monta già da `reti-b` attraverso `192.168.56.11` (modulo 08): anche le richieste per `192.168.57.21` arrivano a `reti-b` da `192.168.56.10`. Per questo il compito 1 nomina anche `reti`.
 > - Prima di cominciare, una fotografia delle due VM (sul Mac: `vagrant snapshot save reti prima-della-prova`, e lo stesso per `reti-b`).
 
 ## I compiti
 
 | # | Dove | Compito |
 |---|---|---|
-| 1 | `reti-b` | Esporta `/srv/prova` (crealo, con dentro il file `esame.txt`) **solo** alla rete `192.168.57.0/24`, in sola lettura. Il servizio NFS parte all'avvio e firewalld lo lascia passare, in modo permanente, nella zona della scheda della rete interna. |
+| 1 | `reti-b` | Esporta `/srv/prova` (crealo, con dentro il file `esame.txt`), in sola lettura, **solo** alla rete `192.168.57.0/24` e a `reti` (`192.168.56.10`). Il servizio NFS parte all'avvio e firewalld lo lascia passare, in modo permanente, nella zona della scheda della rete interna. |
 | 2 | `reti` | Con autofs e una **mappa diretta**, `/prova/dati` monta `192.168.57.21:/srv/prova` quando qualcuno ci entra. |
 | 3 | `reti-b`, `reti` | Su `reti-b` l'utente `esame`, che entra solo con la chiave dell'utente `rocky` di `reti`, senza password. |
 | 4 | `reti` | Una zona permanente `prova`, per la sola sorgente `192.168.57.21`, che lascia passare solo `ssh`. |
