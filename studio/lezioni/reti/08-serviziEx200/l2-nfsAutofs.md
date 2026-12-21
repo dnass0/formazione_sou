@@ -70,7 +70,7 @@ Il montaggio a mano funziona? Allora la riga di `fstab`: `man 5 fstab` per i cam
 
 </details>
 
-**Dopo.** Chi possiede su `reti-b` un file creato da root su `reti`? E uno creato da `vagrant`? Perché i due utenti devono avere lo stesso UID sulle due macchine perché i permessi tornino?
+**Dopo.** Chi possiede su `reti-b` un file creato da root su `reti`? E uno creato da `rocky`? Perché i due utenti devono avere lo stesso UID sulle due macchine perché i permessi tornino?
 
 ---
 

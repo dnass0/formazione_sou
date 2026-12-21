@@ -28,7 +28,7 @@ sudo ./prepara.sh 09 2 --seme N --guasto           # N è in dati/variante.txt
 |---|---|---|
 | 1 | `reti-b` | Esporta `/srv/prova` (crealo, con dentro il file `esame.txt`) **solo** alla rete `192.168.57.0/24`, in sola lettura. Il servizio NFS parte all'avvio e firewalld lo lascia passare, in modo permanente, nella zona della scheda della rete interna. |
 | 2 | `reti` | Con autofs e una **mappa diretta**, `/prova/dati` monta `192.168.57.21:/srv/prova` quando qualcuno ci entra. |
-| 3 | `reti-b`, `reti` | Su `reti-b` l'utente `esame`, che entra solo con la chiave dell'utente `vagrant` di `reti`, senza password. |
+| 3 | `reti-b`, `reti` | Su `reti-b` l'utente `esame`, che entra solo con la chiave dell'utente `rocky` di `reti`, senza password. |
 | 4 | `reti` | Una zona permanente `prova`, per la sola sorgente `192.168.57.21`, che lascia passare solo `ssh`. |
 | 5 | `reti` | **Guasto a tempo**: accendi la rete del guasto (comando sopra). Da `pc`, il servizio su `sito.esempio`, porta 80, non risponde. Scrivi in `risposte.txt` `namespace:` e `causa:` (una fra `risolutore`, `record`, `nat`, `inoltro`) e riparalo sul posto. Si controlla **prima** del riavvio. |
 | 6 | tutte e due | Riavvia le due macchine. Tutto ciò che hai fatto nei compiti 1-4 deve funzionare ancora. |

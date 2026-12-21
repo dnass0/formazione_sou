@@ -141,7 +141,7 @@ p_09_2_2() {
     fi
 }
 
-# Compito 3 (reti-b): un utente che entra solo con la chiave di vagrant@reti
+# Compito 3 (reti-b): un utente che entra solo con la chiave di rocky@reti
 p_09_2_3() {
     dove || return
     _tempo

@@ -46,10 +46,10 @@ PROVISIONING = <<~SHELL
   # dnsmasq si lancia a mano dentro i namespace, mai come servizio.
   systemctl disable --now dnsmasq 2>/dev/null || true
   mandb -q || true
-  if [ ! -d /home/vagrant/formazione_sou ]; then
-    sudo -u vagrant git clone -q -b #{RAMO} #{REPO} /home/vagrant/formazione_sou
+  if [ ! -d /home/rocky/formazione_sou ]; then
+    sudo -u rocky git clone -q -b #{RAMO} #{REPO} /home/rocky/formazione_sou
   fi
-  grep -q 'lab.log' /home/vagrant/.bashrc || cat >>/home/vagrant/.bashrc <<'EOF2'
+  grep -q 'lab.log' /home/rocky/.bashrc || cat >>/home/rocky/.bashrc <<'EOF2'
 # Registro del terminale del lab di reti: lo legge Claude con
 #   vagrant ssh reti -c 'tail -n 100 ~/lab.log'
 alias registra='script -f -q -a ~/lab.log'
@@ -112,7 +112,7 @@ Vagrant.configure("2") do |config|
       dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
       dnf -y -q install docker-ce docker-ce-cli containerd.io docker-compose-plugin
       systemctl enable --now docker
-      usermod -aG docker vagrant
+      usermod -aG docker rocky
       # kind (Kubernetes in Docker) e kubectl, per il modulo 20: versioni fissate qui
       KIND=v0.33.0 KUBECTL=v1.37.0
       curl -fsSLo /usr/local/bin/kind "https://kind.sigs.k8s.io/dl/$KIND/kind-linux-amd64" && chmod +x /usr/local/bin/kind || echo "ATTENZIONE: kind non scaricato"

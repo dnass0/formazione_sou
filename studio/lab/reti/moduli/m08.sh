@@ -17,7 +17,7 @@ dove() {
     esac
 }
 
-# Come l'utente del lab (vagrant), anche quando il correttore gira con sudo
+# Come l'utente del lab (rocky), anche quando il correttore gira con sudo
 come_utente() { if [[ $UTENTE != root ]]; then sudo -u "$UTENTE" -H "$@"; else "$@"; fi; }
 
 # La scheda della rete solo-host (192.168.56.0/24)

@@ -17,7 +17,7 @@ cat dati/variante.txt
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto la lezione 1. Si lavora nella VM `reti-docker`.
-> - **kind** (*Kubernetes IN Docker*): un cluster Kubernetes i cui nodi sono container Docker. `prepara.sh` crea il cluster `lab`, con un nodo di controllo (`lab-control-plane`) e due di lavoro (`lab-worker`, `lab-worker2`), se non c'è già (la prima volta ci vogliono un paio di minuti), e dà la configurazione di `kubectl` all'utente `vagrant`. I nodi stanno sulla rete Docker `kind`; la VM è il loro router.
+> - **kind** (*Kubernetes IN Docker*): un cluster Kubernetes i cui nodi sono container Docker. `prepara.sh` crea il cluster `lab`, con un nodo di controllo (`lab-control-plane`) e due di lavoro (`lab-worker`, `lab-worker2`), se non c'è già (la prima volta ci vogliono un paio di minuti), e dà la configurazione di `kubectl` all'utente `rocky`. I nodi stanno sulla rete Docker `kind`; la VM è il loro router.
 > - **kubectl** è il client di Kubernetes: `kubectl get`, `describe`, `apply`, `exec`. La documentazione è su kubernetes.io (*Concepts*, *Services, Load Balancing, and Networking*); `kubectl explain RISORSA` la dà anche senza rete.
 > - I pod del kit usano **agnhost**, l'immagine dei test di Kubernetes: `agnhost netexec` è un piccolo server HTTP (la pagina `/hostname` risponde con il nome del pod, `/clientip` con l'indirizzo di chi chiama), `agnhost connect HOST:PORTA` prova ad aprire una connessione TCP ed esce con 0 se ci riesce.
 > - Nel namespace Kubernetes `lab` ci sono il pod `client`, il Deployment `web` (una replica) e i Service `web` e `web-np`: sono descritti in `dati/lab.yaml`. Su quali nodi stanno, e il NodePort, è in `dati/variante.txt`.

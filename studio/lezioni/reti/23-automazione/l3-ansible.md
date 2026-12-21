@@ -20,11 +20,11 @@ cat dati/variante.txt
 > - **Le macchine**: `reti` (`192.168.56.10`) e `reti-b` (`192.168.56.11`), accese tutte e due. Ansible gira su `reti` e comanda tutte e due, compresa `reti` stessa.
 > - **La scheda della rete `192.168.57.0/24`** di ogni macchina ha ancora il profilo del modulo 09 (`lab-statico`, con gli indirizzi `.20` e `.21`). In questa lezione non lo tocchi: le VLAN viaggiano sopra quella scheda, senza cambiarla.
 > - **Ansible**: i pacchetti `ansible-core` e `ansible-collection-ansible-posix` (quest'ultimo ha, fra gli altri, il modulo per firewalld), installati dal provisioning su `reti`. Su `reti-b` basta Python, che c'è già. La documentazione è sulla VM: `ansible-doc NOME_DEL_MODULO`, `ansible-doc -l` per l'elenco. La guida introduttiva ufficiale: <https://docs.ansible.com/ansible/latest/getting_started/>.
-> - **L'utente**: Ansible entra nelle macchine con ssh come `vagrant`, l'utente del lab, che può usare `sudo` senza parola d'ordine.
+> - **L'utente**: Ansible entra nelle macchine con ssh come `rocky`, l'utente del lab, che può usare `sudo` senza parola d'ordine.
 > - `prepara.sh` rifà da capo `dati/`: se lo rilanci, le riparazioni del problema 2 spariscono.
 
 > [!example] Prima di cominciare: l'accesso con la chiave
-> Ansible entra con ssh anche in `reti` stessa, quindi la chiave di `vagrant` su `reti` deve aprire tutte e due le macchine, senza parola d'ordine. Lo hai già fatto nel modulo 08 per l'utente `ospite`; qui serve per `vagrant`. Su `reti`:
+> Ansible entra con ssh anche in `reti` stessa, quindi la chiave di `rocky` su `reti` deve aprire tutte e due le macchine, senza parola d'ordine. Lo hai già fatto nel modulo 08 per l'utente `ospite`; qui serve per `rocky`. Su `reti`:
 >
 > ```sh
 > ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519
@@ -35,7 +35,7 @@ cat dati/variante.txt
 > Dal Mac, `vagrant ssh reti-b`, e lì aggiungi la riga copiata in coda a `~/.ssh/authorized_keys`. Poi, di nuovo su `reti`, entra una volta in ognuna, per accettare l'impronta della macchina:
 >
 > ```sh
-> ssh vagrant@192.168.56.10 true && ssh vagrant@192.168.56.11 'sudo -n true' && echo pronto
+> ssh rocky@192.168.56.10 true && ssh rocky@192.168.56.11 'sudo -n true' && echo pronto
 > ```
 
 ## La mappa
@@ -105,7 +105,7 @@ ansible -i dati/prova.ini reti-b -m ansible.builtin.command -a 'cat /tmp/prova-a
 
 Il secondo giro non deve cambiare niente, e un giro dopo un cambio fatto a mano deve rimettere lo stato descritto e applicarlo subito, senza riavvii.
 
-Il correttore gira su `reti`. Toglie da tutte e due le macchine il profilo `lab-vlan70` e le righe di `/etc/hosts` con i due nomi, poi lancia il progetto tre volte, come `vagrant`: dopo il primo giro controlla profilo, indirizzi, zona e nomi su tutte e due, e il ping fra le due sulla VLAN; dopo il secondo controlla che il riepilogo dica `changed=0` per tutte e due; prima del terzo cambia a mano l'indirizzo di `reti-b` nel profilo (e riattiva il profilo), e dopo controlla che indirizzo del profilo e indirizzo applicato siano di nuovo `192.168.70.21/24`.
+Il correttore gira su `reti`. Toglie da tutte e due le macchine il profilo `lab-vlan70` e le righe di `/etc/hosts` con i due nomi, poi lancia il progetto tre volte, come `rocky`: dopo il primo giro controlla profilo, indirizzi, zona e nomi su tutte e due, e il ping fra le due sulla VLAN; dopo il secondo controlla che il riepilogo dica `changed=0` per tutte e due; prima del terzo cambia a mano l'indirizzo di `reti-b` nel profilo (e riattiva il profilo), e dopo controlla che indirizzo del profilo e indirizzo applicato siano di nuovo `192.168.70.21/24`.
 
 **Verifica.** `sudo ../../../verifica.sh 23 3 1`, su `reti`.
 
@@ -152,7 +152,7 @@ file: ...
 - `guasto`: il tipo, una parola fra `variabile`, `gruppo`, `gestore` e `condizione`;
 - `file`: il file da correggere, con il percorso dentro `dati/progetto` (per esempio `templates/vlan80.nmconnection.j2`).
 
-Il correttore gira su `reti`: legge le risposte, toglie da tutte e due le macchine i profili `lab-vlan80` e `lab-servizi` e le righe di `/etc/hosts` con i nomi della VLAN 80, poi lancia il progetto riparato due volte, come `vagrant`, da `dati/progetto`. Dopo il primo giro controlla l'indirizzo di `reti-b` sulla VLAN 80, il ping da `reti` a `10.80.0.1` e la strada che segue; dopo il secondo, che il riepilogo dica `changed=0` per tutte e due.
+Il correttore gira su `reti`: legge le risposte, toglie da tutte e due le macchine i profili `lab-vlan80` e `lab-servizi` e le righe di `/etc/hosts` con i nomi della VLAN 80, poi lancia il progetto riparato due volte, come `rocky`, da `dati/progetto`. Dopo il primo giro controlla l'indirizzo di `reti-b` sulla VLAN 80, il ping da `reti` a `10.80.0.1` e la strada che segue; dopo il secondo, che il riepilogo dica `changed=0` per tutte e due.
 
 **Verifica.** `sudo ../../../verifica.sh 23 3 2`, su `reti`.
 

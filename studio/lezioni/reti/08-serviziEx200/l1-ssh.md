@@ -77,7 +77,7 @@ getenforce
 **Compito.**
 
 - Su `reti-b`: l'utente `ospite`; `sshd` ascolta sulle porte 22 **e** 2222, adesso e dopo un riavvio; SELinux e firewalld (in modo permanente) permettono la 2222; per `ospite` l'autenticazione con password è spenta, per gli altri resta com'è.
-- Su `reti`: l'utente del lab (`vagrant`) ha una coppia di chiavi e la sua pubblica è fra quelle autorizzate di `ospite`.
+- Su `reti`: l'utente del lab (`rocky`) ha una coppia di chiavi e la sua pubblica è fra quelle autorizzate di `ospite`.
 
 Il correttore, su `reti-b`, legge la configurazione effettiva, le porte, SELinux, firewalld e i permessi di `~ospite/.ssh`; su `reti` prova l'accesso con la chiave sulla 2222 e controlla che senza chiave il server non offra la password.
 
