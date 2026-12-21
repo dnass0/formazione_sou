@@ -136,7 +136,7 @@ Una route-map si applica a un vicino in una direzione. Quale direzione ti serve 
 
 **Compito.** `p2.sh` costruisce tutto ciò che costruiva `p1.sh`, più ciò che serve perché il traffico da internet verso `198.51.100.0/24` entri da `isp-a`, e da `isp-b` quando `isp-a` non c'è.
 
-Il correttore segue la strada da `web` verso `uff`, spegne il collegamento fra azienda e `isp-a` e la segue di nuovo. Poi rifà le prove dell'uscita del problema 1.
+Il correttore segue la strada da `web` verso `uff` fino al fornitore da cui entra, spegne il collegamento fra azienda e `isp-a` e la segue di nuovo. Poi rifà le prove dell'uscita del problema 1.
 
 **Verifica.** `sudo ../../../verifica.sh 13 2 2`
 

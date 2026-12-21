@@ -96,6 +96,7 @@ I transiti hanno `.1` sul router con il numero più basso e `.2` sull'altro; gli
 > **Lo scenario.** Quando un fornitore dice «non riceviamo il vostro prefisso», la prova che conta è una cattura degli UPDATE sul collegamento: cosa è stato annunciato davvero, con quale AS path e quale next hop.
 > - **Cosa ripete BGP**: a differenza di OSPF, BGP non rimanda periodicamente le strade. Le manda una volta, all'apertura della sessione o quando cambiano; poi passano solo keepalive.
 > - **Una strada passata avanti**: un router eBGP che annuncia una strada imparata da un altro AS aggiunge davanti all'AS path il proprio numero, e scrive come next hop il proprio indirizzo sul cavo.
+> - **A chi la passa**: a tutti i vicini eBGP. La RFC 4271 non vieta di rimandarla anche al vicino da cui l'ha imparata, e FRR lo fa. Chi la riceve trova il proprio AS nell'AS path e la scarta: è il controllo degli anelli.
 >
 > **Perché conta.** Chi sa prevedere un UPDATE sa anche leggerlo, e trova al primo colpo l'annuncio sbagliato.
 
@@ -120,7 +121,7 @@ Nelle Previsioni, quali messaggi hai visto passare e quali campi aveva l'OPEN? Q
 
 <details><summary>Indizio 2</summary>
 
-`r2` conosce tre LAN: quali annuncia a `r1`? E `r1`, quali annuncia a `r2`? Perché non gli rimanda quelle che ha imparato da lui?
+`r2` conosce tre LAN: quali annuncia a `r1`? E `r1`, che da `r2` ha imparato due LAN, quali annuncia a `r2`, e con quale AS path? Cosa ne fa `r2`?
 
 </details>
 
@@ -171,7 +172,7 @@ Una sessione alla volta: `r1`–`r2`, poi `r2`–`r3`. Cosa dice `show bgp summa
 
 </details>
 
-**Dopo.** Che AS path ha la LAN di `r3` vista da `r1`? Se `r1` e `r3` fossero collegati anche direttamente, quale strada sceglierebbe `r1`, e perché? Cosa impedisce a una strada di girare in tondo fra tre AS collegati ad anello?
+**Dopo.** Lancia `tracepath -n` da `h1` verso `h3`: perché il terzo salto non risponde? Da quale indirizzo parte la risposta di `r3`, e `r1` sa dove si trova? Che AS path ha la LAN di `r3` vista da `r1`? Se `r1` e `r3` fossero collegati anche direttamente, quale strada sceglierebbe `r1`, e perché? Cosa impedisce a una strada di girare in tondo fra tre AS collegati ad anello?
 
 ---
 

@@ -81,16 +81,6 @@ bgp_attendi() {
     return 1
 }
 
-# aspetta_senza SECONDI NS PREFISSO: aspetta che NS non abbia più la rotta BGP
-aspetta_senza() {
-    local fine=$((SECONDS + $1))
-    while ((SECONDS < fine)); do
-        [[ $(rotta_proto "$2" "$3" bgp) == no ]] && return 0
-        sleep 1
-    done
-    return 1
-}
-
 # _bgp NS ASN RID "IP:AS..." "RETE...": BGP del kit con i tempi della lezione
 _bgp() {
     local ns=$1 asn=$2 rid=$3 vicini=$4 reti=$5 v r
@@ -204,7 +194,12 @@ p_13_1_2() {
     uguale "r2 si presenta con AS $AS2 e hold 9" "as=$AS2 hold=9" "$(grep " $x\.12\.2 " <<<"$righe" | head -n 1 | grep -o 'as=[0-9]* hold=[0-9]*')"
     uguale "r3 si presenta con AS $AS3 e hold 9" "as=$AS3 hold=9" "$(grep " $x\.23\.2 " <<<"$righe" | head -n 1 | grep -o 'as=[0-9]* hold=[0-9]*')"
     prova_raggiunge h1 "$x.3.10" "h3"
-    prova_strada h1 "$x.3.10" "r1 r2 r3 h3"
+    # r3 risponde al TTL scaduto dall'indirizzo del transito r2-r3, che BGP non
+    # annuncia: r1 non ha una rotta verso quell'indirizzo e lo scarta (rp_filter).
+    # Basta vedere che dopo r1 c'è r2.
+    local s
+    s=$(salti h1 "$x.3.10")
+    uguale "da h1 verso h3 si passa da r1 e poi da r2" "r1 r2" "$(cut -d' ' -f1-2 <<<"$s")"
     prova_raggiunge h3 "$x.1.10" "h1"
 }
 
@@ -317,17 +312,41 @@ _uscita_13() {
     prova_strada_entro 20 uff 192.0.2.1 "azienda isp-b inet"
     ip -n azienda link set dev isp-a up
 }
+# _strada_inizio_entro SECONDI NS IP "ATTESA": i primi salti della strada sono
+# quelli attesi, entro i secondi dati. Da internet verso uff il salto di azienda
+# risponde dal suo indirizzo sul transito (10.X.1.2 o 10.X.2.2), che BGP non
+# annuncia: inet non sa dove sia e lo scarta (rp_filter). Da dove si entra lo
+# dicono già i primi due salti.
+_strada_inizio_entro() {
+    local fine=$((SECONDS + $1)) s n
+    n=$(wc -w <<<"$4")
+    while :; do
+        s=$(salti "$2" "$3" | cut -d' ' -f1-"$n")
+        [[ $s == "$4" ]] && break
+        ((SECONDS < fine)) || break
+        sleep 1
+    done
+    uguale "da $2 verso $3 si passa da: $4" "$4" "$s"
+}
 _entrata_13() {
-    prova_strada_entro 15 web 198.51.100.10 "inet isp-a azienda uff"
+    _strada_inizio_entro 15 web 198.51.100.10 "inet isp-a"
     ip -n azienda link set dev isp-a down
-    prova_strada_entro 20 web 198.51.100.10 "inet isp-b azienda uff"
+    _strada_inizio_entro 20 web 198.51.100.10 "inet isp-b"
     ip -n azienda link set dev isp-a up
 }
 _niente_transito_13() {
     local f
+    local k visto
     for f in isp-a isp-b; do
         ip -n inet link set dev "$f" down
-        if aspetta_senza 20 "$f" 192.0.2.0/24; then
+        # appena il cavo cade la rotta sparisce; quella attraverso azienda, se
+        # azienda fa da transito, arriva un secondo dopo: si guarda per 10 secondi
+        visto=no
+        for k in $(seq 1 10); do
+            sleep 1
+            if [[ $(rotta_proto "$f" 192.0.2.0/24 bgp) == si ]]; then visto=si; break; fi
+        done
+        if [[ $visto == no ]]; then
             passa "senza il collegamento con inet, $f non trova internet attraverso azienda"
         else
             boccia "senza il collegamento con inet, $f non trova internet attraverso azienda" "azienda gli annuncia 192.0.2.0/24: fa da transito"
@@ -371,7 +390,7 @@ _guasto_13_2() {
         case $g in
             preferenza) frr_conf azienda "route-map DA-ISP-A permit 10" "no set local-preference 200" "exit" \
                             "route-map DA-ISP-B permit 10" "set local-preference 200" ;;
-            allungamento) frr_conf azienda "route-map VERSO-ISP-B permit 10" "no set as-path prepend 64510 64510" "exit" \
+            allungamento) frr_conf azienda "route-map VERSO-ISP-B permit 10" "no set as-path prepend" "exit" \
                               "route-map VERSO-ISP-A permit 10" "set as-path prepend 64510 64510" ;;
             perdita) frr_conf azienda "route-map VERSO-ISP-B permit 10" "no match ip address prefix-list NOSTRE" ;;
             entrata) frr_conf azienda "router bgp 64510" "address-family ipv4 unicast" "neighbor $x.2.1 route-map VERSO-ISP-B in" ;;
@@ -507,7 +526,7 @@ p_13_3_2() {
     bgp_attendi 30 "inet 198.51.100.0/24" "inet 203.0.113.0/24"
     uguale "inet impara la rete di intruso da BGP" si "$(rotta_proto inet 203.0.113.0/24 bgp)"
     uguale "nessuno annuncia un pezzo della rete di azienda" no "$(rotta_proto inet 198.51.100.0/25 bgp)"
-    prova_strada_entro 15 web 198.51.100.10 "inet isp-a azienda uff"
+    _strada_inizio_entro 15 web 198.51.100.10 "inet isp-a"
     vero "web raggiunge la rete di intruso" raggiunge web 203.0.113.1
     _niente_transito_13
 }
