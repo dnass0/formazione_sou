@@ -425,6 +425,15 @@ p_11_3_2() {
     done
     uguale "riparata sul posto, non rifatta da capo" si "$ok"
     uguale "il VXLAN resta a MTU 1450" "1450 1450" "$(mtu_di gwA vx0) $(mtu_di gwB vx0)"
+    # i download da soli non bastano: TCP usa l'MSS più piccolo dei due capi, quindi
+    # basta riparare una macchina della coppia perché passino; un ping con DF no
+    local m d
+    for a in a1 a2 b1 b2; do
+        case $a in a*) d=13 ;; *) d=11 ;; esac
+        m=$(mtu_di "$a" eth0)
+        vero "da $a passa verso l'altra sede un ping grande quanto la sua MTU ($m byte), con DF" \
+            in_ns "$a" ping -c1 -W2 -M "do" -s $((m - 28)) "192.168.$X.$d"
+    done
     ka=0
     for a in a1 a2; do
         ka=$((ka + 1)); kb=2

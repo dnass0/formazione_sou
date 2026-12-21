@@ -130,7 +130,7 @@ In `man nft` cerca come si legge e si cambia un'opzione di TCP, e come si chiede
 1. Trova le due macchine con l'MTU sbagliata e scrivile in `risposte.txt` con la chiave `macchine:`, separate da uno spazio (per esempio `macchine: a9 b9`).
 2. Riparale sul posto, senza rifare la rete e senza toccare i gateway.
 
-Il correttore controlla le due macchine, che la rete sia ancora quella del kit e che i VTEP siano rimasti com'erano. Poi controlla che ognuna delle macchine della sede A scarichi i 200000 byte da ognuna di quelle della sede B.
+Il correttore controlla le due macchine, che la rete sia ancora quella del kit e che i VTEP siano rimasti com'erano. Poi controlla che da ogni macchina passi verso l'altra sede un ping con il bit DF grande quanto la sua MTU, e che ognuna delle macchine della sede A scarichi i 200000 byte da ognuna di quelle della sede B.
 
 **Verifica.** `sudo ../../../verifica.sh 11 3 2`
 
