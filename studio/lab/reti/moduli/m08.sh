@@ -56,7 +56,7 @@ prova_servizio() { # UNITÀ: attivo adesso e all'avvio
 # dal file system) e destinazione dei collegamenti di ogni elemento di un albero.
 _elenco_albero() {
     find . -mindepth 1 \( -type d -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM\n' \) -o \
-        -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM %s %l\n' | sort
+        -printf '%P %y %m %TY-%Tm-%Td_%TH:%TM %s %l\n' | LC_ALL=C sort   # stesso ordine con ogni lingua
 }
 
 prepara_08_1() {
@@ -78,7 +78,14 @@ prepara_08_1() {
         (cd /srv/da-copiare && _elenco_albero) >dati/manifesto.txt
         leggimi "Su reti: /srv/da-copiare è pronta (problema 2)."
     else
-        leggimi "Su reti-b: niente da preparare; il lavoro lo fai tu."
+        # La box di Vagrant spegne la password per tutti; un server installato da ISO la lascia
+        # accesa. La si riaccende per gli altri utenti: così il blocco Match per ospite serve davvero.
+        # Il file viene prima degli altri di sshd_config.d, e in sshd vince il primo valore letto.
+        printf '# lab di reti (prepara.sh 08 1): password accesa per gli utenti senza un Match\nPasswordAuthentication yes\n' \
+            >/etc/ssh/sshd_config.d/01-lab-reti.conf
+        sshd -t && systemctl reload sshd
+        leggimi "Su reti-b: la password di SSH ora è accesa per tutti, come su un server installato da ISO" \
+            "  (file /etc/ssh/sshd_config.d/01-lab-reti.conf). Il resto del lavoro lo fai tu."
     fi
     variante "Problemi su due macchine: reti ($RETI) e reti-b ($RETI_B). Lancia il correttore su tutte e due."
 }

@@ -6,6 +6,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 
 ## Da verificare sulla VM, per tutti i moduli
 
+- La box `openlogic/rockylinux-9` è costruita senza documentazione: 113 pacchetti già presenti (bash, coreutils, chrony, NetworkManager, tcpdump, man-pages...) non avevano le pagine di manuale. Il provisioning ora li aggiorna o reinstalla (21/12). Su Rocky `tcpdump` è in sezione 8, non 1: corrette le citazioni.
 - Tutti i moduli sono caricati insieme da `prepara.sh` e `verifica.sh`: una funzione con lo stesso nome in due moduli vince l'ultimo caricato (il `_dig` di m15 rompeva il 07.1.2, 21/12). Controllo prima di ogni consegna: `grep -ohE '^[A-Za-z_][A-Za-z0-9_]*\(\)' lib/*.sh moduli/*.sh | sort | uniq -d` deve stampare solo `cavo()` (la seconda copia è dentro un testo generato in m10).
 - **Fatto il 21/12 sulla VM** (Rocky 9.8, kernel 5.14.0-741, bash 5.1.8, iputils 20210202, tcpdump 4.99.0, iproute 6.17): il provisioning installa tutti i pacchetti; la box usa l'utente `rocky` (non `vagrant`), corretto in `Vagrantfile` e nelle lezioni; dopo il primo `vagrant up` serve `vagrant reload reti` perché `kernel-modules-extra` porta un kernel nuovo (poi `netem` si carica); le schede si chiamano `eth0`, `eth1`, `eth2`.
 - **Guasto trovato e corretto il 21/12:** sul kernel di Rocky 9 `ip link add eth0 netns X type veth ...` fallisce con «File exists», perché il nome della prima estremità si controlla nel namespace da cui si lancia il comando (e la VM ha già `eth0`, `eth1`, `eth2`). Il kit ora crea i cavi con `ip -n X link add ...`. Lo studente può incontrare lo stesso errore: nel problema 01.1.4 c'è un indizio in più.
@@ -33,7 +34,7 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 |---|---|---|
 | `ip-netns(8)` | `exec`, `-n` (in `ip(8)`) | da verificare sulla VM |
 | `ip-link(8)` | il tipo `veth` e lo spostamento in un namespace (`netns`) | da verificare sulla VM |
-| `tcpdump(1)` | stampa dell'intestazione di collegamento, stampa in esadecimale, lettura da file | da verificare sulla VM |
+| `tcpdump(8)` | stampa dell'intestazione di collegamento, stampa in esadecimale, lettura da file | da verificare sulla VM |
 | `pcap-filter(7)` | campi ICMP (`icmp[...]`), nomi simbolici dei tipi, `and` | da verificare sulla VM |
 | `/etc/protocols` | presenza del file e della riga `icmp` | da verificare sulla VM |
 | `ip-link(8)` | `address` (MAC), `master`, il tipo `bridge` e `ageing_time` (unità di misura), `arp off` | da verificare sulla VM |
@@ -198,8 +199,8 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 07.2.3 Costruisci | container: giusta passa, web senza gateway bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 12, 40; VM: 12, 40 | — |
 | 07.2.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 12, 40, 1, 9; VM: 10, 2, 9, 1 (i quattro guasti); rete rifatta bocciata | — |
 | 08.1.0 Previsioni | a mano, con Claude | — | — |
-| 08.1.1 Sistema | **non collaudato**: il container non ha systemd, SELinux, firewalld né due VM | — | da collaudare sulla VM: soluzione giusta e una senza `semanage` (o senza firewalld), su reti e reti-b |
-| 08.1.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: `rsync` in modalità archivio passa, `scp` semplice bocciato |
+| 08.1.1 Sistema | **non collaudato**: il container non ha systemd, SELinux, firewalld né due VM; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — senza semanage bocciata; senza Match bocciata (prepara ora riaccende la password per gli altri su reti-b: la box la spegneva per tutti); riavvio: vedi fine modulo | —; VM: reti + reti-b | — |
+| 08.1.2 Sistema | **non collaudato**, stesso motivo; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — scp -r e rsync senza barra finale bocciati; _elenco_albero ordina con LC_ALL=C (prima l'ordine cambiava con la lingua) | —; VM: reti + reti-b | — |
 | 08.2.1 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM, anche dopo il riavvio di reti |
 | 08.2.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: mappa con `*`/`&` passa, una riga per utente bocciata |
 | 08.2.3 Sistema | **non collaudato**, stesso motivo; la lettura di `exportfs -v` è provata nel container su righe d'esempio (righe corte, cartella lunga su una riga a sé, più client, `all_squash` contro `no_all_squash`) | — | da collaudare sulla VM: esportazione a un solo client con `ro` e `all_squash` passa, esportazione a tutta la rete bocciata |

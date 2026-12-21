@@ -123,7 +123,7 @@ Hai messo gli indirizzi ma il ping non va? Guarda lo stato delle interfacce con 
 
 > [!info] Il contesto
 > **Lo scenario.** Quando una rete non va, si cattura il traffico e lo si legge. È il primo strumento di chi fa reti, dall'helpdesk all'ingegnere di rete.
-> - **`tcpdump`** (*TCP dump*, «scarico di TCP»: nato nel 1988 per studiare la congestione di TCP): legge i pacchetti da un'interfaccia o da un file e li stampa. Pagine `tcpdump(1)` e `pcap-filter(7)`.
+> - **`tcpdump`** (*TCP dump*, «scarico di TCP»: nato nel 1988 per studiare la congestione di TCP): legge i pacchetti da un'interfaccia o da un file e li stampa. Pagine `tcpdump(8)` e `pcap-filter(7)`.
 > - **pcap** (*packet capture*): il formato dei file con i pacchetti registrati. Lo leggono `tcpdump`, `tshark` e Wireshark.
 > - **Incapsulamento** (dal latino *capsula*, «piccola scatola»: chiudere qualcosa in una scatola): ogni strato mette i dati dello strato sopra dentro la sua busta, con un'intestazione propria davanti. Il ping è un messaggio **ICMP** (*Internet Control Message Protocol*), dentro un pacchetto **IP**, dentro un **frame Ethernet**.
 > - **Frame** (inglese, «telaio, cornice»): l'unità di dati dello strato di collegamento, Ethernet qui.

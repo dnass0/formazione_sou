@@ -35,6 +35,13 @@ PROVISIONING = <<~SHELL
   dnf -y -q install epel-release
   # python3-scapy e ShellCheck arrivano da EPEL; con strict=0 un pacchetto mancante non ferma gli altri.
   dnf -y -q --setopt=strict=0 install #{PACCHETTI} || true
+  # La box è costruita senza documentazione: i pacchetti già presenti (bash, coreutils, chrony,
+  # NetworkManager, tcpdump...) non hanno le pagine di manuale. Si aggiornano (o reinstallano) quelli
+  # a cui mancano: all'esame c'è solo la documentazione locale.
+  mancano() { rpm -qa --qf '[%{=NAME} %{FILENAMES}\\n]' | awk '$2 ~ "^/usr/share/man/"' | while read -r p f; do [ -e "$f" ] || echo "$p"; done | sort -u; }
+  m=$(mancano); [ -z "$m" ] || dnf -y -q upgrade $m >/dev/null 2>&1 || true
+  m=$(mancano); [ -z "$m" ] || dnf -y -q reinstall $m >/dev/null 2>&1 || true
+  mandb -q || true
   for p in tcpdump dnsmasq nft ncat dhclient chronyc; do
     command -v $p >/dev/null || echo "ATTENZIONE: manca $p"
   done

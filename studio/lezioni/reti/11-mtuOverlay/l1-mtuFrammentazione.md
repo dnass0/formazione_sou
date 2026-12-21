@@ -19,7 +19,7 @@ cat dati/variante.txt
 > - Hai fatto la Tappa 1, in particolare il modulo 03 (IPv4, ICMP, TTL e `tracepath`) e il modulo 05 (TCP).
 > - Le macchine sono namespace della VM «reti», come nella Tappa 1. In quelle del kit IPv6 è spento.
 > - Si parla solo di IPv4. In IPv6 i router non frammentano mai: ci torni nel «Dopo» del problema 1.
-> - Le pagine sono `ip-link(8)` (l'MTU è un attributo di ogni interfaccia), `ping(8)`, `tracepath(8)` e `tcpdump(1)`. I campi della frammentazione sono nella RFC 791, sezione 3.1, e il meccanismo che avvisa il mittente è nella RFC 1191.
+> - Le pagine sono `ip-link(8)` (l'MTU è un attributo di ogni interfaccia), `ping(8)`, `tracepath(8)` e `tcpdump(8)`. I campi della frammentazione sono nella RFC 791, sezione 3.1, e il meccanismo che avvisa il mittente è nella RFC 1191.
 
 ## La mappa
 
