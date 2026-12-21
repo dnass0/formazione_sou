@@ -38,8 +38,8 @@ for riga in sys.stdin:
 ' "$mappa" "$2"
 }
 
-# _dig DA SERVER NOME TIPO [OPZIONI...]: la domanda, fatta dal namespace DA
-_dig() {
+# _dig15 DA SERVER NOME TIPO [OPZIONI...]: la domanda, fatta dal namespace DA
+_dig15() {
     local da=$1 srv=$2 n=$3 t=$4
     shift 4
     ip netns exec "$da" dig "@$srv" "$n" "$t" +time=2 +tries=1 "$@" 2>/dev/null
@@ -213,7 +213,7 @@ p_15_1_1() {
     pulisci_rete; _pulisci_15
     _gerarchia
     cattura_avvia ris eth0 "$BASE/dns.pcap" udp port 53
-    _dig cli "10.$X.53.4" www.azienda.lab A >/dev/null
+    _dig15 cli "10.$X.53.4" www.azienda.lab A >/dev/null
     sleep 1
     cattura_ferma
     confronta_filo "le domande e le risposte per www.azienda.lab" "$f" "$(filo_dns15 "$BASE/dns.pcap" www.azienda.lab)"
@@ -223,19 +223,19 @@ p_15_1_1() {
 # I controlli della zona di azienda.lab. sul server SERVER (problemi 1.2, 2.x, 3.x)
 _controlli_zona() {
     local srv=$1 o x=10.$X
-    o=$(_dig cli "$srv" www.azienda.lab A +norec)
+    o=$(_dig15 cli "$srv" www.azienda.lab A +norec)
     uguale "www: risposta con autorità" "noerror si" "$(dig_stato "$o") $(dig_flag "$o" aa)"
     uguale "www: l'indirizzo" "www.azienda.lab. A $x.80.$W" "$(dig_risposte "$o" | head -n 1)"
     uguale "www: il TTL" 300 "$(dig_ttl "$o")"
-    o=$(_dig cli "$srv" posta.azienda.lab A +norec)
+    o=$(_dig15 cli "$srv" posta.azienda.lab A +norec)
     uguale "posta: l'indirizzo" "posta.azienda.lab. A $x.80.$P" "$(dig_risposte "$o" | head -n 1)"
-    o=$(_dig cli "$srv" azienda.lab MX +norec)
+    o=$(_dig15 cli "$srv" azienda.lab MX +norec)
     uguale "lo scambiatore di posta" "azienda.lab. MX $PRI posta.azienda.lab." "$(dig_risposte "$o" | head -n 1)"
-    o=$(_dig cli "$srv" intranet.azienda.lab A +norec)
+    o=$(_dig15 cli "$srv" intranet.azienda.lab A +norec)
     uguale "intranet è un alias di www" "intranet.azienda.lab. CNAME www.azienda.lab." "$(dig_risposte "$o" | head -n 1)"
-    o=$(_dig cli "$srv" azienda.lab SOA +norec)
+    o=$(_dig15 cli "$srv" azienda.lab SOA +norec)
     uguale "la zona ha il suo SOA, con autorità" "noerror si" "$(dig_stato "$o") $(dig_flag "$o" aa)"
-    o=$(_dig cli "$srv" nonce.azienda.lab A +norec)
+    o=$(_dig15 cli "$srv" nonce.azienda.lab A +norec)
     uguale "un nome che non c'è: NXDOMAIN con autorità" "nxdomain si" "$(dig_stato "$o") $(dig_flag "$o" aa)"
 }
 
@@ -245,9 +245,9 @@ p_15_1_2() {
     for n in sw radice tld auth ris cli; do esiste_ns "$n" || { boccia "il namespace $n esiste" "non c'è"; return; }; done
     sleep 1
     _controlli_zona "$x.53.3"
-    o=$(_dig cli "$x.53.3" www.esempio.lab A)
+    o=$(_dig15 cli "$x.53.3" www.esempio.lab A)
     uguale "auth non fa ricorsione per i nomi degli altri" refused "$(dig_stato "$o")"
-    o=$(_dig cli "$x.53.4" www.azienda.lab A)
+    o=$(_dig15 cli "$x.53.4" www.azienda.lab A)
     uguale "cli risolve www.azienda.lab attraverso il risolutore" "www.azienda.lab. A $x.80.$W" "$(dig_risposte "$o" | head -n 1)"
 }
 
@@ -287,18 +287,18 @@ p_15_2_1() {
     local n o x=10.$X
     for n in sw radice tld auth ris cli; do esiste_ns "$n" || { boccia "il namespace $n esiste" "non c'è"; return; }; done
     sleep 1
-    o=$(_dig cli "$x.53.4" www.azienda.lab A)
+    o=$(_dig15 cli "$x.53.4" www.azienda.lab A)
     uguale "cli: www.azienda.lab attraverso il risolutore" "www.azienda.lab. A $x.80.$W" "$(dig_risposte "$o" | head -n 1)"
     uguale "il risolutore dice di fare ricorsione" si "$(dig_flag "$o" ra)"
     uguale "la risposta del risolutore non è autoritativa" no "$(dig_flag "$o" aa)"
-    o=$(_dig cli "$x.53.4" azienda.lab MX)
+    o=$(_dig15 cli "$x.53.4" azienda.lab MX)
     uguale "cli: lo scambiatore di posta" "azienda.lab. MX $PRI posta.azienda.lab." "$(dig_risposte "$o" | head -n 1)"
-    o=$(_dig radice "$x.53.4" www.azienda.lab A)
+    o=$(_dig15 radice "$x.53.4" www.azienda.lab A)
     uguale "il risolutore non risponde a chi non è cli" refused "$(dig_stato "$o")"
     # la cache: la seconda domanda per lo stesso nome non arriva più ad auth
-    _dig cli "$x.53.4" posta.azienda.lab A >/dev/null
+    _dig15 cli "$x.53.4" posta.azienda.lab A >/dev/null
     cattura_avvia ris eth0 "$BASE/cache.pcap" udp port 53 and host "$x.53.3"
-    _dig cli "$x.53.4" posta.azienda.lab A >/dev/null
+    _dig15 cli "$x.53.4" posta.azienda.lab A >/dev/null
     sleep 1
     cattura_ferma
     uguale "la seconda domanda per posta.azienda.lab non arriva ad auth (cache)" 0 "$(tcpdump -nn -r "$BASE/cache.pcap" 2>/dev/null | wc -l)"
@@ -327,13 +327,13 @@ p_15_2_2() {
     uguale "le due cause" "$GUASTI2" "$c"
     uguale "riparata sul posto, non rifatta da capo" si "$(_alias_intatti sw radice tld auth ris cli)"
     esiste_ns ris || return
-    o=$(_dig cli "$x.53.2" azienda.lab NS +norec)
+    o=$(_dig15 cli "$x.53.2" azienda.lab NS +norec)
     uguale "lab. delega azienda.lab. a ns1.azienda.lab." "ns1.azienda.lab." \
         "$(awk '/AUTHORITY SECTION/ {s = 1; next} s && /NS/ {print tolower($5); exit}' <<<"$o")"
     uguale "con la colla giusta" "$x.53.3" "$(awk '/ADDITIONAL SECTION/ {s = 1; next} s && /^ns1\.azienda\.lab\.[ \t].*[ \t]A[ \t]/ {print $5; exit}' <<<"$o")"
-    o=$(_dig cli "$x.53.4" www.azienda.lab A)
+    o=$(_dig15 cli "$x.53.4" www.azienda.lab A)
     uguale "cli: www.azienda.lab attraverso il risolutore" "www.azienda.lab. A $x.80.$W" "$(dig_risposte "$o" | head -n 1)"
-    o=$(_dig cli "$x.53.4" azienda.lab MX)
+    o=$(_dig15 cli "$x.53.4" azienda.lab MX)
     uguale "cli: lo scambiatore di posta" "azienda.lab. MX $PRI posta.azienda.lab." "$(dig_risposte "$o" | head -n 1)"
 }
 
@@ -438,12 +438,12 @@ prepara_15_3() {
 
 _controlli_firma() {
     local o x=10.$X
-    o=$(_dig cli "$x.53.4" www.azienda.lab A +dnssec)
+    o=$(_dig15 cli "$x.53.4" www.azienda.lab A +dnssec)
     uguale "cli: www.azienda.lab attraverso il risolutore che valida" "www.azienda.lab. A $x.80.$W" "$(dig_risposte "$o" | grep ' A ' | head -n 1)"
     uguale "la risposta è verificata (flag ad)" si "$(dig_flag "$o" ad)"
-    o=$(_dig cli "$x.53.2" azienda.lab DS +norec)
+    o=$(_dig15 cli "$x.53.2" azienda.lab DS +norec)
     uguale "lab. pubblica il DS di azienda.lab." si "$(dig_risposte "$o" | grep -q ' DS ' && echo si || echo no)"
-    o=$(_dig cli "$x.53.3" www.azienda.lab A +norec +dnssec)
+    o=$(_dig15 cli "$x.53.3" www.azienda.lab A +norec +dnssec)
     uguale "auth risponde con la firma (RRSIG)" si "$(dig_risposte "$o" | grep -q ' RRSIG ' && echo si || echo no)"
 }
 

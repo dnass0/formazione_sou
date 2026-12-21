@@ -6,6 +6,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 
 ## Da verificare sulla VM, per tutti i moduli
 
+- Tutti i moduli sono caricati insieme da `prepara.sh` e `verifica.sh`: una funzione con lo stesso nome in due moduli vince l'ultimo caricato (il `_dig` di m15 rompeva il 07.1.2, 21/12). Controllo prima di ogni consegna: `grep -ohE '^[A-Za-z_][A-Za-z0-9_]*\(\)' lib/*.sh moduli/*.sh | sort | uniq -d` deve stampare solo `cavo()` (la seconda copia è dentro un testo generato in m10).
 - **Fatto il 21/12 sulla VM** (Rocky 9.8, kernel 5.14.0-741, bash 5.1.8, iputils 20210202, tcpdump 4.99.0, iproute 6.17): il provisioning installa tutti i pacchetti; la box usa l'utente `rocky` (non `vagrant`), corretto in `Vagrantfile` e nelle lezioni; dopo il primo `vagrant up` serve `vagrant reload reti` perché `kernel-modules-extra` porta un kernel nuovo (poi `netem` si carica); le schede si chiamano `eth0`, `eth1`, `eth2`.
 - **Guasto trovato e corretto il 21/12:** sul kernel di Rocky 9 `ip link add eth0 netns X type veth ...` fallisce con «File exists», perché il nome della prima estremità si controlla nel namespace da cui si lancia il comando (e la VM ha già `eth0`, `eth1`, `eth2`). Il kit ora crea i cavi con `ip -n X link add ...`. Lo studente può incontrare lo stesso errore: nel problema 01.1.4 c'è un indizio in più.
 - **Differenza trovata il 21/12:** su Rocky ogni namespace nuovo nasce con `rp_filter=1` (nel container era 0), quindi l'instradamento asimmetrico si ferma finché non si allenta il filtro. Riguarda 03.2.3 (aggiunto l'indizio 3) e va tenuto d'occhio nei moduli con strade diverse all'andata e al ritorno. Il provisioning installa `kernel-doc`, che contiene `Documentation/networking/ip-sysctl.rst`.
@@ -189,13 +190,13 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 06.1.3 Costruisci | container: giusta passa, senza rotta di ritorno sul server bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 8, 21, 7, 4; VM: 8, 21 | — |
 | 06.1.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 8, 21, 7, 4; VM: 3, 2, 1, 4 (i quattro guasti) | — |
 | 07.1.0 Previsioni | a mano, con Claude | — | — |
-| 07.1.1 Previsione del filo | container: giusta passa, nome inverso non rovesciato bocciato | 12, 40 | prova sulla VM (formato delle righe DNS di `tcpdump` 4.99) |
-| 07.1.2 Costruisci | container: giusta passa, senza `local` e con il file hosts bocciata | 12, 40 | prova sulla VM |
-| 07.1.3 Risposte | container: letture giuste passano con i due ordini di `nsswitch.conf`, `getent` scambiato con `dig` bocciato | 12, 40 | prova sulla VM: su Rocky `/etc/nsswitch.conf` è un collegamento gestito da `authselect`; verificare che il montaggio per namespace funzioni |
-| 07.2.1 Previsione del filo | container: giusta passa, «senza traduzione» bocciata | 12, 40 | prova sulla VM |
-| 07.2.2 Costruisci | container: giusta passa, rotta su esterno al posto del NAT bocciata | 12, 40 | prova sulla VM |
-| 07.2.3 Costruisci | container: giusta passa, web senza gateway bocciata | 12, 40 | prova sulla VM |
-| 07.2.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa | 12, 40, 1, 9 | prova sulla VM |
+| 07.1.1 Previsione del filo | container: giusta passa, nome inverso non rovesciato bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — 07.1.2: m15 ridefiniva _dig e lo sovrascriveva (rinominato _dig15) | 12, 40; VM: 12, 40 | — |
+| 07.1.2 Costruisci | container: giusta passa, senza `local` e con il file hosts bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — 07.1.2: m15 ridefiniva _dig e lo sovrascriveva (rinominato _dig15) | 12, 40; VM: 12, 40 | — |
+| 07.1.3 Risposte | container: letture giuste passano con i due ordini di `nsswitch.conf`, `getent` scambiato con `dig` bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — nsswitch.conf per namespace provato anche con /etc/nsswitch.conf collegamento simbolico, come con authselect | 12, 40; VM: 12 (files prima), 40 (dns prima) | — |
+| 07.2.1 Previsione del filo | container: giusta passa, «senza traduzione» bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 12, 40; VM: 12, 40 | — |
+| 07.2.2 Costruisci | container: giusta passa, rotta su esterno al posto del NAT bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 12, 40; VM: 12, 40 | — |
+| 07.2.3 Costruisci | container: giusta passa, web senza gateway bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 12, 40; VM: 12, 40 | — |
+| 07.2.4 Guasto | container: le quattro cause, non riparata bocciata, riparata passa; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 12, 40, 1, 9; VM: 10, 2, 9, 1 (i quattro guasti); rete rifatta bocciata | — |
 | 08.1.0 Previsioni | a mano, con Claude | — | — |
 | 08.1.1 Sistema | **non collaudato**: il container non ha systemd, SELinux, firewalld né due VM | — | da collaudare sulla VM: soluzione giusta e una senza `semanage` (o senza firewalld), su reti e reti-b |
 | 08.1.2 Sistema | **non collaudato**, stesso motivo | — | da collaudare sulla VM: `rsync` in modalità archivio passa, `scp` semplice bocciato |
