@@ -170,6 +170,12 @@ Segui i due versi separatamente. Per l'andata: a chi consegna `r1` i pacchetti p
 
 </details>
 
+<details><summary>Indizio 3</summary>
+
+Le rotte ti sembrano giuste, ma il ping da `a` a `b` non torna? Cattura su ogni interfaccia di `r1` e di `r3`: dove entra l'ultimo pacchetto che vedi, e dove dovrebbe uscire? Su Rocky ogni namespace nasce con un controllo che scarta i pacchetti arrivati da un'interfaccia da cui il router non manderebbe la risposta. Il suo nome comincia con `rp_`: lo trovi con `sysctl -a` dentro un router, ed è spiegato in `/usr/share/doc/kernel-doc-*/Documentation/networking/ip-sysctl.rst`. Leggi bene quale valore vale, fra quello di `all` e quello dell'interfaccia.
+
+</details>
+
 **Dopo.** Cosa vedrebbe un `tcpdump` sul collegamento `r1`–`r2` durante un ping da `a` a `b`? E sul `r1`–`r3`? Se il collegamento `r1`–`r2` cade, cosa succede all'andata, e perché nessuno se ne accorge da solo?
 
 ---

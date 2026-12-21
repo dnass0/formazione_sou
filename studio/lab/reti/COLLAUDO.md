@@ -8,6 +8,7 @@ Ogni problema automatico è stato provato con una soluzione giusta (deve passare
 
 - **Fatto il 21/12 sulla VM** (Rocky 9.8, kernel 5.14.0-741, bash 5.1.8, iputils 20210202, tcpdump 4.99.0, iproute 6.17): il provisioning installa tutti i pacchetti; la box usa l'utente `rocky` (non `vagrant`), corretto in `Vagrantfile` e nelle lezioni; dopo il primo `vagrant up` serve `vagrant reload reti` perché `kernel-modules-extra` porta un kernel nuovo (poi `netem` si carica); le schede si chiamano `eth0`, `eth1`, `eth2`.
 - **Guasto trovato e corretto il 21/12:** sul kernel di Rocky 9 `ip link add eth0 netns X type veth ...` fallisce con «File exists», perché il nome della prima estremità si controlla nel namespace da cui si lancia il comando (e la VM ha già `eth0`, `eth1`, `eth2`). Il kit ora crea i cavi con `ip -n X link add ...`. Lo studente può incontrare lo stesso errore: nel problema 01.1.4 c'è un indizio in più.
+- **Differenza trovata il 21/12:** su Rocky ogni namespace nuovo nasce con `rp_filter=1` (nel container era 0), quindi l'instradamento asimmetrico si ferma finché non si allenta il filtro. Riguarda 03.2.3 (aggiunto l'indizio 3) e va tenuto d'occhio nei moduli con strade diverse all'andata e al ritorno. Il provisioning installa `kernel-doc`, che contiene `Documentation/networking/ip-sysctl.rst`.
 
 - `vagrant up` con la box `openlogic/rockylinux-9`: che il provisioning installi tutti i pacchetti (in particolare `python3-scapy` e `ShellCheck` da EPEL, `dhcp-client`, `wireshark-cli`, `man-pages-overrides`) e cloni il repository.
 - Rocky 9 ha iputils 20210202 e bash 5.1: i messaggi di `ping` («From ... Time to live exceeded») e di `tracepath` letti dal correttore vanno ricontrollati.
@@ -160,12 +161,12 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 02.2.2 Costruisci | container: giusta passa, senza le voci in `h3` bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
 | 02.2.3 Risposte | container: giuste passano, MAC del legittimo bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 5, 77; VM: 5, 77 | — |
 | 03.1.0 Previsioni | a mano, con Claude | — | — |
-| 03.1.1 Risposte | container: risposte calcolate a parte con Python passano, `numero_host` con rete e broadcast bocciato | 3, 58 | prova sulla VM |
-| 03.1.2 Byte a byte | container: lettura giusta (calcolata a parte con Python) passa, lunghezza dell'intestazione in parole bocciata; checksum sbagliata nel seme 3, giusta nel 58 | 3, 58 | prova sulla VM |
-| 03.1.3 Costruisci | container: giusta passa, senza inoltro bocciata | 3, 58 | prova sulla VM |
-| 03.2.1 Previsione del filo | container: giusta passa (TTL 1 e 2), TTL della risposta invariato bocciato | 3, 58 | prova sulla VM (formato di `tcpdump -v`) |
-| 03.2.2 Costruisci | container: giusta passa, senza rotta di ritorno bocciata | 3, 58 | prova sulla VM |
-| 03.2.3 Costruisci | container: giusta passa, strada più corta all'andata bocciata | 3, 58 | prova sulla VM |
+| 03.1.1 Risposte | container: risposte calcolate a parte con Python passano, `numero_host` con rete e broadcast bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 3, 58; VM: 3, 58 (sottoreti anche 1, 7, 11, 200, 450, 999) | — |
+| 03.1.2 Byte a byte | container: lettura giusta (calcolata a parte con Python) passa, lunghezza dell'intestazione in parole bocciata; checksum sbagliata nel seme 3, giusta nel 58; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 3, 58; VM: 3, 58 (sottoreti anche 1, 7, 11, 200, 450, 999) | — |
+| 03.1.3 Costruisci | container: giusta passa, senza inoltro bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 3, 58; VM: 3, 58 (sottoreti anche 1, 7, 11, 200, 450, 999) | — |
+| 03.2.1 Previsione del filo | container: giusta passa (TTL 1 e 2), TTL della risposta invariato bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 3, 58; VM: 3, 58 (sottoreti anche 1, 7, 11, 200, 450, 999) | — |
+| 03.2.2 Costruisci | container: giusta passa, senza rotta di ritorno bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | 3, 58; VM: 3, 58 (sottoreti anche 1, 7, 11, 200, 450, 999) | — |
+| 03.2.3 Costruisci | container: giusta passa, strada più corta all'andata bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** — sul kernel di Rocky serve allentare rp_filter: aggiunto l'indizio 3 | 3, 58; VM: 3, 58 | — |
 | 03.3.1 Risposte | container: risposte misurate sul filo passano, codice 13 scambiato con 1 bocciato | 3, 58, 11, 200, 7 | prova sulla VM (l'attesa ARP di Rocky prima del codice 1) |
 | 03.3.2 Ripara | container: lo script del collega così com'è bocciato; corretti solo i due sbagli che danno errore bocciato (il terzo è silenzioso); corretto tutto passa | 3, 58 | prova sulla VM (messaggi d'errore di `ip` di Rocky) |
 | 03.3.3 Guasto | container: tutte e quattro le cause provate; diagnosi senza riparazione bocciata, riparazione sul posto passa, rete rifatta da capo bocciata (rinumerato: era il problema 2) | 3, 58, 11, 200, 7 | prova sulla VM |
