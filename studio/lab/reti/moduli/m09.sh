@@ -20,7 +20,8 @@ scheda57() {
 
 _mio57() { [[ $(macchina) == reti ]] && echo 20 || echo 21; }
 _altro57() { [[ $(macchina) == reti ]] && echo 21 || echo 20; }
-_nm() { nmcli -g "$2" connection show "$1" 2>/dev/null; }
+# nmcli -g scrive i due punti come «\:» (per non confonderli con il separatore): qui si tolgono
+_nm() { nmcli -g "$2" connection show "$1" 2>/dev/null | sed 's/\\:/:/g'; }
 
 prepara_09_1() {
     leggimi "Lezione «Sistema»: niente da preparare. La scheda per questa lezione è $(scheda57) (rete 192.168.57.0/24)."

@@ -209,7 +209,7 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 08.3.3 Risposte | container: risposte giuste passano (anche scritte con maiuscole e con la barra finale), «interfaccia» bocciata; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | —; VM: reti | — |
 | 09.1.0 Previsioni | a mano, con Claude | — | — |
 | 09.1.1-09.1.3 Sistema | **non collaudati**: servono NetworkManager e le due VM | — | da collaudare sulla VM, prima e dopo un riavvio; controllare che `scheda57` trovi la terza scheda della box |
-| 09.1.4 Risposte | container: giuste passano, `ifcfg` bocciato | — | — |
+| 09.1.4 Risposte | container: giuste passano, `ifcfg` bocciato; **VM Rocky 9.8 (21/12): giusta passa, ingenua bocciata** | —; VM: reti | — |
 | 09.2.1-09.2.4, 09.2.6 Prova di tappa | **non collaudati**, stesso motivo | — | da collaudare sulla VM, con il riavvio; controllare il tempo segnato da `.inizio` |
 | 09.2.5 Prova di tappa (guasto a tempo) | container (con `MACCHINA=reti`): non riparato bocciato, riparato passa | 3, 5 | prova sulla VM |
 | 10.1.0 Previsioni | a mano, con Claude | — | — |
