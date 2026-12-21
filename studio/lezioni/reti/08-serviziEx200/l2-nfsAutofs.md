@@ -66,7 +66,7 @@ Sul server: `man 5 exports` per la forma della riga, `man exportfs` per applicar
 
 <details><summary>Indizio 3</summary>
 
-Il montaggio a mano funziona? Allora la riga di `fstab`: `man 5 fstab` per i campi, `man 5 nfs` per le opzioni NFS. Come provi la riga senza riavviare, facendo leggere `fstab` al sistema come al boot? Se lì dà errore, al riavvio darebbe lo stesso errore.
+Il montaggio a mano funziona? Allora la riga di `fstab`: `man 5 fstab` per i campi, `man 5 nfs` per le opzioni NFS; le opzioni che valgono per ogni file system, come `_netdev`, sono in `man 8 mount` (e in `man 5 systemd.mount`). Come provi la riga senza riavviare, facendo leggere `fstab` al sistema come al boot? Se lì dà errore, al riavvio darebbe lo stesso errore.
 
 </details>
 

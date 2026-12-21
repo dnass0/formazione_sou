@@ -156,7 +156,7 @@ Hai cambiato il profilo ma `ip addr` mostra ancora i valori vecchi? Un profilo m
 
 <details><summary>Indizio 1</summary>
 
-Le impostazioni che contengono un elenco si possono riscrivere tutte o allungare di un elemento: in `man nmcli`, cosa fanno `+` e `-` davanti al nome di un'impostazione? Come si scrive una rotta in `ipv4.routes`?
+Le impostazioni che contengono un elenco si possono riscrivere tutte o allungare di un elemento: in `man nmcli`, cosa fanno `+` e `-` davanti al nome di un'impostazione? Come si scrive una rotta in `ipv4.routes` (`man 5 nm-settings-nmcli`, cerca `ipv4.routes`)?
 
 </details>
 

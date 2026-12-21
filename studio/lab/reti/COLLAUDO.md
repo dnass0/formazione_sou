@@ -32,51 +32,51 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 
 | Pagina | Sezione o parola citata | Stato |
 |---|---|---|
-| `ip-netns(8)` | `exec`, `-n` (in `ip(8)`) | da verificare sulla VM |
-| `ip-link(8)` | il tipo `veth` e lo spostamento in un namespace (`netns`) | da verificare sulla VM |
-| `tcpdump(8)` | stampa dell'intestazione di collegamento, stampa in esadecimale, lettura da file | da verificare sulla VM |
-| `pcap-filter(7)` | campi ICMP (`icmp[...]`), nomi simbolici dei tipi, `and` | da verificare sulla VM |
-| `/etc/protocols` | presenza del file e della riga `icmp` | da verificare sulla VM |
-| `ip-link(8)` | `address` (MAC), `master`, il tipo `bridge` e `ageing_time` (unità di misura), `arp off` | da verificare sulla VM |
-| `bridge(8)` | `bridge link`, `bridge fdb show`, la parola `permanent` | da verificare sulla VM |
-| `ip-neighbour(8)` | `add`, stato `permanent` | da verificare sulla VM |
-| `ip-neighbour(8)`, `arp(7)` | stati `REACHABLE` e `STALE`; i tempi che li fanno cambiare | da verificare sulla VM |
-| `firewalld(1)` | le cartelle della configurazione | da verificare sulla VM |
-| `ip-route(8)` | aggiunta di una rotta con next hop, tipi `prohibit`, `blackhole`, `unreachable` | da verificare sulla VM |
-| `ip-link(8)` | il tipo `dummy` | da verificare sulla VM |
-| `ipcalc(1)` | presenza del comando (pacchetto `ipcalc`, aggiunto al provisioning) | da verificare sulla VM |
-| `tracepath(8)` | `-n` | da verificare sulla VM |
-| `ip(8)` | scelta della famiglia (`-6`) | da verificare sulla VM |
-| `dnsmasq(8)` | annunci dei router (`enable-ra`), intervalli «ra-only», lavoro su una sola interfaccia, DNS spento | da verificare sulla VM |
-| `nm-settings(5)` | *stable privacy* (`addr-gen-mode`) | da verificare sulla VM |
-| `ncat(1)` | ascolto, `-k`, esecuzione di un comando per connessione, UDP | da verificare sulla VM (Rocky ha nmap-ncat 7.92) |
-| `ss(8)` | scelte per ascolto/TCP/UDP/numeri, significato di `Recv-Q` e `Send-Q` per i socket in ascolto, sezioni *STATE-FILTER* ed *EXPRESSION* | da verificare sulla VM |
-| `nft(8)` | elenco di tutte le regole (`list ruleset`) | da verificare sulla VM |
-| `ascii(7)` | presenza della pagina (pacchetto `man-pages`) | da verificare sulla VM |
-| `dnsmasq(8)` | solo DHCP, intervallo e durata, prenotazione per MAC (`dhcp-host`), opzione router, relay (`dhcp-relay`) | da verificare sulla VM |
-| `dhclient(8)` | uscita a parole (`-v`), file della concessione | da verificare sulla VM |
-| `/etc/services` | righe `67/udp` e `68/udp` | da verificare sulla VM |
-| `ip-netns(8)` | i file di `/etc/netns/NOME/` montati al posto di quelli di `/etc/` | da verificare sulla VM |
-| `dig(1)` | `-x`, `+short`, sezioni *QUESTION*, *ANSWER*, *AUTHORITY*, flag `aa` | da verificare sulla VM |
-| `dnsmasq(8)` | `host-record`, `cname`, `mx-host`, `local`, `no-hosts`, `no-resolv` | da verificare sulla VM |
-| `nft(8)` | sezioni *TABLES*, *CHAINS*, *RULES*; catene con gancio `nat`, `masquerade`, `dnat` | da verificare sulla VM |
-| `conntrack(8)` | `-L` (pacchetto `conntrack-tools`) | da verificare sulla VM |
-| `sshd_config(5)` | `Port`, `Match`, `PasswordAuthentication`, `StrictModes` | da verificare sulla VM |
-| `semanage-port(8)` | aggiunta di una porta a `ssh_port_t` (pacchetto `policycoreutils-python-utils`: verificare che il provisioning lo porti) | da verificare sulla VM |
-| `firewall-cmd(1)` | porte e servizi permanenti, zone nuove, spostare un'interfaccia, sorgenti | da verificare sulla VM |
-| `firewalld.zones(5)`, `firewalld.zone(5)` | precedenza fra sorgente e interfaccia, bersagli, cartelle delle zone | da verificare sulla VM |
-| `scp(1)`, `rsync(1)` | modalità archivio, porta SSH diversa, barra finale della sorgente | da verificare sulla VM (`rsync` va installato anche su reti-b: c'è nel provisioning) |
-| `exports(5)`, `exportfs(8)` | righe di esportazione, `root_squash`, applicare senza riavvio | da verificare sulla VM |
-| `auto.master(5)`, `autofs(5)` | mappe indirette con `*` e `&`, mappe dirette `/-` | da verificare sulla VM |
-| `chrony.conf(5)`, `chronyc(1)` | `allow`, `local`, `server ... iburst`, simboli di `sources` | da verificare sulla VM |
-| `nmcli(1)`, `nmcli-examples(7)`, `nm-settings(5)` | `+`/`-` sulle impostazioni, `ipv4.routes`, `connection.zone`, `connection reload` | da verificare sulla VM |
-| `listen(2)` | la parola *backlog* | da verificare sulla VM (pacchetto `man-pages`) |
-| `stat(1)` | permessi in ottale | da verificare sulla VM |
-| keyfile di NetworkManager | il file di `lab-statico` si chiama `lab-statico.nmconnection` e ha permessi 600 (lo presuppone il problema 09.1.4) | da verificare sulla VM |
-| `hosts(5)` | nome canonico e alias | da verificare sulla VM |
-| `bash(1)` | sezione *Lists* (il sottofondo con `&`); `help for` | da verificare sulla VM |
-| `exports(5)` | sezione *User ID Mapping* (`all_squash`), opzione `ro` | da verificare sulla VM |
-| `nfs(5)`, `fstab(5)` | opzioni di montaggio NFS, campi di `fstab` | da verificare sulla VM |
+| `ip-netns(8)` | `exec`, `-n` (in `ip(8)`) | **VM (21/12)**: c'è |
+| `ip-link(8)` | il tipo `veth` e lo spostamento in un namespace (`netns`) | **VM (21/12)**: c'è |
+| `tcpdump(8)` | stampa dell'intestazione di collegamento, stampa in esadecimale, lettura da file | **VM (21/12)**: c'è; su Rocky è in sezione 8, non 1: citazioni corrette |
+| `pcap-filter(7)` | campi ICMP (`icmp[...]`), nomi simbolici dei tipi, `and` | **VM (21/12)**: c'è |
+| `/etc/protocols` | presenza del file e della riga `icmp` | **VM (21/12)**: c'è |
+| `ip-link(8)` | `address` (MAC), `master`, il tipo `bridge` e `ageing_time` (unità di misura), `arp off` | **VM (21/12)**: c'è |
+| `bridge(8)` | `bridge link`, `bridge fdb show`, la parola `permanent` | **VM (21/12)**: c'è |
+| `ip-neighbour(8)` | `add`, stato `permanent` | **VM (21/12)**: c'è |
+| `ip-neighbour(8)`, `arp(7)` | stati `REACHABLE` e `STALE`; i tempi che li fanno cambiare | **VM (21/12)**: c'è: gli stati in `ip-neighbour(8)`, i tempi (`base_reachable_time`, `gc_stale_time`) in `arp(7)` |
+| `firewalld(1)` | le cartelle della configurazione | **VM (21/12)**: c'è |
+| `ip-route(8)` | aggiunta di una rotta con next hop, tipi `prohibit`, `blackhole`, `unreachable` | **VM (21/12)**: c'è |
+| `ip-link(8)` | il tipo `dummy` | **VM (21/12)**: c'è |
+| `ipcalc(1)` | presenza del comando (pacchetto `ipcalc`, aggiunto al provisioning) | **VM (21/12)**: c'è |
+| `tracepath(8)` | `-n` | **VM (21/12)**: c'è |
+| `ip(8)` | scelta della famiglia (`-6`) | **VM (21/12)**: c'è |
+| `dnsmasq(8)` | annunci dei router (`enable-ra`), intervalli «ra-only», lavoro su una sola interfaccia, DNS spento | **VM (21/12)**: c'è |
+| `nm-settings(5)` | *stable privacy* (`addr-gen-mode`) | **VM (21/12)**: c'è |
+| `ncat(1)` | ascolto, `-k`, esecuzione di un comando per connessione, UDP | **VM (21/12)**: c'è |
+| `ss(8)` | scelte per ascolto/TCP/UDP/numeri, significato di `Recv-Q` e `Send-Q` per i socket in ascolto, sezioni *STATE-FILTER* ed *EXPRESSION* | **VM (21/12)**: c'è; il significato di `Recv-Q`/`Send-Q` per l'ascolto non è in `ss(8)`: la lezione rimanda giustamente a *backlog* in `listen(2)` |
+| `nft(8)` | elenco di tutte le regole (`list ruleset`) | **VM (21/12)**: c'è |
+| `ascii(7)` | presenza della pagina (pacchetto `man-pages`) | **VM (21/12)**: c'è |
+| `dnsmasq(8)` | solo DHCP, intervallo e durata, prenotazione per MAC (`dhcp-host`), opzione router, relay (`dhcp-relay`) | **VM (21/12)**: c'è |
+| `dhclient(8)` | uscita a parole (`-v`), file della concessione | **VM (21/12)**: c'è |
+| `/etc/services` | righe `67/udp` e `68/udp` | **VM (21/12)**: c'è |
+| `ip-netns(8)` | i file di `/etc/netns/NOME/` montati al posto di quelli di `/etc/` | **VM (21/12)**: c'è |
+| `dig(1)` | `-x`, `+short`, sezioni *QUESTION*, *ANSWER*, *AUTHORITY*, flag `aa` | **VM (21/12)**: c'è per `-x`, `+short`, `aa`; le sezioni *QUESTION*/*ANSWER*/*AUTHORITY* non sono descritte in `dig(1)`: la lezione le fa leggere dall'uscita |
+| `dnsmasq(8)` | `host-record`, `cname`, `mx-host`, `local`, `no-hosts`, `no-resolv` | **VM (21/12)**: c'è |
+| `nft(8)` | sezioni *TABLES*, *CHAINS*, *RULES*; catene con gancio `nat`, `masquerade`, `dnat` | **VM (21/12)**: c'è |
+| `conntrack(8)` | `-L` (pacchetto `conntrack-tools`) | **VM (21/12)**: c'è |
+| `sshd_config(5)` | `Port`, `Match`, `PasswordAuthentication`, `StrictModes` | **VM (21/12)**: c'è |
+| `semanage-port(8)` | aggiunta di una porta a `ssh_port_t` (pacchetto `policycoreutils-python-utils`: verificare che il provisioning lo porti) | **VM (21/12)**: c'è (`policycoreutils-python-utils` è nella box) |
+| `firewall-cmd(1)` | porte e servizi permanenti, zone nuove, spostare un'interfaccia, sorgenti | **VM (21/12)**: c'è |
+| `firewalld.zones(5)`, `firewalld.zone(5)` | precedenza fra sorgente e interfaccia, bersagli, cartelle delle zone | **VM (21/12)**: c'è |
+| `scp(1)`, `rsync(1)` | modalità archivio, porta SSH diversa, barra finale della sorgente | **VM (21/12)**: c'è; `rsync` c'è su tutte e due le VM |
+| `exports(5)`, `exportfs(8)` | righe di esportazione, `root_squash`, applicare senza riavvio | **VM (21/12)**: c'è |
+| `auto.master(5)`, `autofs(5)` | mappe indirette con `*` e `&`, mappe dirette `/-` | **VM (21/12)**: c'è |
+| `chrony.conf(5)`, `chronyc(1)` | `allow`, `local`, `server ... iburst`, simboli di `sources` | **VM (21/12)**: c'è: legenda di `^`, `*`, `+` nella sezione `sources` di `chronyc(1)` |
+| `nmcli(1)`, `nmcli-examples(7)`, `nm-settings(5)` | `+`/`-` sulle impostazioni, `ipv4.routes`, `connection.zone`, `connection reload` | **VM (21/12)**: c'è: `+`/`-` in `nmcli(1)`; `ipv4.routes` e `connection.zone` in `nm-settings-nmcli(5)` e `nm-settings(5)` (aggiunto il rimando nella lezione 09.1) |
+| `listen(2)` | la parola *backlog* | **VM (21/12)**: c'è |
+| `stat(1)` | permessi in ottale | **VM (21/12)**: c'è |
+| keyfile di NetworkManager | il file di `lab-statico` si chiama `lab-statico.nmconnection` e ha permessi 600 (lo presuppone il problema 09.1.4) | **VM (21/12)**: c'è: `/etc/NetworkManager/system-connections/lab-statico.nmconnection`, permessi 600 |
+| `hosts(5)` | nome canonico e alias | **VM (21/12)**: c'è |
+| `bash(1)` | sezione *Lists* (il sottofondo con `&`); `help for` | **VM (21/12)**: c'è |
+| `exports(5)` | sezione *User ID Mapping* (`all_squash`), opzione `ro` | **VM (21/12)**: c'è |
+| `nfs(5)`, `fstab(5)` | opzioni di montaggio NFS, campi di `fstab` | **VM (21/12)**: c'è; `_netdev` non è in `nfs(5)` né in `fstab(5)` ma in `mount(8)` e `systemd.mount(5)` (aggiunto il rimando nell'indizio della 08.2) |
 | `ip-link(8)` | tipo `bridge`: `vlan_filtering`, `stp_state`, `priority`, `hello_time`, `max_age`, `forward_delay` (in centesimi); tipo `vlan`; tipo `bond`: `mode`, `primary`, `miimon`, `lacp_rate` | da verificare sulla VM |
 | `bridge(8)` | oggetto `vlan` (`add`, `del`, `pvid`, `untagged`); `bridge link set` con `cost`, `guard`; stati delle porte | da verificare sulla VM |
 | *Linux Ethernet Bonding Driver HOWTO* | presenza nel pacchetto `kernel-doc` (oppure solo in rete) | da verificare sulla VM |
