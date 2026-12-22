@@ -130,7 +130,7 @@ I pesi: sono percentuali, o parti di un totale? Quanto fa il totale qui?
 - in entrata: `front` accetta da qualunque pod del cluster sulla 8080; `api` accetta solo da `front` sulla 8080; `db` accetta solo da `api` sulla 5432;
 - in uscita: ogni pod di `lab3` può interrogare il DNS del cluster (i pod con l'etichetta `k8s-app: kube-dns` nel namespace `kube-system`, porta 53, UDP e TCP); `front` può aprire connessioni verso `api` sulla 8080, `api` verso `db` sulla 5432; nient'altro.
 
-Il correttore rimette i pod, cancella le politiche di `lab3`, lancia `p2.sh` e prova otto collegamenti: da `client` (namespace `fuori`) verso `front`, `api` e `db`; da `front` verso `api` e `db`; da `api` verso `db` e `front`; da `db` verso `api`. Devono passare solo quelli permessi dalle regole.
+Il correttore rimette i pod, cancella le politiche di `lab3`, lancia `p2.sh` e prova nove collegamenti: da `client` (namespace `fuori`) verso `front`, `api` e `db`; da `front` verso `api` e `db`; da `api` verso `db` e `front`; da `db` verso `api` e `front`. Devono passare solo quelli permessi dalle regole.
 
 **Verifica.** `sudo ../../../verifica.sh 20 3 2`
 
@@ -174,7 +174,7 @@ Il correttore controlla le cause, che le politiche siano ancora quelle del kit e
 
 <details><summary>Indizio 1</summary>
 
-Prova gli otto collegamenti del problema 2, uno per uno: quali non passano? Poi `kubectl -n lab3 describe networkpolicy`: per ognuno, quale politica dovrebbe permetterlo, in entrata e in uscita?
+Prova i nove collegamenti del problema 2, uno per uno: quali non passano? Poi `kubectl -n lab3 describe networkpolicy`: per ognuno, quale politica dovrebbe permetterlo, in entrata e in uscita?
 
 </details>
 

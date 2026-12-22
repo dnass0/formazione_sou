@@ -121,7 +121,8 @@ _kind20() {
     fi
     kubectl config use-context kind-lab >/dev/null 2>&1
     if [[ -n ${SUDO_USER:-} && $SUDO_USER != root ]]; then
-        sudo -u "$SUDO_USER" kind export kubeconfig --name lab >/dev/null 2>&1
+        # con il percorso intero: il sudo di dentro rimette il suo PATH, senza /usr/local/bin
+        sudo -u "$SUDO_USER" "$(command -v kind)" export kubeconfig --name lab >/dev/null 2>&1
     fi
     return 0
 }
@@ -135,8 +136,24 @@ _ip_host20() {
 # _pronti20 NAMESPACE: aspetta che tutti i pod del namespace siano pronti
 _pronti20() { kubectl -n "$1" wait --for=condition=Ready pod --all --timeout=180s >/dev/null 2>&1; }
 
-# _collega20 NAMESPACE POD DESTINAZIONE: il pod apre una connessione TCP (0 se riesce)
-_collega20() { kubectl -n "$1" exec "$2" -- /agnhost connect "$3" --timeout=3s >/dev/null 2>&1; }
+# _collega20 NAMESPACE POD DESTINAZIONE: il pod apre una connessione TCP (0 se riesce).
+# --timeout vale solo per la connessione: se il DNS non risponde, il nome si cerca per quasi un minuto.
+_collega20() { timeout 6 kubectl -n "$1" exec "$2" -- /agnhost connect "$3" --timeout=3s >/dev/null 2>&1; }
+
+# _arriva20 NAMESPACE POD DESTINAZIONE...: come _collega20, ma riprova fino a 10 s ogni destinazione.
+# Un pod «pronto» non basta: kube-proxy scrive le regole del Service uno o due secondi dopo,
+# e fino ad allora l'indirizzo del Service rifiuta la connessione.
+_arriva20() {
+    local ns=$1 pod=$2 d fine
+    shift 2
+    for d in "$@"; do
+        fine=$((SECONDS + 10))
+        until _collega20 "$ns" "$pod" "$d"; do
+            ((SECONDS < fine)) || return 1
+            sleep 1
+        done
+    done
+}
 
 variante_20_2() {
     ottetto; X=$C
@@ -227,7 +244,7 @@ prepara_20_2() {
     _kind20 || return 1
     _lab20 >dati/lab.yaml
     kubectl delete namespace lab --wait=true >/dev/null 2>&1
-    kubectl apply -f dati/lab.yaml >/dev/null && _pronti20 lab
+    kubectl apply -f dati/lab.yaml >/dev/null && _pronti20 lab && _arriva20 lab client web:80
     leggimi "Cluster kind «lab» acceso, con il namespace lab (client, web, i Service web e web-np: dati/lab.yaml)."
 }
 
@@ -280,9 +297,18 @@ p_20_2_2() {
     vero "il Deployment api ha due repliche pronte" kubectl -n lab rollout status deployment/api --timeout=120s
     uguale "il Service api ha due indirizzi dietro, sulla porta 8080" "2 8080" \
         "$(_fette20 api '{range .items[*].endpoints[*]}x{"\n"}{end}' | grep -c x) $(_fette20 api '{.items[0].ports[0].port}')"
-    vero "client raggiunge api per nome, sulla porta 80" _collega20 lab client api:80
-    vero "e con il nome completo del cluster" _collega20 lab client api.lab.svc.cluster.local:80
-    local i v=""
+    vero "client raggiunge api per nome, sulla porta 80" _arriva20 lab client api:80
+    vero "e con il nome completo del cluster" _arriva20 lab client api.lab.svc.cluster.local:80
+    local i v="" ok=0
+    # «pronto» il pod non vuol dire che kube-proxy abbia già scritto le regole del NodePort:
+    # si aspetta (fino a 30 s) che risponda cinque volte di fila, poi si conta
+    for i in $(seq 1 60); do
+        if curl -s -m 2 --noproxy '*' "http://$(_ip_nodo20 lab-worker):$NPAPI/hostname" 2>/dev/null | grep -q '^api-'; then
+            ok=$((ok + 1)); ((ok >= 5)) && break
+        else
+            ok=0; sleep 0.5
+        fi
+    done
     for i in 1 2 3 4 5 6 7 8 9 10; do
         v+="$(curl -s -m 3 --noproxy '*' "http://$(_ip_nodo20 lab-worker):$NPAPI/hostname" 2>/dev/null)"$'\n'
     done
@@ -494,7 +520,7 @@ prepara_20_3() {
     _app20 >dati/app.yaml
     _politiche20 >dati/politiche.yaml
     kubectl delete namespace lab3 fuori --wait=true >/dev/null 2>&1
-    kubectl apply -f dati/app.yaml >/dev/null && _pronti20 lab3 && _pronti20 fuori
+    kubectl apply -f dati/app.yaml >/dev/null && _pronti20 lab3 && _pronti20 fuori && _aperta20
     if [[ ${PREPARA_OPZ:-} == --guasto ]]; then
         _politiche20 "$GUASTI3" | kubectl apply -f - >/dev/null
         kubectl -n lab3 annotate networkpolicy --all "lab-seme=$VSEME" --overwrite >/dev/null
@@ -514,22 +540,28 @@ p_20_3_1() {
     risposta_h chi_dice_quale_programma_fa_il_gateway 80f7439426666f45
 }
 
+# L'applicazione senza politiche risponde tutta: solo da qui un «non raggiunge» vuol dire «bloccato»
+_aperta20() { _arriva20 fuori client front.lab3:8080 api.lab3:8080 db.lab3:5432; }
+
 # La matrice dei collegamenti: chi deve raggiungere chi, e chi no (problemi 2 e 3)
 _matrice20() {
-    vero "client (fuori) raggiunge front sulla 8080" _collega20 fuori client front.lab3:8080
+    vero "client (fuori) raggiunge front sulla 8080" _arriva20 fuori client front.lab3:8080
     falso "client (fuori) non raggiunge api" _collega20 fuori client api.lab3:8080
     falso "client (fuori) non raggiunge db" _collega20 fuori client db.lab3:5432
-    vero "front raggiunge api sulla 8080 (con il nome: serve il DNS)" _collega20 lab3 front api:8080
+    vero "front raggiunge api sulla 8080 (con il nome: serve il DNS)" _arriva20 lab3 front api:8080
     falso "front non raggiunge db" _collega20 lab3 front db:5432
-    vero "api raggiunge db sulla 5432" _collega20 lab3 api db:5432
+    vero "api raggiunge db sulla 5432" _arriva20 lab3 api db:5432
     falso "db non raggiunge api" _collega20 lab3 db api:8080
     falso "api non raggiunge front" _collega20 lab3 api front:8080
+    # front accetta da tutti: se db ci arriva, è la sua uscita a essere aperta
+    falso "db non raggiunge front" _collega20 lab3 db front:8080
 }
 
 p_20_3_2() {
     _kind20 || { boccia "il cluster kind risponde" "questo problema si fa nella VM reti-docker"; return; }
     _app20 | kubectl apply -f - >/dev/null && _pronti20 lab3 && _pronti20 fuori
     kubectl -n lab3 delete networkpolicy --all >/dev/null 2>&1
+    if ! _aperta20; then boccia "senza politiche, client raggiunge front, api e db" "l'applicazione di lab3 non risponde: rilancia prepara.sh 20 3"; return; fi
     lancia 2 || return
     sleep 3
     _matrice20

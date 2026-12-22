@@ -320,20 +320,20 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 20.1.0 Previsioni | **VM `reti-docker`, Rocky 9.9, Docker 29.10.2 (21/12)**: `docker0` con 172.17.0.1/16, il container con eth0@ifN e la via di uscita verso .1, le veth sull'host, il DNAT della 8080 in `ip nat`, nginx risponde su `localhost:8080`; sulla rete `bridge` predefinita il nome non si risolve (`wget: bad address 'web'`) | — | — |
 | 20.1.1 Costruisci | container: giusta passa; senza masquerade e senza la porta pubblicata bocciate; **VM `reti-docker` (21/12): giusta passa 7/7; senza masquerade (ping e sorgente) e senza DNAT bocciate** | 7, 44; VM: 7, 44 | — |
 | 20.1.2 Risposte | **VM `reti-docker` (21/12)**: risposte lette da Docker passano 7/7 (il capo della veth trovato da `iflink` del container fra le interfacce dell'host); una interfaccia sola e il DNS 8.8.8.8 bocciati | VM: 7, 44 | — |
-| 20.2.0 Previsioni | **non collaudato**: kind | — | prova sulla VM `reti-docker` |
-| 20.2.1 Previsione del filo | **non collaudato** | — | da collaudare sulla VM `reti-docker`: il filo dei tre casi (pod verso pod senza NAT, NodePort sul nodo senza web con la sorgente cambiata nel nodo, NodePort sul nodo con web visto prima della traduzione), su due semi (web sui due nodi) |
-| 20.2.2 Costruisci | **non collaudato** | — | da collaudare sulla VM `reti-docker`: giusta passa; selettore sbagliato, porta di destinazione sbagliata, una replica sola bocciate |
-| 20.3.0 Previsioni | **non collaudato** | — | prova sulla VM `reti-docker`: prima di tutto, che le politiche blocchino davvero |
-| 20.3.1 Risposte | container: risposte giuste passano, sbagliate bocciate | 12 | — |
-| 20.3.2 Costruisci | **non collaudato** | — | da collaudare sulla VM `reti-docker`: giusta passa; senza DNS, senza la negazione di partenza, con `api` aperto a tutti bocciate |
-| 20.3.3 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM `reti-docker`: le sei coppie di cause |
-| 21.1.0 Previsioni | container: le righe provate sulla rete del kit | — | prova sulla VM |
-| 21.1.1 Costruisci | container: giusta passa; con una tabella sola per le due sottoreti, e con l'Elastic IP sulla scheda di `web`, bocciate | 5, 77 | prova sulla VM |
-| 21.1.2 Guasto multiplo | container: le sei coppie di cause, non riparate bocciate e riparate passano | 1, 9, 18, 27, 36, 46 | prova sulla VM |
-| 21.2.0 Previsioni | container: la rete delle Previsioni e i dieci collegamenti | — | prova sulla VM |
-| 21.2.1 Costruisci | container: giusta passa; NACL con lo stato, NACL senza le risposte in entrata, 22 aperta a tutti bocciate | 5, 61 | prova sulla VM |
-| 21.2.2 Risposte | container: le due varianti della NACL (regola dell'ufficio a 90 e a 110), giuste passano e sbagliate bocciate | 1, 31 | — |
-| 21.2.3 Guasto multiplo | container: le sei coppie di cause, non riparate bocciate e riparate passano | 1, 2, 3, 4, 5, 20 | prova sulla VM |
+| 20.2.0 Previsioni | **VM `reti-docker` (22/12)**: tutte le righe. Corretto il kit: `kind export kubeconfig` lanciato con `sudo -u` non trovava `kind`, e `kubectl` senza `sudo` non andava | VM | — |
+| 20.2.1 Previsione del filo | **VM `reti-docker` (22/12)**: giusta passa; il NodePort immaginato senza la sorgente cambiata bocciato; `web` provato sui due nodi | VM: 7, 44 | — |
+| 20.2.2 Costruisci | **VM `reti-docker` (22/12)**: giusta passa; selettore sbagliato, porta di destinazione sbagliata, una replica sola bocciate. Corretto: subito dopo il rilascio kube-proxy non ha ancora le regole (1-2 s) e la soluzione giusta veniva bocciata una volta su tre o cinque; ora i controlli aspettano che il Service risponda | VM: 7, 44 | — |
+| 20.3.0 Previsioni | **VM `reti-docker` (22/12)**: kindnet applica le NetworkPolicy: con le politiche passano solo i collegamenti permessi, senza `dns` si ferma tutto. `prepara.sh` ora aspetta che i tre Service rispondano: prima la prima riga dava «non raggiunge» anche senza politiche | VM: 7 | — |
+| 20.3.1 Risposte | container e **VM `reti-docker` (22/12)**: risposte giuste passano, sbagliate bocciate | 12; VM: 7, 44 | — |
+| 20.3.2 Costruisci | **VM `reti-docker` (22/12)**: giusta passa; senza DNS e con `api` aperta a tutti bocciate. Senza la negazione di partenza passa, ed è giusto: la politica del DNS sceglie già tutti i pod in uscita. Aggiunto il nono collegamento, `db` verso `front`: senza, un `db` libero di uscire passava; ora è bocciato | VM: 7, 44 | — |
+| 20.3.3 Guasto multiplo | **VM `reti-docker` (22/12)**: le sei coppie di cause, non riparate e riparate a metà bocciate, riparate passano | VM: 1, 9, 18, 27, 36, 46 | — |
+| 21.1.0 Previsioni | container e **VM (22/12)**: tutte le righe | VM: 5 | — |
+| 21.1.1 Costruisci | container e **VM (22/12)**: giusta passa; con una tabella sola per le due sottoreti, e con l'Elastic IP sulla scheda di `web`, bocciate | 5, 77; VM: 5, 77 | — |
+| 21.1.2 Guasto multiplo | container e **VM (22/12)**: le sei coppie di cause, non riparate e riparate a metà bocciate, riparate passano | 1, 9, 18, 27, 36, 46; VM: gli stessi | — |
+| 21.2.0 Previsioni | container e **VM (22/12)**: la rete delle Previsioni e i collegamenti | VM: 5 | — |
+| 21.2.1 Costruisci | container e **VM (22/12)**: giusta passa; NACL con lo stato, NACL senza le risposte in entrata, 22 aperta a tutti bocciate | 5, 61; VM: 5, 61 | — |
+| 21.2.2 Risposte | container e **VM (22/12)**: le due varianti della NACL (regola dell'ufficio a 90 e a 110), giuste passano e sbagliate bocciate | 1, 31; VM: 1, 31 | — |
+| 21.2.3 Guasto multiplo | container e **VM (22/12)**: le sei coppie di cause, non riparate e riparate a metà bocciate, riparate passano | 1, 2, 3, 4, 5, 20; VM: gli stessi | — |
 | 21.3.0 Previsioni | **non collaudato**: serve un conto AWS | — | prova con il conto vero |
 | 21.3.1 Sistema | container, con una CLI di AWS finta: budget giusto passa | — | da collaudare con il conto vero: budget giusto passa; senza budget, con 10 USD, senza email bocciati |
 | 21.3.2 Costruisci | container, con stati di Terraform finti: giusto passa (con le rotte e le regole dentro le risorse e a parte); 22 aperta a tutti, `lab-db` per indirizzo, privata verso internet, tabella non associata bocciati | — | da collaudare con il conto vero e Terraform: un `apply` vero |
