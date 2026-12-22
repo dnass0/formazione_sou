@@ -131,13 +131,15 @@ p_25_1_1() {
     uguale "ra ha le VLAN 10 e 20 sullo stesso cavo" "10 20 un-genitore" "$(_vlan_ra25)"
     falso "a1 non vede a2 allo strato 2 (nessuna risposta ARP diretta)" in_ns a1 arping -c1 -w2 -I eth0 "10.$X.20.20"
     uguale "da a1 ad a2 si passa da ra" "ra a2" "$(salti a1 "10.$X.20.20")"
-    # una richiesta DHCP del correttore, da a1: uscita e DNS che ra annuncia
+    # una richiesta DHCP del correttore, da a1: uscita e DNS che ra annuncia. Lo script di
+    # dhclient non fa niente (-sf /bin/true): quello vero, con -x, toglie l'indirizzo ad a1 (le concessioni
+    # non in /tmp: SELinux non lascia scrivere dhclient lì, come nel modulo 06)
     [[ -e /etc/netns/a1/resolv.conf ]] || { mkdir -p /etc/netns/a1; : >/etc/netns/a1/resolv.conf; }
-    : >"$BASE/a1.leases"
-    ip netns exec a1 timeout 15 dhclient -1 -pf /run/lab-reti-a1-25.pid -lf "$BASE/a1.leases" eth0 >/dev/null 2>&1
-    ip netns exec a1 dhclient -x -pf /run/lab-reti-a1-25.pid >/dev/null 2>&1
+    : >/var/lib/dhclient/lab-reti-a1-25.leases
+    ip netns exec a1 timeout 15 dhclient -1 -sf /bin/true -pf /run/lab-reti-a1-25.pid -lf /var/lib/dhclient/lab-reti-a1-25.leases eth0 >/dev/null 2>&1
+    ip netns exec a1 dhclient -x -sf /bin/true -pf /run/lab-reti-a1-25.pid >/dev/null 2>&1
     uguale "il DHCP di ra annuncia l'uscita e il DNS 10.$X.10.1" "10.$X.10.1 10.$X.10.1" \
-        "$(awk '/option routers/ { r = $3 } /option domain-name-servers/ { d = $3 } END { gsub(";", "", r); gsub(";", "", d); print r, d }' "$BASE/a1.leases")"
+        "$(awk '/option routers/ { r = $3 } /option domain-name-servers/ { d = $3 } END { gsub(";", "", r); gsub(";", "", d); print r, d }' /var/lib/dhclient/lab-reti-a1-25.leases)"
     uguale "il DNS di ra, chiesto da a1: web.lab e db.lab" "10.$X.101.10 10.$X.102.20" \
         "$(for n in web db; do ip netns exec a1 dig +short +time=2 +tries=1 @"10.$X.10.1" "$n.lab" 2>/dev/null | head -n 1; done | paste -sd' ' -)"
     uguale "su internet, a1 e a2 si vedono come ra (203.0.113.2)" "203.0.113.2 203.0.113.2" "$(_vede25 a1) $(_vede25 a2)"
@@ -347,7 +349,7 @@ EOF
     _attendi_porta lb 80
     _attendi_porta app1 8080
     _attendi_porta app2 8080
-    ip netns exec pc timeout 15 dhclient -1 -pf /run/lab-reti-pc25.pid -lf /tmp/lab-reti-pc25.leases eth0 >/dev/null 2>&1
+    ip netns exec pc timeout 15 dhclient -1 -pf /run/lab-reti-pc25.pid -lf /var/lib/dhclient/lab-reti-pc25.leases eth0 >/dev/null 2>&1
 }
 
 _script_rete25() {
@@ -421,11 +423,11 @@ p_25_1_5() {
     uguale "lb risolve app1.lab e app2.lab negli indirizzi giusti" "10.$X.61.11 10.$X.61.12" \
         "$(for n in app1 app2; do ip netns exec lb getent hosts "$n.lab" 2>/dev/null | awk '{print $1}'; done | paste -sd' ' -)"
     # il DHCP, interrogato da pc senza cambiare niente di pc (lo script di dhclient non fa niente)
-    : >"$BASE/pc.leases"
-    ip netns exec pc timeout 15 dhclient -1 -sf /bin/true -pf "$BASE/pc.pid" -lf "$BASE/pc.leases" eth0 >/dev/null 2>&1
-    ip netns exec pc dhclient -x -sf /bin/true -pf "$BASE/pc.pid" >/dev/null 2>&1
+    : >/var/lib/dhclient/lab-reti-pc25b.leases
+    ip netns exec pc timeout 15 dhclient -1 -sf /bin/true -pf /run/lab-reti-pc25b.pid -lf /var/lib/dhclient/lab-reti-pc25b.leases eth0 >/dev/null 2>&1
+    ip netns exec pc dhclient -x -sf /bin/true -pf /run/lab-reti-pc25b.pid >/dev/null 2>&1
     uguale "il DHCP di fw annuncia agli uffici l'uscita 10.$X.62.1" "10.$X.62.1" \
-        "$(awk '/option routers/ { r = $3 } END { gsub(";", "", r); print r }' "$BASE/pc.leases")"
+        "$(awk '/option routers/ { r = $3 } END { gsub(";", "", r); print r }' /var/lib/dhclient/lab-reti-pc25b.leases)"
     uguale "pc ha davvero l'uscita 10.$X.62.1" "10.$X.62.1" "$(ip -n pc route show default 2>/dev/null | awk '{print $3}' | head -n 1)"
     vero "pc arriva su internet (utente, 198.51.100.50)" raggiunge pc 198.51.100.50
 }

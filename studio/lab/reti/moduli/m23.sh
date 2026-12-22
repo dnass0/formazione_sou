@@ -379,7 +379,10 @@ p_23_2_2() {
     _credenziali23 "$L/dati/credenziali.json"
     att=$(_interfacce23 | awk '$2 == "giu" && $3 != "riserva" { print $1 }' | paste -sd, -)
     # 1. la prima volta c'è da fare
-    o=$(_lancia_p2 "$DEST" "$VIA")
+    rc=0
+    o=$(_lancia_p2 "$DEST" "$VIA") || rc=$?
+    # uno script che riprova senza fermarsi mai costerebbe 90 secondi a ogni lancio: basta il primo
+    if ((rc == 124)); then boccia "p2.py finisce entro 90 secondi" "il correttore lo ha fermato: nel registro, $(grep -c ' 429$' /run/lab-api/registro.log) risposte 429"; pulisci_rete; return; fi
     vero "la prima volta p2.py stampa le interfacce che ha riacceso e «aggiunta»" _riassunto23 "$o" "$att" aggiunta
     uguale "dopo, nessuna interfaccia è giù, tranne quelle di riserva" 0 "$(_interfacce23 | awk '$2 == "giu" && $3 != "riserva"' | wc -l)"
     uguale "le due interfacce di riserva sono ancora giù" 2 "$(_interfacce23 | awk '$2 == "giu" && $3 == "riserva"' | wc -l)"
@@ -445,7 +448,8 @@ _accesso23() {
 
 # _gioca23 CARTELLA PLAYBOOK INVENTARIO: un giro di ansible-playbook, come l'utente
 _gioca23() {
-    (cd "$1" && come_utente env ANSIBLE_NOCOLOR=1 ANSIBLE_FORCE_COLOR=0 timeout 600 ansible-playbook -i "$3" "$2") >"$BASE/gioco.out" 2>&1
+    # il correttore gira con LC_ALL=C, ma Ansible si ferma se la lingua non è UTF-8
+    (cd "$1" && come_utente env LC_ALL=C.UTF-8 ANSIBLE_NOCOLOR=1 ANSIBLE_FORCE_COLOR=0 timeout 600 ansible-playbook -i "$3" "$2") >"$BASE/gioco.out" 2>&1
 }
 
 # _conta23 MACCHINA CAMPO: un numero del riepilogo (PLAY RECAP) dell'ultimo giro

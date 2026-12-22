@@ -20,7 +20,7 @@ cat dati/variante.txt
 > - I numeri dei sistemi autonomi delle lezioni sono **privati** (RFC 6996, da 64512 a 65534) o riservati alla documentazione (RFC 5398, da 64496 a 64511), come gli indirizzi dei blocchi di documentazione.
 > - **I tempi della lezione**: un keepalive ogni 3 secondi, vicino dato per morto dopo 9 (`hold`), e un nuovo tentativo di connessione dopo 1 secondo, invece di 60, 180 e 120. Il correttore controlla il tempo di hold scritto nei messaggi.
 > - **FRR e la RFC 8212**: FRR segue la regola per cui una sessione con un altro sistema autonomo non scambia rotte finché non ha una politica, cioè finché qualcuno non ha deciso cosa annunciare e cosa accettare. Nelle Previsioni la regola si spegne con una riga; nella lezione 2 la sostituisci con le politiche vere.
-> - Le pagine sono `bgpd(8)` e il manuale di FRR (capitolo BGP); il protocollo è nella RFC 4271.
+> - Le pagine sono `frr-bgpd(8)` (così si chiama su Rocky) e il manuale di FRR (capitolo BGP); il protocollo è nella RFC 4271.
 
 ## La mappa
 

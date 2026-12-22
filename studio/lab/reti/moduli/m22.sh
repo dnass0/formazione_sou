@@ -107,7 +107,8 @@ while time.time() - t0 < durata:
 }
 
 # Il DHCP: il server vero sul gateway (risponde con un secondo di ritardo, come un server
-# lontano o carico), quello abusivo in attaccante (risponde subito)
+# lontano o carico), quello abusivo in attaccante (risponde subito: --no-ping, perché dnsmasq
+# prima di offrire un indirizzo nuovo lo prova con un ping e aspetta fino a tre secondi)
 _dhcp_vero22() {
     ip netns exec gateway dnsmasq --conf-file=/dev/null --port=0 --interface=eth0 --bind-interfaces \
         --dhcp-range="10.$X.22.100,10.$X.22.150,255.255.255.0,2m" --dhcp-option=3,"10.$X.22.1" \
@@ -115,7 +116,7 @@ _dhcp_vero22() {
         --pid-file=/run/lab-reti-dhcp22-gateway.pid 2>/dev/null
 }
 _dhcp_abusivo22() {
-    ip netns exec attaccante dnsmasq --conf-file=/dev/null --port=0 --interface=eth0 --bind-interfaces \
+    ip netns exec attaccante dnsmasq --conf-file=/dev/null --port=0 --interface=eth0 --bind-interfaces --no-ping \
         --dhcp-range="10.$X.22.200,10.$X.22.250,255.255.255.0,2m" --dhcp-option=3,"10.$X.22.66" \
         --dhcp-option=6,"10.$X.22.66" --dhcp-leasefile=/tmp/lab-reti-dhcp22-finto.leases \
         --pid-file=/run/lab-reti-dhcp22-attaccante.pid 2>/dev/null
@@ -124,7 +125,7 @@ _ferma_dhcp22() { [[ -f /run/lab-reti-dhcp22-$1.pid ]] && kill "$(cat "/run/lab-
 
 # _lease22: nuovo chiede un indirizzo; stampa «INDIRIZZO ROUTER», o niente
 _lease22() {
-    local f=/tmp/lab-reti-nuovo22.leases
+    local f=/var/lib/dhclient/lab-reti-nuovo22.leases    # non in /tmp: SELinux non lascia scrivere dhclient lì (come nel modulo 06)
     : >"$f"
     ip -n nuovo addr flush dev eth0 2>/dev/null
     ip netns exec nuovo timeout 15 dhclient -1 -pf /run/lab-reti-nuovo22.pid -lf "$f" eth0 >/dev/null 2>&1
@@ -218,6 +219,9 @@ _rete22b() {
     cavo inet lan2 203.0.113.1/24 cli eth0 203.0.113.50/24
     ip -n attaccante route add default via 198.51.100.1
     ip -n cli route add default via 203.0.113.1
+    # inet fa il provider che non filtra le sorgenti false (niente BCP 38): nei namespace di
+    # Rocky rp_filter vale 1 e scarterebbe i SYN del flood prima di srv
+    in_ns inet sysctl -qw net.ipv4.conf.all.rp_filter=0 net.ipv4.conf.lan1.rp_filter=0
     # la configurazione di partenza di srv, quella da difendere
     in_ns srv sysctl -qw net.ipv4.tcp_syncookies=0 net.ipv4.tcp_max_syn_backlog=128
     _servizi22 tutti
@@ -458,12 +462,13 @@ _suricata22() { # FILE_REGOLE [HOME_NET] [INTERFACCIA]
     local d=/run/lab-ids
     mkdir -p "$d/log"
     [[ -f $d/suricata.pid ]] && kill "$(cat "$d/suricata.pid")" 2>/dev/null && sleep 2
-    rm -f "$d/suricata.pid" "$d/log/eve.json"
+    rm -f "$d/suricata.pid" "$d/log/eve.json" "$d/log/suricata.log"
     ip netns exec gw suricata -c /etc/suricata/suricata.yaml -S "$1" -l "$d/log" --af-packet="${3:-inet}" \
         --set "vars.address-groups.HOME_NET=[${2:-192.0.2.0/24}]" --pidfile "$d/suricata.pid" -D >/dev/null 2>&1 || return 1
     local k
     for k in $(seq 1 60); do
-        grep -q 'engine started' "$d/log/suricata.log" 2>/dev/null && return 0
+        # Suricata 6 scrive «engine started», la 7 «Engine started»
+        grep -qi 'engine started' "$d/log/suricata.log" 2>/dev/null && return 0
         sleep 1
     done
     return 1

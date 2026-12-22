@@ -21,7 +21,7 @@ cat dati/variante.txt
 > - **Un FRR per ogni namespace**: il kit lo accende con `sudo ./frr.sh avvia NOME` dalla cartella del kit, cioè `../../../frr.sh` dalla palestra. Lo spegni con `frr.sh ferma NOME`. Il correttore cancella da solo i demoni dei namespace che cancella.
 > - **La console**: `sudo vtysh -N NOME` apre la console del router `NOME` (VTY sta per *virtual terminal*, «terminale virtuale»). I comandi somigliano a quelli dei router Cisco: `configure terminal` per entrare in configurazione, `show ...` per guardare, `?` per vedere cosa si può scrivere a quel punto, il tasto Tab per completare. In uno script si danno i comandi uno dopo l'altro, ognuno con il suo `-c`, come nelle Previsioni.
 > - **I tempi della lezione**: su ogni interfaccia OSPF un Hello ogni secondo e il vicino dato per morto dopo 4 secondi, invece di 10 e 40. Il correttore li controlla.
-> - Le pagine sono `vtysh(1)` e `ospfd(8)`; i comandi sono spiegati nel manuale di FRR, su docs.frrouting.org (nella Tappa 2 non c'è più il vincolo dell'esame, e la documentazione in rete si usa). Il protocollo è nella RFC 2328.
+> - Le pagine sono `vtysh(1)` e `frr-ospfd(8)` (così si chiama su Rocky; `vtysh --help` ha anche le opzioni che la pagina non ha); i comandi sono spiegati nel manuale di FRR, su docs.frrouting.org (nella Tappa 2 non c'è più il vincolo dell'esame, e la documentazione in rete si usa). Il protocollo è nella RFC 2328.
 
 ## La mappa
 

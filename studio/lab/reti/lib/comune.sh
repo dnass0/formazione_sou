@@ -154,7 +154,9 @@ pulisci_rete() {
     # demoni del kit rimasti senza namespace (se il namespace è stato cancellato a mano)
     pkill -f -- '^(/usr/s?bin/)?(dnsmasq|dhclient) .*(-pf |--pid-file=)/run/lab-reti-' 2>/dev/null
     rm -rf /etc/netns
-    rm -f /var/lib/dhclient/lab-*.leases /tmp/lab-reti-*.leases 2>/dev/null
+    # le concessioni DHCP: anche quelle di fabbrica. Ogni rete nuova ha indirizzi fisici nuovi: dhclient
+    # chiederebbe per 10-15 s l'indirizzo del giro prima, e dnsmasq finirebbe quelli da dare
+    rm -f /var/lib/dhclient/{lab-*,dhclient}.leases /var/lib/dnsmasq/{lab-*,dnsmasq}.leases /tmp/lab-reti-*.leases 2>/dev/null
     return 0
 }
 
@@ -223,19 +225,22 @@ prova_strada() {
 # aperta una pipe e bloccherebbe il correttore.
 LIMITE=${LIMITE:-60}
 lancia() {
-    local f=$L/p$1.sh
+    local f=$L/p$1.sh t0
     if [[ ! -f $f ]]; then
         boccia "p$1.sh esiste" "manca $f"
         return 1
     fi
     pulisci_rete
+    t0=$SECONDS
     (cd "$L" && timeout "$LIMITE" bash "$f" >"$BASE/uscita" 2>"$BASE/errori" </dev/null)
     RC=$?
-    if ((RC == 124)); then
+    # 124 è il codice di timeout, ma può venire anche da un timeout dentro lo script: conta il tempo
+    if ((RC == 124 && SECONDS - t0 >= LIMITE)); then
         boccia "p$1.sh finisce entro ${LIMITE}s" "è rimasto appeso: un servizio va lanciato in sottofondo?"
         return 1
     fi
     if ((RC != 0)); then
+        ((RC == 124)) && RC="124 (un comando lanciato con timeout, dentro lo script, è scaduto)"
         boccia "p$1.sh esce con 0" "codice $RC" "--- stderr ---" "$(tail -n 5 "$BASE/errori")"
         return 1
     fi

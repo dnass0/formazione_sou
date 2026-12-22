@@ -17,7 +17,7 @@ cat dati/variante.txt
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto il modulo 11 (il tunnel GRE fra le due sedi): la rete è la stessa, con `a` dietro `gwA`, `b` dietro `gwB` e `inet` in mezzo, che non conosce le reti delle sedi. Le interfacce e gli indirizzi sono quelli del problema 1 della lezione 2 del modulo 11.
-> - **WireGuard** è nel kernel di Rocky 9 (il modulo `wireguard`); il comando `wg` sta nel pacchetto `wireguard-tools`, installato dal provisioning. Le pagine sono `wg(8)` e `ip-link(8)`, al tipo `wireguard`. Il protocollo è descritto nel documento del suo autore, *WireGuard: Next Generation Kernel Network Tunnel* (J. A. Donenfeld), gratuito sul sito di WireGuard.
+> - **WireGuard** è nel kernel di Rocky 9 (il modulo `wireguard`); il comando `wg` sta nel pacchetto `wireguard-tools`, installato dal provisioning. La pagina è `wg(8)`; l'interfaccia si crea con `ip link add`, con il tipo `wireguard`, che `ip-link(8)` di Rocky non elenca. Il protocollo è descritto nel documento del suo autore, *WireGuard: Next Generation Kernel Network Tunnel* (J. A. Donenfeld), gratuito sul sito di WireGuard.
 > - L'interfaccia WireGuard si crea nel namespace del gateway: lì nasce anche il suo socket UDP, sulla porta 51820.
 > - Il tunnel del kit manda pacchetti solo quando ha qualcosa da portare: niente pacchetti periodici (li vedrai nella lezione 3).
 

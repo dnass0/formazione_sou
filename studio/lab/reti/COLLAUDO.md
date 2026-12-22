@@ -77,71 +77,71 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | `bash(1)` | sezione *Lists* (il sottofondo con `&`); `help for` | **VM (21/12)**: c'è |
 | `exports(5)` | sezione *User ID Mapping* (`all_squash`), opzione `ro` | **VM (21/12)**: c'è |
 | `nfs(5)`, `fstab(5)` | opzioni di montaggio NFS, campi di `fstab` | **VM (21/12)**: c'è; `_netdev` non è in `nfs(5)` né in `fstab(5)` ma in `mount(8)` e `systemd.mount(5)` (aggiunto il rimando nell'indizio della 08.2) |
-| `ip-link(8)` | tipo `bridge`: `vlan_filtering`, `stp_state`, `priority`, `hello_time`, `max_age`, `forward_delay` (in centesimi); tipo `vlan`; tipo `bond`: `mode`, `primary`, `miimon`, `lacp_rate` | da verificare sulla VM |
-| `bridge(8)` | oggetto `vlan` (`add`, `del`, `pvid`, `untagged`); `bridge link set` con `cost`, `guard`; stati delle porte | da verificare sulla VM |
-| *Linux Ethernet Bonding Driver HOWTO* | presenza nel pacchetto `kernel-doc` (oppure solo in rete) | da verificare sulla VM |
-| `/sys/class/net/br0/bridge/` | `bridge_id`, `root_id` letti dentro il namespace | da verificare sulla VM (nel container `ip -d link` stampa male la radice: il kit usa questi file) |
-| `arping(8)` | risposte multiple, rilevamento dei doppioni | da verificare sulla VM (Rocky ha iputils 20210202) |
-| `ping(8)` | dimensione dei dati (`-s`), bit DF (`-M do`, `-M dont`) | da verificare sulla VM (iputils 20210202) |
-| `tracepath(8)` | la riga `pmtu` e il riassunto finale | da verificare sulla VM |
-| `ip-link(8)` | `mtu`; tipo `vxlan` (`id`, `local`, `remote`, `dstport`, `dev`); tipo `gre` (`local`, `remote`, `ttl`, `inherit`) | da verificare sulla VM |
-| `ip-route(8)` | `get`, `flush cache`, la riga `cache expires ... mtu` | da verificare sulla VM |
-| `bridge(8)` | `fdb show` con le voci `dst` del VTEP | da verificare sulla VM |
-| `nft(8)` | opzioni di TCP (`tcp option maxseg size`) e MTU della rotta (`rt mtu`), sezioni sulle espressioni delle intestazioni e del routing | da verificare sulla VM |
-| `tcp(7)`, `ip(7)` | MSS, scoperta dell'MTU del percorso | da verificare sulla VM (pacchetto `man-pages`) |
-| `ethtool(8)` | `-K` con `tso`, `gso`, `gro` | da verificare sulla VM |
-| `vtysh(1)`, `ospfd(8)`, `zebra(8)` | presenza nel pacchetto `frr`; l'opzione `-N` (*pathspace*) | da verificare sulla VM |
+| `ip-link(8)` | tipo `bridge`: `vlan_filtering`, `stp_state`, `priority`, `hello_time`, `max_age`, `forward_delay` (in centesimi); tipo `vlan`; tipo `bond`: `mode`, `primary`, `miimon`, `lacp_rate` | **VM (22/12)**: c'è, tranne le opzioni del tipo `bond`: `ip link help bond` e la documentazione del kernel (citazione corretta) |
+| `bridge(8)` | oggetto `vlan` (`add`, `del`, `pvid`, `untagged`); `bridge link set` con `cost`, `guard`; stati delle porte | **VM (22/12)**: c'è |
+| *Linux Ethernet Bonding Driver HOWTO* | presenza nel pacchetto `kernel-doc` (oppure solo in rete) | **VM (22/12)**: c'è, in `/usr/share/doc/kernel-doc-*/Documentation/networking/bonding.rst` |
+| `/sys/class/net/br0/bridge/` | `bridge_id`, `root_id` letti dentro il namespace | **VM (22/12)**: c'è |
+| `arping(8)` | risposte multiple, rilevamento dei doppioni | **VM (22/12)**: c'è |
+| `ping(8)` | dimensione dei dati (`-s`), bit DF (`-M do`, `-M dont`) | **VM (22/12)**: c'è |
+| `tracepath(8)` | la riga `pmtu` e il riassunto finale | **VM (22/12)**: c'è |
+| `ip-link(8)` | `mtu`; tipo `vxlan` (`id`, `local`, `remote`, `dstport`, `dev`); tipo `gre` (`local`, `remote`, `ttl`, `inherit`) | **VM (22/12)**: c'è |
+| `ip-route(8)` | `get`, `flush cache`, la riga `cache expires ... mtu` | **VM (22/12)**: c'è |
+| `bridge(8)` | `fdb show` con le voci `dst` del VTEP | **VM (22/12)**: c'è |
+| `nft(8)` | opzioni di TCP (`tcp option maxseg size`) e MTU della rotta (`rt mtu`), sezioni sulle espressioni delle intestazioni e del routing | **VM (22/12)**: c'è |
+| `tcp(7)`, `ip(7)` | MSS, scoperta dell'MTU del percorso | **VM (22/12)**: c'è |
+| `ethtool(8)` | `-K` con `tso`, `gso`, `gro` | **VM (22/12)**: c'è |
+| `vtysh(1)`, `ospfd(8)`, `zebra(8)` | presenza nel pacchetto `frr`; l'opzione `-N` (*pathspace*) | **VM (22/12)**: su Rocky le pagine dei demoni si chiamano `frr-ospfd(8)`, `frr-bgpd(8)`, `frr-zebra(8)`: citazioni corrette; `-N` non è in `vtysh(1)`, ma in `vtysh --help` e nelle pagine dei demoni |
 | manuale di FRR (docs.frrouting.org) | capitolo OSPFv2: `ip ospf passive`, `ip ospf priority`, `ip ospf cost`, `ip ospf network point-to-point`, `area ... range`, `default-information originate` | da verificare per la versione di Rocky (FRR 8.5) |
 | RFC 2328 | sezione 9.4 (elezione del DR) | — |
-| `bgpd(8)` | presenza nel pacchetto `frr` | da verificare sulla VM |
+| `bgpd(8)` | presenza nel pacchetto `frr` | **VM (22/12)**: si chiama `frr-bgpd(8)`: citazione corretta |
 | manuale di FRR (docs.frrouting.org) | capitolo BGP: *Route Selection*, `bgp ebgp-requires-policy`, `timers bgp`, `neighbor ... timers connect`, `advertised-routes`, `clear ip bgp`; capitoli *Filtering* e *Route Maps*: `ip prefix-list`, `set local-preference`, `set as-path prepend` | da verificare per FRR 8.5 |
 | RFC 4271, 8212, 6996, 5398 | sezione 9.1 della 4271 (scelta della strada); le altre per gli AS privati e di documentazione e la regola sulle politiche | — |
-| `nft(8)` | tabelle e famiglie, catene base (tipo, gancio, priorità con i nomi `filter` e `dstnat`, politica), regole e maniglie, `insert`, `flush`, verdetti, espressioni *meta* (`iif`), espressioni `ct` (`state`, `status dnat`) | da verificare sulla VM |
-| `conntrack(8)` | `-L` con `-p tcp`, `udp`, `icmp` | da verificare sulla VM |
-| `firewalld(1)` | la tabella che firewalld scrive in nftables | da verificare sulla VM |
+| `nft(8)` | tabelle e famiglie, catene base (tipo, gancio, priorità con i nomi `filter` e `dstnat`, politica), regole e maniglie, `insert`, `flush`, verdetti, espressioni *meta* (`iif`), espressioni `ct` (`state`, `status dnat`) | **VM (22/12)**: c'è |
+| `conntrack(8)` | `-L` con `-p tcp`, `udp`, `icmp` | **VM (22/12)**: c'è |
+| `firewalld(1)` | la tabella che firewalld scrive in nftables | **VM (22/12)**: la voce è `FirewallBackend`, in `firewalld.conf(5)`: citazione corretta |
 | documentazione di Docker | *Packet filtering and firewalls*, la catena `DOCKER-USER` | in rete (docs.docker.com) |
-| `named(8)`, `named.conf(5)`, `named-checkconf(8)`, `named-checkzone(8)` | opzioni `-c`, `-4`, `-g`; `options`, `listen-on`, `recursion`, `zone` | da verificare sulla VM (pacchetto `bind`) |
-| `unbound(8)`, `unbound.conf(5)`, `unbound-checkconf(8)` | `interface`, `access-control`, `root-hints`, `qname-minimisation`, `module-config`, `trust-anchor-file`, `username`, `chroot` | da verificare sulla VM (pacchetto `unbound`) |
-| `dnssec-keygen(8)`, `dnssec-signzone(8)`, `dnssec-dsfromkey(8)` | chiavi KSK e ZSK, firma «smart» con `-S`, date con `-s` ed `-e`, file `dsset-` | da verificare sulla VM (pacchetto `bind-dnssec-utils`) |
-| `dig(1)` | `+norecurse`, `+dnssec`, `+cd`, i flag `aa`, `ra`, `ad` | da verificare sulla VM |
+| `named(8)`, `named.conf(5)`, `named-checkconf(8)`, `named-checkzone(8)` | opzioni `-c`, `-4`, `-g`; `options`, `listen-on`, `recursion`, `zone` | **VM (22/12)**: c'è |
+| `unbound(8)`, `unbound.conf(5)`, `unbound-checkconf(8)` | `interface`, `access-control`, `root-hints`, `qname-minimisation`, `module-config`, `trust-anchor-file`, `username`, `chroot` | **VM (22/12)**: c'è |
+| `dnssec-keygen(8)`, `dnssec-signzone(8)`, `dnssec-dsfromkey(8)` | chiavi KSK e ZSK, firma «smart» con `-S`, date con `-s` ed `-e`, file `dsset-` | **VM (22/12)**: c'è |
+| `dig(1)` | `+norecurse`, `+dnssec`, `+cd`, i flag `aa`, `ra`, `ad` | **VM (22/12)**: c'è |
 | RFC 1035 sezione 5, RFC 2308, RFC 4033-4035, RFC 9156 | formato delle zone, cache negativa, DNSSEC, minimizzazione | — |
-| `openssl-req(1)`, `openssl-x509(1)`, `openssl-verify(1)`, `openssl-s_client(1)`, `openssl-s_server(1)`, `openssl-pkey(1)`, `x509v3_config(5)` | `-addext`, `-extfile`, `-untrusted`, `-purpose`, `-showcerts`, `-tls1_2`/`-tls1_3`, `-Verify`, `-verify_return_error`, `-cert_chain`, `-www` | da verificare sulla VM (su Rocky 9 le pagine sono nella sezione `1ossl`/`5ossl`) |
-| `curl(1)` | `--resolve`, `--cacert`, `--cert`, `--key`, `--tlsv1.2`, `--tls-max` | da verificare sulla VM |
+| `openssl-req(1)`, `openssl-x509(1)`, `openssl-verify(1)`, `openssl-s_client(1)`, `openssl-s_server(1)`, `openssl-pkey(1)`, `x509v3_config(5)` | `-addext`, `-extfile`, `-untrusted`, `-purpose`, `-showcerts`, `-tls1_2`/`-tls1_3`, `-Verify`, `-verify_return_error`, `-cert_chain`, `-www` | **VM (22/12)**: c'è |
+| `curl(1)` | `--resolve`, `--cacert`, `--cert`, `--key`, `--tlsv1.2`, `--tls-max` | **VM (22/12)**: c'è |
 | RFC 5246 (sezione 7.3), RFC 8446 (sezione 2, appendice D.4) | messaggi di TLS 1.2 e 1.3, modo di compatibilità | — |
-| `wg(8)` | `genkey`, `pubkey`, `set`, `show`, `showconf`; per i vicini `endpoint`, `allowed-ips` e `persistent-keepalive`, con la frase sul NAT | da verificare sulla VM (pacchetto `wireguard-tools`) |
-| `ip-link(8)` | il tipo `wireguard` | da verificare sulla VM |
-| `ip-xfrm(8)` | `state` (`spi`, `mode tunnel`, `aead`), `policy` (`dir out`, `in`, `fwd`, `tmpl`), le statistiche con `-s` | da verificare sulla VM |
+| `wg(8)` | `genkey`, `pubkey`, `set`, `show`, `showconf`; per i vicini `endpoint`, `allowed-ips` e `persistent-keepalive`, con la frase sul NAT | **VM (22/12)**: c'è |
+| `ip-link(8)` | il tipo `wireguard` | **VM (22/12)**: la pagina di Rocky non elenca il tipo `wireguard`: la lezione ora lo dice |
+| `ip-xfrm(8)` | `state` (`spi`, `mode tunnel`, `aead`), `policy` (`dir out`, `in`, `fwd`, `tmpl`), le statistiche con `-s` | **VM (22/12)**: c'è |
 | documento di WireGuard (*WireGuard: Next Generation Kernel Network Tunnel*, J. A. Donenfeld) | i tipi e le dimensioni dei messaggi, il pacchetto vuoto mandato dieci secondi dopo l'ultimo ricevuto, i ritentativi della stretta di mano ogni cinque secondi | da verificare: il sito di WireGuard non era raggiungibile dal container |
 | RFC 4303, RFC 4106 | ESP; AES-GCM in ESP | — |
-| `curl(1)` (modulo 18) | `-v`, `-I`, `-L`, `-d`, `-X`, `-H`, `-u`, `-o`, `-w` con `http_code`, `http_version` e `redirect_url`, `--http1.0`, `--http1.1`, `--http2`, `--parallel` e il paragrafo sull'attesa della multiplazione (vicino a `--parallel-immediate`), `--resolve`, `-c` e `-b` | da verificare sulla VM (curl 7.76) |
-| `ncat(1)` | `--no-shutdown` | da verificare sulla VM |
-| `haproxy(1)` e il manuale di configurazione (`/usr/share/doc/haproxy/configuration.txt`) | lancio come demone e controllo del file; i capitoli sui proxy (`mode`), sulle opzioni di ascolto (`ssl`, `crt`, `alpn`), sulle opzioni dei server (`check`, `inter`, `fall`, `rise`, `cookie`), sulle ACL (`path_beg`, `ssl_fc`); `option httpchk`, `http-check expect`, `option forwardfor`, `cookie ... insert`, `http-request redirect`; *PROXY protocol*; il socket delle statistiche e `show stat` (in `management.txt`) | da verificare sulla VM |
+| `curl(1)` (modulo 18) | `-v`, `-I`, `-L`, `-d`, `-X`, `-H`, `-u`, `-o`, `-w` con `http_code`, `http_version` e `redirect_url`, `--http1.0`, `--http1.1`, `--http2`, `--parallel` e il paragrafo sull'attesa della multiplazione (vicino a `--parallel-immediate`), `--resolve`, `-c` e `-b` | **VM (22/12)**: c'è |
+| `ncat(1)` | `--no-shutdown` | **VM (22/12)**: c'è |
+| `haproxy(1)` e il manuale di configurazione (`/usr/share/doc/haproxy/configuration.txt`) | lancio come demone e controllo del file; i capitoli sui proxy (`mode`), sulle opzioni di ascolto (`ssl`, `crt`, `alpn`), sulle opzioni dei server (`check`, `inter`, `fall`, `rise`, `cookie`), sulle ACL (`path_beg`, `ssl_fc`); `option httpchk`, `http-check expect`, `option forwardfor`, `cookie ... insert`, `http-request redirect`; *PROXY protocol*; il socket delle statistiche e `show stat` (in `management.txt`) | **VM (22/12)**: c'è |
 | RFC 9110 (capitolo 15), 9112, 9113, 9114, 9000 (capitolo 14), 7301, 7838 | codici di stato, HTTP/1.1, HTTP/2, HTTP/3, QUIC e la dimensione dei datagrammi, ALPN, Alt-Svc | — |
-| `tc(8)`, `tc-netem(8)`, `tc-htb(8)`, `tc-u32(8)` | `qdisc` e `class` con `-s`; netem `delay`, `loss`, `rate`; HTB `rate`, `ceil`, `prio`, `default`; u32 `match ip tos`/`dsfield` | da verificare sulla VM |
-| `iperf3(1)` | `-s`, `-D`, `-c`, `-R`, `-t`, `-w`, `-P`, `-J` | da verificare sulla VM |
-| `ss(8)` | `-t`, `-i`, `-n`, i filtri sulle porte; nell'uscita `rtt`, `cwnd`, `ssthresh`, `retrans`, `rwnd_limited`, `sndbuf_limited` | da verificare sulla VM (iproute2 di Rocky 9) |
-| `tcp(7)` | `tcp_rmem`, `tcp_wmem`, `tcp_window_scaling`, `tcp_congestion_control`, `tcp_available_congestion_control`, `tcp_no_metrics_save` | da verificare sulla VM |
-| `ip-route(8)` | `initcwnd`, `congctl` | da verificare sulla VM |
+| `tc(8)`, `tc-netem(8)`, `tc-htb(8)`, `tc-u32(8)` | `qdisc` e `class` con `-s`; netem `delay`, `loss`, `rate`; HTB `rate`, `ceil`, `prio`, `default`; u32 `match ip tos`/`dsfield` | **VM (22/12)**: c'è |
+| `iperf3(1)` | `-s`, `-D`, `-c`, `-R`, `-t`, `-w`, `-P`, `-J` | **VM (22/12)**: c'è |
+| `ss(8)` | `-t`, `-i`, `-n`, i filtri sulle porte; nell'uscita `rtt`, `cwnd`, `ssthresh`, `retrans`, `rwnd_limited`, `sndbuf_limited` | **VM (22/12)**: c'è, tranne `rwnd_limited` e `sndbuf_limited`, che la pagina non spiega (li spiega la lezione 19.2) |
+| `tcp(7)` | `tcp_rmem`, `tcp_wmem`, `tcp_window_scaling`, `tcp_congestion_control`, `tcp_available_congestion_control`, `tcp_no_metrics_save` | **VM (22/12)**: c'è |
+| `ip-route(8)` | `initcwnd`, `congctl` | **VM (22/12)**: c'è |
 | RFC 5681 (paragrafo 3.1), 6928, 7323, 9438, 2474, 3246, 8290 | partenza lenta, finestra iniziale, scala della finestra, CUBIC, DSCP, EF, fq_codel | — |
-| `docker-run(1)`, `docker-network(1)`, `docker-inspect(1)`, `nsenter(1)` | `-p`, le reti `bridge` e definite dall'utente, i formati di `inspect`; `nsenter -t PID -n` | da verificare sulla VM `reti-docker` (le pagine di Docker arrivano con `docker-ce`?) |
+| `docker-run(1)`, `docker-network(1)`, `docker-inspect(1)`, `nsenter(1)` | `-p`, le reti `bridge` e definite dall'utente, i formati di `inspect`; `nsenter -t PID -n` | **VM (22/12)**: i pacchetti di Docker non portano pagine di manuale: la lezione ora cita `docker run --help` e gli altri; `nsenter(1)` c'è |
 | documentazione di Docker (docs.docker.com) | *Networking overview*, il server DNS incorporato (*embedded DNS server*) | in rete |
 | documentazione di Kubernetes (kubernetes.io) e della Gateway API (gateway-api.sigs.k8s.io) | *Services, Load Balancing, and Networking*, `externalTrafficPolicy`, *Network Policies*, *Gateway API*; la specifica di HTTPRoute (prefissi e pesi) | in rete; `kubectl explain` sulla VM |
-| `ip-rule(8)` | le regole `from` e le tabelle numerate | da verificare sulla VM |
-| `nft(8)` (modulo 22) | la famiglia `bridge`, le espressioni `arp` ed `ether`, `ct count` in un insieme dinamico | da verificare sulla VM |
-| `tcp(7)` | `tcp_syncookies`, `tcp_max_syn_backlog` | da verificare sulla VM |
-| `nstat(8)` | i contatori `TcpExtListenDrops` e `TcpExtTCPReqQFullDrop` | da verificare sulla VM |
+| `ip-rule(8)` | le regole `from` e le tabelle numerate | **VM (22/12)**: c'è |
+| `nft(8)` (modulo 22) | la famiglia `bridge`, le espressioni `arp` ed `ether`, `ct count` in un insieme dinamico | **VM (22/12)**: c'è |
+| `tcp(7)` | `tcp_syncookies`, `tcp_max_syn_backlog` | **VM (22/12)**: c'è |
+| `nstat(8)` | i contatori `TcpExtListenDrops` e `TcpExtTCPReqQFullDrop` | **VM (22/12)**: c'è |
 | documentazione di Suricata (docs.suricata.io) | *Rules*: la forma delle regole, `flags`, `detection_filter`, `sid` e `rev`; `suricata -T` | in rete |
 | RFC 4987; articoli 615-ter e 617-quater del codice penale | SYN flood e difese; accesso abusivo e intercettazione | — |
-| `pydoc3` (modulo 23) | `socket`, `socketserver`, `threading`, `urllib.request`, `urllib.error` (la classe `HTTPError`), `scapy`, `scapy.sendrecv` | da verificare sulla VM (Python 3.9; `scapy` solo se `python3-scapy` è installato) |
+| `pydoc3` (modulo 23) | `socket`, `socketserver`, `threading`, `urllib.request`, `urllib.error` (la classe `HTTPError`), `scapy`, `scapy.sendrecv` | **VM (22/12)**: c'è |
 | tutorial di Python 3.9 (docs.python.org/3.9/tutorial) | capitoli 3, 4, 5, 7 e 8 | in rete |
 | documentazione di Scapy (scapy.readthedocs.io) | costruzione dei pacchetti, `sr1`, `srp` | in rete |
 | RFC 3339, 8259, 6750, 6585 (capitolo 4), 9110 (capitolo 15, `405` e l'intestazione `Allow`, `403`, `412` e `If-Match`) | data e ora, JSON, token *bearer*, `429` e `Retry-After`, i codici di stato | — |
-| `ansible-doc` (modulo 23) | `-l`; i moduli `ansible.builtin.ping`, `setup`, `command`, `template`, `lineinfile`, `copy`, `assert`, `ansible.posix.firewalld`; `-t keyword` con `changed_when` | da verificare sulla VM (ansible-core 2.14 o successivo) |
-| `ansible-inventory(1)` | `--graph`, `--host` | da verificare sulla VM |
+| `ansible-doc` (modulo 23) | `-l`; i moduli `ansible.builtin.ping`, `setup`, `command`, `template`, `lineinfile`, `copy`, `assert`, `ansible.posix.firewalld`; `-t keyword` con `changed_when` | **VM (22/12)**: c'è |
+| `ansible-inventory(1)` | `--graph`, `--host` | **VM (22/12)**: c'è |
 | documentazione di Ansible (docs.ansible.com) | *Getting started*, *Handlers*, *Using variables* (precedenza, `host_vars`, `group_vars`), *Conditionals* | in rete |
-| `proc(5)`, `sysfs(5)` (modulo 24) | `/proc/net/dev`, `/proc/net/snmp`, `/proc/net/tcp` (la colonna dello stato), `/sys/class/net/*/statistics/` | da verificare sulla VM |
-| `date --help`, `info coreutils 'Date input formats'` | `-d`, `-u`, il formato `%s`; i secondi dall'epoch scritti con `@` | da verificare sulla VM |
-| `bpftrace(8)` e `/usr/share/bpftrace/tools/*_example.txt` | `-l`, `-lv`, `-e`; le sonde `tracepoint:tcp:*`, `tracepoint:sock:inet_sock_set_state`, `tracepoint:syscalls:sys_enter_connect` e `sys_enter_sendto`, `interval`; `tcpconnect.bt`, `tcplife.bt`, `tcpretrans.bt`, `tcpdrop.bt` | da verificare sulla VM |
+| `proc(5)`, `sysfs(5)` (modulo 24) | `/proc/net/dev`, `/proc/net/snmp`, `/proc/net/tcp` (la colonna dello stato), `/sys/class/net/*/statistics/` | **VM (22/12)**: c'è |
+| `date --help`, `info coreutils 'Date input formats'` | `-d`, `-u`, il formato `%s`; i secondi dall'epoch scritti con `@` | **VM (22/12)**: c'è |
+| `bpftrace(8)` e `/usr/share/bpftrace/tools/*_example.txt` | `-l`, `-lv`, `-e`; le sonde `tracepoint:tcp:*`, `tracepoint:sock:inet_sock_set_state`, `tracepoint:syscalls:sys_enter_connect` e `sys_enter_sendto`, `interval`; `tcpconnect.bt`, `tcplife.bt`, `tcpretrans.bt`, `tcpdrop.bt` | **VM (22/12)**: né `bpftrace(8)` né i file `*_example.txt` ci sono; ogni programma ha la sua pagina (`tcplife.bt(8)`), il linguaggio è in `/usr/share/doc/bpftrace/`: lezione corretta |
 | documentazione di Prometheus (prometheus.io) e di AWS | *Exposition formats*, *Metric types*, *Metric and label naming*, la funzione `rate`; *VPC Flow Logs* (*Flow log records*, i campi della versione 2) | in rete |
 | RFC 7011, RFC 2863 | IPFIX; i contatori delle interfacce di SNMP (`ifInOctets`, `ifHCInOctets`) | — |
 | documentazione di AWS (docs.aws.amazon.com) e di Terraform (developer.hashicorp.com, *AWS Provider* sul Terraform Registry) | VPC, tabelle di instradamento, internet gateway, NAT gateway, security group, NACL (ordine delle regole, porte effimere); AWS Budgets (*Creating a cost budget*, *Budget actions*); `aws budgets create-budget help`; i prezzi di Amazon VPC | in rete |
@@ -338,31 +338,31 @@ Le lezioni citano queste pagine e sezioni: vanno controllate con `man -w` e `man
 | 21.3.1 Sistema | container, con una CLI di AWS finta: budget giusto passa | — | da collaudare con il conto vero: budget giusto passa; senza budget, con 10 USD, senza email bocciati |
 | 21.3.2 Costruisci | container, con stati di Terraform finti: giusto passa (con le rotte e le regole dentro le risorse e a parte); 22 aperta a tutti, `lab-db` per indirizzo, privata verso internet, tabella non associata bocciati | — | da collaudare con il conto vero e Terraform: un `apply` vero |
 | 21.3.3 Sistema | container, con la CLI finta: dopo il destroy passa, senza bocciato | — | da collaudare con il conto vero |
-| 22.1.0 Previsioni | container: l'attacco ARP (per vittima e gateway compare il MAC di attaccante) e il DHCP abusivo che vince | — | prova sulla VM |
-| 22.1.1 Attacco e difesa | container: la difesa sullo switch passa; nessuna difesa, il blocco di tutto l'ARP di attaccante, la voce statica solo su vittima bocciati | 7, 44 | prova sulla VM |
-| 22.1.2 Attacco e difesa | container: il blocco delle risposte DHCP dalle porte non fidate passa; nessuna difesa e il blocco di tutto il DHCP bocciati | 7, 44 | prova sulla VM |
-| 22.2.0 Previsioni | container: la scansione trova 22, 443, 6379 e 9100; senza SYN cookie il cliente non entra durante il flood | — | prova sulla VM: i contatori di `nstat` |
-| 22.2.1 Attacco e difesa | container: giusta passa; il solo blocco della 6379, il blocco di tutto tranne la 443, un firewall che chiude anche `lo` bocciati | 7 | prova sulla VM |
+| 22.1.0 Previsioni | container e **VM (22/12)**: l'attacco ARP (per vittima e gateway compare il MAC di attaccante) e il DHCP abusivo che vince. Corretti: il DHCP abusivo non arrivava primo, perché dnsmasq prova con un ping gli indirizzi nuovi (ora `--no-ping`); il file delle concessioni non sta più in `/tmp`, dove SELinux non lascia scrivere `dhclient` | VM: 7 | — |
+| 22.1.1 Attacco e difesa | container e **VM (22/12)**: la difesa sullo switch passa; nessuna difesa, il blocco di tutto l'ARP di attaccante, la voce statica solo su vittima bocciati | 7, 44; VM: 7, 44 | — |
+| 22.1.2 Attacco e difesa | container e **VM (22/12)**: il blocco delle risposte DHCP dalle porte non fidate passa; nessuna difesa e il blocco di tutto il DHCP bocciati. Corretto lo stesso guasto di SELinux: il correttore leggeva un file vuoto e bocciava anche la giusta | 7, 44; VM: 7, 44 | — |
+| 22.2.0 Previsioni | container e **VM (22/12)**: la scansione trova 22, 443, 6379 e 9100; senza SYN cookie il cliente non entra durante il flood, e `nstat` conta gli scarti. Corretto: `inet` scartava i SYN con la sorgente falsa (`rp_filter` a 1 nei namespace di Rocky); ora fa il provider che non filtra, e la lezione lo dice | VM: 7 | — |
+| 22.2.1 Attacco e difesa | container e **VM (22/12)**: giusta passa; il solo blocco della 6379, il blocco di tutto tranne la 443, un firewall che chiude anche `lo` bocciati | 7; VM: 7 | — |
 | 22.2.2 Attacco e difesa | container: SYN cookie e limite per sorgente insieme passano; uno dei due da solo bocciato; senza difese il sito risponde zero volte su tre a ogni attacco | 7 | prova sulla VM (il ritmo del flood del kit, duemila SYN al secondo, è scelto per non riempire la tabella di conntrack) |
 | 22.2.3 Risposte | container: giuste passano, sbagliate bocciate; la cattura letta con `tcpdump -vvv` | 7 | prova con `tshark` sulla VM |
-| 22.3.0 Previsioni | **non collaudato**: nel container non c'è Suricata | — | prova sulla VM |
-| 22.3.1 Costruisci | **non collaudato** | — | da collaudare sulla VM: regole giuste passano; senza soglie (falsi positivi su `cli`), con la soglia della scansione troppo alta, senza la regola di Redis bocciate |
-| 22.3.2 Guasto multiplo | **non collaudato** | — | da collaudare sulla VM: le sei coppie di cause |
-| 23.1.0 Previsioni | **non collaudato**: nel container non c'è Scapy | — | prova sulla VM |
-| 23.1.1 Costruisci | container: un server con un thread per cliente passa; un server a un cliente alla volta (bocciato dal cliente fermo) e uno che cade su `SOMMA 2 x` bocciati | 7, 44 | prova sulla VM (Python 3.9) |
-| 23.1.2 Costruisci | container, con un programma che usa un socket `AF_PACKET` al posto di Scapy: l'elenco giusto passa; senza i MAC bocciato | 7, 44 | da collaudare sulla VM con Scapy (`srp`) |
-| 23.2.0 Previsioni | container: accesso, pagine, rotte, 404; nel ciclo di otto richieste le prime passano, poi arriva `429` con `Retry-After` | — | prova sulla VM |
+| 22.3.0 Previsioni | **VM (22/12)**: Suricata 7.0.17 vede la richiesta di `/admin` in meno di un decimo di secondo. Corretti: il kit aspettava «engine started» (la 7 scrive «Engine started») e dopo un minuto dava Suricata per spento; la domanda sui flussi dava sempre 0, ora si contano tutti i tipi di evento | VM: 7, 44 | — |
+| 22.3.1 Costruisci | **VM (22/12)**: regole giuste passano; senza soglie (falsi positivi su `cli`), con la soglia della scansione troppo alta, senza la regola di Redis bocciate | VM: 7, 44 | — |
+| 22.3.2 Guasto multiplo | **VM (22/12)**: le sei coppie di cause, non riparate e riparate a metà bocciate, riparate passano | VM: 1, 11, 23, 35, 47, 58 | — |
+| 23.1.0 Previsioni | **VM (22/12)**: tutte le righe, con Scapy 2.6.1 | VM: 7 | — |
+| 23.1.1 Costruisci | container e **VM (22/12)** (Python 3.9): un server con un thread per cliente passa; un server a un cliente alla volta (bocciato dal cliente fermo) e uno che cade su `SOMMA 2 x` bocciati | 7, 44; VM: 7, 44 | — |
+| 23.1.2 Costruisci | container, con un socket `AF_PACKET`, e **VM (22/12)**, con Scapy (`srp`): l'elenco giusto passa; senza i MAC bocciato | 7, 44; VM: 7, 44 | — |
+| 23.2.0 Previsioni | container e **VM (22/12)**: accesso, pagine, rotte, 404; nel ciclo di otto richieste le prime passano, poi arriva `429` con `Retry-After` | VM: 7 | — |
 | 23.2.1 Risposte | container: giuste passano, sbagliate bocciate | 7, 44 | — |
 | 23.2.2 Costruisci | container: giusto passa (12 controlli); una pagina sola, senza gestire il `429`, riprovando subito senza aspettare, `POST` alla cieca (409 come «presente»), riaccendendo anche le riserve, uscendo con 1 invece di 2, la parola d'ordine nel codice: tutti bocciati | 7, 44 | prova sulla VM (Python 3.9) |
 | 23.3.0 Previsioni | **non collaudato**: nel container non ci sono Ansible né le due VM | — | prova sulla VM |
 | 23.3.1 Costruisci | **non collaudato**; provate solo le parti del correttore che non chiedono le VM (lettura del riepilogo, pulizia di `/etc/hosts` su una copia) | — | da collaudare sulla VM: un progetto giusto passa; uno senza gestore (la deriva resta nel profilo o non viene applicata), uno con `command` sempre `changed`, uno senza la zona permanente bocciati |
 | 23.3.2 Guasto | **non collaudato**; provato che i quattro progetti guasti siano YAML validi e che i modelli, resi con Jinja2, diano gli indirizzi e la rotta attesi | — | da collaudare sulla VM: i quattro guasti, riparati e no |
-| 24.1.0 Previsioni | container: i contatori di `ip -s link` crescono di 1000 pacchetti per verso con il `ping` | — | prova sulla VM (iputils 20210202) |
+| 24.1.0 Previsioni | container e **VM (22/12)**: i contatori di `ip -s link` crescono di 1000 pacchetti per verso con il `ping`; `IpForwDatagrams` di 2000 | VM: 7 | — |
 | 24.1.1 Risposte | container: le risposte calcolate a parte con `awk` passano; il più «chiacchierone» per righe, il giro sbagliato, i tentativi al posto delle porte bocciati; verificato che contare le righe, sommare in tutte e due le direzioni, ignorare la destinazione o la finestra porti a una macchina diversa | 7, 44 | — |
-| 24.1.2 Costruisci | container: giusto passa (23 controlli); velocità al posto dei contatori, una sola interfaccia, senza le righe `# TYPE`, connessioni contate in tutti gli stati: bocciati | 7, 44 | prova sulla VM (Python 3.9) |
+| 24.1.2 Costruisci | container e **VM (22/12)** (Python 3.9): giusto passa (23 controlli); velocità al posto dei contatori, una sola interfaccia, senza le righe `# TYPE`, connessioni contate in tutti gli stati: bocciati | 7, 44; VM: 7, 44 | — |
 | 24.2.0 Previsioni | **non collaudato**: nel container non c'è bpftrace; provato che i quattro programmi di `app` si diano il loro nome e aprano le connessioni al ritmo della variante | — | prova sulla VM |
 | 24.2.1 Risposte | container: giuste passano, sbagliate bocciate (il correttore confronta con la variante, non guarda la rete) | 7, 44 | da provare sulla VM che le risposte si trovino con bpftrace (`tcplife.bt` e i kilobyte) |
-| 24.2.2 Guasto | container: le perdite fatte con nftables, in `r` o nel server; senza riparare bocciato, riparato passa, «riparato» anche il server lento bocciato, diagnosi sbagliata bocciata | 7, 44, 101 | prova sulla VM; da vedere con `tcpretrans.bt` |
+| 24.2.2 Guasto | container e **VM (22/12)**: le perdite fatte con nftables, in `r` o nel server; senza riparare bocciato, riparato passa, «riparato» anche il server lento bocciato, diagnosi sbagliata bocciata | 7, 44, 101; VM: 7, 44, 101 | — |
 | 25.1.1 Prova (sede A) | container, senza le VLAN (il kernel del container non le ha): con due cavi al posto del trunk passano DHCP, DNS, instradamento fra le sottoreti, isolamento ARP e NAT; il controllo delle VLAN di `ra` provato su un'uscita d'esempio di `ip -d link` | 7, 44 | da collaudare sulla VM con le VLAN: trunk con le VLAN 10 e 20 passa, due cavi bocciati |
 | 25.1.2 Prova (VPC) | container: giusta passa; l'EIP sull'interfaccia di `w` bocciato | 7, 44 | prova sulla VM |
 | 25.1.3 Prova (tunnel) | container: giusta passa; una VXLAN senza scheda sotto, con la MTU di 1500, bocciata (MTU e frammenti creati da `ra`) | 7, 44 | prova sulla VM: il JSON di `ip` per le VXLAN, letto qui come testo perché la `iproute2` di Ubuntu lo scrive rotto |

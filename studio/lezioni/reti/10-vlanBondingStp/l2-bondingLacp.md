@@ -17,7 +17,7 @@ cat dati/variante.txt
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto la lezione 1 (VLAN e trunk) e il modulo 02 (switch).
-> - Il bond è un'interfaccia del kernel Linux di tipo `bond` (pagina `ip-link(8)`, tipo `bond`; la guida completa è la documentazione del kernel, *Linux Ethernet Bonding Driver HOWTO*, nel pacchetto `kernel-doc` e in rete su `kernel.org`).
+> - Il bond è un'interfaccia del kernel Linux di tipo `bond` (`ip link help bond` elenca le opzioni; la guida completa è la documentazione del kernel, *Linux Ethernet Bonding Driver HOWTO*, nel pacchetto `kernel-doc` e in rete su `kernel.org`).
 > - Nei namespace il «guasto del cavo» si simula spegnendo un'estremità di una veth: l'altra perde il segnale (*carrier*), come con un cavo vero staccato.
 > - Lo stato di un bond si legge in `/proc/net/bonding/NOME`, dentro il namespace, oppure con `ip -d link show`.
 

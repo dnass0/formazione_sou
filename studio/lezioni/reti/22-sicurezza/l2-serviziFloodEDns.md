@@ -24,6 +24,7 @@ cat dati/variante.txt
 > - **I servizi di `srv`**, del kit: il sito sulla porta 443 (serve cinquanta clienti alla volta, e aspetta un minuto chi apre una connessione e non chiede niente, come molti server veri), SSH sulla 22, le metriche sulla 9100, e Redis sulla 6379, un database in memoria, acceso su tutti gli indirizzi come per sbaglio: risponde a `PING` e a `GET segreto`. `bash dati/rete.sh redis-locale` riaccende i servizi con Redis solo su `127.0.0.1`.
 > - **La configurazione di partenza di `srv`**: i SYN cookie sono spenti e la coda delle connessioni a metà è corta, come su certi sistemi lasciati con impostazioni vecchie.
 > - **Gli attacchi**: `sudo bash dati/attacco.sh scansione 192.0.2.10` e `sudo bash dati/attacco.sh syn 192.0.2.10 443 SECONDI`, da `attaccante`.
+- **Il provider non filtra**: il router di internet (`inet`) inoltra anche i pacchetti con una sorgente falsa. È un'ipotesi del lab: `rp_filter` lì è spento apposta. Molti provider veri li scartano (*ingress filtering*, BCP 38), e un flood con sorgenti false da quelle reti non parte nemmeno.
 
 ## La mappa
 

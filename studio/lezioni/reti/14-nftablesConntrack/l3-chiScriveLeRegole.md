@@ -19,7 +19,7 @@ cat dati/variante.txt
 > - Hai fatto le lezioni 1 e 2 e il modulo 08 (firewalld e le sue zone).
 > - La rete del problema 2 è quella della lezione 1: `admin`, `utente`, il router `r` e `srv`.
 > - Nel problema 1 guardi le regole vere della VM «reti», dove firewalld è acceso, e della VM «reti-docker», dove c'è Docker. Su «reti-docker» lancia almeno un container con una porta pubblicata, per esempio `sudo docker run -d -p 8080:80 nginx`.
-> - Le pagine sono `nft(8)` (la sezione sulle catene, alla voce sulla priorità), `firewalld(1)` e la documentazione di Docker sul filtro dei pacchetti (*Packet filtering and firewalls*, su docs.docker.com).
+> - Le pagine sono `nft(8)` (la sezione sulle catene, alla voce sulla priorità), `firewalld.conf(5)` (la voce `FirewallBackend`) e la documentazione di Docker sul filtro dei pacchetti (*Packet filtering and firewalls*, su docs.docker.com).
 
 ## La mappa
 

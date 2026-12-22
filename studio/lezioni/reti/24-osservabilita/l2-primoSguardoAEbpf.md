@@ -17,8 +17,9 @@ cat dati/variante.txt
 
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto i moduli 01 (i filtri di `tcpdump`), 05 (TCP), 14 (nftables), 19 (ritrasmissioni, `ss -ti`) e la lezione 1 di questo modulo.
-> - **bpftrace** (pacchetto `bpftrace`, installato dal provisioning) gira come root **sulla VM, fuori dai namespace**: le sonde del kernel vedono i processi di tutti i namespace. Con il pacchetto arrivano anche dei programmi pronti, in `/usr/share/bpftrace/tools/` (ognuno ha la sua pagina di esempi, `NOME_example.txt`, nella stessa cartella o in `/usr/share/doc/bpftrace/`).
-> - **La rete del problema 1** (accesa da `prepara.sh`): `app` (`10.X.27.10`) e `inet`, che fa da internet. In `app` girano quattro programmi dell'applicazione, ognuno con il suo nome. Le destinazioni previste sono in `dati/variante.txt`.
+> - **bpftrace** (pacchetto `bpftrace`, installato dal provisioning) gira come root **sulla VM, fuori dai namespace**: le sonde del kernel vedono i processi di tutti i namespace. Con il pacchetto arrivano anche dei programmi pronti, in `/usr/share/bpftrace/tools/` (ognuno ha la sua pagina di manuale, per esempio `tcplife.bt(8)`; il linguaggio è spiegato in `/usr/share/doc/bpftrace/`, in `tutorial_one_liners.md` e `reference_guide.md`).
+> - **Gli avvisi di bpftrace** (`WARNING`) su Rocky 9 sono normali: uno dice che il kernel (5.14) è più vecchio del minimo che bpftrace garantisce (5.15), altri riguardano come sono scritti i programmi pronti. Qui le sonde funzionano lo stesso; guarda le righe che vengono dopo.
+- **La rete del problema 1** (accesa da `prepara.sh`): `app` (`10.X.27.10`) e `inet`, che fa da internet. In `app` girano quattro programmi dell'applicazione, ognuno con il suo nome. Le destinazioni previste sono in `dati/variante.txt`.
 > - **La rete del problema 2** (accesa con `--guasto`): `cli` (`10.X.30.20`) - `r` - tre server, `s1` (`10.X.31.10`), `s2` (`10.X.32.10`) e `s3` (`10.X.33.10`). In `cli` il programma `copia` manda mezzo megabyte a ogni server, sulla porta 5001, ogni cinque secondi. Accendere una rete spegne l'altra.
 
 ## La mappa

@@ -18,7 +18,7 @@ cat dati/variante.txt
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto i moduli 01-07 (namespace, veth, ponti, NAT con nftables) e il 14 (nftables e conntrack).
 > - I problemi 0 e 2 si fanno nella VM `reti-docker` (`vagrant up reti-docker`, poi `vagrant ssh reti-docker`), che ha Docker. Il problema 1 si fa in tutte e due le VM: usa solo i namespace.
-> - **Docker** fa partire i container dalle **immagini** (un sistema di file pronto, scaricato da un registro come Docker Hub). Il demone `dockerd` crea per ogni container i suoi namespace, fra cui quello di rete. Le pagine sono `docker-run(1)`, `docker-network(1)`, `docker-inspect(1)` e la documentazione di Docker sulle reti (*Networking overview*, su docs.docker.com).
+> - **Docker** fa partire i container dalle **immagini** (un sistema di file pronto, scaricato da un registro come Docker Hub). Il demone `dockerd` crea per ogni container i suoi namespace, fra cui quello di rete. I pacchetti di Docker per Rocky non portano pagine di manuale: ci sono `docker run --help`, `docker network --help`, `docker inspect --help` e la documentazione di Docker sulle reti (*Networking overview*, su docs.docker.com).
 > - **`nsenter`** (*namespace enter*, «entra nei namespace», pagina `nsenter(1)`): lancia un comando dentro i namespace di un processo già acceso; con il numero del processo di un container, si guarda la sua rete con gli strumenti dell'host.
 > - Sulla Rocky 9 della VM, Docker scrive le sue regole con `iptables`, che su Rocky è la variante che scrive in nftables (*iptables-nft*): le regole si leggono anche con `nft list ruleset`.
 

@@ -49,7 +49,7 @@ sudo ip netns exec cli curl -s http://192.0.2.10:443/          # una richiesta n
 sudo ip netns exec attaccante curl -s http://192.0.2.10:443/admin
 sleep 3; sudo grep '"event_type":"alert"' /run/lab-ids/log/eve.json | python3 -m json.tool --json-lines | grep -E 'signature|src_ip|dest_ip'
                                                                # quante allerte, per chi?
-sudo grep -c '"event_type":"flow"' /run/lab-ids/log/eve.json   # cos'altro scrive Suricata in eve.json?
+sudo grep -o '"event_type":"[a-z]*"' /run/lab-ids/log/eve.json | sort | uniq -c   # cos'altro scrive Suricata in eve.json?
 sudo bash dati/attacco.sh scansione 192.0.2.10                 # e una scansione, con questa regola sola?
 ```
 

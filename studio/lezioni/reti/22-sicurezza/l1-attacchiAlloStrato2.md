@@ -53,7 +53,7 @@ sudo ip netns exec attaccante timeout 8 tcpdump -nn -i eth0 icmp & sleep 1
 sudo ip netns exec vittima ping -c 5 -i 0.5 203.0.113.80 & sudo bash dati/attacco.sh arp 4; wait
                                                                # cosa vede attaccante? il ping di vittima va a buon fine?
 sudo ip -n vittima neigh; sudo ip -n gateway neigh             # e adesso, chi è chi?
-L=/tmp/lab-reti-nuovo.leases
+L=/var/lib/dhclient/lab-reti-nuovo.leases                       # non in /tmp: SELinux non lascia che dhclient lo usi (modulo 06)
 sudo ip netns exec nuovo dhclient -1 -v -lf $L eth0 2>&1 | grep -E 'DHCPOFFER|bound'   # nuovo, senza attacchi: da chi, quale indirizzo?
 sudo ip netns exec nuovo dhclient -r -lf $L eth0
 sudo bash dati/attacco.sh dhcp 30 &
