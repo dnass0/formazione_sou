@@ -17,7 +17,7 @@ Tutto il materiale prodotto durante lo studio.
 
 Fuori da `docs/`:
 - il piano di studio è in [`PIANO_STUDIO.md`](../PIANO_STUDIO.md);
-- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) il lab veloce di comandi [AdminLinux](../studio/lezioni/adminLinux/00-percorso.md) (15 lezioni) il lab veloce [gitPractice](../studio/lezioni/gitPractice/00-percorso.md) (i quattro esercizi Git dell'Academy) il [lab di reti](../studio/lezioni/reti/00-percorso.md) (25 moduli in due tappe, nella VM «reti») e il mini lab [track1Vagrant](../studio/lezioni/track1Vagrant/00-percorso.md) (5 lezioni, Vagrant e Docker per il DevOps Contest), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
+- i lab a problemi sono in [`studio/`](../studio/README.md): il [lab di scripting](../studio/lezioni/scripting/00-percorso.md) (24 lezioni) il lab veloce di comandi [AdminLinux](../studio/lezioni/adminLinux/00-percorso.md) (15 lezioni) il lab veloce [gitPractice](../studio/lezioni/gitPractice/00-percorso.md) (cinque esercizi Git: i quattro dell'Academy e il Bonus) il [lab di reti](../studio/lezioni/reti/00-percorso.md) (25 moduli in due tappe, nella VM «reti») e il mini lab [track1Vagrant](../studio/lezioni/track1Vagrant/00-percorso.md) (5 lezioni, Vagrant e Docker per il DevOps Contest), ciascuno con lezioni in `studio/lezioni/` e kit in `studio/lab/`;
 - gli esercizi svolti sono in [`esercizi/`](../esercizi/): extra di [Bash](../esercizi/extras/bash/) e di [Git](../esercizi/extras/git/), [altro](../esercizi/altro/) (esercizio bonus, Step 7);
 - la presentazione del repository è nel [`README.md`](../README.md) principale.
 

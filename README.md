@@ -30,7 +30,7 @@ formazione_sou/
 │   ├── lezioni/
 │   │   ├── scripting/     ← 24 lezioni di scripting bash a problemi, più gli allenamenti
 │   │   ├── adminLinux/    ← 15 lezioni veloci di comandi sulla Rocky Linux Admin Guide
-│   │   ├── gitPractice/   ← i quattro esercizi Git dell'Academy, più due remote
+│   │   ├── gitPractice/   ← cinque esercizi Git: i quattro dell'Academy e il Bonus sui due remote
 │   │   ├── reti/          ← 25 moduli in due tappe, dal filo Ethernet ai servizi
 │   │   └── track1Vagrant/ ← 5 lezioni su Vagrant e Docker per il DevOps Contest
 │   └── lab/
@@ -46,7 +46,7 @@ formazione_sou/
     │   └── step7-pdf.md               ← soluzioni dei due PDF dello Step 7
     └── extras/
         ├── bash/                      ← esercizi extra e corretti, regex, port scanner, script e immagini
-        └── git/                       ← i quattro esercizi Git (p1, p2, p3, pBonus)
+        └── git/                       ← i cinque esercizi Git (p1, p2, p3, pBonus; p4 da fare)
 ```
 
 | Percorso | Cosa contiene |
