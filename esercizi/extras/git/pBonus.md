@@ -1,14 +1,14 @@
-# Esercizio Git 2 – Due remote per lo stesso progetto
+# Esercizio Git Bonus
 
-**Obiettivo:** il progetto `rubrica` sta su un server (`remoti/origine.git`) e ne ho un clone in `p2`. Creare un secondo server (`remoti/secondo.git`), aggiungerlo al clone come remote `backup` e farne lo specchio esatto del primo: tutti i rami, tutte le tag, sugli stessi commit, niente di più. Sessione registrata in `sessione-p2.txt`.
+**Obiettivo:** il progetto `rubrica` sta su un server (`remoti/origine.git`) e ne ho un clone in `pBonus`. Creare un secondo server (`remoti/secondo.git`), aggiungerlo al clone come remote `backup` e farne lo specchio esatto del primo: tutti i rami, tutte le tag, sugli stessi commit, niente di più. Sessione registrata in `sessione-pBonus.txt`.
 
 Ambiente: VM Rocky Linux, Git 2.52, cartella `studio/lab/gitPractice/palestra/l01`.
 
 ## 1. Situazione di partenza
 
 ```sh
-script -faq sessione-p2.txt
-cd p2
+script -faq sessione-pBonus.txt
+cd pBonus
 git branch -a
 git ls-remote
 ```
@@ -29,7 +29,7 @@ Un repository nudo non ha cartella di lavoro: contiene solo quello che in un clo
 ## 3. Il remote `backup`
 
 ```sh
-cd ../p2
+cd ../pBonus
 git remote add backup ../remoti/secondo.git
 git remote -v
 ```
@@ -58,15 +58,6 @@ git push --mirror ../../remoti/secondo.git/
 ```
 
 Il push ha cancellato i riferimenti in più (`- [deleted] origin/devel` …) e creato i rami mancanti (`* [new branch] devel -> devel` …). Adesso `git ls-remote` dà la stessa lista sui due server.
-
-## 5. Verifica
-
-```sh
-cd ../..
-../../verifica.sh 01 2
-```
-
-Passate 5 su 5.
 
 ## Cosa ho capito
 

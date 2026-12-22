@@ -1,1239 +1,0 @@
-Script started on 2026-12-21 16:29:21+01:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="75" LINES="23"]
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ cd p3
-[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ ls
-[?2004lapp.conf  [0m[01;32mavvia.sh[0m  credenziali.env  README.md
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log --oneline 
-[?2004l[?1h=[33md6b196f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Porta configurabile[m
-[33m0821387[m Nuova password e note sull'avvio[m
-[33mca2d374[m[33m ([m[1;33mtag: [m[1;33mv0.1[m[33m)[m Aggiunto script di avvio[m
-[33mc6473a3[m Configurazione dell'applicazione[m
-[33m7cdb3f3[m Primo commit: README[m
-[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log
-[?2004l[?1h=[33mcommit d6b196fc22770a749184a4156b8e6d2e5161a473[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sun Dec 6 10:00:00 2026 +0100[m
-[m
-    Porta configurabile[m
-[m
-[33mcommit 0821387070bf145ec0084419bc16f5827fd7ab41[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[m
-    Nuova password e note sull'avvio[m
-[m
-[33mcommit ca2d374675057c6654c009c5eb79ccc03fa52e9f[m[33m ([m[1;33mtag: [m[1;33mv0.1[m[33m)[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Thu Dec 3 10:00:00 2026 +0100[m
-[m
-    Aggiunto script di avvio[m
-[m
-[33mcommit c6473a3220c05abf8e563f450735d7ad17489f76[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Wed Dec 2 10:00:00 2026 +0100[m
-[m
-:[K[K:[K[K:[K[K:[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git [K[K[K[Kclear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log -h
-[?2004luso: git log [<opzioni>] [<intervallo-revisioni>] [[--] <percorso>...]
-  oppure: git show [<opzioni>] <oggetto>...
-
-    -q, --[no-]quiet      non visualizzare l'output del diff
-    --[no-]source         visualizza sorgente
-    --[no-]use-mailmap    use mail map file
-    --[no-]mailmap        alias di --use-mailmap
-    --clear-decorations   clear all previously-defined decoration filters
-    --[no-]decorate-refs <pattern>
-                          decora solo i riferimenti corrispondenti a <pattern>
-    --[no-]decorate-refs-exclude <pattern>
-                          non decorare i riferimenti corrispondenti a <pattern>
-    --[no-]decorate[=...] opzioni decorazione
-    -L <range:file>       trace the evolution of line range <start>,<end> or function :<funcname> in <file>
-
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log -- [K ./([Kcredenziali.env
-[?2004l[?1h=[33mcommit 0821387070bf145ec0084419bc16f5827fd7ab41[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[m
-    Nuova password e note sull'avvio[m
-[m
-[33mcommit c6473a3220c05abf8e563f450735d7ad17489f76[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Wed Dec 2 10:00:00 2026 +0100[m
-[m
-    Configurazione dell'applicazione[m
-[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log --oneline --graph --all -- ./credenziali.env [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Kv
-[?2004l[?1h=* [33m0821387[m Nuova password e note sull'avvio[m
-[31m|[m * [33m60295c4[m[33m ([m[1;32mdevel[m[33m)[m Ambiente di sviluppo[m
-[31m|[m[31m/[m  [m
-* [33mc6473a3[m Configurazione dell'applicazione[m
-[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log --oneline --graph --all -- ./credenziali.env [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K
-[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K
-[?2004l[?1h=* [33md6b196f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Porta configurabile[m
-* [33m0821387[m Nuova password e note sull'avvio[m
-[31m|[m * [33m60295c4[m[33m ([m[1;32mdevel[m[33m)[m Ambiente di sviluppo[m
-[31m|[m[31m/[m  [m
-* [33mca2d374[m[33m ([m[1;33mtag: [m[1;33mv0.1[m[33m)[m Aggiunto script di avvio[m
-* [33mc6473a3[m Configurazione dell'applicazione[m
-* [33m7cdb3f3[m Primo commit: README[m
-[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git help -a
-[?2004l[?1h=Vedi 'git help <comando>' per saperne di più su un sottocomando specifico[m
-[m
-Comandi principali di alto livello[m
-   add                     Aggiunge i contenuti del file all'indice[m
-   am                      Applica una serie di patch da una casella di pos[m ta[m
-   archive                 Crea un archivio di file da un albero con nome[m
-   backfill                Download missing objects in a partial clone[m
-   bisect                  Usa la ricerca binaria per trovare il commit che[m  ha introdotto un bug[m
-   branch                  Elenca, crea o elimina branch[m
-   bundle                  Sposta oggetti e riferimenti in base a un archiv[m io[m
-   checkout                Passa da un branch a un altro o ripristina i fil[m e nell'albero di lavoro[m
-   cherry-pick             Applica le modifiche introdotte da alcuni commit[m  esistenti[m
-   citool                  Alternativa grafica a git-commit[m
-   clean                   Rimuove i file non tracciati dall'albero di lavo[m ro[m
-   clone                   Clona un repository in una nuova directory[m
-   commit                  Registra modifiche al repository[m
-:[K[K/[Kbb[Krr[Kaa[Knn[Kcc[Khh[K[1;1HVedi 'git help <comando>' per saperne di più su un sottocomando specifico[m
-[2;1H[m
-[3;1HComandi principali di alto livello[m
-[4;1H   add                     Aggiunge i contenuti del file all'indice[m
-[5;1H   am                      Applica una serie di patch da una casella di pos[m [6;1Hta[m
-[7;1H   archive                 Crea un archivio di file da un albero con nome[m
-[8;1H   backfill                Download missing objects in a partial clone[m
-[9;1H   bisect                  Usa la ricerca binaria per trovare il commit che[m [10;1H ha introdotto un bug[m
-[11;1H   branch                  Elenca, crea o elimina branch[m
-[12;1H   bundle                  Sposta oggetti e riferimenti in base a un archiv[m [13;1Hio[m
-[14;1H   checkout                Passa da un branch a un altro o ripristina i fil[m [15;1He nell'albero di lavoro[m
-[16;1H   cherry-pick             Applica le modifiche introdotte da alcuni commit[m [17;1H esistenti[m
-[18;1H   citool                  Alternativa grafica a git-commit[m
-[19;1H   clean                   Rimuove i file non tracciati dall'albero di lavo[m [20;1Hro[m
-[21;1H   clone                   Clona un repository in una nuova directory[m
-[22;1H   commit                  Registra modifiche al repository[m
-[23;1H[1;1HVedi 'git help <comando>' per saperne di più su un sottocomando specifico[m
-[2;1H[m
-[3;1HComandi principali di alto livello[m
-[4;1H   add                     Aggiunge i contenuti del file all'indice[m
-[5;1H   am                      Applica una serie di patch da una casella di pos[m [6;1Hta[m
-[7;1H   archive                 Crea un archivio di file da un albero con nome[m
-[8;1H   backfill                Download missing objects in a partial clone[m
-[9;1H   bisect                  Usa la ricerca binaria per trovare il commit che[m [10;1H ha introdotto un bug[m
-[11;1H   [7mbranch[27m                  Elenca, crea o elimina [7mbranch[27m[m
-[12;1H   bundle                  Sposta oggetti e riferimenti in base a un archiv[m [13;1Hio[m
-[14;1H   checkout                Passa da un [7mbranch[27m a un altro o ripristina i fil[m [15;1He nell'albero di lavoro[m
-[16;1H   cherry-pick             Applica le modifiche introdotte da alcuni commit[m [17;1H esistenti[m
-[18;1H   citool                  Alternativa grafica a git-commit[m
-[19;1H   clean                   Rimuove i file non tracciati dall'albero di lavo[m [20;1Hro[m
-[21;1H   clone                   Clona un repository in una nuova directory[m
-[22;1H   commit                  Registra modifiche al repository[m
-[23;1H   describe                Attribuisce un nome leggibile a un oggetto basan[m dosi su un riferimento disponibile[m
-   diff                    Visualizza le modifiche fra commit, un commit e [m l'albero di lavoro, ecc.[m
-   fetch                   Scarica oggetti e riferimenti da un altro reposi[m tory[m
-   format-patch            Prepara patch per il loro invio tramite e-mail[m
-   gc                      Ripulisce file non necessari e ottimizza il repo[m sitory locale[m
-   gitk                    Il browser per i repository Git[m
-:[K[K/[K   grep                    Stampa le righe corrispondenti a un'espressione [m regolare[m
-   gui                     Un'interfaccia grafica portabile per Git[m
-:[K[K/[K...skipping...
-   pull                    Esegue il fetch e l'integrazione con un altro re[m pository o un [7mbranch[27m locale[m
-   push                    Aggiorna i riferimenti remoti insieme agli ogget[m ti associati[m
-   range-diff              Compara due intervalli di commit (ad es. due ver[m sioni di un [7mbranch[27m)[m
-   rebase                  Riapplica dei commit dopo l'ultimo commit di un [m [7mbranch[27m[m
-   reset                   Ripristina l'HEAD corrente allo stato specificat[m o[m
-   restore                 Ripristina i file nell'albero di lavoro[m
-   revert                  Esegue il revert di alcuni commit esistenti[m
-   rm                      Rimuove file dall'albero di lavoro e dall'indice[m
-   scalar                  A tool for managing large Git repositories[m
-   shortlog                Riassume l'output di 'git log'[m
-   show                    Visualizza vari tipi di oggetti[m
-   sparse-checkout         Reduce your working tree to a subset of tracked [m files[m
-   stash                   Mette da parte le modifiche in una directory di [m lavoro sporca[m
-   status                  Visualizza lo stato dell'albero di lavoro[m
-   submodule               Inizializza, aggiorna o esamina sottomoduli[m
-:[K[K/[K   switch                  Passa da un [7mbranch[27m a un altro[m
-   tag                     Create, list, delete or verify tags[m
-   worktree                Gestisce alberi di lavoro multipli[m
-[m
-:[K[K/[KComandi / operazioni di manipolazione ausiliari[m
-   config                  Ottiene e imposta le opzioni a livello di reposi[m :[K[K/[Ktory o globali[m
-   fast-export             Esportatore di dati Git[m
-   fast-import             Backend per importatori di dati Git veloci[m
-   filter-[7mbranch[27m           Riscrive [7mbranch[27m[m
-   mergetool               Esegue gli strumenti di risoluzione conflitti di[m  merge per risolvere i conflitti di merge[m
-   pack-refs               Esegue il pack di head e tag per un accesso effi[m ciente al repository[m
-   prune                   Elimina tutti gli oggetti non raggiungibili dal [m database oggetti[m
-   reflog                  Gestisce le informazioni del registro dei riferi[m menti[m
-   refs                    Low-level access to refs[m
-   remote                  Gestisce l'insieme dei repository tracciati[m
-   repack                  Esegue il pack degli oggetti non sottoposti a pa[m ck in un repository[m
-:[K[K/[K   replace                 Crea, elenca, elimina i riferimenti per sostitui[m re oggetti[m
-[m
-Comandi / operazioni di interrogazione ausiliari[m
-   annotate                Annota le righe dei file con le informazioni sui[m  commit[m
-   blame                   Visualizza quali revisione e autore hanno modifi[m cato ogni singola riga di un file per ultimi[m
-   bugreport               Raccogli le informazioni necessarie perché l'ute[m :[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ man git-[K-filter-branch
-[?2004l[?1049h[22;0;0t[?1h=GIT-FILTER-BRANCH(1)            Git Manual           GIT-FILTER-BRANCH(1)[m
-[m
-[1mNAME[0m[m
-       git-filter-branch - Rewrite branches[m
-[m
-[1mSYNOPSIS[0m[m
-       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m [4m[24m[4m[24mory>][m
-               [--env-filter <command>] [--tree-filter <command>][m
-               [--index-filter <command>] [--parent-filter <command>][m
-               [--msg-filter <command>] [--commit-filter <command>][m
-               [--tag-name-filter <command>] [--prune-empty][m
-               [--original <namespace>] [-d <directory>] [-f | --force][m
-               [--state-branch <branch>] [--] [<rev-list-options>...][m
-[m
-[1mWARNING[0m[m
-       [4mgit[24m [4mfilter-branch[24m has a plethora of pitfalls that can produce[m
-       non-obvious manglings of the intended history rewrite (and can[m
-       leave you with little time to investigate such problems since it[m
-       has such abysmal performance). These safety and performance issues[m
-       cannot be backward compatibly fixed and as such, its use is not[m
-       recommended. Please use an alternative history filtering tool such[m
-[7m Manual page git-filter-branch(1) line 1 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       as [34m[1mgit filter-repo[0m[1m[22m[1]. If you still need to use [4mgit[24m [4mfilter-branch[24m,[m
-[7m Manual page git-filter-branch(1) line 2 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       please carefully read the section called “SAFETY” (and the section[m
-[7m Manual page git-filter-branch(1) line 3 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       called “PERFORMANCE”) to learn about the land mines of[m
-[7m Manual page git-filter-branch(1) line 4 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       filter-branch, and then vigilantly avoid as many of the hazards[m
-[7m Manual page git-filter-branch(1) line 5 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       listed there as reasonably possible.[m
-[7m Manual page git-filter-branch(1) line 6 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7m Manual page git-filter-branch(1) line 7 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mDESCRIPTION[0m[m
-[7m Manual page git-filter-branch(1) line 7 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Lets you rewrite Git revision history by rewriting the branches[m
-[7m Manual page git-filter-branch(1) line 8 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       mentioned in the <rev-list-options>, applying custom filters on[m
-[7m Manual page git-filter-branch(1) line 9 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       each revision. Those filters can modify each tree (e.g. removing a[m
-[7m Manual page git-filter-branch(1) line 10 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       file or running a perl rewrite on all files) or information about[m
-[7m Manual page git-filter-branch(1) line 11 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM               [--msg-filter <command>] [--commit-filter <command>][m
-[23;1H[K[7m Manual page git-filter-branch(1) line 10 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM               [--index-filter <command>] [--parent-filter <command>][m
-[23;1H[K[7m Manual page git-filter-branch(1) line 9 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM               [--env-filter <command>] [--tree-filter <command>][m
-[23;1H[K[7m Manual page git-filter-branch(1) line 8 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[4m[24m[4m[24mory>][m
-[23;1H[K[7m Manual page git-filter-branch(1) line 7 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m[23;1H[K[7m Manual page git-filter-branch(1) line 7 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1mSYNOPSIS[0m[m
-[23;1H[K[7m Manual page git-filter-branch(1) line 6 (press h for help or q to quit)[27m[K[K/[KEE[KXX[KAA[KMM[KPP[KLL[KEE[KSS[K[1;1H[1mSYNOPSIS[0m[m
-[2;1H       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m [3;1H[4m[24m[4m[24mory>][m
-[4;1H               [--env-filter <command>] [--tree-filter <command>][m
-[5;1H               [--index-filter <command>] [--parent-filter <command>][m
-[6;1H               [--msg-filter <command>] [--commit-filter <command>][m
-[7;1H               [--tag-name-filter <command>] [--prune-empty][m
-[8;1H               [--original <namespace>] [-d <directory>] [-f | --force][m
-[9;1H               [--state-branch <branch>] [--] [<rev-list-options>...][m
-[10;1H[m
-[11;1H[1mWARNING[0m[m
-[12;1H       [4mgit[24m [4mfilter-branch[24m has a plethora of pitfalls that can produce[m
-[13;1H       non-obvious manglings of the intended history rewrite (and can[m
-[14;1H       leave you with little time to investigate such problems since it[m
-[15;1H       has such abysmal performance). These safety and performance issues[m
-[16;1H       cannot be backward compatibly fixed and as such, its use is not[m
-[17;1H       recommended. Please use an alternative history filtering tool such[m
-[18;1H       as [34m[1mgit filter-repo[0m[1m[22m[1]. If you still need to use [4mgit[24m [4mfilter-branch[24m,[m
-[19;1H       please carefully read the section called “SAFETY” (and the section[m
-[20;1H       called “PERFORMANCE”) to learn about the land mines of[m
-[21;1H       filter-branch, and then vigilantly avoid as many of the hazards[m
-[22;1H       listed there as reasonably possible.[m
-[23;1H[1;1H[1mSYNOPSIS[0m[m
-[2;1H       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m [3;1H[4m[24m[4m[24mory>][m
-[4;1H               [--env-filter <command>] [--tree-filter <command>][m
-[5;1H               [--index-filter <command>] [--parent-filter <command>][m
-[6;1H               [--msg-filter <command>] [--commit-filter <command>][m
-[7;1H               [--tag-name-filter <command>] [--prune-empty][m
-[8;1H               [--original <namespace>] [-d <directory>] [-f | --force][m
-[9;1H               [--state-branch <branch>] [--] [<rev-list-options>...][m
-[10;1H[m
-[11;1H[1mWARNING[0m[m
-[12;1H       [4mgit[24m [4mfilter-branch[24m has a plethora of pitfalls that can produce[m
-[13;1H       non-obvious manglings of the intended history rewrite (and can[m
-[14;1H       leave you with little time to investigate such problems since it[m
-[15;1H       has such abysmal performance). These safety and performance issues[m
-[16;1H       cannot be backward compatibly fixed and as such, its use is not[m
-[17;1H       recommended. Please use an alternative history filtering tool such[m
-[18;1H       as [34m[1mgit filter-repo[0m[1m[22m[1]. If you still need to use [4mgit[24m [4mfilter-branch[24m,[m
-[19;1H       please carefully read the section called “SAFETY” (and the section[m
-[20;1H       called “PERFORMANCE”) to learn about the land mines of[m
-[21;1H       filter-branch, and then vigilantly avoid as many of the hazards[m
-[22;1H       listed there as reasonably possible.[m
-[23;1H...skipping...
-           [1m--ignore-unmatch [22m..., see [7mEXAMPLES[27m[22m below. For hairy cases, see[m
-           [1mgit-update-index[22m(1).[m
-[m
-       --parent-filter <command>[m
-           This is the filter for rewriting the commit’s parent list. It[m
-           will receive the parent string on stdin and shall output the[m
-           new parent string on stdout. The parent string is in the[m
-           format described in [1mgit-commit-tree[22m(1): empty for the initial[m
-           commit, "-p parent" for a normal commit and "-p parent1 -p[m
-           parent2 -p parent3 ..." for a merge commit.[m
-[m
-       --msg-filter <command>[m
-           This is the filter for rewriting the commit messages. The[m
-           argument is evaluated in the shell with the original commit[m
-           message on standard input; its standard output is used as the[m
-           new commit message.[m
-[m
-       --commit-filter <command>[m
-           This is the filter for performing the commit. If this filter[m
-           is specified, it will be called instead of the [4mgit[24m [4mcommit-tree[0m[m
-           command, with arguments of the form "<TREE_ID> [(-p[m
-           <PARENT_COMMIT_ID>)...]" and the log message on stdin. The[m
-[7mManual page git-filter-branch(1) line 120 (press h for help or q to quit)[27m[K[K/[K...skipping...
-[1m[7mEXAMPLES[27m[m
-       Suppose you want to remove a file (containing confidential[m
-       information or copyright violation) from all commits:[m
-[m
-           git filter-branch --tree-filter 'rm filename' HEAD[m
-[m
-       However, if the file is absent from the tree of some commit, a[m
-       simple [1mrm filename [22mwill fail for that tree and commit. Thus you[m
-       may instead want to use [1mrm -f filename [22mas the script.[m
-[m
-       Using [1m--index-filter [22mwith [4mgit[24m [4mrm[24m yields a significantly faster[m
-       version. Like with using [1mrm filename[22m, [1mgit rm --cached filename[0m[m
-       will fail if the file is absent from the tree of a commit. If you[m
-       want to "completely forget" a file, it does not matter when it[m
-       entered history, so we also add [1m--ignore-unmatch[22m:[m
-[m
-           git filter-branch --index-filter 'git rm --cached --ignore-unmat[m ch filename' HEAD[m
-[m
-       Now, you will get the rewritten history saved in HEAD.[m
-[m
-       To rewrite the repository to look as if [1mfoodir/ [22mhad been its[m
-[7mManual page git-filter-branch(1) line 233 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       project root, and discard all other history:[m
-[7mManual page git-filter-branch(1) line 234 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 235 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           git filter-branch --subdirectory-filter foodir -- --all[m
-[7mManual page git-filter-branch(1) line 236 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 237 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Thus you can, e.g., turn a library subdirectory into a repository[m
-[7mManual page git-filter-branch(1) line 238 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       of its own. Note the [1m-- [22mthat separates [4mfilter-branch[24m options from[m
-[7mManual page git-filter-branch(1) line 239 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       revision options, and the [1m--all [22mto rewrite all branches and tags.[m
-[7mManual page git-filter-branch(1) line 240 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 241 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       To set a commit (which typically is at the tip of another history)[m
-[7mManual page git-filter-branch(1) line 242 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       to be the parent of the current initial commit, in order to paste[m
-[7mManual page git-filter-branch(1) line 243 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       the other history behind the current history:[m
-[7mManual page git-filter-branch(1) line 244 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 245 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           git filter-branch --parent-filter 'sed "s/^\$/-p <graft-id>/"' H[m [7mManual page git-filter-branch(1) line 246 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[KEAD[m
-[7mManual page git-filter-branch(1) line 247 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 248 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       (if the parent string is empty - which happens when we are dealing[m
-[7mManual page git-filter-branch(1) line 249 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       with the initial commit - add graftcommit as a parent). Note that[m
-[7mManual page git-filter-branch(1) line 249 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       this assumes history with a single root (that is, no merge without[m
-[7mManual page git-filter-branch(1) line 250 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       common ancestors happened). If this is not the case, use:[m
-[7mManual page git-filter-branch(1) line 251 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 252 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       Now, you will get the rewritten history saved in HEAD.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 251 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 250 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HMch filename' HEAD[m
-[23;1H[K[7mManual page git-filter-branch(1) line 249 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           git filter-branch --index-filter 'git rm --cached --ignore-unmat[m[23;1H[K[7mManual page git-filter-branch(1) line 249 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 248 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       entered history, so we also add [1m--ignore-unmatch[22m:[m
-[23;1H[K[7mManual page git-filter-branch(1) line 247 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       want to "completely forget" a file, it does not matter when it[m
-[23;1H[K[7mManual page git-filter-branch(1) line 246 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       will fail if the file is absent from the tree of a commit. If you[m
-[23;1H[K[7mManual page git-filter-branch(1) line 245 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       version. Like with using [1mrm filename[22m, [1mgit rm --cached filename[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 244 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       Using [1m--index-filter [22mwith [4mgit[24m [4mrm[24m yields a significantly faster[m
-[23;1H[K[7mManual page git-filter-branch(1) line 243 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 242 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       may instead want to use [1mrm -f filename [22mas the script.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 241 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       simple [1mrm filename [22mwill fail for that tree and commit. Thus you[m
-[23;1H[K[7mManual page git-filter-branch(1) line 240 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       However, if the file is absent from the tree of some commit, a[m
-[23;1H[K[7mManual page git-filter-branch(1) line 239 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 238 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           git filter-branch --tree-filter 'rm filename' HEAD[m
-[23;1H[K[7mManual page git-filter-branch(1) line 237 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 236 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       information or copyright violation) from all commits:[m
-[23;1H[K[7mManual page git-filter-branch(1) line 235 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       Suppose you want to remove a file (containing confidential[m
-[23;1H[K[7mManual page git-filter-branch(1) line 234 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1m[7mEXAMPLES[27m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 233 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 232 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       exit status may be any other non-zero value.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 231 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-[23;1H[K[7mManual page git-filter-branch(1) line 230 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-[23;1H[K[7mManual page git-filter-branch(1) line 229 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1mEXIT STATUS[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 228 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 227 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       rewritten to point at the nearest ancestor that was not excluded.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 226 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       excluded by such limiters. For this purpose, they are instead[m
-[23;1H[K[7mManual page git-filter-branch(1) line 225 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       refs on the command line are distinguished: we don’t let them be[m
-[23;1H[K[7mManual page git-filter-branch(1) line 224 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       limit the set of revisions which get rewritten. However, positive[m
-[23;1H[K[7mManual page git-filter-branch(1) line 223 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-[23;1H[K[7mManual page git-filter-branch(1) line 222 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM   [1mRemap to ancestor[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 221 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 220 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           ancestor”.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 219 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[23;1H[K[7mManual page git-filter-branch(1) line 218 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 217 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           these options are rewritten. You may also specify options such[m
-[23;1H[K[7mManual page git-filter-branch(1) line 216 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[23;1H[K[7mManual page git-filter-branch(1) line 215 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       <rev-list options>...[m
-[23;1H[K[7mManual page git-filter-branch(1) line 214 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 213 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           trees. If [4m<branch>[24m does not exist it will be created.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 212 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           commit to that branch upon exit, enabling incremental of large[m
-[23;1H[K[7mManual page git-filter-branch(1) line 211 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           be loaded from named branch upon startup and saved as a new[m
-[23;1H[K[7mManual page git-filter-branch(1) line 210 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           This option will cause the mapping from old to new objects to[m
-[23;1H[K[7mManual page git-filter-branch(1) line 209 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       --state-branch <branch>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 208 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 207 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [4mrefs/original/[24m, unless forced.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 206 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           directory or when there are already refs starting with[m
-[23;1H[K[7mManual page git-filter-branch(1) line 205 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [4mgit[24m [4mfilter-branch[24m refuses to start with an existing temporary[m
-[23;1H[K[7mManual page git-filter-branch(1) line 204 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       -f, --force[m
-[23;1H[K[7mManual page git-filter-branch(1) line 203 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 202 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           directory but you can override that choice by this parameter.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 201 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           projects. By default it does this in the .[1mgit-rewrite/[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 200 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           which may consume considerable space in case of large[m
-[23;1H[K[7mManual page git-filter-branch(1) line 199 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           needs to temporarily check out the tree to some directory,[m
-[23;1H[K[7mManual page git-filter-branch(1) line 198 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           used for rewriting. When applying a tree filter, the command[m
-[23;1H[K[7mManual page git-filter-branch(1) line 197 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Use this option to set the path to the temporary directory[m
-[23;1H[K[7mManual page git-filter-branch(1) line 196 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       -d <directory>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 195 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 194 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           commits will be stored. The default value is [4mrefs/original[24m.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 193 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Use this option to set the namespace where the original[m
-[23;1H[K[7mManual page git-filter-branch(1) line 192 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       --original <namespace>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 191 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 190 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [1mgit_commit_non_empty_tree [22mfunction in a commit filter.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 189 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           the same effect can be achieved by using the provided[m
-[23;1H[K[7mManual page git-filter-branch(1) line 188 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           option cannot be used together with [1m--commit-filter[22m, though[m
-[23;1H[K[7mManual page git-filter-branch(1) line 187 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           parents; merge commits will therefore remain intact. This[m
-[23;1H[K[7mManual page git-filter-branch(1) line 186 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           such commits if they have exactly one or zero non-pruned[m
-[23;1H[K[7mManual page git-filter-branch(1) line 185 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 186 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       --state-branch <branch>[m
-[7mManual page git-filter-branch(1) line 187 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           This option will cause the mapping from old to new objects to[m
-[7mManual page git-filter-branch(1) line 188 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           be loaded from named branch upon startup and saved as a new[m
-[7mManual page git-filter-branch(1) line 189 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           commit to that branch upon exit, enabling incremental of large[m
-[7mManual page git-filter-branch(1) line 190 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           trees. If [4m<branch>[24m does not exist it will be created.[m
-[7mManual page git-filter-branch(1) line 191 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 192 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       <rev-list options>...[m
-[7mManual page git-filter-branch(1) line 193 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[7mManual page git-filter-branch(1) line 194 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           these options are rewritten. You may also specify options such[m
-[7mManual page git-filter-branch(1) line 195 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[7mManual page git-filter-branch(1) line 196 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[7mManual page git-filter-branch(1) line 197 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           ancestor”.[m
-[7mManual page git-filter-branch(1) line 198 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 199 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K   [1mRemap to ancestor[0m[m
-[7mManual page git-filter-branch(1) line 200 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-[7mManual page git-filter-branch(1) line 201 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       limit the set of revisions which get rewritten. However, positive[m
-[7mManual page git-filter-branch(1) line 202 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       refs on the command line are distinguished: we don’t let them be[m
-[7mManual page git-filter-branch(1) line 203 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       excluded by such limiters. For this purpose, they are instead[m
-[7mManual page git-filter-branch(1) line 204 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       rewritten to point at the nearest ancestor that was not excluded.[m
-[7mManual page git-filter-branch(1) line 205 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 206 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mEXIT STATUS[0m[m
-[7mManual page git-filter-branch(1) line 207 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-[7mManual page git-filter-branch(1) line 208 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-[7mManual page git-filter-branch(1) line 209 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       exit status may be any other non-zero value.[m
-[7mManual page git-filter-branch(1) line 210 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 211 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1m[7mEXAMPLES[27m[m
-[7mManual page git-filter-branch(1) line 212 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       Suppose you want to remove a file (containing confidential[m
-[7mManual page git-filter-branch(1) line 213 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       information or copyright violation) from all commits:[m
-[7mManual page git-filter-branch(1) line 214 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 215 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           git filter-branch --tree-filter 'rm filename' HEAD[m
-[7mManual page git-filter-branch(1) line 216 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 217 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       However, if the file is absent from the tree of some commit, a[m
-[7mManual page git-filter-branch(1) line 218 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       simple [1mrm filename [22mwill fail for that tree and commit. Thus you[m
-[7mManual page git-filter-branch(1) line 219 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       may instead want to use [1mrm -f filename [22mas the script.[m
-[7mManual page git-filter-branch(1) line 220 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 221 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 220 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           ancestor”.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 219 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[23;1H[K[7mManual page git-filter-branch(1) line 218 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 217 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           these options are rewritten. You may also specify options such[m
-[23;1H[K[7mManual page git-filter-branch(1) line 216 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[23;1H[K[7mManual page git-filter-branch(1) line 215 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       <rev-list options>...[m
-[23;1H[K[7mManual page git-filter-branch(1) line 214 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 213 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           trees. If [4m<branch>[24m does not exist it will be created.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 212 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           commit to that branch upon exit, enabling incremental of large[m
-[23;1H[K[7mManual page git-filter-branch(1) line 211 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           be loaded from named branch upon startup and saved as a new[m
-[23;1H[K[7mManual page git-filter-branch(1) line 210 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           This option will cause the mapping from old to new objects to[m
-[23;1H[K[7mManual page git-filter-branch(1) line 209 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       --state-branch <branch>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 208 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 207 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [4mrefs/original/[24m, unless forced.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 206 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           directory or when there are already refs starting with[m
-[23;1H[K[7mManual page git-filter-branch(1) line 205 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [4mgit[24m [4mfilter-branch[24m refuses to start with an existing temporary[m
-[23;1H[K[7mManual page git-filter-branch(1) line 204 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       -f, --force[m
-[23;1H[K[7mManual page git-filter-branch(1) line 203 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 202 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           directory but you can override that choice by this parameter.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 201 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           projects. By default it does this in the .[1mgit-rewrite/[0m[m
-[23;1H[K[7mManual page git-filter-branch(1) line 200 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           which may consume considerable space in case of large[m
-[23;1H[K[7mManual page git-filter-branch(1) line 199 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           needs to temporarily check out the tree to some directory,[m
-[23;1H[K[7mManual page git-filter-branch(1) line 198 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           used for rewriting. When applying a tree filter, the command[m
-[23;1H[K[7mManual page git-filter-branch(1) line 197 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Use this option to set the path to the temporary directory[m
-[23;1H[K[7mManual page git-filter-branch(1) line 196 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       -d <directory>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 195 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 194 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           commits will be stored. The default value is [4mrefs/original[24m.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 193 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Use this option to set the namespace where the original[m
-[23;1H[K[7mManual page git-filter-branch(1) line 192 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       --original <namespace>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 191 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 190 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [1mgit_commit_non_empty_tree [22mfunction in a commit filter.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 189 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           the same effect can be achieved by using the provided[m
-[23;1H[K[7mManual page git-filter-branch(1) line 188 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           option cannot be used together with [1m--commit-filter[22m, though[m
-[23;1H[K[7mManual page git-filter-branch(1) line 187 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           parents; merge commits will therefore remain intact. This[m
-[23;1H[K[7mManual page git-filter-branch(1) line 186 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           such commits if they have exactly one or zero non-pruned[m
-[23;1H[K[7mManual page git-filter-branch(1) line 185 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           untouched. This option instructs git-filter-branch to remove[m
-[23;1H[K[7mManual page git-filter-branch(1) line 184 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Some filters will generate empty commits that leave the tree[m
-[23;1H[K[7mManual page git-filter-branch(1) line 183 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       --prune-empty[m
-[23;1H[K[7mManual page git-filter-branch(1) line 182 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 181 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           to point to the underlying commit.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 180 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           that matter). Tags which point to other tags will be rewritten[m
-[23;1H[K[7mManual page git-filter-branch(1) line 179 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           for changing the author or timestamp (or the tag message for[m
-[23;1H[K[7mManual page git-filter-branch(1) line 178 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           will always be removed, buyer beware. There is also no support[m
-[23;1H[K[7mManual page git-filter-branch(1) line 177 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           should retain any signature. That is not the case, signatures[m
-[23;1H[K[7mManual page git-filter-branch(1) line 176 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           change (points to the same object, has the same name, etc.) it[m
-[23;1H[K[7mManual page git-filter-branch(1) line 175 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           is "nearly" proper, is because ideally if the tag did not[m
-[23;1H[K[7mManual page git-filter-branch(1) line 174 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           definition impossible to preserve signatures. The reason this[m
-[23;1H[K[7mManual page git-filter-branch(1) line 173 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           signature attached, the signature will be stripped. It is by[m
-[23;1H[K[7mManual page git-filter-branch(1) line 172 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           with the same message, author, and timestamp. If the tag has a[m
-[23;1H[K[7mManual page git-filter-branch(1) line 171 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           tag has a message attached, a new tag object will be created[m
-[23;1H[K[7mManual page git-filter-branch(1) line 170 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           Nearly proper rewriting of tag objects is supported. If the[m
-[23;1H[K[7mManual page git-filter-branch(1) line 169 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 168 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           backed up in case the conversion has run afoul.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 167 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           case, be very careful and make sure you have the old tags[m
-[23;1H[K[7mManual page git-filter-branch(1) line 166 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           "--tag-name-filter cat" to simply update the tags. In this[m
-[23;1H[K[7mManual page git-filter-branch(1) line 165 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           The original tags are not deleted, but can be overwritten; use[m
-[23;1H[K[7mManual page git-filter-branch(1) line 164 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 163 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           and the new tag name is expected on standard output.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 162 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           object). The original tag name is passed via standard input,[m
-[23;1H[K[7mManual page git-filter-branch(1) line 161 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           object (or to a tag object which points to a rewritten[m
-[23;1H[K[7mManual page git-filter-branch(1) line 160 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           will be called for every tag ref that points to a rewritten[m
-[23;1H[K[7mManual page git-filter-branch(1) line 159 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           This is the filter for rewriting tag names. When passed, it[m
-[23;1H[K[7mManual page git-filter-branch(1) line 158 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       --tag-name-filter <command>[m
-[23;1H[K[7mManual page git-filter-branch(1) line 157 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mManual page git-filter-branch(1) line 156 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           single parent and that makes no change to the tree.[m
-[23;1H[K[7mManual page git-filter-branch(1) line 155 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [1mgit commit-tree [22m"$@" if you don’t wish to keep commits with a[m
-[23;1H[K[7mManual page git-filter-branch(1) line 154 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           should retain any signature. That is not the case, signatures[m
-[7mManual page git-filter-branch(1) line 155 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           will always be removed, buyer beware. There is also no support[m
-[7mManual page git-filter-branch(1) line 156 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           for changing the author or timestamp (or the tag message for[m
-[7mManual page git-filter-branch(1) line 157 (press h for help or q to quit)[27m[K[K/[Krr[Kee[Kvv[K--[Kll[Kii[Kss[Ktt[Kss[K[K  [Koo[Kpp[Ktt[Kii[Koo[Knn[Kss[K[1;1H       --tag-name-filter <command>[m
-[2;1H           This is the filter for rewriting tag names. When passed, it[m
-[3;1H           will be called for every tag ref that points to a rewritten[m
-[4;1H           object (or to a tag object which points to a rewritten[m
-[5;1H           object). The original tag name is passed via standard input,[m
-[6;1H           and the new tag name is expected on standard output.[m
-[7;1H[m
-[8;1H           The original tags are not deleted, but can be overwritten; use[m
-[9;1H           "--tag-name-filter cat" to simply update the tags. In this[m
-[10;1H           case, be very careful and make sure you have the old tags[m
-[11;1H           backed up in case the conversion has run afoul.[m
-[12;1H[m
-[13;1H           Nearly proper rewriting of tag objects is supported. If the[m
-[14;1H           tag has a message attached, a new tag object will be created[m
-[15;1H           with the same message, author, and timestamp. If the tag has a[m
-[16;1H           signature attached, the signature will be stripped. It is by[m
-[17;1H           definition impossible to preserve signatures. The reason this[m
-[18;1H           is "nearly" proper, is because ideally if the tag did not[m
-[19;1H           change (points to the same object, has the same name, etc.) it[m
-[20;1H           should retain any signature. That is not the case, signatures[m
-[21;1H           will always be removed, buyer beware. There is also no support[m
-[22;1H           for changing the author or timestamp (or the tag message for[m
-[23;1H[1;1H       --tag-name-filter <command>[m
-[2;1H           This is the filter for rewriting tag names. When passed, it[m
-[3;1H           will be called for every tag ref that points to a rewritten[m
-[4;1H           object (or to a tag object which points to a rewritten[m
-[5;1H           object). The original tag name is passed via standard input,[m
-[6;1H           and the new tag name is expected on standard output.[m
-[7;1H[m
-[8;1H           The original tags are not deleted, but can be overwritten; use[m
-[9;1H           "--tag-name-filter cat" to simply update the tags. In this[m
-[10;1H           case, be very careful and make sure you have the old tags[m
-[11;1H           backed up in case the conversion has run afoul.[m
-[12;1H[m
-[13;1H           Nearly proper rewriting of tag objects is supported. If the[m
-[14;1H           tag has a message attached, a new tag object will be created[m
-[15;1H           with the same message, author, and timestamp. If the tag has a[m
-[16;1H           signature attached, the signature will be stripped. It is by[m
-[17;1H           definition impossible to preserve signatures. The reason this[m
-[18;1H           is "nearly" proper, is because ideally if the tag did not[m
-[19;1H           change (points to the same object, has the same name, etc.) it[m
-[20;1H           should retain any signature. That is not the case, signatures[m
-[21;1H           will always be removed, buyer beware. There is also no support[m
-[22;1H           for changing the author or timestamp (or the tag message for[m
-[23;1H...skipping...
-       <[7mrev-list options[27m>...[m
-           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-           these options are rewritten. You may also specify options such[m
-           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-           ancestor”.[m
-[m
-   [1mRemap to ancestor[0m[m
-       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-       limit the set of revisions which get rewritten. However, positive[m
-       refs on the command line are distinguished: we don’t let them be[m
-       excluded by such limiters. For this purpose, they are instead[m
-       rewritten to point at the nearest ancestor that was not excluded.[m
-[m
-[1mEXIT STATUS[0m[m
-       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-       exit status may be any other non-zero value.[m
-[m
-[1mEXAMPLES[0m[m
-       Suppose you want to remove a file (containing confidential[m
-       information or copyright violation) from all commits:[m
-[7mManual page git-filter-branch(1) line 214 (press h for help or q to quit)[27m[K[K/[KEE[Kxx[Kaa[Kmm[Kpp[Kll[Kee[Kss[K[1;1H       <rev-list options>...[m
-[2;1H           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[3;1H           these options are rewritten. You may also specify options such[m
-[4;1H           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[5;1H           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[6;1H           ancestor”.[m
-[7;1H[m
-[8;1H   [1mRemap to ancestor[0m[m
-[9;1H       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-[10;1H       limit the set of revisions which get rewritten. However, positive[m
-[11;1H       refs on the command line are distinguished: we don’t let them be[m
-[12;1H       excluded by such limiters. For this purpose, they are instead[m
-[13;1H       rewritten to point at the nearest ancestor that was not excluded.[m
-[14;1H[m
-[15;1H[1mEXIT STATUS[0m[m
-[16;1H       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-[17;1H       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-[18;1H       exit status may be any other non-zero value.[m
-[19;1H[m
-[20;1H[1mEXAMPLES[0m[m
-[21;1H       Suppose you want to remove a file (containing confidential[m
-[22;1H       information or copyright violation) from all commits:[m
-[23;1H[1;1H       <rev-list options>...[m
-[2;1H           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[3;1H           these options are rewritten. You may also specify options such[m
-[4;1H           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[5;1H           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[6;1H           ancestor”.[m
-[7;1H[m
-[8;1H   [1mRemap to ancestor[0m[m
-[9;1H       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-[10;1H       limit the set of revisions which get rewritten. However, positive[m
-[11;1H       refs on the command line are distinguished: we don’t let them be[m
-[12;1H       excluded by such limiters. For this purpose, they are instead[m
-[13;1H       rewritten to point at the nearest ancestor that was not excluded.[m
-[14;1H[m
-[15;1H[1mEXIT STATUS[0m[m
-[16;1H       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-[17;1H       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-[18;1H       exit status may be any other non-zero value.[m
-[19;1H[m
-[20;1H[1mEXAMPLES[0m[m
-[21;1H       Suppose you want to remove a file (containing confidential[m
-[22;1H       information or copyright violation) from all commits:[m
-[23;1H[K[7mPattern not found  (press RETURN)[27m[23;1H[K[K/[KEE[KXX[KAA[KMM[K[1;1H       <rev-list options>...[m
-[2;1H           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[3;1H           these options are rewritten. You may also specify options such[m
-[4;1H           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[5;1H           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[6;1H           ancestor”.[m
-[7;1H[m
-[8;1H   [1mRemap to ancestor[0m[m
-[9;1H       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-[10;1H       limit the set of revisions which get rewritten. However, positive[m
-[11;1H       refs on the command line are distinguished: we don’t let them be[m
-[12;1H       excluded by such limiters. For this purpose, they are instead[m
-[13;1H       rewritten to point at the nearest ancestor that was not excluded.[m
-[14;1H[m
-[15;1H[1mEXIT STATUS[0m[m
-[16;1H       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-[17;1H       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-[18;1H       exit status may be any other non-zero value.[m
-[19;1H[m
-[20;1H[1mEXAMPLES[0m[m
-[21;1H       Suppose you want to remove a file (containing confidential[m
-[22;1H       information or copyright violation) from all commits:[m
-[23;1H[1;1H       <rev-list options>...[m
-[2;1H           Arguments for [4mgit[24m [4mrev-list[24m. All positive refs included by[m
-[3;1H           these options are rewritten. You may also specify options such[m
-[4;1H           as [1m--all[22m, but you must use [1m-- [22mto separate them from the [4mgit[0m[m
-[5;1H           [4mfilter-branch[24m options. Implies the section called “Remap to[m
-[6;1H           ancestor”.[m
-[7;1H[m
-[8;1H   [1mRemap to ancestor[0m[m
-[9;1H       By using [1mgit-rev-list[22m(1) arguments, e.g., path limiters, you can[m
-[10;1H       limit the set of revisions which get rewritten. However, positive[m
-[11;1H       refs on the command line are distinguished: we don’t let them be[m
-[12;1H       excluded by such limiters. For this purpose, they are instead[m
-[13;1H       rewritten to point at the nearest ancestor that was not excluded.[m
-[14;1H[m
-[15;1H[1mEXIT STATUS[0m[m
-[16;1H       On success, the exit status is [1m0[22m. If the filter can’t find any[m
-[17;1H       commits to rewrite, the exit status is [1m2[22m. On any other error, the[m
-[18;1H       exit status may be any other non-zero value.[m
-[19;1H[m
-[20;1H[1m[7mEXAM[27m[1mPLES[0m[m
-[21;1H       Suppose you want to remove a file (containing confidential[m
-[22;1H       information or copyright violation) from all commits:[m
-[23;1H[m
-           git filter-branch --tree-filter 'rm filename' HEAD[m
-[m
-       However, if the file is absent from the tree of some commit, a[m
-       simple [1mrm filename [22mwill fail for that tree and commit. Thus you[m
-       may instead want to use [1mrm -f filename [22mas the script.[m
-[m
-       Using [1m--index-filter [22mwith [4mgit[24m [4mrm[24m yields a significantly faster[m
-       version. Like with using [1mrm filename[22m, [1mgit rm --cached filename[0m[m
-       will fail if the file is absent from the tree of a commit. If you[m
-       want to "completely forget" a file, it does not matter when it[m
-       entered history, so we also add [1m--ignore-unmatch[22m:[m
-[m
-           git filter-branch --index-filter 'git rm --cached --ignore-unmat[m ch filename' HEAD[m
-[m
-       Now, you will get the rewritten history saved in HEAD.[m
-[m
-       To rewrite the repository to look as if [1mfoodir/ [22mhad been its[m
-[7mage git-filter-branch(1) line 233/675 39% (press h for help or q to quit)[27m[K[K/[Ktt[Kaa[Kgg[K--[Knn[Kaa[Kmm[Kee[K--[Kff[Kii[Kll[Ktt[Kee[Krr[K[1;1H[1mEXAMPLES[0m[m
-[2;1H       Suppose you want to remove a file (containing confidential[m
-[3;1H       information or copyright violation) from all commits:[m
-[4;1H[m
-[5;1H           git filter-branch --tree-filter 'rm filename' HEAD[m
-[6;1H[m
-[7;1H       However, if the file is absent from the tree of some commit, a[m
-[8;1H       simple [1mrm filename [22mwill fail for that tree and commit. Thus you[m
-[9;1H       may instead want to use [1mrm -f filename [22mas the script.[m
-[10;1H[m
-[11;1H       Using [1m--index-filter [22mwith [4mgit[24m [4mrm[24m yields a significantly faster[m
-[12;1H       version. Like with using [1mrm filename[22m, [1mgit rm --cached filename[0m[m
-[13;1H       will fail if the file is absent from the tree of a commit. If you[m
-[14;1H       want to "completely forget" a file, it does not matter when it[m
-[15;1H       entered history, so we also add [1m--ignore-unmatch[22m:[m
-[16;1H[m
-[17;1H           git filter-branch --index-filter 'git rm --cached --ignore-unmat[m [18;1Hch filename' HEAD[m
-[19;1H[m
-[20;1H       Now, you will get the rewritten history saved in HEAD.[m
-[21;1H[m
-[22;1H       To rewrite the repository to look as if [1mfoodir/ [22mhad been its[m
-[23;1H[1;1H[1mEXAMPLES[0m[m
-[2;1H       Suppose you want to remove a file (containing confidential[m
-[3;1H       information or copyright violation) from all commits:[m
-[4;1H[m
-[5;1H           git filter-branch --tree-filter 'rm filename' HEAD[m
-[6;1H[m
-[7;1H       However, if the file is absent from the tree of some commit, a[m
-[8;1H       simple [1mrm filename [22mwill fail for that tree and commit. Thus you[m
-[9;1H       may instead want to use [1mrm -f filename [22mas the script.[m
-[10;1H[m
-[11;1H       Using [1m--index-filter [22mwith [4mgit[24m [4mrm[24m yields a significantly faster[m
-[12;1H       version. Like with using [1mrm filename[22m, [1mgit rm --cached filename[0m[m
-[13;1H       will fail if the file is absent from the tree of a commit. If you[m
-[14;1H       want to "completely forget" a file, it does not matter when it[m
-[15;1H       entered history, so we also add [1m--ignore-unmatch[22m:[m
-[16;1H[m
-[17;1H           git filter-branch --index-filter 'git rm --cached --ignore-unmat[m [18;1Hch filename' HEAD[m
-[19;1H[m
-[20;1H       Now, you will get the rewritten history saved in HEAD.[m
-[21;1H[m
-[22;1H       To rewrite the repository to look as if [1mfoodir/ [22mhad been its[m
-[23;1H...skipping...
-       •   You really filtered all refs: use [1m--[7mtag-name-filter[27m[1m cat --[0m[m
-           [1m--all [22mwhen calling git-filter-branch.[m
-[m
-       Then there are two ways to get a smaller repository. A safer way[m
-       is to clone, that keeps your original intact.[m
-[m
-       •   Clone it with [1mgit clone file:///path/to/repo[22m. The clone will[m
-           not have the removed objects. See [1mgit-clone[22m(1). (Note that[m
-           cloning with a plain path just hardlinks everything!)[m
-[m
-       If you really don’t want to clone it, for whatever reasons, check[m
-       the following points instead (in this order). This is a very[m
-       destructive approach, so [1mmake a backup [22mor go back to cloning it.[m
-       You have been warned.[m
-[m
-       •   Remove the original refs backed up by git-filter-branch: say[m
-           [1mgit for-each-ref --format=[22m"%([1mrefname[22m)" [1mrefs/original/ [22m| [1mxargs[0m[m
-           [1m-n 1 git update-ref -d[22m.[m
-[m
-       •   Expire all reflogs with [1mgit reflog expire --expire=now --all[22m.[m
-[m
-       •   Garbage collect all unreferenced objects with [1mgit gc[0m[m
-[7mage git-filter-branch(1) line 389/675 58% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mage git-filter-branch(1) line 388/675 58% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [1m-- filename [22mcan help you find renames.[m
-[23;1H[K[7mage git-filter-branch(1) line 387/675 58% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           moved over its lifetime.  [1mgit log --name-only --follow --all[0m[m
-[23;1H[K[7mage git-filter-branch(1) line 386/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       •   You really removed all variants of a filename, if a blob was[m
-[23;1H[K[7mage git-filter-branch(1) line 385/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mage git-filter-branch(1) line 384/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       objects until you tell it to. First make sure that:[m
-[23;1H[K[7mage git-filter-branch(1) line 383/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       actually make it smaller, because Git tries hard not to lose your[m
-[23;1H[K[7mage git-filter-branch(1) line 382/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       be smaller than the original, but you need a few more steps to[m
-[23;1H[K[7mage git-filter-branch(1) line 381/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       [1m--subdirectory-filter[22m. People expect the resulting repository to[m
-[23;1H[K[7mage git-filter-branch(1) line 380/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       usually with some combination of [1m--index-filter [22mand[m
-[23;1H[K[7mage git-filter-branch(1) line 379/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM       git-filter-branch can be used to get rid of a subset of files,[m
-[23;1H[K[7mage git-filter-branch(1) line 378/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[1mCHECKLIST FOR SHRINKING A REPOSITORY[0m[m
-[23;1H[K[7mage git-filter-branch(1) line 377/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mage git-filter-branch(1) line 376/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mage git-filter-branch(1) line 377/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       If you really don’t want to clone it, for whatever reasons, check[m
-[7mage git-filter-branch(1) line 378/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       the following points instead (in this order). This is a very[m
-[7mage git-filter-branch(1) line 379/675 56% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       destructive approach, so [1mmake a backup [22mor go back to cloning it.[m
-[7mage git-filter-branch(1) line 380/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       You have been warned.[m
-[7mage git-filter-branch(1) line 381/675 57% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mage git-filter-branch(1) line 382/675 57% (press h for help or q to quit)[27m[K[K/[K       •   Remove the original refs backed up by git-filter-branch: say[m
-           [1mgit for-each-ref --format=[22m"%([1mrefname[22m)" [1mrefs/original/ [22m| [1mxargs[0m[m
-           [1m-n 1 git update-ref -d[22m.[m
-[m
-       •   Expire all reflogs with [1mgit reflog expire --expire=now --all[22m.[m
-[m
-       •   Garbage collect all unreferenced objects with [1mgit gc[0m[m
-[7mage git-filter-branch(1) line 389/675 58% (press h for help or q to quit)[27m[K[K/[K...skipping...
-           •   the fact that --[7mtag-name-filter[27m (when used to rename tags)[m
-               doesn’t remove the old tags but just adds new ones with[m
-               the new name[m
-[m
-           •   the fact that little educational information is provided[m
-               to inform users of the ramifications of a rewrite and how[m
-               to avoid mixing old and new history. For example, this man[m
-               page discusses how users need to understand that they need[m
-               to rebase their changes for all their branches on top of[m
-               new history (or delete and reclone), but that’s only one[m
-               of multiple concerns to consider. See the "DISCUSSION"[m
-               section of the git filter-repo manual page for more[m
-               details.[m
-[m
-       •   Annotated tags can be accidentally converted to lightweight[m
-           tags, due to either of two issues:[m
-[m
-           •   Someone can do a history rewrite, realize they messed up,[m
-               restore from the backups in refs/original/, and then redo[m
-               their git-filter-branch command. (The backup in[m
-               refs/original/ is not a real backup; it dereferences tags[m
-               first.)[m
-[7mage git-filter-branch(1) line 559/675 86% (press h for help or q to quit)[27m[K[K/[K...skipping...
-               as annotated, you must use --[7mtag-name-filter[27m (and must not[m
-               have restored from refs/original/ in a previously botched[m
-               rewrite).[m
-[m
-       •   Any commit messages that specify an encoding will become[m
-           corrupted by the rewrite; git-filter-branch ignores the[m
-           encoding, takes the original bytes, and feeds it to[m
-           commit-tree without telling it the proper encoding. (This[m
-           happens whether or not --msg-filter is used.)[m
-[m
-       •   Commit messages (even if they are all UTF-8) by default become[m
-           corrupted due to not being updated — any references to other[m
-           commit hashes in commit messages will now refer to[m
-           no-longer-extant commits.[m
-[m
-       •   There are no facilities for helping users find what unwanted[m
-           crud they should delete, which means they are much more likely[m
-           to have incomplete or partial cleanups that sometimes result[m
-           in confusion and people wasting time trying to understand.[m
-           (For example, folks tend to just look for big files to delete[m
-           instead of big directories or extensions, and once they do so,[m
-           then sometime later folks using the new repository who are[m
-[7mage git-filter-branch(1) line 584/675 90% (press h for help or q to quit)[27m[K[K/[K...skipping...
-       •   If the user provides a --[7mtag-name-filter[27m that maps multiple[m
-           tags to the same name, no warning or error is provided;[m
-           git-filter-branch simply overwrites each tag in some[m
-           undocumented pre-defined order resulting in only one tag at[m
-           the end. (A git-filter-branch regression test requires this[m
-           surprising behavior.)[m
-[m
-       Also, the poor performance of git-filter-branch often leads to[m
-       safety issues:[m
-[m
-       •   Coming up with the correct shell snippet to do the filtering[m
-           you want is sometimes difficult unless you’re just doing a[m
-           trivial modification such as deleting a couple files.[m
-           Unfortunately, people often learn if the snippet is right or[m
-           wrong by trying it out, but the rightness or wrongness can[m
-           vary depending on special circumstances (spaces in filenames,[m
-           non-ascii filenames, funny author names or emails, invalid[m
-           timezones, presence of grafts or replace objects, etc.),[m
-           meaning they may have to wait a long time, hit an error, then[m
-           restart. The performance of git-filter-branch is so bad that[m
-           this cycle is painful, reducing the time available to[m
-           carefully re-check (to say nothing about what it does to the[m
-[7mage git-filter-branch(1) line 627/675 96% (press h for help or q to quit)[27m[K[K/[K[K[7mPattern not found  (press RETURN)[27m[23;1H[K[K/[K[K[7mPattern not found  (press RETURN)[27m[23;1H[K[K?[K[H[2J[HM           then sometime later folks using the new repository who are[m
-[HM           instead of big directories or extensions, and once they do so,[m
-[HM           (For example, folks tend to just look for big files to delete[m
-[HM           in confusion and people wasting time trying to understand.[m
-[HM           to have incomplete or partial cleanups that sometimes result[m
-[HM           crud they should delete, which means they are much more likely[m
-[HM       •   There are no facilities for helping users find what unwanted[m
-[HM[m
-[HM           no-longer-extant commits.[m
-[HM           commit hashes in commit messages will now refer to[m
-[HM           corrupted due to not being updated — any references to other[m
-[HM       •   Commit messages (even if they are all UTF-8) by default become[m
-[HM[m
-[HM           happens whether or not --msg-filter is used.)[m
-[HM           commit-tree without telling it the proper encoding. (This[m
-[HM           encoding, takes the original bytes, and feeds it to[m
-[HM           corrupted by the rewrite; git-filter-branch ignores the[m
-[HM       •   Any commit messages that specify an encoding will become[m
-[HM[m
-[HM               rewrite).[m
-[HM               have restored from refs/original/ in a previously botched[m
-[HM               as annotated, you must use --[7mtag-name-filter[27m (and must not[m
-[23;1H[K[7mage git-filter-branch(1) line 584/675 90% (press h for help or q to quit)[27m[K[K?[K[H[2J[HM               first.)[m
-[HM               refs/original/ is not a real backup; it dereferences tags[m
-[HM               their git-filter-branch command. (The backup in[m
-[HM               restore from the backups in refs/original/, and then redo[m
-[HM           •   Someone can do a history rewrite, realize they messed up,[m
-[HM[m
-[HM           tags, due to either of two issues:[m
-[HM       •   Annotated tags can be accidentally converted to lightweight[m
-[HM[m
-[HM               details.[m
-[HM               section of the git filter-repo manual page for more[m
-[HM               of multiple concerns to consider. See the "DISCUSSION"[m
-[HM               new history (or delete and reclone), but that’s only one[m
-[HM               to rebase their changes for all their branches on top of[m
-[HM               page discusses how users need to understand that they need[m
-[HM               to avoid mixing old and new history. For example, this man[m
-[HM               to inform users of the ramifications of a rewrite and how[m
-[HM           •   the fact that little educational information is provided[m
-[HM[m
-[HM               the new name[m
-[HM               doesn’t remove the old tags but just adds new ones with[m
-[HM           •   the fact that --[7mtag-name-filter[27m (when used to rename tags)[m
-[23;1H[K[7mage git-filter-branch(1) line 559/675 86% (press h for help or q to quit)[27m[K[K?[K[H[2J[HM       •   Garbage collect all unreferenced objects with [1mgit gc[0m[m
-[HM[m
-[HM       •   Expire all reflogs with [1mgit reflog expire --expire=now --all[22m.[m
-[HM[m
-[HM           [1m-n 1 git update-ref -d[22m.[m
-[HM           [1mgit for-each-ref --format=[22m"%([1mrefname[22m)" [1mrefs/original/ [22m| [1mxargs[0m[m
-[HM       •   Remove the original refs backed up by git-filter-branch: say[m
-[HM[m
-[HM       You have been warned.[m
-[HM       destructive approach, so [1mmake a backup [22mor go back to cloning it.[m
-[HM       the following points instead (in this order). This is a very[m
-[HM       If you really don’t want to clone it, for whatever reasons, check[m
-[HM[m
-[HM           cloning with a plain path just hardlinks everything!)[m
-[HM           not have the removed objects. See [1mgit-clone[22m(1). (Note that[m
-[HM       •   Clone it with [1mgit clone file:///path/to/repo[22m. The clone will[m
-[HM[m
-[HM       is to clone, that keeps your original intact.[m
-[HM       Then there are two ways to get a smaller repository. A safer way[m
-[HM[m
-[HM           [1m--all [22mwhen calling git-filter-branch.[m
-[HM       •   You really filtered all refs: use [1m--[7mtag-name-filter[27m[1m cat --[0m[m
-[23;1H[K[7mage git-filter-branch(1) line 389/675 58% (press h for help or q to quit)[27m[K[K?[K[H[2J[HM           parents; merge commits will therefore remain intact. This[m
-[HM           such commits if they have exactly one or zero non-pruned[m
-[HM           untouched. This option instructs git-filter-branch to remove[m
-[HM           Some filters will generate empty commits that leave the tree[m
-[HM       --prune-empty[m
-[HM[m
-[HM           to point to the underlying commit.[m
-[HM           that matter). Tags which point to other tags will be rewritten[m
-[HM           for changing the author or timestamp (or the tag message for[m
-[HM           will always be removed, buyer beware. There is also no support[m
-[HM           should retain any signature. That is not the case, signatures[m
-[HM           change (points to the same object, has the same name, etc.) it[m
-[HM           is "nearly" proper, is because ideally if the tag did not[m
-[HM           definition impossible to preserve signatures. The reason this[m
-[HM           signature attached, the signature will be stripped. It is by[m
-[HM           with the same message, author, and timestamp. If the tag has a[m
-[HM           tag has a message attached, a new tag object will be created[m
-[HM           Nearly proper rewriting of tag objects is supported. If the[m
-[HM[m
-[HM           backed up in case the conversion has run afoul.[m
-[HM           case, be very careful and make sure you have the old tags[m
-[HM           "--[7mtag-name-filter[27m cat" to simply update the tags. In this[m
-[23;1H[K[7mage git-filter-branch(1) line 165/675 29% (press h for help or q to quit)[27m[K[K?[K[HM           The original tags are not deleted, but can be overwritten; use[m
-[HM[m
-[HM           and the new tag name is expected on standard output.[m
-[HM           object). The original tag name is passed via standard input,[m
-[HM           object (or to a tag object which points to a rewritten[m
-[HM           will be called for every tag ref that points to a rewritten[m
-[HM           This is the filter for rewriting tag names. When passed, it[m
-[HM       --[7mtag-name-filter[27m <command>[m
-[23;1H[K[7mage git-filter-branch(1) line 157/675 28% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mage git-filter-branch(1) line 156/675 28% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           single parent and that makes no change to the tree.[m
-[23;1H[K[7mage git-filter-branch(1) line 155/675 27% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           [1mgit commit-tree [22m"$@" if you don’t wish to keep commits with a[m
-[23;1H[K[7mage git-filter-branch(1) line 154/675 27% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM           You can also use the [1mgit_commit_non_empty_tree [22m"$@" instead of[m
-[23;1H[K[7mage git-filter-branch(1) line 153/675 27% (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KAA[K[HM[m
-[23;1H[K[7mage git-filter-branch(1) line 152/675 27% (press h for help or q to quit)[27m[K[K[?1l>[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ ls
-[?2004lapp.conf  [0m[01;32mavvia.sh[0m  credenziali.env  README.md
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ [7mgit filter-branch --index-filter 'git rm --cached --[27m[7mi[27m[7mgnore-unmatch credenziali.env' --tag-name-filter cat -- --all[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit filter-branch --index-filter 'git rm --cached --ignore-unmatch credenziali.env' --tag-name-filter cat -- --all[Kl
-[?2004lWARNING: git-filter-branch has a glut of gotchas generating mangled history
-	 rewrites.  Hit Ctrl-C before proceeding to abort, then use an
-	 alternative filtering tool such as 'git filter-repo'
-	 (https://github.com/newren/git-filter-repo/) instead.  See the
-	 filter-branch manual page for more details; to squelch this warning,
-	 set FILTER_BRANCH_SQUELCH_WARNING=1.
-Proceeding with filter-branch...
-
-Rewrite 7cdb3f3f227cf52414b6e7bc20a1d8460f9fd4a8 (1/6) (0 seconds passed, remaining 0 predicted)    Rewrite c6473a3220c05abf8e563f450735d7ad17489f76 (2/6) (0 seconds passed, remaining 0 predicted)    rm 'credenziali.env'
-Rewrite ca2d374675057c6654c009c5eb79ccc03fa52e9f (3/6) (0 seconds passed, remaining 0 predicted)    rm 'credenziali.env'
-Rewrite 60295c4bdea4db3f322a80c1165058ec2cd042de (4/6) (0 seconds passed, remaining 0 predicted)    rm 'credenziali.env'
-Rewrite 0821387070bf145ec0084419bc16f5827fd7ab41 (5/6) (1 seconds passed, remaining 0 predicted)    rm 'credenziali.env'
-Rewrite d6b196fc22770a749184a4156b8e6d2e5161a473 (5/6) (1 seconds passed, remaining 0 predicted)    rm 'credenziali.env'
-
-Ref 'refs/heads/devel' was rewritten
-Ref 'refs/heads/master' was rewritten
-Ref 'refs/tags/v0.1' was rewritten
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log --oneline --graph --all
-[?2004l[?1h=* [33m56f9705[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m Porta configurabile[m
-* [33m696cb56[m Nuova password e note sull'avvio[m
-[31m|[m * [33md6b196f[m Porta configurabile[m
-[31m|[m * [33m0821387[m Nuova password e note sull'avvio[m
-[31m|[m [32m|[m * [33m34699b1[m[33m ([m[1;32mdevel[m[33m)[m Ambiente di sviluppo[m
-[31m|[m [32m|[m[31m/[m  [m
-[31m|[m[31m/[m[32m|[m   [m
-* [32m|[m [33m7eb6994[m[33m ([m[1;33mtag: [m[1;33mv0.1[m[33m)[m Aggiunto script di avvio[m
-* [32m|[m [33mfe34c16[m Configurazione dell'applicazione[m
-[33m|[m [32m|[m * [33m60295c4[m Ambiente di sviluppo[m
-[33m|[m [32m|[m[32m/[m  [m
-[33m|[m * [33mca2d374[m Aggiunto script di avvio[m
-[33m|[m * [33mc6473a3[m Configurazione dell'applicazione[m
-[33m|[m[33m/[m  [m
-* [33m7cdb3f3[m Primo commit: README[m
-[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ ls
-[?2004lapp.conf  [0m[01;32mavvia.sh[0m  README.md
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ lsgit log --oneline --graph --allfilter-branch --index-filter 'git rm --cached --ignore-unmatch credenziali.env' --tag-name-filter cat -- --all[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[21Plog --oneline --graph --all
-[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C .(/[K[K/credenziali [K.env
-[?2004lfatal: argomento './credenziali.env' ambiguo: revisione sconosciuta o percorso non nell'albero di lavoro.
-Usa '--' per separare i percorsi dalle revisioni, come segue:
-'git <comando> [<revisione>...] -- [<file>...]'
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ gut [K[K[Kit log --akk
-[?2004lfatal: argomento non riconosciuto: --akk
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log --akk[K[Kll
-[?2004l[?1h=[33mcommit 56f9705d7d5c6d4c10dab7cb16e8778815bc187e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sun Dec 6 10:00:00 2026 +0100[m
-[m
-    Porta configurabile[m
-[m
-[33mcommit d6b196fc22770a749184a4156b8e6d2e5161a473[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sun Dec 6 10:00:00 2026 +0100[m
-[m
-    Porta configurabile[m
-[m
-[33mcommit 696cb56d4de62f7095ac0594797af5c1b42e5574[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[m
-    Nuova password e note sull'avvio[m
-[m
-[33mcommit 0821387070bf145ec0084419bc16f5827fd7ab41[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[m
-:[K[K [KESCESC[KOO[KAA[K[K:[K[K [KESCESC[KOO[KBB[K    Nuova password e note sull'avvio[m
-:[K[K [KESCESC[KOO[KAA[K[HM[33mcommit 56f9705d7d5c6d4c10dab7cb16e8778815bc187e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
-[23;1H[K:[K[K [KESCESC[KOO[KBB[K    Nuova password e note sull'avvio[m
-:[K[K [KESCESC[KOO[KBB[K[m
-:[K[K [KESCESC[KOO[KBB[K[33mcommit 34699b1d6372d5f0b49764846a39e533dfc415c3[m[33m ([m[1;32mdevel[m[33m)[m[m
-:[K[K [KESCESC[KOO[KBB[KAuthor: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K [KESCESC[KOO[KBB[KDate:   Fri Dec 4 10:00:00 2026 +0100[m
-:[K[K [KESCESC[KOO[KAA[K[HM    Porta configurabile[m
-[23;1H[K:[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log --all --graph
-[?2004l[?1h=* [33mcommit 56f9705d7d5c6d4c10dab7cb16e8778815bc187e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m[m
-[31m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-[31m|[m Date:   Sun Dec 6 10:00:00 2026 +0100[m
-[31m|[m [m
-[31m|[m     Porta configurabile[m
-[31m|[m [m
-* [33mcommit 696cb56d4de62f7095ac0594797af5c1b42e5574[m[m
-[31m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-[31m|[m Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[31m|[m [m
-[31m|[m     Nuova password e note sull'avvio[m
-[31m|[m   [m
-[31m|[m * [33mcommit d6b196fc22770a749184a4156b8e6d2e5161a473[m[m
-[31m|[m [32m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-[31m|[m [32m|[m Date:   Sun Dec 6 10:00:00 2026 +0100[m
-[31m|[m [32m|[m [m
-[31m|[m [32m|[m     Porta configurabile[m
-[31m|[m [32m|[m [m
-[31m|[m * [33mcommit 0821387070bf145ec0084419bc16f5827fd7ab41[m[m
-[31m|[m [32m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-[31m|[m [32m|[m Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[31m|[m [32m|[m [m
-:[K[K[31m|[m [32m|[m     Nuova password e note sull'avvio[m
-:[K[K[31m|[m [32m|[m   [m
-:[K[K[31m|[m [32m|[m * [33mcommit 34699b1d6372d5f0b49764846a39e533dfc415c3[m[33m ([m[1;32mdevel[m[33m)[m[m
-:[K[K[31m|[m [32m|[m[31m/[m  Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K[31m|[m[31m/[m[32m|[m   Date:   Fri Dec 4 10:00:00 2026 +0100[m
-:[K[K[31m|[m [32m|[m   [m
-:[K[K[31m|[m [32m|[m       Ambiente di sviluppo[m
-:[K[K[31m|[m [32m|[m [m
-:[K[K* [32m|[m [33mcommit 7eb69945ca385071b5acccba345cbc861bee57ce[m[33m ([m[1;33mtag: [m[1;33mv0.1[m[33m)[m[m
-:[K[K[33m|[m [32m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K[33m|[m [32m|[m Date:   Thu Dec 3 10:00:00 2026 +0100[m
-:[K[K[33m|[m [32m|[m [m
-:[K[K[33m|[m [32m|[m     Aggiunto script di avvio[m
-:[K[K[33m|[m [32m|[m [m
-:[K[K* [32m|[m [33mcommit fe34c162f8a1bfdb38b5f2cc7ab528a332c7d6a3[m[m
-:[K[K[33m|[m [32m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K[33m|[m [32m|[m Date:   Wed Dec 2 10:00:00 2026 +0100[m
-:[K[K[33m|[m [32m|[m [m
-:[K[K[33m|[m [32m|[m     Configurazione dell'applicazione[m
-:[K[K[33m|[m [32m|[m   [m
-:[K[K[33m|[m [32m|[m * [33mcommit 60295c4bdea4db3f322a80c1165058ec2cd042de[m[m
-:[K[K[33m|[m [32m|[m[32m/[m  Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K[33m|[m [32m|[m   Date:   Fri Dec 4 10:00:00 2026 +0100[m
-:[K[K[33m|[m [32m|[m   [m
-:[K[K[33m|[m [32m|[m       Ambiente di sviluppo[m
-:[K[K[33m|[m [32m|[m [m
-:[K[K[33m|[m * [33mcommit ca2d374675057c6654c009c5eb79ccc03fa52e9f[m[m
-:[K[K[33m|[m [34m|[m Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K[33m|[m [34m|[m Date:   Thu Dec 3 10:00:00 2026 +0100[m
-:[K[K[33m|[m [34m|[m [m
-:[K[K[33m|[m [34m|[m     Aggiunto script di avvio[m
-:[K[K[33m|[m [34m|[m [m
-:[K[K[33m|[m * [33mcommit c6473a3220c05abf8e563f450735d7ad17489f76[m[m
-:[K[K[33m|[m[33m/[m  Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K[33m|[m   Date:   Wed Dec 2 10:00:00 2026 +0100[m
-:[K[K[33m|[m   [m
-:[K[K[33m|[m       Configurazione dell'applicazione[m
-:[K[K[33m|[m [m
-:[K[K* [33mcommit 7cdb3f3f227cf52414b6e7bc20a1d8460f9fd4a8[m[m
-:[K[K  Author: Lab gitPractice <lab@esempio.invalid>[m
-:[K[K  Date:   Tue Dec 1 10:00:00 2026 +0100[m
-:[K[K  [m
-:[K[K      Primo commit: README[m
-:[K[K[K[7m(END)[27m[K[K[K[7m(END)[27m[K[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log -- ./credenziali.env
-[?2004l[?1h=[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git log -- ./credenziali.env[C[C- ./credenziali.env[C[C- ./credenziali.env[1@a[1@l[1@l[1@ 
-[?2004l[?1h=[33mcommit 0821387070bf145ec0084419bc16f5827fd7ab41[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Sat Dec 5 10:00:00 2026 +0100[m
-[m
-    Nuova password e note sull'avvio[m
-[m
-[33mcommit 60295c4bdea4db3f322a80c1165058ec2cd042de[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Fri Dec 4 10:00:00 2026 +0100[m
-[m
-    Ambiente di sviluppo[m
-[m
-[33mcommit c6473a3220c05abf8e563f450735d7ad17489f76[m[m
-Author: Lab gitPractice <lab@esempio.invalid>[m
-Date:   Wed Dec 2 10:00:00 2026 +0100[m
-[m
-    Configurazione dell'applicazione[m
-[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git show-ref
-[?2004l34699b1d6372d5f0b49764846a39e533dfc415c3 refs/heads/devel
-56f9705d7d5c6d4c10dab7cb16e8778815bc187e refs/heads/master
-60295c4bdea4db3f322a80c1165058ec2cd042de refs/original/refs/heads/devel
-d6b196fc22770a749184a4156b8e6d2e5161a473 refs/original/refs/heads/master
-ca2d374675057c6654c009c5eb79ccc03fa52e9f refs/original/refs/tags/v0.1
-7eb69945ca385071b5acccba345cbc861bee57ce refs/tags/v0.1
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ man git-filter-brtanch
-[?2004lNon c'è il manuale per git-filter-brtanch
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ man git-filter-brtanch[C[1Panch
-[?2004l[?1049h[22;0;0t[?1h=GIT-FILTER-BRANCH(1)            Git Manual           GIT-FILTER-BRANCH(1)[m
-[m
-[1mNAME[0m[m
-       git-filter-branch - Rewrite branches[m
-[m
-[1mSYNOPSIS[0m[m
-       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m [4m[24m[4m[24mory>][m
-               [--env-filter <command>] [--tree-filter <command>][m
-               [--index-filter <command>] [--parent-filter <command>][m
-               [--msg-filter <command>] [--commit-filter <command>][m
-               [--tag-name-filter <command>] [--prune-empty][m
-               [--original <namespace>] [-d <directory>] [-f | --force][m
-               [--state-branch <branch>] [--] [<rev-list-options>...][m
-[m
-[1mWARNING[0m[m
-       [4mgit[24m [4mfilter-branch[24m has a plethora of pitfalls that can produce[m
-       non-obvious manglings of the intended history rewrite (and can[m
-       leave you with little time to investigate such problems since it[m
-       has such abysmal performance). These safety and performance issues[m
-       cannot be backward compatibly fixed and as such, its use is not[m
-       recommended. Please use an alternative history filtering tool such[m
-[7m Manual page git-filter-branch(1) line 1 (press h for help or q to quit)[27m[K[K/[KCC[KHH[KEE[KCC[KKK[KLL[KII[KSS[KTT[K[1;1HGIT-FILTER-BRANCH(1)            Git Manual           GIT-FILTER-BRANCH(1)[m
-[2;1H[m
-[3;1H[1mNAME[0m[m
-[4;1H       git-filter-branch - Rewrite branches[m
-[5;1H[m
-[6;1H[1mSYNOPSIS[0m[m
-[7;1H       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m [8;1H[4m[24m[4m[24mory>][m
-[9;1H               [--env-filter <command>] [--tree-filter <command>][m
-[10;1H               [--index-filter <command>] [--parent-filter <command>][m
-[11;1H               [--msg-filter <command>] [--commit-filter <command>][m
-[12;1H               [--tag-name-filter <command>] [--prune-empty][m
-[13;1H               [--original <namespace>] [-d <directory>] [-f | --force][m
-[14;1H               [--state-branch <branch>] [--] [<rev-list-options>...][m
-[15;1H[m
-[16;1H[1mWARNING[0m[m
-[17;1H       [4mgit[24m [4mfilter-branch[24m has a plethora of pitfalls that can produce[m
-[18;1H       non-obvious manglings of the intended history rewrite (and can[m
-[19;1H       leave you with little time to investigate such problems since it[m
-[20;1H       has such abysmal performance). These safety and performance issues[m
-[21;1H       cannot be backward compatibly fixed and as such, its use is not[m
-[22;1H       recommended. Please use an alternative history filtering tool such[m
-[23;1H[1;1HGIT-FILTER-BRANCH(1)            Git Manual           GIT-FILTER-BRANCH(1)[m
-[2;1H[m
-[3;1H[1mNAME[0m[m
-[4;1H       git-filter-branch - Rewrite branches[m
-[5;1H[m
-[6;1H[1mSYNOPSIS[0m[m
-[7;1H       [4mgit[24m [4mfilter-branch[24m [--setup <command>] [--subdirectory-filter <direct[m [8;1H[4m[24m[4m[24mory>][m
-[9;1H               [--env-filter <command>] [--tree-filter <command>][m
-[10;1H               [--index-filter <command>] [--parent-filter <command>][m
-[11;1H               [--msg-filter <command>] [--commit-filter <command>][m
-[12;1H               [--tag-name-filter <command>] [--prune-empty][m
-[13;1H               [--original <namespace>] [-d <directory>] [-f | --force][m
-[14;1H               [--state-branch <branch>] [--] [<rev-list-options>...][m
-[15;1H[m
-[16;1H[1mWARNING[0m[m
-[17;1H       [4mgit[24m [4mfilter-branch[24m has a plethora of pitfalls that can produce[m
-[18;1H       non-obvious manglings of the intended history rewrite (and can[m
-[19;1H       leave you with little time to investigate such problems since it[m
-[20;1H       has such abysmal performance). These safety and performance issues[m
-[21;1H       cannot be backward compatibly fixed and as such, its use is not[m
-[22;1H       recommended. Please use an alternative history filtering tool such[m
-[23;1H...skipping...
-[1m[7mCHECKLIST[27m[1m FOR SHRINKING A REPOSITORY[0m[m
-       git-filter-branch can be used to get rid of a subset of files,[m
-       usually with some combination of [1m--index-filter [22mand[m
-       [1m--subdirectory-filter[22m. People expect the resulting repository to[m
-       be smaller than the original, but you need a few more steps to[m
-       actually make it smaller, because Git tries hard not to lose your[m
-       objects until you tell it to. First make sure that:[m
-[m
-       •   You really removed all variants of a filename, if a blob was[m
-           moved over its lifetime.  [1mgit log --name-only --follow --all[0m[m
-           [1m-- filename [22mcan help you find renames.[m
-[m
-       •   You really filtered all refs: use [1m--tag-name-filter cat --[0m[m
-           [1m--all [22mwhen calling git-filter-branch.[m
-[m
-       Then there are two ways to get a smaller repository. A safer way[m
-       is to clone, that keeps your original intact.[m
-[m
-       •   Clone it with [1mgit clone file:///path/to/repo[22m. The clone will[m
-           not have the removed objects. See [1mgit-clone[22m(1). (Note that[m
-           cloning with a plain path just hardlinks everything!)[m
-[m
-[7mManual page git-filter-branch(1) line 377 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       If you really don’t want to clone it, for whatever reasons, check[m
-[7mManual page git-filter-branch(1) line 378 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       the following points instead (in this order). This is a very[m
-[7mManual page git-filter-branch(1) line 379 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       destructive approach, so [1mmake a backup [22mor go back to cloning it.[m
-[7mManual page git-filter-branch(1) line 380 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       You have been warned.[m
-[7mManual page git-filter-branch(1) line 381 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 382 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       •   Remove the original refs backed up by git-filter-branch: say[m
-[7mManual page git-filter-branch(1) line 383 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           [1mgit for-each-ref --format=[22m"%([1mrefname[22m)" [1mrefs/original/ [22m| [1mxargs[0m[m
-[7mManual page git-filter-branch(1) line 384 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           [1m-n 1 git update-ref -d[22m.[m
-[7mManual page git-filter-branch(1) line 385 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 386 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       •   Expire all reflogs with [1mgit reflog expire --expire=now --all[22m.[m
-[7mManual page git-filter-branch(1) line 387 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 388 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       •   Garbage collect all unreferenced objects with [1mgit gc[0m[m
-[7mManual page git-filter-branch(1) line 389 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           [1m--prune=now [22m(or if your git-gc is not new enough to support[m
-[7mManual page git-filter-branch(1) line 390 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K           arguments to [1m--prune[22m, use [1mgit repack -ad[22m; [1mgit prune [22minstead).[m
-[7mManual page git-filter-branch(1) line 391 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[m
-[7mManual page git-filter-branch(1) line 392 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K[1mPERFORMANCE[0m[m
-[7mManual page git-filter-branch(1) line 393 (press h for help or q to quit)[27m[K[K [KESCESC[KOO[KBB[K       The performance of git-filter-branch is glacially slow; its design[m
-[7mManual page git-filter-branch(1) line 394 (press h for help or q to quit)[27m[K[K[?1l>[?1049l[23;0;0t]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ [7mgit for-each-ref --format="%(refname)" refs/original[27m[7m/[27m[7m | xargs -n 1 git update-ref -d[27m[Agit for-each-ref --format="%(refname)" refs/original/ | xargs -n 1 git update-ref -d
-[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ [7mgit reflog expire --expire=now --all[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit reflog expire --expire=now --all
-[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ [7mgit gc --prune=now[27mgit gc --prune=now
-[?2004lEnumerazione degli oggetti in corso: 18, fatto.
-Conteggio degli oggetti in corso:   5% (1/18)Conteggio degli oggetti in corso:  11% (2/18)Conteggio degli oggetti in corso:  16% (3/18)Conteggio degli oggetti in corso:  22% (4/18)Conteggio degli oggetti in corso:  27% (5/18)Conteggio degli oggetti in corso:  33% (6/18)Conteggio degli oggetti in corso:  38% (7/18)Conteggio degli oggetti in corso:  44% (8/18)Conteggio degli oggetti in corso:  50% (9/18)Conteggio degli oggetti in corso:  55% (10/18)Conteggio degli oggetti in corso:  61% (11/18)Conteggio degli oggetti in corso:  66% (12/18)Conteggio degli oggetti in corso:  72% (13/18)Conteggio degli oggetti in corso:  77% (14/18)Conteggio degli oggetti in corso:  83% (15/18)Conteggio degli oggetti in corso:  88% (16/18)Conteggio degli oggetti in corso:  94% (17/18)Conteggio degli oggetti in corso: 100% (18/18)Conteggio degli oggetti in corso: 100% (18/18), fatto.
-Compressione oggetti in corso:   7% (1/13)Compressione oggetti in corso:  15% (2/13)Compressione oggetti in corso:  23% (3/13)Compressione oggetti in corso:  30% (4/13)Compressione oggetti in corso:  38% (5/13)Compressione oggetti in corso:  46% (6/13)Compressione oggetti in corso:  53% (7/13)Compressione oggetti in corso:  61% (8/13)Compressione oggetti in corso:  69% (9/13)Compressione oggetti in corso:  76% (10/13)Compressione oggetti in corso:  84% (11/13)Compressione oggetti in corso:  92% (12/13)Compressione oggetti in corso: 100% (13/13)Compressione oggetti in corso: 100% (13/13), fatto.
-Scrittura degli oggetti in corso:   5% (1/18)Scrittura degli oggetti in corso:  11% (2/18)Scrittura degli oggetti in corso:  16% (3/18)Scrittura degli oggetti in corso:  22% (4/18)Scrittura degli oggetti in corso:  27% (5/18)Scrittura degli oggetti in corso:  33% (6/18)Scrittura degli oggetti in corso:  38% (7/18)Scrittura degli oggetti in corso:  44% (8/18)Scrittura degli oggetti in corso:  50% (9/18)Scrittura degli oggetti in corso:  55% (10/18)Scrittura degli oggetti in corso:  61% (11/18)Scrittura degli oggetti in corso:  66% (12/18)Scrittura degli oggetti in corso:  72% (13/18)Scrittura degli oggetti in corso:  77% (14/18)Scrittura degli oggetti in corso:  83% (15/18)Scrittura degli oggetti in corso:  88% (16/18)Scrittura degli oggetti in corso:  94% (17/18)Scrittura degli oggetti in corso: 100% (18/18)Scrittura degli oggetti in corso: 100% (18/18), fatto.
-Total 18 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ [7mgit show-ref, git log --all -- credenziali.env[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit show-ref, git log --all -- credenziali.env
-[?2004lgit: 'show-ref,' non è un comando git. Vedi 'git --help'.
-
-Il comando maggiormente simile è
-	show-ref
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ git show-ref
-[?2004l34699b1d6372d5f0b49764846a39e533dfc415c3 refs/heads/devel
-56f9705d7d5c6d4c10dab7cb16e8778815bc187e refs/heads/master
-7eb69945ca385071b5acccba345cbc861bee57ce refs/tags/v0.1
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ [7mgit log --all -- credenziali.env[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit log --all -- credenziali.env
-[?2004l[?1h=[K[?1l>]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01/p3[?2004h[dnasso@localhost p3]$ cd ..
-[?2004l]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ [7m../../verifica.sh 01 3[27m../../verifica.sh 01 3
-[?2004lProblema 3 — Un file da cancellare dalla storia
-  ok    master: nessun commit raggiungibile contiene credenziali.env
-  ok    devel: nessun commit raggiungibile contiene credenziali.env
-  ok    v0.1: nessun commit raggiungibile contiene credenziali.env
-  ok    master: file nell'ultimo commit
-  ok    devel: file nell'ultimo commit
-  ok    v0.1: file del commit etichettato
-  ok    master: i messaggi dei commit sono tutti al loro posto
-  ok    app.conf di master è intatto
-  ok    nessun riferimento (rami, etichette, copie di sicurezza) raggiunge ancora credenziali.env
-  ok    le password non sono più recuperabili dal database degli oggetti
-  ok    niente modifiche lasciate a metà
-
-Passate: 11  Fallite: 0
-]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ clear
-[?2004l[H[2J[3J]0;dnasso@localhost:~/formazione_sou/studio/lab/gitPractice/palestra/l01[?2004h[dnasso@localhost l01]$ 

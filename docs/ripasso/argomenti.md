@@ -378,6 +378,42 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 ### Vagrant
 
+#### Una VM nuova ha solo ciò che sta nella box o nel `Vagrantfile` (il lavoro a mano si perde con `destroy`)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2 D7
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ lezione («non funziona niente, manca la box»; poi anche il ping «no»; giusto dopo lo schema)
+- **Forme usate:** aperta, cosa funziona dopo `destroy` e `up` o sul Mac di un collega (2026-12-22)
+
+#### `/vagrant`: il modulo `vboxsf` nel kernel della VM (Guest Additions) e il `mount` fatto da Vagrant sono due passi
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2 D3, D5
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ lezione («andavano avviate, c'entrano kernel e RAM»: i moduli erano già caricati, mancava il `mount`)
+- **Forme usate:** aperta, perché è servito il `reload` (2026-12-22)
+
+#### `kernel-devel` deve combaciare con `uname -r`: versioni a confronto, si aggiorna il kernel e si riavvia
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2, D4
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ lezione («abbassare la versione del kernel»; poi giusto, e previsto che serve il riavvio)
+- **Forme usate:** confronto fra `uname -r` e `dnf list --showduplicates` (2026-12-22)
+
+#### `Vagrantfile`: `=` per assegnare (`box`), niente `=` per un'azione (`network`, `synced_folder`)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ❌ lezione (`config.vm.network = …`: `unexpected label`; corretto da solo)
+- **Forme usate:** pratica (2026-12-22)
+
+#### Architettura: `x86_64`/`amd64` contro `aarch64`/`arm64` (entrambe a 64 bit)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ◐ lezione (scelto l'installatore `arm64`; poi giusto, ma motivato con «64 bit»)
+- **Forme usate:** scelta fra i due installatori delle Guest Additions (2026-12-22)
+
+#### La `x` fa partire un programma; ciò che può scrivere dipende dall'utente (`sudo`)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-22 ◐ lezione («i permessi ci sono, c'è la `x`»; l'installatore si è fermato senza root)
+- **Forme usate:** pratica, `VBoxLinuxAdditions.run` (2026-12-22)
+
 #### `vagrant status` legge il `Vagrantfile` (e `.vagrant/`); `global-status` l'indice in `~/.vagrant.d`
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P0 D2–D3
 - **Livello:** 1 · **Prossima:** 2027-01-01
@@ -441,49 +477,49 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Forme usate:** aperta, cambiare idea durante il conflitto (2026-12-21); aperta, stato di `note.txt` dopo `git reset` senza opzioni (2026-12-22)
 
 #### `push --mirror` manda i riferimenti di chi lo lancia: dal clone porta i `refs/remotes/`; sorgente giusta un `clone --mirror`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), PBonus
 - **Livello:** 0 · **Prossima:** 2026-12-29
 - **Esiti:** 2026-12-21 ❌ lezione (previsto «`devel` arriva come ramo, niente in più»; visto con `git ls-remote`) · 2026-12-22 ❌ quotidiano (scelto «solo `main`, senza traccia di `devel`»)
-- **Forme usate:** previsione, `git push --mirror backup` da `p2` (2026-12-21); crocette, `push --mirror` da un clone normale (2026-12-22)
+- **Forme usate:** previsione, `git push --mirror backup` da `pBonus` (2026-12-21); crocette, `push --mirror` da un clone normale (2026-12-22)
 
 #### `fetch` va dal remote verso di me e sposta solo i promemoria `origin/…`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D1 · `man git-remote` (`--mirror=fetch`)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), PBonus, D1 · `man git-remote` (`--mirror=fetch`)
 - **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `p2` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati») · 2026-12-22 ✅ quotidiano
+- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `pBonus` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati») · 2026-12-22 ✅ quotidiano
 - **Forme usate:** aperta, direzione di `--mirror=fetch`; aperta, commit nuovo sul server senza `fetch` (2026-12-21); crocette, `git fetch origin` dopo un commit del collega (2026-12-22)
 
 #### Specchio: niente di più e niente di meno (rami cancellati e commit fatti solo sullo specchio spariscono)
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D2, D3
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), PBonus, D2, D3
 - **Livello:** 0 · **Prossima:** 2026-12-28
 - **Esiti:** 2026-12-21 ◐ lezione (ramo cancellato: «rimane», poi con le righe `[deleted]`: cancellato; commit solo sullo specchio: si perde)
 - **Forme usate:** aperta, ramo cancellato sul primo server; aperta, commit fatto solo sul secondo (2026-12-21)
 
 #### Leggere la `SYNOPSIS`: `[ ]` facoltativo, `< >` segnaposto, `( | )` alternative
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), PBonus
 - **Livello:** 0 · **Prossima:** 2026-12-28
 - **Esiti:** 2026-12-21 ❌ lezione (`git remote add` con tutte le opzioni facoltative copiate)
 - **Forme usate:** —
 
 #### Commit che cambiano un file (`git log -- file`) contro commit che lo contengono (fotografia completa)
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
 - **Livello:** 0 · **Prossima:** 2026-12-29
 - **Esiti:** 2026-12-21 ◐ lezione (prima solo i commit di `git log -- file`; con la domanda su `ca2d374`: cinque) · 2026-12-22 ◐ quotidiano (`git log -- a.txt`: «solo l'ultimo»; `git show HEAD:b.txt`: il messaggio `due`; giuste dopo l'indizio)
 - **Forme usate:** aperta, quali commit contengono `credenziali.env` (2026-12-21); previsione, `git log --format=%s -- a.txt` e `git show HEAD:b.txt` (2026-12-22)
 
 #### Riscrivere la storia: `filter-branch --index-filter … --tag-name-filter cat -- --all`, poi `refs/original`, reflog, `gc --prune=now`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
 - **Livello:** 1 · **Prossima:** 2027-01-05
 - **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando) · 2026-12-22 ✅ quotidiano (ref vecchie e oggetti in `.git`; reflog aggiunto da Claude)
 - **Forme usate:** aperta, perché `git show` stampa ancora la password dopo `filter-branch` (2026-12-22)
 
 #### Hash a catena: il commit dipende da albero e genitore; riscrittura e push forzato
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3, D1–D3
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D1–D3
 - **Livello:** 0 · **Prossima:** 2026-12-28
 - **Esiti:** 2026-12-21 ◐ lezione (genitore sì, albero no; `pull` di un clone vecchio; `--force` non trovato)
 - **Forme usate:** aperta, perché cambia `ca2d374`; aperta, `pull` del collega; aperta, sostituire la storia su GitHub (2026-12-21)
 
 #### Strategia (`-s`) contro opzione della strategia (`-X`): `-X theirs` vince solo nei conflitti, `-s ours` butta tutto l'altro ramo
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P4
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
 - **Livello:** 0 · **Prossima:** 2026-12-28
 - **Esiti:** 2026-12-21 ❌ lezione (`-s ort` pensato per dare priorità; «strategia `theirs`»; ramo da unire dimenticato, poi `--into-name`)
 - **Forme usate:** —
@@ -571,7 +607,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Forme usate:** prove con `true`/`false` al prompt (2026-12-09); crocette, `mkdir -p` poi `cp` (2026-12-10)
 
 #### Codice di uscita di una lista `&&`, di un `for` e di uno script senza `exit` (ultimo comando eseguito)
-- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · `esercizi/extras/portscanner.sh`
+- **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · `esercizi/extras/bash/portscanner.sh`
 - **Livello:** 1 · **Prossima:** 2026-12-31
 - **Esiti:** 2026-12-14 ◐ quotidiano (previsto 0 «perché lo script è riuscito»; dopo l'indizio su `man bash` *Lists* e *Compound Commands*: 1, l'ultimo `ncat` fallisce) · 2026-12-17 ✅ quotidiano (redirezione negata, lo script prosegue: `rc=0`)
 - **Forme usate:** previsione, `./portscanner.sh 10.0.2.3 20 23; echo $?` (2026-12-14); crocette, `bash c.sh` con due redirezioni negate (2026-12-17)

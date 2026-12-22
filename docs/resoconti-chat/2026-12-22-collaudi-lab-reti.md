@@ -53,4 +53,4 @@ Su `main`: questo resoconto e l'indice `docs/README.md`.
 
 ## Domande aperte / da riprendere
 
-- Le VM di collaudo e il worktree sono stati eliminati. Nella cartella `/Users/dnasso/collaudo-lab-reti` restano le soluzioni di prova e i log: si può cancellare dopo il merge.
+- Le VM di collaudo e il worktree sono stati eliminati. Nella cartella `/Users/dnasso/collaudo-lab-reti` restano le soluzioni di prova e i log: la tengo per il collaudo finale e il controllo completo, con Opus 5.6 a effort max.

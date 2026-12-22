@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Prepara la palestra del lab gitPractice: crea in palestra/l01/ i repository
-# dei problemi 2, 3, 4 e 5, con una storia già scritta. Il repository del problema 1
+# dei problemi 2, 3, 4 e Bonus, con una storia già scritta. Il repository del problema 1
 # lo crei tu da zero, in palestra/l01/p1: prepara.sh non lo tocca mai.
 #
-#   ./prepara.sh 01       prepara (o rigenera) i problemi 2, 3, 4 e 5
-#   ./prepara.sh 01 4     rigenera solo il problema 4
+#   ./prepara.sh 01       prepara (o rigenera) i problemi 2, 3, 4 e Bonus
+#   ./prepara.sh 01 3     rigenera solo il problema 3
 #
-# Rilanciarlo cancella e ricrea il repository del problema (per il 2 anche la
-# cartella remoti/): i tuoi file sessione-pN.txt, risposte-p5.md e allinea.sh
+# Rilanciarlo cancella e ricrea il repository del problema (per il Bonus anche la
+# cartella remoti/): i tuoi file sessione-pN.txt, risposte-p4.md e allinea.sh
 # stanno fuori dai repository e restano.
 set -euo pipefail
 
@@ -15,7 +15,7 @@ RADICE=$(cd "$(dirname "$0")" && pwd)
 PALESTRA=${PALESTRA:-$RADICE/palestra}
 
 if (($# < 1)) || [[ $1 != 01 ]]; then
-    echo "Uso: $0 01 [2|3|4|5]" >&2
+    echo "Uso: $0 01 [2|3|4|Bonus]" >&2
     exit 2
 fi
 if ((EUID == 0)); then
@@ -49,12 +49,12 @@ nuovo_repo() {
     GIORNO=1
 }
 
-p2() {
-    rm -rf "$L/p2" "$L/remoti"
+pBonus() {
+    rm -rf "$L/pBonus" "$L/remoti"
     mkdir -p "$L/remoti"
     # Il primo server: un repository nudo con tre rami e due etichette.
     git init -q --bare -b master "$L/remoti/origine.git"
-    nuovo_repo .lavoro-p2
+    nuovo_repo .lavoro-pBonus
     printf '# Rubrica\n' >README.md
     registra "Primo commit"
     printf 'mario;3331234567\n' >rubrica.csv
@@ -74,14 +74,14 @@ p2() {
     git push -q "$L/remoti/origine.git" --all
     git push -q "$L/remoti/origine.git" --tags
     cd "$L"
-    rm -rf "$L/.lavoro-p2"
+    rm -rf "$L/.lavoro-pBonus"
     # Il tuo clone di lavoro, collegato al primo server.
-    git clone -q "$L/remoti/origine.git" "$L/p2"
-    echo "Problema 2 pronto: $L/p2 (server in $L/remoti)"
+    git clone -q "$L/remoti/origine.git" "$L/pBonus"
+    echo "Problema Bonus pronto: $L/pBonus (server in $L/remoti)"
 }
 
-p3() {
-    nuovo_repo p3
+p2() {
+    nuovo_repo p2
     printf '# Magazzino\n\nApplicazione di gestione del magazzino.\n' >README.md
     registra "Primo commit: README"
 
@@ -106,11 +106,11 @@ p3() {
 
     printf '[server]\nporta = 8081\n' >app.conf
     registra "Porta configurabile"
-    echo "Problema 3 pronto: $L/p3"
+    echo "Problema 2 pronto: $L/p2"
 }
 
-p4() {
-    nuovo_repo p4
+p3() {
+    nuovo_repo p3
     printf '[server]\nporta = 8080\nhost = 127.0.0.1\ntimeout = 30\n\n[database]\nnome = magazzino\nutente = app\n\n[log]\nlivello = info\nfile = /var/log/app.log\n' >config.ini
     printf '# Servizio magazzino\n' >README.md
     registra "Configurazione iniziale"
@@ -126,11 +126,11 @@ p4() {
     registra "Porta 8081 in produzione"
     sed -i 's|^file = /var/log/app.log|file = /var/log/magazzino.log|' config.ini
     registra "Log dedicato al magazzino"
-    echo "Problema 4 pronto: $L/p4"
+    echo "Problema 3 pronto: $L/p3"
 }
 
-p5() {
-    nuovo_repo p5
+p4() {
+    nuovo_repo p4
     printf 'fruit:\n apple:\n  macintosh:\n pear:\n' >foo.yaml
     registra "Primo foo.yaml"
 
@@ -141,14 +141,14 @@ p5() {
     git switch -q master
     printf 'fruit:\n  apple:\n    macintosh:\n  pear:\n' >foo.yaml
     registra "Indentazione a due spazi (master)"
-    echo "Problema 5 pronto: $L/p5"
+    echo "Problema 4 pronto: $L/p4"
 }
 
 case ${2:-tutti} in
     2) p2 ;;
     3) p3 ;;
     4) p4 ;;
-    5) p5 ;;
-    tutti) p2; p3; p4; p5 ;;
-    *) echo "Problema sconosciuto: $2 (si preparano solo 2, 3, 4 e 5)" >&2; exit 2 ;;
+    [Bb]onus) pBonus ;;
+    tutti) p2; p3; p4; pBonus ;;
+    *) echo "Problema sconosciuto: $2 (si preparano solo 2, 3, 4 e Bonus)" >&2; exit 2 ;;
 esac

@@ -23,19 +23,30 @@ formazione_sou/
 │   ├── resoconti/         ← i miei report settimanali per l'Academy
 │   ├── resoconti-chat/    ← resoconto di ogni sessione di studio con Claude
 │   ├── test/              ← test d'ingresso, quiz e simulazioni, con l'esito
-│   └── glossario/         ← inglese tecnico delle pagine man
+│   ├── glossario/         ← inglese tecnico delle pagine man
+│   └── vagrant/           ← materiale di riferimento per il lab track1Vagrant
 ├── studio/
 │   ├── README.md          ← come si usano lezioni e kit
 │   ├── lezioni/
 │   │   ├── scripting/     ← 24 lezioni di scripting bash a problemi, più gli allenamenti
-│   │   └── adminLinux/    ← 15 lezioni veloci di comandi sulla Rocky Linux Admin Guide
+│   │   ├── adminLinux/    ← 15 lezioni veloci di comandi sulla Rocky Linux Admin Guide
+│   │   ├── gitPractice/   ← i quattro esercizi Git dell'Academy, più due remote
+│   │   ├── reti/          ← 25 moduli in due tappe, dal filo Ethernet ai servizi
+│   │   └── track1Vagrant/ ← 5 lezioni su Vagrant e Docker per il DevOps Contest
 │   └── lab/
 │       ├── scripting/     ← kit: prepara.sh, verifica.sh e palestra/ con i miei script
-│       └── adminLinux/    ← kit dello stesso tipo, con correttore anche sullo stato del sistema
+│       ├── adminLinux/    ← kit dello stesso tipo, con correttore anche sullo stato del sistema
+│       ├── gitPractice/   ← kit con correttore sullo stato dei repository
+│       ├── reti/          ← kit e Vagrantfile della VM «reti», dove gira il lab
+│       └── track1Vagrant/ ← kit da usare sul Mac, con Vagrant e VirtualBox
 └── esercizi/
-    ├── esercizio_bonus_Paolo.md   ← awk, grep e sed in pipe su un CSV
-    ├── rubrica.csv                ← dati di prova dell'esercizio bonus
-    └── extras/                    ← esercizi extra e corretti, immagini, script bash
+    ├── altro/
+    │   ├── esercizio_bonus_Paolo.md   ← awk, grep e sed in pipe su un CSV
+    │   ├── rubrica.csv                ← dati di prova dell'esercizio bonus
+    │   └── step7-pdf.md               ← soluzioni dei due PDF dello Step 7
+    └── extras/
+        ├── bash/                      ← esercizi extra e corretti, regex, port scanner, script e immagini
+        └── git/                       ← i quattro esercizi Git (p1, p2, p3, pBonus)
 ```
 
 | Percorso | Cosa contiene |
@@ -49,8 +60,8 @@ formazione_sou/
 | [`docs/resoconti-chat/`](docs/resoconti-chat/) | Cosa è stato fatto in ogni sessione: concetti, esercizi, errori, cose in sospeso |
 | [`docs/test/`](docs/test/) | Test con le mie risposte e la valutazione di ciascuna |
 | [`docs/glossario/`](docs/glossario/inglese-tecnico-man.md) | Parole inglesi frequenti nelle pagine `man` e metodo per leggerle |
-| [`studio/`](studio/README.md) | I due lab a problemi (scripting e AdminLinux): lezioni, kit e palestra |
-| [`esercizi/`](esercizi/) | Esercizi svolti e materiale extra |
+| [`studio/`](studio/README.md) | I cinque lab a problemi ([scripting](studio/lezioni/scripting/00-percorso.md), [AdminLinux](studio/lezioni/adminLinux/00-percorso.md), [gitPractice](studio/lezioni/gitPractice/00-percorso.md), [reti](studio/lezioni/reti/00-percorso.md), [track1Vagrant](studio/lezioni/track1Vagrant/00-percorso.md)): lezioni, kit e palestra |
+| [`esercizi/`](esercizi/) | Esercizi svolti: extra di [Bash](esercizi/extras/bash/) e di [Git](esercizi/extras/git/), [altro](esercizi/altro/) (esercizio bonus, Step 7) |
 
 ---
 

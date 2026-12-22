@@ -17,6 +17,8 @@ Un lab veloce sui quattro esercizi Git dell'Academy (merge, conflitti e riscritt
 
 Stati: ✅ fatto · ⏳ in corso · — da fare.
 
+Dal 22/12/2026 i numeri dei problemi sono quelli degli esercizi dell'Academy (1-4) e i due remote sono il problema **Bonus**. Nei resoconti e nelle sessioni registrate prima di questa data valgono i numeri vecchi: Bonus era il 2, e gli attuali 2, 3 e 4 erano il 3, il 4 e il 5.
+
 ## I tipi di problema
 
 | Tipo | Cosa consegni | Come si controlla |
@@ -29,17 +31,17 @@ Stati: ✅ fatto · ⏳ in corso · — da fare.
 ```sh
 cd ~/formazione_sou && git pull
 cd studio/lab/gitPractice
-./prepara.sh 01          # crea i repository dei problemi 2-5 in palestra/l01
+./prepara.sh 01          # crea i repository dei problemi 2-4 e Bonus in palestra/l01
 cd palestra/l01
 ../../verifica.sh 01 2   # il correttore, problema 2
 ../../verifica.sh stato  # cosa è già pronto
 ```
 
-Se un tentativo rovina un repository, `../../prepara.sh 01 N` lo ricrea da zero (solo i problemi 2-5; per il 2 anche i due server in `remoti/`. Il repository del problema 1 è tuo e non viene mai toccato). Le sessioni e le risposte stanno fuori dai repository e restano.
+Se un tentativo rovina un repository, `../../prepara.sh 01 N` lo ricrea da zero (solo i problemi 2-4 e Bonus; per il Bonus anche i due server in `remoti/`. Il repository del problema 1 è tuo e non viene mai toccato). Le sessioni e le risposte stanno fuori dai repository e restano.
 
 **Non leggere `verifica.sh` e `prepara.sh`:** contengono i controlli, e i controlli dicono troppo.
 
-**I repository della palestra non vanno su GitHub** (sono esclusi in `.gitignore`: un repository dentro un altro diventerebbe un «sottomodulo» a metà). Ci vanno invece `sessione-p1.txt`, `sessione-p5.txt`, `risposte-p5.md` e `allinea.sh`: sono le prove da consegnare.
+**I repository della palestra non vanno su GitHub** (sono esclusi in `.gitignore`: un repository dentro un altro diventerebbe un «sottomodulo» a metà). Ci vanno invece `sessione-p1.txt`, `sessione-p4.txt`, `risposte-p4.md` e `allinea.sh`: sono le prove da consegnare.
 
 ## Preparare la macchina
 
@@ -59,8 +61,8 @@ Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../../../CLAUDE.md), se
 
 | Fonte | Cosa ho preso |
 |---|---|
-| Esercizi Git dell'Academy (17/12/2026) | I quattro compiti, nell'ordine e con il `foo.yaml` del testo (problemi 1, 3, 4, 5) |
-| Richiesta dell'utente (17/12/2026) | Il problema 2: due remote, specchio, automazione |
+| Esercizi Git dell'Academy (17/12/2026) | I quattro compiti, nell'ordine e con il `foo.yaml` del testo (problemi 1-4) |
+| Richiesta dell'utente (17/12/2026) | Il problema Bonus: due remote, specchio, automazione |
 | *Pro Git*, cap. 3 (branching e merge) | Le parole del riquadro «Il contesto» |
 | `man git-merge`, `man git-filter-branch`, `man git-push`, `man git-clone`, `man git-remote` (git 2.52, sulla VM) | Le sezioni citate negli indizi |
 

@@ -3,11 +3,11 @@
 # commit, genitori, contenuto dei file, oggetti rimasti. Non contiene soluzioni:
 # solo controlli. Non modifica i tuoi repository.
 #
-#   ./verifica.sh 01        tutti i problemi (non i facoltativi)
-#   ./verifica.sh 01 2      solo il problema 2
-#   ./verifica.sh 01 2s     facoltativo: un push, due server
-#   ./verifica.sh 01 2a     facoltativo: allinea.sh, il mirroring automatico
-#   ./verifica.sh stato     cosa è già preparato
+#   ./verifica.sh 01            tutti i problemi (non i facoltativi)
+#   ./verifica.sh 01 Bonus      solo il problema Bonus
+#   ./verifica.sh 01 BonusS     facoltativo: un push, due server
+#   ./verifica.sh 01 BonusA     facoltativo: allinea.sh, il mirroring automatico
+#   ./verifica.sh stato         cosa è già preparato
 set -u
 
 RADICE=$(cd "$(dirname "$0")" && pwd)
@@ -78,17 +78,17 @@ p1() {
     fi
 }
 
-# ---- Problema 2 -------------------------------------------------------------
+# ---- Problema Bonus ---------------------------------------------------------
 # I riferimenti pubblicati da un repository nudo: rami ed etichette, con il commit.
 riferimenti() { git -C "$1" for-each-ref --format='%(objectname) %(refname)' refs/heads refs/tags; }
 altri_riferimenti() { git -C "$1" for-each-ref --format='%(refname)' | grep -v -E '^refs/(heads|tags)/'; }
 # Un percorso relativo in un remote vale dalla cartella del repository: chi chiama fa prima cd lì.
 percorso() { local u=${1#file://}; [[ -d $u ]] && (cd "$u" && pwd -P); }
 
-p2() {
-    local r=$L/p2 o=$L/remoti/origine.git d=$L/remoti/secondo.git u
-    echo "Problema 2 — Due remote per lo stesso progetto"
-    if ! e_repo "$r" || [[ ! -d $o ]]; then boccia "esistono $r e $o" "lancia ./prepara.sh 01 2"; return; fi
+pBonus() {
+    local r=$L/pBonus o=$L/remoti/origine.git d=$L/remoti/secondo.git u
+    echo "Problema Bonus — Due remote per lo stesso progetto"
+    if ! e_repo "$r" || [[ ! -d $o ]]; then boccia "esistono $r e $o" "lancia ./prepara.sh 01 Bonus"; return; fi
     uguale "origin punta ancora al primo server" "$(percorso "$o")" "$(cd "$r" && percorso "$(git remote get-url origin 2>/dev/null)")"
     if [[ $(git -C "$d" rev-parse --is-bare-repository 2>/dev/null) == true ]]; then
         passa "remoti/secondo.git esiste ed è un repository nudo"
@@ -98,7 +98,7 @@ p2() {
     fi
     u=$(git -C "$r" remote get-url backup 2>/dev/null)
     if [[ -z $u ]]; then
-        boccia "nel clone p2 c'è un remote chiamato backup" "guarda git remote -v"
+        boccia "nel clone pBonus c'è un remote chiamato backup" "guarda git remote -v"
     else
         uguale "il remote backup punta a remoti/secondo.git" "$(percorso "$d")" "$(cd "$r" && percorso "$u")"
     fi
@@ -107,19 +107,19 @@ p2() {
     uguale "secondo.git non ha riferimenti estranei (solo rami ed etichette)" "" "$(altri_riferimenti "$d")"
 }
 
-p2s() {
-    local r=$L/p2 o=$L/remoti/origine.git d=$L/remoti/secondo.git tutti
-    echo "Problema 2, facoltativo — Un push, due server"
-    if ! e_repo "$r"; then boccia "esiste $r" "lancia ./prepara.sh 01 2"; return; fi
+pBonusS() {
+    local r=$L/pBonus o=$L/remoti/origine.git d=$L/remoti/secondo.git tutti
+    echo "Problema Bonus, facoltativo — Un push, due server"
+    if ! e_repo "$r"; then boccia "esiste $r" "lancia ./prepara.sh 01 Bonus"; return; fi
     tutti=$(git -C "$r" remote get-url --push --all origin 2>/dev/null | while read -r u; do percorso "$u"; done | sort | xargs)
     uguale "un push verso origin scrive su entrambi i server" "$(printf '%s\n' "$(percorso "$o")" "$(percorso "$d")" | sort | xargs)" "$tutti"
     uguale "i fetch di origin leggono ancora dal primo server" "$(percorso "$o")" "$(percorso "$(git -C "$r" remote get-url origin 2>/dev/null)")"
 }
 
 # Collaudo di allinea.sh SORGENTE DESTINAZIONE su server di prova usa e getta.
-p2a() {
+pBonusA() {
     local s=$L/allinea.sh t rc lav
-    echo "Problema 2, facoltativo — allinea.sh"
+    echo "Problema Bonus, facoltativo — allinea.sh"
     if [[ ! -f $s ]]; then boccia "esiste $s" "lo script va in palestra/l01/allinea.sh"; return; fi
     if [[ -x $s ]]; then passa "allinea.sh è eseguibile"; else boccia "allinea.sh è eseguibile" "guarda i permessi con ls -l"; return; fi
     t=$(mktemp -d "${TMPDIR:-/tmp}/allinea.XXXXXX")
@@ -155,24 +155,24 @@ p2a() {
     rm -rf "$t"
 }
 
-# ---- Problema 3 -------------------------------------------------------------
-P3_FILE=credenziali.env
-p3_blob() { # gli identificativi delle tre versioni del file segreto
+# ---- Problema 2 -------------------------------------------------------------
+P2_FILE=credenziali.env
+p2_blob() { # gli identificativi delle tre versioni del file segreto
     printf 'DB_USER=magazzino\nDB_PASSWORD=Sup3rS3greta!\n' | git -C "$1" hash-object --stdin
     printf 'DB_USER=magazzino\nDB_PASSWORD=Sup3rS3greta!\nDB_HOST=db-sviluppo\n' | git -C "$1" hash-object --stdin
     printf 'DB_USER=magazzino\nDB_PASSWORD=Anc0raP1uS3greta?\n' | git -C "$1" hash-object --stdin
 }
-p3() {
-    local r=$L/p3 rif b rimasti=0
-    echo "Problema 3 — Un file da cancellare dalla storia"
-    if ! e_repo "$r"; then boccia "esiste il repository $r" "lancia ./prepara.sh 01 3"; return; fi
+p2() {
+    local r=$L/p2 rif b rimasti=0
+    echo "Problema 2 — Un file da cancellare dalla storia"
+    if ! e_repo "$r"; then boccia "esiste il repository $r" "lancia ./prepara.sh 01 2"; return; fi
     for rif in master devel v0.1; do
         if ! git -C "$r" rev-parse -q --verify "$rif^{commit}" >/dev/null; then
             boccia "$rif esiste ancora" "il ramo o l'etichetta $rif non c'è più: non andava cancellato"
             continue
         fi
-        uguale "$rif: nessun commit raggiungibile contiene $P3_FILE" "" \
-            "$(git -C "$r" log --format='%h %s' "$rif" -- "$P3_FILE")"
+        uguale "$rif: nessun commit raggiungibile contiene $P2_FILE" "" \
+            "$(git -C "$r" log --format='%h %s' "$rif" -- "$P2_FILE")"
     done
     uguale "master: file nell'ultimo commit" "README.md app.conf avvia.sh" "$(git -C "$r" ls-tree --name-only master | xargs)"
     uguale "devel: file nell'ultimo commit" "README.md app.conf avvia.sh dev.conf" "$(git -C "$r" ls-tree --name-only devel | xargs)"
@@ -181,26 +181,26 @@ p3() {
         "Porta configurabile|Nuova password e note sull'avvio|Aggiunto script di avvio|Configurazione dell'applicazione|Primo commit: README" \
         "$(git -C "$r" log --format=%s master | paste -sd'|')"
     uguale "app.conf di master è intatto" "$(printf '[server]\nporta = 8081')" "$(git -C "$r" show master:app.conf 2>/dev/null)"
-    uguale "nessun riferimento (rami, etichette, copie di sicurezza) raggiunge ancora $P3_FILE" "" \
+    uguale "nessun riferimento (rami, etichette, copie di sicurezza) raggiunge ancora $P2_FILE" "" \
         "$(git -C "$r" for-each-ref --format='%(refname)' | while read -r rif; do
-            git -C "$r" log --format=%H -n1 "$rif" -- "$P3_FILE" | grep -q . && echo "$rif"; done)"
+            git -C "$r" log --format=%H -n1 "$rif" -- "$P2_FILE" | grep -q . && echo "$rif"; done)"
     while read -r b; do
         git -C "$r" cat-file -e "$b" 2>/dev/null && rimasti=$((rimasti + 1))
-    done < <(p3_blob "$r")
+    done < <(p2_blob "$r")
     if ((rimasti == 0)); then
         passa "le password non sono più recuperabili dal database degli oggetti"
     else
         boccia "le password non sono più recuperabili dal database degli oggetti" \
-            "$rimasti versioni di $P3_FILE sono ancora in .git/objects: chi tiene in vita un oggetto che nessun ramo raggiunge più?"
+            "$rimasti versioni di $P2_FILE sono ancora in .git/objects: chi tiene in vita un oggetto che nessun ramo raggiunge più?"
     fi
     controlla "niente modifiche lasciate a metà" "guarda git status" pulito "$r"
 }
 
-# ---- Problema 4 -------------------------------------------------------------
-p4() {
-    local r=$L/p4 m p1 p2 atteso
-    echo "Problema 4 — Vince l'altro ramo"
-    if ! e_repo "$r"; then boccia "esiste il repository $r" "lancia ./prepara.sh 01 4"; return; fi
+# ---- Problema 3 -------------------------------------------------------------
+p3() {
+    local r=$L/p3 m p1 p2 atteso
+    echo "Problema 3 — Vince l'altro ramo"
+    if ! e_repo "$r"; then boccia "esiste il repository $r" "lancia ./prepara.sh 01 3"; return; fi
     uguale "sei sul ramo master" "master" "$(git -C "$r" symbolic-ref --short HEAD 2>/dev/null)"
     if [[ -n $(git -C "$r" rev-list --merges -n1 master) ]] && [[ $(git -C "$r" rev-list --parents -n1 master | wc -w) == 3 ]]; then
         passa "l'ultimo commit di master è un merge"
@@ -217,12 +217,12 @@ p4() {
     controlla "nessun merge a metà, niente da aggiungere o committare" "guarda git status" pulito "$r"
 }
 
-# ---- Problema 5 -------------------------------------------------------------
-p5() {
-    local r=$L/p5 p1 p2 s=$L/sessione-p5.txt
-    echo "Problema 5 — foo.yaml"
-    if ! e_repo "$r"; then boccia "esiste il repository $r" "lancia ./prepara.sh 01 5"; return; fi
-    controlla "sessione-p5.txt mostra il conflitto su foo.yaml" \
+# ---- Problema 4 -------------------------------------------------------------
+p4() {
+    local r=$L/p4 p1 p2 s=$L/sessione-p4.txt
+    echo "Problema 4 — foo.yaml"
+    if ! e_repo "$r"; then boccia "esiste il repository $r" "lancia ./prepara.sh 01 4"; return; fi
+    controlla "sessione-p4.txt mostra il conflitto su foo.yaml" \
         "registra in $s il primo merge, quello che va in conflitto" sessione_con_conflitto "$s"
     uguale "sei sul ramo master" "master" "$(git -C "$r" symbolic-ref --short HEAD 2>/dev/null)"
     if [[ $(git -C "$r" rev-list --parents -n1 master | wc -w) != 3 ]]; then
@@ -234,20 +234,20 @@ p5() {
     uguale "secondo genitore: devel" "$(git -C "$r" rev-parse devel)" "$p2"
     controlla "nessun marcatore di conflitto in foo.yaml" "il conflitto si risolve con un'opzione, non a mano" senza_marcatori "$r" master
     controlla "nessun merge a metà, niente da aggiungere o committare" "guarda git status" pulito "$r"
-    if [[ -s $L/risposte-p5.md ]] && (($(wc -w <"$L/risposte-p5.md") >= 40)); then
-        passa "risposte-p5.md contiene la tua risposta (la giudichiamo insieme)"
+    if [[ -s $L/risposte-p4.md ]] && (($(wc -w <"$L/risposte-p4.md") >= 40)); then
+        passa "risposte-p4.md contiene la tua risposta (la giudichiamo insieme)"
     else
-        boccia "risposte-p5.md contiene la tua risposta (la giudichiamo insieme)" \
-            "scrivi in $L/risposte-p5.md se conviene evitare questi conflitti, quando e perché (almeno qualche riga)"
+        boccia "risposte-p4.md contiene la tua risposta (la giudichiamo insieme)" \
+            "scrivi in $L/risposte-p4.md se conviene evitare questi conflitti, quando e perché (almeno qualche riga)"
     fi
 }
 
 stato() {
     local p
-    for p in p1 p2 p3 p4 p5; do
+    for p in p1 p2 p3 p4 pBonus; do
         if e_repo "$L/$p"; then printf '%s  repository presente\n' "$p"; else printf '%s  —\n' "$p"; fi
     done
-    for p in remoti/secondo.git sessione-p1.txt sessione-p5.txt risposte-p5.md allinea.sh; do
+    for p in remoti/secondo.git sessione-p1.txt sessione-p4.txt risposte-p4.md allinea.sh; do
         [[ -e $L/$p ]] && printf '%s  presente\n' "$p"
     done
     return 0
@@ -256,11 +256,11 @@ stato() {
 case ${1:-} in
     stato) stato; exit 0 ;;
     01) ;;
-    *) echo "Uso: $0 01 [1|2|2s|2a|3|4|5] | stato" >&2; exit 2 ;;
+    *) echo "Uso: $0 01 [1|2|3|4|Bonus|BonusS|BonusA] | stato" >&2; exit 2 ;;
 esac
 case ${2:-tutti} in
-    1) p1 ;; 2) p2 ;; 2s) p2s ;; 2a) p2a ;; 3) p3 ;; 4) p4 ;; 5) p5 ;;
-    tutti) p1; echo; p2; echo; p3; echo; p4; echo; p5 ;;
+    1) p1 ;; 2) p2 ;; 3) p3 ;; 4) p4 ;; [Bb]onus) pBonus ;; [Bb]onus[Ss]) pBonusS ;; [Bb]onus[Aa]) pBonusA ;;
+    tutti) p1; echo; p2; echo; p3; echo; p4; echo; pBonus ;;
     *) echo "Problema sconosciuto: $2" >&2; exit 2 ;;
 esac
 echo

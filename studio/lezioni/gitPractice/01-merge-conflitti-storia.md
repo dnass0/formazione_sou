@@ -18,10 +18,10 @@ cd studio/lab/gitPractice && ./prepara.sh 01 && cd palestra/l01
 | # | Problema | Esercizio dell'Academy | Tipo | Stato |
 |---|---|---|---|---|
 | 1 | Il primo conflitto | 1 | Repository, Sessione | ✅ |
-| 2 | Due remote per lo stesso progetto (più 2s e 2a, facoltativi) | — (aggiunto) | Repository, Script | ✅ (2s e 2a da fare) |
-| 3 | Un file da cancellare dalla storia | 2 | Repository | ✅ |
-| 4 | Vince l'altro ramo | 3 | Repository | ⏳ (passato; «Dopo» da fare) |
-| 5 | `foo.yaml` | 4 | Repository, Sessione, Risposte a parole | — |
+| Bonus | Due remote per lo stesso progetto (più BonusS e BonusA, facoltativi) | — (aggiunto) | Repository, Script | ✅ (BonusS e BonusA da fare) |
+| 2 | Un file da cancellare dalla storia | 2 | Repository | ✅ |
+| 3 | Vince l'altro ramo | 3 | Repository | ⏳ (passato; «Dopo» da fare) |
+| 4 | `foo.yaml` | 4 | Repository, Sessione, Risposte a parole | — |
 
 ---
 
@@ -60,9 +60,9 @@ cd studio/lab/gitPractice && ./prepara.sh 01 && cd palestra/l01
 
 ---
 
-## Problema 2 — Due remote per lo stesso progetto
+## Problema Bonus — Due remote per lo stesso progetto
 
-**Situazione.** Il progetto `rubrica` vive su un server, e tu ne hai un clone in `p2`. L'azienda vuole un secondo server, per esempio GitLab accanto a GitHub o una copia di sicurezza in un'altra sede, con dentro **lo stesso identico repository**. Il secondo server deve diventare uno specchio del primo.
+**Situazione.** Il progetto `rubrica` vive su un server, e tu ne hai un clone in `pBonus`. L'azienda vuole un secondo server, per esempio GitLab accanto a GitHub o una copia di sicurezza in un'altra sede, con dentro **lo stesso identico repository**. Il secondo server deve diventare uno specchio del primo.
 
 > [!info] Il contesto
 > **Lo scenario.** Due server per lo stesso codice: per non dipendere da un solo fornitore, per una copia di sicurezza, per migrare da una piattaforma all'altra senza perdere niente.
@@ -76,12 +76,12 @@ cd studio/lab/gitPractice && ./prepara.sh 01 && cd palestra/l01
 
 **Compito.**
 
-1. Prima di toccare qualcosa, prevedi e poi controlla: quanti rami ha il primo server (`remoti/origine.git`) e quanti rami **tuoi** ha il clone `p2`?
+1. Prima di toccare qualcosa, prevedi e poi controlla: quanti rami ha il primo server (`remoti/origine.git`) e quanti rami **tuoi** ha il clone `pBonus`?
 2. Crea il secondo server: un repository **nudo** in `palestra/l01/remoti/secondo.git`.
-3. Nel clone `p2` aggiungi un secondo remote, chiamato `backup`, che punta al secondo server. `origin` deve restare com'è.
+3. Nel clone `pBonus` aggiungi un secondo remote, chiamato `backup`, che punta al secondo server. `origin` deve restare com'è.
 4. Fai in modo che `secondo.git` diventi lo specchio di `origine.git`: **tutti** i rami (anche quelli che nel tuo clone non hai), tutte le etichette, sugli stessi commit, e nessun altro riferimento.
 
-**Verifica.** `../../verifica.sh 01 2`. Se rovini qualcosa: `../../prepara.sh 01 2` ricrea il clone e i due server.
+**Verifica.** `../../verifica.sh 01 Bonus`. Se rovini qualcosa: `../../prepara.sh 01 Bonus` ricrea il clone e i due server.
 
 > [!question]- Indizio 1
 > Il tuo clone e il server non vedono gli stessi riferimenti. Fra i comandi di `git help -a` ce n'è uno che elenca i riferimenti di un repository remoto senza scaricare niente: confronta la sua uscita con quella di `git branch -a` nel clone.
@@ -90,20 +90,20 @@ cd studio/lab/gitPractice && ./prepara.sh 01 && cd palestra/l01
 > Cerca la parola `--mirror` in `man git-push` e in `man git-clone`. Cosa manda un `push` con quell'opzione: i riferimenti del **server**, o quelli del repository da cui lo lanci?
 
 > [!question]- Indizio 3
-> Il correttore trova riferimenti estranei su `secondo.git`? Elenca tutti i riferimenti del clone `p2` (rami, rami remoti, etichette): quali sono finiti sul server, e perché non dovevano? Quale repository, sulla tua macchina, ha **esattamente** i riferimenti del primo server?
+> Il correttore trova riferimenti estranei su `secondo.git`? Elenca tutti i riferimenti del clone `pBonus` (rami, rami remoti, etichette): quali sono finiti sul server, e perché non dovevano? Quale repository, sulla tua macchina, ha **esattamente** i riferimenti del primo server?
 
 **Dopo.** Che differenza c'è fra `origin/devel` nel tuo clone e `devel` sul server? Cosa farebbe uno specchio se sul primo server qualcuno cancellasse un ramo? E se il secondo server ricevesse un commit che il primo non ha, alla prossima copia cosa succederebbe a quel commit?
 
-### Facoltativo 2s — Un push, due server
+### Facoltativo BonusS — Un push, due server
 
-**Compito.** Configura il clone `p2` in modo che un solo `git push` verso `origin` scriva **su entrambi** i server, mentre `git fetch` da `origin` continua a leggere solo dal primo.
+**Compito.** Configura il clone `pBonus` in modo che un solo `git push` verso `origin` scriva **su entrambi** i server, mentre `git fetch` da `origin` continua a leggere solo dal primo.
 
-**Verifica.** `../../verifica.sh 01 2s`
+**Verifica.** `../../verifica.sh 01 BonusS`
 
 > [!question]- Indizio
 > In `man git-remote` guarda il comando `set-url` e le sue opzioni. In `man git-config` cerca `remote.<name>.pushurl`: cosa succede se ce n'è più d'uno?
 
-### Facoltativo 2a — Automatizzare lo specchio
+### Facoltativo BonusA — Automatizzare lo specchio
 
 **Compito.** Scrivi `palestra/l01/allinea.sh`, uno script che rende il repository DESTINAZIONE lo specchio del repository SORGENTE e che si può rilanciare ogni volta che vuoi:
 
@@ -115,14 +115,14 @@ allinea.sh SORGENTE DESTINAZIONE
 - deve copiare anche le **riscritture** (un ramo riscritto sulla sorgente), le **cancellazioni** (un ramo sparito dalla sorgente sparisce dalla destinazione) e togliere dalla destinazione i rami che la sorgente non ha;
 - codici di uscita: `0` riuscito, `1` errore di Git (per esempio sorgente inesistente), `2` argomenti sbagliati, con un messaggio su stderr.
 
-**Verifica.** `../../verifica.sh 01 2a`: il correttore prova lo script su due server di prova usa e getta, non sui tuoi.
+**Verifica.** `../../verifica.sh 01 BonusA`: il correttore prova lo script su due server di prova usa e getta, non sui tuoi.
 
 > [!question]- Indizio
 > Dove tiene lo script la copia della sorgente fra un passaggio e l'altro? Può crearla ogni volta in una cartella temporanea (`man mktemp`) e cancellarla alla fine, anche se qualcosa va storto: come si fa nel lab di scripting?
 
 ### Altre prove sui remote (non controllate dal correttore)
 
-Se ti avanza tempo, nel clone `p2`:
+Se ti avanza tempo, nel clone `pBonus`:
 
 - scarica gli aggiornamenti da **tutti** i remote con un solo comando, poi confronta lo stesso ramo sui due server;
 - fai in modo che il tuo `master` segua (*upstream*) `backup/master` invece di `origin/master`, e guarda come cambia `git status`;
@@ -132,9 +132,9 @@ Se ti avanza tempo, nel clone `p2`:
 
 ---
 
-## Problema 3 — Un file da cancellare dalla storia
+## Problema 2 — Un file da cancellare dalla storia
 
-**Situazione.** Nel repository `p3` qualcuno ha committato `credenziali.env`, con una password vera, tre commit fa. Il file è poi stato modificato su `master` e su `devel`, e c'è un'etichetta `v0.1` su un commit che lo contiene. Toglierlo dall'ultimo commit non basta: chiunque abbia il repository può tornare indietro e leggerlo.
+**Situazione.** Nel repository `p2` qualcuno ha committato `credenziali.env`, con una password vera, tre commit fa. Il file è poi stato modificato su `master` e su `devel`, e c'è un'etichetta `v0.1` su un commit che lo contiene. Toglierlo dall'ultimo commit non basta: chiunque abbia il repository può tornare indietro e leggerlo.
 
 > [!info] Il contesto
 > **Lo scenario.** Una password, una chiave, un file enorme committato per sbaglio: va tolto da **tutta** la storia, non solo dall'ultima fotografia.
@@ -144,7 +144,7 @@ Se ti avanza tempo, nel clone `p2`:
 >
 > **Perché conta.** Un segreto rimasto in un oggetto irraggiungibile è ancora lì, e chi copia la cartella `.git` può recuperarlo. Su un repository condiviso, poi, riscrivere la storia obbliga tutti i colleghi a riallinearsi.
 
-**Compito.** Nel repository `palestra/l01/p3`:
+**Compito.** Nel repository `palestra/l01/p2`:
 
 - `credenziali.env` non deve comparire in **nessun** commit raggiungibile da `master`, da `devel` e dall'etichetta `v0.1`;
 - tutto il resto resta com'era: gli altri file, i messaggi dei commit, i due rami e l'etichetta;
@@ -152,7 +152,7 @@ Se ti avanza tempo, nel clone `p2`:
 
 Prima di cominciare, guarda la storia di tutti i rami e annota quali commit contengono il file.
 
-**Verifica.** `../../verifica.sh 01 3`. Se rovini il repository: `../../prepara.sh 01 3`.
+**Verifica.** `../../verifica.sh 01 2`. Se rovini il repository: `../../prepara.sh 01 2`.
 
 > [!question]- Indizio 1
 > Il compito chiede di cambiare molti commit in un colpo, su più rami. Fra i comandi di `git help -a`, quale ha un nome che parla di «filtrare» i rami? Leggi la sezione `WARNING` della sua pagina di manuale: cosa consiglia, e perché quel consiglio sulla VM non si può seguire?
@@ -167,9 +167,9 @@ Prima di cominciare, guarda la storia di tutti i rami e annota quali commit cont
 
 ---
 
-## Problema 4 — Vince l'altro ramo
+## Problema 3 — Vince l'altro ramo
 
-**Situazione.** Nel repository `p4`, `master` e `feature` hanno cambiato entrambi `config.ini`. In alcune righe solo uno dei due rami ha cambiato qualcosa; in altre li hanno cambiate entrambi. Il responsabile decide: si fa il merge di `feature` in `master` e, **dove c'è disaccordo, vince `feature`**. Il resto del lavoro di `master` deve restare.
+**Situazione.** Nel repository `p3`, `master` e `feature` hanno cambiato entrambi `config.ini`. In alcune righe solo uno dei due rami ha cambiato qualcosa; in altre li hanno cambiate entrambi. Il responsabile decide: si fa il merge di `feature` in `master` e, **dove c'è disaccordo, vince `feature`**. Il resto del lavoro di `master` deve restare.
 
 > [!info] Il contesto
 > **Lo scenario.** Un ramo che porta la versione «ufficiale» di una configurazione, che deve sovrascrivere le modifiche locali senza fermarsi a chiedere riga per riga.
@@ -179,13 +179,13 @@ Prima di cominciare, guarda la storia di tutti i rami e annota quali commit cont
 >
 > **Perché conta.** Ci sono più modi per «far vincere un ramo», e alcuni buttano via in silenzio tutto il lavoro dell'altro, non solo le righe contese.
 
-**Compito.** Nel repository `palestra/l01/p4`, stando su `master`, fai il merge di `feature` con **un solo comando**, senza che Git si fermi per un conflitto e senza modificare file a mano. Risultato:
+**Compito.** Nel repository `palestra/l01/p3`, stando su `master`, fai il merge di `feature` con **un solo comando**, senza che Git si fermi per un conflitto e senza modificare file a mano. Risultato:
 
 - l'ultimo commit di `master` è un merge, con genitori il vecchio `master` e `feature`;
 - nelle righe di `config.ini` cambiate da entrambi i rami vince la versione di `feature`;
 - le righe cambiate solo da `master`, e i file aggiunti da `feature`, restano.
 
-**Verifica.** `../../verifica.sh 01 4`. Se rovini il repository: `../../prepara.sh 01 4`.
+**Verifica.** `../../verifica.sh 01 3`. Se rovini il repository: `../../prepara.sh 01 3`.
 
 > [!question]- Indizio 1
 > Prima di decidere, confronta i due rami con la loro base: quali righe di `config.ini` ha cambiato ciascuno? Un comando di Git ti dice qual è il commit base dei due rami; `git diff` confronta due commit qualsiasi.
@@ -193,13 +193,13 @@ Prima di cominciare, guarda la storia di tutti i rami e annota quali commit cont
 > [!question]- Indizio 2
 > In `man git-merge`, `OPTIONS`, ci sono due opzioni vicine: una sceglie la **strategia**, l'altra passa un'**opzione alla strategia**. Leggi poi `MERGE STRATEGIES`: sotto `ort` ci sono due voci con nomi quasi uguali a quelli di una strategia intera. Che differenza c'è?
 
-**Dopo.** Cosa sarebbe successo con la strategia intera dal nome simile, invece che con l'opzione? E se avessi fatto il merge normale e poi, durante il conflitto, preso per intero il file di `feature`? Prova a prevederlo, poi verificalo con `../../prepara.sh 01 4`.
+**Dopo.** Cosa sarebbe successo con la strategia intera dal nome simile, invece che con l'opzione? E se avessi fatto il merge normale e poi, durante il conflitto, preso per intero il file di `feature`? Prova a prevederlo, poi verificalo con `../../prepara.sh 01 3`.
 
 ---
 
-## Problema 5 — `foo.yaml`
+## Problema 4 — `foo.yaml`
 
-**Situazione.** Nel repository `p5` i rami `master` e `devel` hanno lo stesso `foo.yaml`, ma indentato in modo diverso. Su `master`:
+**Situazione.** Nel repository `p4` i rami `master` e `devel` hanno lo stesso `foo.yaml`, ma indentato in modo diverso. Su `master`:
 
 ```yaml
 fruit:
@@ -224,14 +224,14 @@ fruit:
 >
 > **Perché conta.** In molti linguaggi gli spazi sono solo estetica; in YAML no. Ignorare gli spazi in un merge può cambiare il significato del file senza che nessuno se ne accorga.
 
-**Compito.** Nel repository `palestra/l01/p5`, registrando il terminale in `palestra/l01/sessione-p5.txt`:
+**Compito.** Nel repository `palestra/l01/p4`, registrando il terminale in `palestra/l01/sessione-p4.txt`:
 
 1. da `master`, fai il merge di `devel` e mostra il conflitto;
 2. annulla quel merge;
 3. trova l'opzione da riga di comando che fa risolvere a Git **automaticamente** il conflitto, e chiudi il merge con quella;
-4. in `palestra/l01/risposte-p5.md` rispondi con parole tue alla domanda dell'Academy: **è pratica raccomandabile evitare tali conflitti? In quali condizioni? Motiva la risposta.**
+4. in `palestra/l01/risposte-p4.md` rispondi con parole tue alla domanda dell'Academy: **è pratica raccomandabile evitare tali conflitti? In quali condizioni? Motiva la risposta.**
 
-**Verifica.** `../../verifica.sh 01 5`; la risposta a parole la discutiamo insieme. Se rovini il repository: `../../prepara.sh 01 5`.
+**Verifica.** `../../verifica.sh 01 4`; la risposta a parole la discutiamo insieme. Se rovini il repository: `../../prepara.sh 01 4`.
 
 > [!question]- Indizio 1
 > Il conflitto riguarda solo una certa categoria di caratteri. In `man git-merge`, `MERGE STRATEGIES`, fra le opzioni della strategia `ort` cerca quelle che parlano proprio di quei caratteri. Nota cosa succede quando solo uno dei due rami cambia anche il **contenuto** di una riga.
@@ -239,7 +239,7 @@ fruit:
 > [!question]- Indizio 2
 > Per la domanda a parole: leggi i due `foo.yaml` come farebbe un programma che legge YAML. Sotto quale chiave sta `macintosh` su `master`, e sotto quale su `devel`? I due file dicono la stessa cosa?
 
-**Dopo.** Quale versione di `foo.yaml` è finita nel commit di merge, e perché quella? Se l'opzione l'avessi lanciata stando su `devel`, cosa avresti ottenuto? Che differenza c'è fra l'opzione che hai usato e far vincere sempre il ramo corrente, come nel problema 4?
+**Dopo.** Quale versione di `foo.yaml` è finita nel commit di merge, e perché quella? Se l'opzione l'avessi lanciata stando su `devel`, cosa avresti ottenuto? Che differenza c'è fra l'opzione che hai usato e far vincere sempre il ramo corrente, come nel problema 3?
 
 ---
 
@@ -271,18 +271,18 @@ Errori e cosa me li ha fatti capire:
 > **D4.** Genitori del commit di merge e ordine?
 > **R.** Prima `master`, poi `test1`. ✅ Il primo è `HEAD` al momento del merge, il secondo `MERGE_HEAD`.
 
-### Problema 2 — 21/12/2026
+### Problema Bonus — 21/12/2026
 
-Sessione in `sessione-p2.txt` (il primo `script` senza trattino aveva scritto nel file `faq`). `verifica.sh 01 2` bocciava «il remote backup punta a remoti/secondo.git» con un `backup` giusto ma relativo (`../remoti/secondo.git`): difetto del correttore, che risolveva il percorso dalla cartella di lancio invece che da `p2`. Corretto e collaudato (giusto passa; `backup` sbagliato e `backup` assente bocciati); poi 5/5.
+Sessione in `sessione-pBonus.txt` (il primo `script` senza trattino aveva scritto nel file `faq`). `verifica.sh 01 Bonus` bocciava «il remote backup punta a remoti/secondo.git» con un `backup` giusto ma relativo (`../remoti/secondo.git`): difetto del correttore, che risolveva il percorso dalla cartella di lancio invece che da `pBonus`. Corretto e collaudato (giusto passa; `backup` sbagliato e `backup` assente bocciati); poi 5/5.
 
 Errori e cosa me li ha fatti capire:
 
 - Previsione dei rami: non sapeva come vederli; con `git branch`, `git branch -a`, `git ls-remote`: 3 rami sul server, 1 suo nel clone.
 - `git branch` lanciato in `remoti/` risponde `* main`: Git sale fino a `formazione_sou`. Stesso errore dopo, con `git push` lanciato da `clone/`.
 - `git init --bare secondo` senza il suffisso `.git` chiesto dal compito: corretto prima di lanciare.
-- `git remote add` composto copiando tutta la `SYNOPSIS` (`-t`, `--mirror=fetch`, nome sbagliato): spiegata la grammatica di `[ ]`, `< >`, `( | )`. Previsto che `--mirror=fetch` copiasse da `p2` verso il server: è il contrario (`man git-remote`, righe 56–59).
+- `git remote add` composto copiando tutta la `SYNOPSIS` (`-t`, `--mirror=fetch`, nome sbagliato): spiegata la grammatica di `[ ]`, `< >`, `( | )`. Previsto che `--mirror=fetch` copiasse da `pBonus` verso il server: è il contrario (`man git-remote`, righe 56–59).
 - Previsto che `git push --mirror` dal clone desse uno specchio («`devel` arriva come ramo», «non arriva niente in più»): con `git ls-remote` sui due server ha visto i `refs/remotes/origin/...` e `devel` non fra i rami. Sorgente giusta: `origine.git` o un `clone --mirror`.
-- `git push --mirror backup` dal clone nudo: `backup` esiste solo in `p2`; poi due destinazioni (`backup` e percorso), lette come refspec.
+- `git push --mirror backup` dal clone nudo: `backup` esiste solo in `pBonus`; poi due destinazioni (`backup` e percorso), lette come refspec.
 
 > **D1.** Commit nuovo su `devel` del server, nessun `fetch`: dove stanno `devel` e `origin/devel`, e cosa li riallinea?
 > **R.** Un commit di distanza ✅; «clone, pull o fetch, che cancellerebbe i nuovi dati». ◐ `fetch` sposta solo i promemoria, non cancella niente e non tocca i rami propri; spiegato su richiesta passo per passo.
@@ -293,9 +293,9 @@ Errori e cosa me li ha fatti capire:
 > **D3.** Commit fatto solo su `secondo.git`, specchio rifatto: cosa succede?
 > **R.** Prima «rimane» (domanda fraintesa, chiesto di non contarla); poi: si perde. ✅
 
-### Problema 3 — 21/12/2026
+### Problema 2 — 21/12/2026
 
-Sessione in `sessione-p3.txt`. `verifica.sh 01 3` passato al primo lancio (11/11).
+Sessione in `sessione-p2.txt`. `verifica.sh 01 2` passato al primo lancio (11/11).
 
 Errori e cosa me li ha fatti capire:
 
@@ -316,9 +316,9 @@ Errori e cosa me li ha fatti capire:
 > **D3.** Cosa serve per sostituire la storia su GitHub, e perché cambiare la password?
 > **R.** Password: «non sappiamo chi l'ha scaricata» ✅; server: rifiuta perché non è un fast-forward ✅, l'opzione per forzare non trovata (data da Claude: `--force`, o `--mirror` dal repository pulito). ◐
 
-### Problema 4 — 21/12/2026
+### Problema 3 — 21/12/2026
 
-Senza registrazione (non richiesta dall'Academy per questo esercizio). `verifica.sh 01 4` passato al primo lancio (7/7). Il confronto iniziale dei rami con la base è stato saltato. Domande del «Dopo» rimandate al 22/12.
+Senza registrazione (non richiesta dall'Academy per questo esercizio). `verifica.sh 01 3` passato al primo lancio (7/7). Il confronto iniziale dei rami con la base è stato saltato. Domande del «Dopo» rimandate al 22/12.
 
 Errori e cosa me li ha fatti capire:
 

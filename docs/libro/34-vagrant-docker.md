@@ -128,6 +128,59 @@ Gli stati li dà il provider: Vagrant riporta la parola di VirtualBox (`saved` =
 
 Conclusione pratica: con queste versioni si usa `vagrant halt`, non `suspend`.
 
+### 9. Rete privata e cartella condivisa
+
+#### Una scheda in più
+
+Vagrant crea sempre, senza che lo si scriva, una scheda **NAT** (`Adapter 1: nat`) con un inoltro verso la porta 22: gli serve per entrare. Per dare alla VM un indirizzo raggiungibile dal Mac se ne dichiara una seconda:
+
+```ruby
+config.vm.network "private_network", ip: "192.168.56.10"
+```
+
+`network` è un'**azione** (un metodo) con due argomenti, quindi senza `=`: con l'`=` Ruby risponde `syntax error, unexpected label`. `config.vm.box = "…"` invece assegna un valore. Una scheda è hardware: la aggiunge VirtualBox prima dell'accensione; poi Vagrant entra via SSH e le assegna l'indirizzo.
+
+| Interfaccia della VM | Rete | Indirizzo |
+|---|---|---|
+| `lo` | la VM con se stessa | `127.0.0.1` |
+| `eth0` | NAT: uscita verso internet, `vagrant ssh` | `10.0.2.15` |
+| `eth1` | host-only: il Mac e le sue VM | `192.168.56.10` |
+
+Anche il Mac entra nella rete host-only, con un'interfaccia sua (nel lab `bridge100`, `192.168.56.1`). Per ogni pacchetto sceglie l'interfaccia che sta nella rete di destinazione: `route -n get 192.168.56.10` lo mostra (su Linux `ip route get`).
+
+#### Due `Vagrantfile`
+
+Anche la box può contenere un `Vagrantfile`. Vagrant legge prima quello della box, poi quello del progetto, che vince. Quello di `openlogic/rockylinux-9` spegne la condivisione, perché la box non ha le Guest Additions:
+
+```ruby
+config.vm.synced_folder ".", "/vagrant", disabled: true
+```
+
+Primo argomento: la cartella sul Mac. Secondo: dove compare nella VM. Con `disabled: false` nel progetto si riaccende; `vagrant reload` riavvia rileggendo il file.
+
+#### `vboxsf` e le Guest Additions
+
+Con VirtualBox la cartella è un file system di tipo **`vboxsf`**, che Vagrant monta a ogni avvio:
+
+```
+mount -t vboxsf -o uid=1000,gid=1000,_netdev vagrant /vagrant
+```
+
+`vagrant` è il nome con cui VirtualBox offre la cartella. A leggerla deve essere il **kernel della VM**: senza il modulo, `unknown filesystem type 'vboxsf'`. Vagrant non ripiega da solo su `rsync`: resta la cartella `/vagrant` vuota, creata prima del `mount` fallito.
+
+Il modulo arriva con le **Guest Additions**, che lo compilano nella VM per il kernel **in esecuzione**. Servono:
+
+1. `gcc`, `make`, `elfutils-libelf-devel`;
+2. `kernel-devel` della stessa versione di `uname -r`. La box era ferma a Rocky 9.8 (`687`) e i repository offrivano solo la 9.9 (`741`): si aggiorna `kernel` e si riavvia. `dnf` installa il kernel nuovo accanto al vecchio, e fino al riavvio gira quello vecchio;
+3. la ISO `VBoxGuestAdditions.iso`, che sul Mac è dentro VirtualBox. `vagrant upload SORGENTE DESTINAZIONE` la copia nella VM; `mount` su un file crea da solo un **loop device** e la monta in sola lettura (`iso9660`);
+4. l'installatore per la giusta architettura (`uname -m`), lanciato come `root`.
+
+L'installatore carica i moduli subito, ma non monta `/vagrant`: lo fa Vagrant al prossimo avvio, oppure il `mount` qui sopra a mano, che dura fino allo spegnimento.
+
+### 10. Cosa resta in una macchina nuova
+
+Una VM nuova (dopo `vagrant destroy`, o sul computer di un altro) contiene solo ciò che sta **nella box** o che è scritto **nel `Vagrantfile`**. La box mancante si scarica da sola. Il lavoro fatto a mano con `vagrant ssh` era sul disco cancellato: nel lab sopravvive la rete privata, non sopravvivono il kernel aggiornato e le Guest Additions, quindi `/vagrant` torna a fallire. Ciò che si fa a mano va descritto nel progetto.
+
 ---
 
 ## Comandi e file di riferimento
@@ -144,6 +197,10 @@ Conclusione pratica: con queste versioni si usa `vagrant halt`, non `suspend`.
 | `vagrant cloud search`, `vagrant cloud box show` | cercare una box, vedere data e stato di una versione | `vagrant cloud -h` |
 | `vagrant up`, `vagrant ssh [-c CMD]` | creare/accendere, entrare o eseguire un comando | `vagrant up -h`, `vagrant ssh -h` |
 | `vagrant halt`, `suspend`, `resume`, `reload`, `destroy` | spegnere, sospendere, riprendere, riavviare rileggendo, cancellare | `vagrant COMANDO -h` |
+| `vagrant upload SORGENTE [DESTINAZIONE]` | copiare un file dal Mac alla VM | `vagrant upload -h` |
+| `vagrant validate` | controllare il `Vagrantfile` senza accendere niente | `vagrant validate -h` |
+| `findmnt /vagrant` | dice se la cartella è un mount vero, e di che tipo | `man findmnt` |
+| `modinfo vboxsf`, `lsmod` | modulo installato su disco; moduli caricati | `man modinfo`, `man lsmod` |
 | `VBoxManage discardstate UUID` | buttare uno stato salvato | `VBoxManage discardstate -h` |
 | `.vagrant/machines/NOME/virtualbox/id`, `private_key` | UUID della VM; chiave privata per `vagrant ssh` | — |
 | `~/.vagrant.d/` | box, indice delle macchine, chiavi | developer.hashicorp.com/vagrant/docs |
@@ -154,6 +211,10 @@ Conclusione pratica: con queste versioni si usa `vagrant halt`, non `suspend`.
 - **Confondere `default` e hostname**: il primo è il nome per Vagrant, il secondo quello della macchina.
 - **Cercare `vagrant login` o `powershell` per entrare**: si entra con `vagrant ssh` (`login` è per Vagrant Cloud, `powershell` per Windows).
 - **`vagrant up` dopo `suspend` che si ferma su una porta «occupata»** o con `VERR_SSM_…`: vedi §8.
+- **`Connection reset. Retrying...` durante `vagrant up`**: normale, `sshd` nella VM non è ancora partito.
+- **`unknown filesystem type 'vboxsf'`**: mancano le Guest Additions per il kernel in esecuzione (§9).
+- **`/vagrant` esiste ma è vuota**: è il punto di mount senza il mount; `findmnt /vagrant` non stampa niente.
+- **Indirizzo già usato da un'altra VM**: il `ping` risponde anche con la propria macchina spenta. Provarlo prima di `vagrant up`.
 - **Lanciare `vagrant status` fuori dal progetto**: senza `Vagrantfile` nella cartella o sopra, errore.
 - **Credere che `global-status` sia sempre vero**: l'indice può avere voci di macchine cancellate a mano (`--prune`).
 - **Chiamare il `Vagrantfile` «registro delle macchine installate»**: quelle create stanno in `.vagrant/`.
@@ -179,6 +240,10 @@ Nessun obiettivo diretto. Utile per ricreare in pochi minuti le macchine di prov
 6. Che differenza c'è fra `default` e l'hostname della macchina?
 7. Come fa Vagrant a riconoscere la sua VM fra quelle di VirtualBox?
 8. Cosa resta sul Mac dopo `halt`, `suspend` e `destroy`?
+9. Perché `config.vm.box` vuole l'`=` e `config.vm.network` no?
+10. Perché le Guest Additions hanno bisogno di `kernel-devel` della stessa versione di `uname -r`?
+11. Chi monta `/vagrant`, e quando?
+12. Quali modifiche fatte alla VM sopravvivono a un `vagrant destroy` seguito da `vagrant up`?
 
 ## Fonti
 
@@ -188,6 +253,7 @@ Nessun obiettivo diretto. Utile per ricreare in pochi minuti le macchine di prov
 
 ## Cronologia
 
+- 2026-12-22: §9–10 dal problema 2: rete privata, i due `Vagrantfile`, `vboxsf` e Guest Additions, cosa resta in una macchina nuova.
 - 2026-12-18: rinumerato da capitolo 27 a capitolo 34 (file `27-…md` → `34-…md`) con la riorganizzazione della Parte I per il lab di reti: dopo il 16 vengono i capitoli base della pila, poi i servizi EX200, poi gli altri.
 - 2026-12-17: §5–8 dal problema 1: scelta della box, `vagrant init`, il primo `vagrant up` riga per riga, `vagrant ssh`, `default` contro hostname, `id` e UUID, `halt`/`suspend`/`destroy`, i due difetti di Vagrant e VirtualBox sul Mac.
 - 2026-12-17: capitolo creato dal problema 0 della lezione 01 del lab track1Vagrant: Vagrant e provider, box, `Vagrantfile`, ambiente, dove stanno le cose, `status` contro `global-status`.

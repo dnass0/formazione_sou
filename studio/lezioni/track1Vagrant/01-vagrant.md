@@ -21,7 +21,7 @@ Lezione **Progetto**: tutto si fa sul Mac, nella cartella `palestra/l01`.
 |---|---|---|---|
 | 0 | Previsioni — cosa fa `vagrant up` | Previsioni | ✅ |
 | 1 | La prima macchina | Progetto | ✅ |
-| 2 | Un indirizzo e una cartella in comune | Progetto | — |
+| 2 | Un indirizzo e una cartella in comune | Progetto | ✅ |
 | 3 | Il provisioner | Progetto | — |
 | 4 | Da zero | Progetto (lungo) | — |
 
@@ -110,7 +110,7 @@ Poi entraci, guardati intorno ed esci.
 > [!info] Il contesto
 > **Lo scenario.** Nella macchina girerà un servizio: dal Mac lo vuoi raggiungere a un indirizzo fisso. E gli script di configurazione li scrivi sul Mac, con il tuo editor.
 > - **Rete privata** (*private network*, nel linguaggio di Vagrant): una seconda scheda di rete della VM collegata a una rete **host-only** di VirtualBox, che esiste solo fra il Mac e le sue VM. Il Mac ci entra con un'interfaccia virtuale tutta sua. Da internet non si vede.
-> - **Cartella condivisa** (*synced folder*): una cartella del Mac che compare dentro la VM. Vagrant ne crea una da solo: la cartella del progetto, montata in `/vagrant`. Con VirtualBox il meccanismo vero dipende dalla box: le *Guest Additions* (moduli del kernel della VM che parlano con VirtualBox) se ci sono, altrimenti una copia con `rsync` fatta solo a `vagrant up` e `vagrant reload`.
+> - **Cartella condivisa** (*synced folder*): una cartella del Mac che compare dentro la VM. Vagrant ne crea una da solo: la cartella del progetto, montata in `/vagrant`. Con VirtualBox il meccanismo vero dipende dalla box: le *Guest Additions* (moduli del kernel della VM che parlano con VirtualBox), oppure, se la box o il `Vagrantfile` lo chiedono, una copia con `rsync` fatta solo a `vagrant up` e `vagrant reload`. Il ripiego non è automatico: Vagrant prova con le Guest Additions e, se mancano, si ferma con un errore. Alcune box, infine, la condivisione la spengono.
 >
 > **Perché conta.** Una cartella condivisa che in realtà è una copia fa credere che una modifica sia arrivata nella VM quando non è vero.
 
@@ -234,6 +234,41 @@ Box scelta: prima `generic/rocky9` (giusta per virtualbox/amd64, ma ferma al 16/
 > **R.** Prima previsione: «`suspend` le spegne tutte» ❌; seconda: `suspend` salva lo stato ✅, `destroy` più lento al nuovo `up` ✅ (ma senza riscaricare la box). Stato dopo `suspend`: previsto `suspended`, è `saved` ❌.
 
 **Imprevisto (non errore suo).** Su questo Mac `vagrant up`/`resume` dopo `suspend` falliscono: (1) il controllo porte di Vagrant 2.4.9 dava ogni porta per occupata (Ruby 3.3 + macOS 15, `EISCONN`), corretto il 17/12 in `/opt/vagrant/…/util/is_port_open.rb` (originale in `is_port_open.rb.orig`); (2) VirtualBox 7.2.20 non rilegge lo stato salvato (`VERR_SSM_DATA_UNIT_FORMAT_CHANGED`), VM in `aborted-saved`, sbloccata con `VBoxManage discardstate`. Decisione: nel lab si usa solo `vagrant halt`.
+
+### Problema 2 — 18 e 22/12/2026
+
+Rete privata nel `Vagrantfile`, condivisione riattivata, kernel aggiornato e Guest Additions installate a mano nella VM; correttore 5/5. Le spiegazioni sono nel [Capitolo 34](../../../docs/libro/34-vagrant-docker.md#9-rete-privata-e-cartella-condivisa).
+
+Errori e cosa me li ha fatti capire:
+
+- «La VM esce su internet con il port forwarding» (18/12): esce con la traduzione del NAT; l'inoltro serve solo in entrata.
+- Un `=` di troppo dopo `config.vm.network`: `syntax error, unexpected label`. Corretto da solo dopo il confronto fra una proprietà che si assegna e un'azione che si chiama.
+- «Si vedranno entrambi i file» dopo il primo `reload`: nessuno dei due, `unknown filesystem type 'vboxsf'`. La previsione era stata sviata da Claude, che dava per automatico il ripiego su `rsync` (corretto anche nel testo della lezione).
+- Kernel da «abbassare» per farlo combaciare con `kernel-devel`: confrontando i numeri (687 contro 741) ha capito che andava aggiornato.
+- ISO da far arrivare con la cartella condivisa, che era proprio ciò che mancava; `vagrant upload` non riconosciuto nell'elenco di `vagrant help`.
+- Installatore scelto: `arm64`; dopo `uname -m`, quello per `x86_64` (motivato con «64 bit», che vale per entrambi).
+- «I permessi ci sono, c'è la `x`»: la `x` fa partire l'installatore, che poi si ferma senza `root`.
+
+> **D1.** La seconda scheda si dichiara dentro la VM o altrove?
+> **R.** Nel `Vagrantfile`, «perché è lì che si configura la macchina». ✅
+
+> **D2.** Cosa mostra `ip -br addr`?
+> **R.** NAT, la scheda aggiunta e il loopback: tre. ✅ `eth1` riconosciuta dall'indirizzo ✅.
+
+> **D3.** `unknown filesystem type`: sconosciuto a chi?
+> **R.** Alla VM, quindi le Guest Additions vanno installate lì. ✅ Precisato: al suo kernel.
+
+> **D4.** Dopo `dnf` sul kernel, cosa mostra `uname -r`?
+> **R.** Ancora il vecchio, va riavviato. ✅
+
+> **D5.** Perché è servito il `reload` dopo le Guest Additions?
+> **R.** «Andavano avviate, c'entrano kernel e RAM». ❌ I moduli erano già caricati: mancava il `mount`, che fa Vagrant. Poi ha chiesto da solo se si poteva montare a mano: sì.
+
+> **D6.** Da quale interfaccia del Mac esce il ping?
+> **R.** Dalla host-only, `bridge100` ✅, dopo aver chiarito che la domanda riguardava il Mac.
+
+> **D7.** Cosa resta dopo `vagrant destroy` e `vagrant up`, o sul Mac di un collega?
+> **R.** «Niente, manca la box» ❌; con lo schema box + `Vagrantfile`: kernel, strumenti e `/vagrant` no ✅, ping «no», poi sì. ◐ Il difetto della soluzione: le Guest Additions non sono descritte da nessuna parte.
 
 
 ---

@@ -627,6 +627,13 @@ Ogni voce ha queste parti:
 
 ## G
 
+**gcc**
+
+- **Nome:** *GNU Compiler Collection*, «raccolta di compilatori GNU»; *compile* dal latino *compilare*, «mettere insieme, saccheggiare».
+- **Cosa indica:** il compilatore: trasforma un sorgente (per esempio in C) in codice eseguibile. Serve per costruire i moduli del kernel delle Guest Additions.
+- **Manuale:** `man gcc` (da verificare sulla VM)
+- **Incontrato:** 22/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 2 · [resoconto](../resoconti-chat/2026-12-22-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
+
 **Git**
 
 - **Nome:** parola gergale inglese, «persona sgradevole» (da *get*, germanica). Linus Torvalds, che lo scrisse nel 2005 per il kernel Linux, scherzò di dare ai progetti il proprio nome.
@@ -661,6 +668,13 @@ Ogni voce ha queste parti:
 - **Cosa indica:** il **boot loader** di Rocky e Debian: il programma che il firmware (BIOS o UEFI) avvia per primo, che mostra il menu di avvio e carica in memoria il **kernel** e l'**initramfs** da `/boot`. Anche le ISO di installazione usano un menu di GRUB.
 - **Manuale:** `info grub2` › nodo *Top*, riga 6 (cerca `GRand Unified`) · `man 8 grub2-mkconfig` › *DESCRIPTION*, riga 10
 - **Incontrato:** 01/12/2026, installazione delle VM · [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md) · compare anche in: [Lezione 11 di adminLinux](../../studio/lezioni/adminLinux/11-systemd.md)
+
+**Guest Additions**
+
+- **Nome:** «aggiunte per l'ospite»: *guest* è la VM, *host* il computer che la ospita.
+- **Cosa indica:** moduli e programmi di VirtualBox da installare **dentro** la VM; fra questi il modulo `vboxsf`, che legge le cartelle condivise. Si compilano per il kernel in esecuzione.
+- **Manuale:** non c'è una pagina `man`: manuale di VirtualBox, capitolo *Guest Additions*
+- **Incontrato:** 22/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 2 · [resoconto](../resoconti-chat/2026-12-22-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 ## H
 
@@ -697,6 +711,13 @@ Ogni voce ha queste parti:
 - **Cosa indica:** la variabile che contiene il percorso assoluto della tua cartella personale (sulla VM `/home/dnasso`). La imposta il sistema al login.
 - **Manuale:** `man bash` › *PARAMETERS* › *Shell Variables*, riga 1225 (cerca `HOME`)
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md).
+
+**host-only (rete)**
+
+- **Nome:** «solo l'ospitante»: *host* dal latino *hospes*, «chi ospita» e «chi è ospitato».
+- **Cosa indica:** rete di VirtualBox fra il Mac e le sue VM, senza uscita su internet; per Vagrant è la rete privata (*private network*).
+- **Manuale:** non c'è una pagina `man`: manuale di VirtualBox, capitolo *Virtual Networking*
+- **Incontrato:** 22/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 2 · [resoconto](../resoconti-chat/2026-12-22-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **hostname**
 
@@ -896,6 +917,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man 5 login.defs` › *DESCRIZIONE*, riga 37 (cerca `PASS_MAX_DAYS`)
 - **Incontrato:** 01/12/2026, Step 6 delle esercitazioni · [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md) · 14/12 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 08](08-utenti-gruppi-password.md) · compare anche in: [Lezione 06 di adminLinux](../../studio/lezioni/adminLinux/06-utenti-gruppi.md)
 
+**loop device (`/dev/loop0`)**
+
+- **Nome:** *loop*, «anello» (inglese, origine incerta).
+- **Cosa indica:** dispositivo a blocchi finto che presenta un **file** come se fosse un disco. `mount` ne crea uno da solo quando gli si passa una ISO.
+- **Manuale:** `man mount`, `man losetup` (da verificare sulla VM)
+- **Incontrato:** 22/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 2 · [resoconto](../resoconti-chat/2026-12-22-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
+
 **loopback (`lo`, `127.0.0.1`)**
 
 - **Nome:** *anello di ritorno*: *loop* e *back* sono germaniche.
@@ -944,6 +972,13 @@ Ogni voce ha queste parti:
 - **Cosa indica:** la coppia con cui il kernel identifica un dispositivo. **major**: quale **driver** lo gestisce (8 = dischi `sd`, 11 = lettori CD, 253 = device mapper, 1 = `mem`, per `/dev/null`); **minor**: quale dispositivo fra quelli del driver (`sda2` = 8:2). `ls -l /dev/sda` li mostra al posto della dimensione, `lsblk` nella colonna `MAJ:MIN`, `stat` nel campo `Device:` (in esadecimale e in decimale). L'elenco dei driver con il loro major è in `/proc/devices`.
 - **Manuale:** `man 3 makedev` › *DESCRIPTION*, riga 18
 - **Incontrato:** 19/11/2026, da `fd00h` di `stat` a 253:0 · [resoconto 19/11](../resoconti-chat/2026-11-19-lezione-file-system.md) · 25/11 · [resoconto 25/11](../resoconti-chat/2026-11-25-partizioni.md) · 30/11 (`/dev/null` = 1, 3) · [resoconto 30/11](../resoconti-chat/2026-11-30-lab-scripting-01-2.md) · 01/12 · [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md) · [Capitolo 14](14-storage-dischi-partizioni-lvm.md)
+
+**make e `Makefile`**
+
+- **Nome:** *make*, «fare, costruire» (germanico, senza radice latina).
+- **Cosa indica:** programma che legge nel `Makefile` quali pezzi compilare, in quale ordine e con quali comandi.
+- **Manuale:** `man make` (da verificare sulla VM)
+- **Incontrato:** 22/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 2 · [resoconto](../resoconti-chat/2026-12-22-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **man** (pagine di manuale)
 
@@ -998,6 +1033,13 @@ Ogni voce ha queste parti:
 - **Nome:** *strato* dal latino *stratum*, «ciò che è disteso», da *sternere*, «stendere». *Incapsulamento* dal latino *capsula*, «piccola scatola».
 - **Cosa indica:** il modo di descrivere la rete come quattro strati, ognuno con il suo indirizzo: **applicazione** (HTTP, SSH, DNS), **trasporto** (TCP, UDP: la porta, cioè quale programma), **rete** (IP, ICMP: l'indirizzo IP, cioè quale macchina), **collegamento** (Ethernet: il MAC). Ogni strato aggiunge la sua «busta» ai dati (*incapsulamento*) e quello corrispondente dall'altra parte la toglie. `ping` lavora allo strato di rete e non sa niente delle porte.
 - **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md)
+
+**modulo del kernel**
+
+- **Nome:** dal latino *modulus*, «piccola misura», diminutivo di *modus*.
+- **Cosa indica:** codice che si carica nel kernel acceso per aggiungergli una capacità (un file system, un driver). Funziona solo con il kernel per cui è compilato. `modinfo` legge un modulo sul disco, `lsmod` elenca quelli caricati.
+- **Manuale:** `man lsmod`, `man modinfo` (da verificare sulla VM)
+- **Incontrato:** 22/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 2 · [resoconto](../resoconti-chat/2026-12-22-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **montare** (*mount*) e **punto di montaggio**
 

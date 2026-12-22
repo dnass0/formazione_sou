@@ -53,7 +53,7 @@ Mail "[DevOps Academy] Report Studio", ogni venerdì.
 - [x] Pro Git, capitoli 1–3 → mail con i concetti compresi
 - [ ] Corso Git su ACloudGuru (credenziali dagli istruttori)
 - [x] learngitbranching.js.org
-- [~] Esercizi Git (merge conflict, due remote e mirroring, rimozione di un file dalla storia, merge che sovrascrive, `foo.yaml`) → lab [gitPractice](studio/lezioni/gitPractice/00-percorso.md), creato il 17/12; problemi 1 (merge conflict), 2 (due remote e mirroring) 3 (file tolto dalla storia) e 4 (merge che sovrascrive) fatti il 21/12
+- [~] Esercizi Git (merge conflict, due remote e mirroring, rimozione di un file dalla storia, merge che sovrascrive, `foo.yaml`) → lab [gitPractice](studio/lezioni/gitPractice/00-percorso.md), creato il 17/12; problemi 1 (merge conflict), 2 (file tolto dalla storia), 3 (merge che sovrascrive) e Bonus (due remote e mirroring) fatti il 21/12
 - [x] "Accenni di Networking" + To Do inviato (09/11): indirizzi disponibili con [ipcalc](https://jodies.de/ipcalc) per `10.10.0.0/16`, `10.10.10.0/24`, `10.10.10.0/32`, responso agli istruttori
 - [ ] Video consigliato sul subnetting
 - [ ] *Bash Beginners Guide*: tutti i capitoli, ad alto livello
@@ -72,7 +72,7 @@ Mail "[DevOps Academy] Report Studio", ogni venerdì.
 - [x] Due VM da ISO (Rocky e Debian), senza desktop, partizioni personalizzate
 - [x] Rete tra le due VM (`ping`)
 - [x] Apache sulla prima VM con la pagina «Hello DevOpsTribe!», chiamata con `curl` dalla seconda (10/12)
-- [x] Esercizio bonus: port scanner in Bash con `nc` ([`esercizi/extras/portscanner.sh`](esercizi/extras/portscanner.sh))
+- [x] Esercizio bonus: port scanner in Bash con `nc` ([`esercizi/extras/bash/portscanner.sh`](esercizi/extras/bash/portscanner.sh))
 
 ### Step 6 – Esercitazioni: utenti e chiavi SSH (14/12)
 - [x] Scadenza delle password in `/etc/login.defs`, prima di creare gli utenti: 90 giorni, 5 di preavviso
@@ -84,7 +84,7 @@ Mail "[DevOps Academy] Report Studio", ogni venerdì.
 - [x] `foo.log` con `touch`; lettura, scrittura ed esecuzione per il proprietario
 - [x] Gruppo `foobar` come gruppo proprietario di `foo.log`
 - [x] Esercizi di `shell_linux.pdf`
-- [x] Esercizi di `15-soluzioni.pdf` (soluzioni dei due PDF in [`esercizi/step7-pdf.md`](esercizi/step7-pdf.md))
+- [x] Esercizi di `15-soluzioni.pdf` (soluzioni dei due PDF in [`esercizi/altro/step7-pdf.md`](esercizi/altro/step7-pdf.md))
 
 ### Step 8 – Script Coding Mirroring (15–16/12)
 Repo GitHub con gli script, versionati con Git; per ogni script un file con la spiegazione del codice (con `man` e la rete). Riferimento: [Advanced Bash-Scripting Guide](https://tldp.org/LDP/abs/html/).
@@ -109,7 +109,7 @@ Si preparano con il mini lab [track1Vagrant](studio/lezioni/track1Vagrant/00-per
 ### Track Extra – Esercizi
 - [x] Esercizi 1–4 (Bash), con correzione dell'esercizio 3
 - [x] Esercizi 5–6 (11/11)
-- [x] Esercizio bonus di Paolo (19/11): cognomi da un CSV con `grep`, `sed` e `awk` ([`esercizi/esercizio_bonus_Paolo.md`](esercizi/esercizio_bonus_Paolo.md))
+- [x] Esercizio bonus di Paolo (19/11): cognomi da un CSV con `grep`, `sed` e `awk` ([`esercizi/altro/esercizio_bonus_Paolo.md`](esercizi/altro/esercizio_bonus_Paolo.md))
 
 ### Esame
 - [ ] **Esame Track 1** (metà gennaio 2027)
