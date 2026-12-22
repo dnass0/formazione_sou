@@ -55,3 +55,5 @@ Fuori da `docs/`:
 | 18/12/2026 | [Ripresa di trap e wait (Step 8, script 7)](resoconti-chat/2026-12-18-trap-scmirroring.md) |
 | 21/12/2026 | [Collaudi del lab di reti](resoconti-chat/2026-12-21-collaudi-lab-reti.md) |
 | 21/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-21-ripasso.md) |
+| 22/12/2026 | [Collaudi del lab di reti, moduli 19-25: collaudo chiuso](resoconti-chat/2026-12-22-collaudi-lab-reti.md) |
+| 22/12/2026 | [Ripasso quotidiano e settimanale](resoconti-chat/2026-12-22-ripasso.md) |

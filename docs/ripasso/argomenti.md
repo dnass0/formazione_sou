@@ -12,39 +12,39 @@ Il registro è diviso in **aree** (`## Linux`, `### Git
 
 #### `git branch` crea l'etichetta ma non sposta; le modifiche non committate seguono `git switch`
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (modifica fatta «su `test1`» rimasta non committata su `master`; capito da solo con `git status` e il log)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione (modifica fatta «su `test1`» rimasta non committata su `master`; capito da solo con `git status` e il log) · 2026-12-22 ✅ quotidiano
+- **Forme usate:** crocette, commit dopo `git branch prova` senza `switch` (2026-12-22)
 
 #### Fast-forward: senza un commit su entrambi i rami non c'è biforcazione, né merge a tre vie, né conflitto
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`)
-- **Forme usate:** —
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`) · 2026-12-22 ❌ quotidiano (scelto «commit di merge con due genitori» con commit solo su `test`)
+- **Forme usate:** crocette, due commit su `test` e nessuno su `master` (2026-12-22)
 
 #### `HEAD` è la posizione attuale (il ramo corrente), non la base; marcatori: sopra il ramo corrente, sotto quello unito
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1, D1
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione»; spiegato su richiesta)
-- **Forme usate:** aperta, metà dei marcatori e perché `HEAD` (2026-12-21)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione»; spiegato su richiesta) · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, metà dei marcatori e perché `HEAD` (2026-12-21); crocette, provenienza di `porta=80` con merge da `devel` (2026-12-22)
 
 #### Annullare un merge a metà: `git merge --abort` (non `git reset` da solo, che lascia i marcatori)
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1 D3
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ◐ lezione («`git reset`», senza `--hard`; il comando era nell'output di `git status`)
-- **Forme usate:** aperta, cambiare idea durante il conflitto (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ◐ lezione («`git reset`», senza `--hard`; il comando era nell'output di `git status`) · 2026-12-22 ◐ quotidiano («un branch», «un `restore`»; con la domanda ridotta: marcatori nel file e nel commit; `--abort` con l'indizio sul nome)
+- **Forme usate:** aperta, cambiare idea durante il conflitto (2026-12-21); aperta, stato di `note.txt` dopo `git reset` senza opzioni (2026-12-22)
 
 #### `push --mirror` manda i riferimenti di chi lo lancia: dal clone porta i `refs/remotes/`; sorgente giusta un `clone --mirror`
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (previsto «`devel` arriva come ramo, niente in più»; visto con `git ls-remote`)
-- **Forme usate:** previsione, `git push --mirror backup` da `p2` (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ❌ lezione (previsto «`devel` arriva come ramo, niente in più»; visto con `git ls-remote`) · 2026-12-22 ❌ quotidiano (scelto «solo `main`, senza traccia di `devel`»)
+- **Forme usate:** previsione, `git push --mirror backup` da `p2` (2026-12-21); crocette, `push --mirror` da un clone normale (2026-12-22)
 
 #### `fetch` va dal remote verso di me e sposta solo i promemoria `origin/…`
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D1 · `man git-remote` (`--mirror=fetch`)
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `p2` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati»)
-- **Forme usate:** aperta, direzione di `--mirror=fetch`; aperta, commit nuovo sul server senza `fetch` (2026-12-21)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `p2` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati») · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, direzione di `--mirror=fetch`; aperta, commit nuovo sul server senza `fetch` (2026-12-21); crocette, `git fetch origin` dopo un commit del collega (2026-12-22)
 
 #### Specchio: niente di più e niente di meno (rami cancellati e commit fatti solo sullo specchio spariscono)
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D2, D3
@@ -60,15 +60,15 @@ Il registro è diviso in **aree** (`## Linux`, `### Git
 
 #### Commit che cambiano un file (`git log -- file`) contro commit che lo contengono (fotografia completa)
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ◐ lezione (prima solo i commit di `git log -- file`; con la domanda su `ca2d374`: cinque)
-- **Forme usate:** aperta, quali commit contengono `credenziali.env` (2026-12-21)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ◐ lezione (prima solo i commit di `git log -- file`; con la domanda su `ca2d374`: cinque) · 2026-12-22 ◐ quotidiano (`git log -- a.txt`: «solo l'ultimo»; `git show HEAD:b.txt`: il messaggio `due`; giuste dopo l'indizio)
+- **Forme usate:** aperta, quali commit contengono `credenziali.env` (2026-12-21); previsione, `git log --format=%s -- a.txt` e `git show HEAD:b.txt` (2026-12-22)
 
 #### Riscrivere la storia: `filter-branch --index-filter … --tag-name-filter cat -- --all`, poi `refs/original`, reflog, `gc --prune=now`
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando)
-- **Forme usate:** —
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando) · 2026-12-22 ✅ quotidiano (ref vecchie e oggetti in `.git`; reflog aggiunto da Claude)
+- **Forme usate:** aperta, perché `git show` stampa ancora la password dopo `filter-branch` (2026-12-22)
 
 #### Hash a catena: il commit dipende da albero e genitore; riscrittura e push forzato
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3, D1–D3
@@ -108,9 +108,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Cosa fa la pipe e cosa conta `cat /etc/passwd | grep bash | wc -l`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D3
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-14 ◐ quotidiano (file argomento pensati aperti da bash; numero e stderr fuori dalla pipe solo dopo l'indizio sui canali 0, 1, 2)
-- **Forme usate:** aperta, utente `bashful` (2026-11-16); previsione, `cat a.txt manca.txt | wc -l` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-14 ◐ quotidiano (file argomento pensati aperti da bash; numero e stderr fuori dalla pipe solo dopo l'indizio sui canali 0, 1, 2) · 2026-12-22 ✅ settimanale (e rimedio giusto: stderr in `/dev/null`)
+- **Forme usate:** aperta, utente `bashful` (2026-11-16); previsione, `cat a.txt manca.txt | wc -l` (2026-12-14); trova l'errore, `find / … | grep -v "Permission denied"` (2026-12-22)
 
 #### Ancore di `grep` (`^`, `$`)
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D4
@@ -122,15 +122,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Cos'è un inode (struttura contro numero; cosa contiene; blocchi, non settori)
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D6 · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D1
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-03 ◐ lezione
-- **Forme usate:** aperta (2026-11-16), aperta orale (2026-12-03)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-11-16 ◐ lezione · 2026-12-03 ◐ lezione · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta (2026-11-16), aperta orale (2026-12-03); crocette, cosa non sta nell'inode e dove si trova (2026-12-22)
 
 #### Date dell'inode (atime, mtime, ctime, btime) e `relatime`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D6 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-11-16 ❌ lezione (`>>` e atime) · 2026-11-18 ❌ lezione (`relatime` confronta anche la ctime) · 2026-12-03 ❌ lezione (ctime letta come creazione) · 2026-12-14 ❌ lezione (`ls -t` letto come ordine di creazione)
-- **Forme usate:** esercizio 04-5 con `stat`, `chmod`, `cat`, `>>` (2026-11-18)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-11-16 ❌ lezione (`>>` e atime) · 2026-11-18 ❌ lezione (`relatime` confronta anche la ctime) · 2026-12-03 ❌ lezione (ctime letta come creazione) · 2026-12-14 ❌ lezione (`ls -t` letto come ordine di creazione) · 2026-12-22 ✅ settimanale
+- **Forme usate:** esercizio 04-5 con `stat`, `chmod`, `cat`, `>>` (2026-11-18); crocette, data cambiata da `chmod` (2026-12-22)
 
 #### Hard link e contatore dei link
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D5 · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md)
@@ -140,9 +140,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Hard link tra file system diversi (`EXDEV`)
 - **Fonte:** [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [resoconto 03/12](../resoconti-chat/2026-12-03-ripasso-admin-guide.md) D2
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-11-18 ❌ lezione · 2026-12-03 ❌ lezione
-- **Forme usate:** esercizio 04-6 con `stat` e `Device:` (2026-11-18), previsione `ln` da `/home` a `/tmp` (2026-12-03)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-11-18 ❌ lezione · 2026-12-03 ❌ lezione · 2026-12-22 ◐ quotidiano (stesso inode e link simbolico giusti subito; il perché del rifiuto dopo l'esempio delle due tabelle di inode)
+- **Forme usate:** esercizio 04-6 con `stat` e `Device:` (2026-11-18), previsione `ln` da `/home` a `/tmp` (2026-12-03); aperta, `ln` e `ln -s` da `/home` a `/srv`: cosa si scrive nella directory (2026-12-22)
 
 #### Link simbolico: contiene esattamente il percorso scritto; il relativo si risolve dalla cartella del link; il percorso sta nell'inode del link
 - **Fonte:** [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md)
@@ -296,9 +296,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Il sale: stessa password, hash diversi
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-14 ◐ lezione (previsto campo 2 uguale per password uguali; dopo l'indizio: il sale) · 2026-12-15 ◐ quotidiano («calcola l'hash con il sale», poi dopo l'indizio: sale preso dalla riga di `anna`, confronto con l'hash nel file)
-- **Forme usate:** previsione su cinque utenti con la stessa password (2026-12-14); aperta, i passi del login di `anna` con hash diverso da `bruno` (2026-12-15)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-14 ◐ lezione (previsto campo 2 uguale per password uguali; dopo l'indizio: il sale) · 2026-12-15 ◐ quotidiano («calcola l'hash con il sale», poi dopo l'indizio: sale preso dalla riga di `anna`, confronto con l'hash nel file) · 2026-12-22 ◐ settimanale (il sale leggibile risparmia all'attaccante di indovinarlo ✅; «se lo legge non serve a niente»; con il conto: 1 hash senza sale, 1000 con il sale ✅)
+- **Forme usate:** previsione su cinque utenti con la stessa password (2026-12-14); aperta, i passi del login di `anna` con hash diverso da `bruno` (2026-12-15); aperta, lavoro di chi ruba `/etc/shadow` con 1000 utenti (2026-12-22)
 
 #### Standard input di un comando senza pipe né `<`: il terminale
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
@@ -308,9 +308,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `ssh-agent`: chiave sbloccata in memoria, non sul disco
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ❌ lezione («non lo so» su cosa succede dopo il riavvio)
-- **Forme usate:** previsione, `ssh` dopo `ssh-add` e riavvio del Mac (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-14 ❌ lezione («non lo so» su cosa succede dopo il riavvio) · 2026-12-22 ◐ settimanale (scelto «la chiave privata è persa»; errore di lettura, avrebbe detto la giusta: contata a metà su richiesta)
+- **Forme usate:** previsione, `ssh` dopo `ssh-add` e riavvio del Mac (2026-12-14); crocette, riavvio dopo `ssh-add` (2026-12-22)
 
 #### `chmod +x` contro `chmod u+x` (chi riceve il permesso)
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
@@ -326,15 +326,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Dimensione di un dispositivo: `lsblk`, non `du`
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ❌ lezione (`/dev/sda1` di 0 byte previsto giusto; «la memoria del dispositivo si controlla con `du`»)
-- **Forme usate:** previsione, `stat /dev/sda1` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-14 ❌ lezione (`/dev/sda1` di 0 byte previsto giusto; «la memoria del dispositivo si controlla con `du`») · 2026-12-22 ✅ settimanale
+- **Forme usate:** previsione, `stat /dev/sda1` (2026-12-14); crocette, quale comando per la dimensione di `/dev/sda1` (2026-12-22)
 
 #### Cancellare un file dipende dalla `w` (e `x`) sulla directory, non dai permessi del file
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ lezione (caso giusto, ma «perché root ignora i permessi»: confuso il proprietario del file con chi esegue `rm`)
-- **Forme usate:** confronto, file di root in directory propria contro file proprio in directory senza `w` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-14 ◐ lezione (caso giusto, ma «perché root ignora i permessi»: confuso il proprietario del file con chi esegue `rm`) · 2026-12-22 ✅ settimanale
+- **Forme usate:** confronto, file di root in directory propria contro file proprio in directory senza `w` (2026-12-14); crocette, chi cancella `nota.txt` di root in una directory di `anna` (2026-12-22)
 
 #### `ls -lt`, `-lu`, `-ltu` e la riga `totale`
 - **Fonte:** [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md)
@@ -362,15 +362,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `find -size`: unità in MiB, arrotondamento per eccesso, `c` e `b`
 - **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ lezione (`-1Mb`; previsto che `-size 1M` non trovasse un file da 500 KiB)
-- **Forme usate:** previsione con `truncate` 500K e 5M (2026-12-15)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-15 ❌ lezione (`-1Mb`; previsto che `-size 1M` non trovasse un file da 500 KiB) · 2026-12-22 ◐ quotidiano (arrotondamento sì, ma «al più vicino»; con le scatole da 1 MiB: per eccesso, 1)
+- **Forme usate:** previsione con `truncate` 500K e 5M (2026-12-15); aperta, perché `-size -1M` non trova un file da 500 KiB (2026-12-22)
 
 #### `awk`: `NR` (righe) contro `NF` (campi); `sort` crescente di default
 - **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
-- **Livello:** 0 · **Prossima:** 2026-12-22
-- **Esiti:** 2026-12-15 ❌ lezione (`$NR` per l'ultimo campo; `sort -g` senza `-r` per la top ten)
-- **Forme usate:** es. 14 di `15-soluzioni.pdf` (2026-12-15)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-15 ❌ lezione (`$NR` per l'ultimo campo; `sort -g` senza `-r` per la top ten) · 2026-12-22 ✅ settimanale
+- **Forme usate:** es. 14 di `15-soluzioni.pdf` (2026-12-15); previsione, `NR, NF`, `$NF` e `$NR` su due righe (2026-12-22)
 
 #### `/proc` è un file system virtuale (`/proc/kcore` non occupa disco)
 - **Fonte:** [resoconto 15/12](../resoconti-chat/2026-12-15-esercitazioni-step7.md)
@@ -388,9 +388,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Prefissi binari e decimali (KiB/MiB contro kB/MB)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D22
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-14 ❌ quotidiano (differenza attribuita al file system su disco vuoto; unità invertite; 1 GB = «1000 byte»; calcolo chiesto)
-- **Forme usate:** aperta «perché /1024 e non /1000» (2026-12-07); aperta, disco «500 GB» che `lsblk` mostra 465,8G (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-14 ❌ quotidiano (differenza attribuita al file system su disco vuoto; unità invertite; 1 GB = «1000 byte»; calcolo chiesto) · 2026-12-22 ◐ settimanale (fattori 1000 e 1024 e confronto giusti, scritti come numero di byte; con la scala delle unità: 1 GB = 10^9)
+- **Forme usate:** aperta «perché /1024 e non /1000» (2026-12-07); aperta, disco «500 GB» che `lsblk` mostra 465,8G (2026-12-14); aperta, byte in 1 GB e in 1 GiB (2026-12-22)
 
 ### Rete
 
@@ -420,9 +420,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Porta chiusa (SYN → RST, subito) contro filtrata con DROP (nessuna risposta, timeout)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · [Capitolo 16](../libro/16-fondamenti-networking.md)
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ◐ quotidiano (prima solo «A dà errore, B niente»; «non so i termini» SYN/ACK/RST; poi SYN → RST, timeout, conto delle 65535 porte giusto)
-- **Forme usate:** aperta, bersaglio senza processo contro bersaglio con DROP e tempo dello scanner (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-14 ◐ quotidiano (prima solo «A dà errore, B niente»; «non so i termini» SYN/ACK/RST; poi SYN → RST, timeout, conto delle 65535 porte giusto) · 2026-12-22 ❌ settimanale (scelto DROP per un `Connection refused` immediato; indeciso con la giusta)
+- **Forme usate:** aperta, bersaglio senza processo contro bersaglio con DROP e tempo dello scanner (2026-12-14); crocette, spiegare un `Connection refused` immediato (2026-12-22)
 
 #### Leggere `inet 10.0.2.15/24 … dynamic` in `ip address` (maschera, DHCP e lease)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
@@ -500,9 +500,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Espansione delle graffe: si combina solo dentro una parola; `{x..y..incr}` con il passo
 - **Fonte:** [Lezione 13](../../studio/lezioni/scripting/13-espansioni.md), P0 D2
-- **Livello:** 0 · **Prossima:** 2026-12-21
-- **Esiti:** 2026-12-14 ❌ lezione (gruppi separati da spazio combinati come se fossero attaccati; `..3` letto come «torna indietro fino a 3»)
-- **Forme usate:** previsione, `echo {1..10..3} {e..a}` (2026-12-14)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-14 ❌ lezione (gruppi separati da spazio combinati come se fossero attaccati; `..3` letto come «torna indietro fino a 3») · 2026-12-22 ✅ settimanale
+- **Forme usate:** previsione, `echo {1..10..3} {e..a}` (2026-12-14); previsione, `echo file{1..7..2} {a..c}x` (2026-12-22)
 
 #### Dove finisce il nome di una variabile; variabile non impostata
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D4
@@ -530,9 +530,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Sostituzione di comando `$( )`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D13
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-12-03 ❌ lezione
-- **Forme usate:** previsione, `echo "$(date +%Y)"` (2026-12-03)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-03 ❌ lezione · 2026-12-22 ✅ quotidiano
+- **Forme usate:** previsione, `echo "$(date +%Y)"` (2026-12-03); previsione, `$(echo ciao)` fra virgolette doppie e singole (2026-12-22)
 
 #### Backtick contro apice singolo
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D14
