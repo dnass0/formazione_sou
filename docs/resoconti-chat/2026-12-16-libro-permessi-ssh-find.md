@@ -12,7 +12,7 @@
 ## Concetti spiegati
 Nessun concetto nuovo: è stato messo nel libro ciò che era già stato visto il 14 e 15/12.
 - Permessi: [Capitolo 05](../libro/05-permessi.md).
-- SSH, chiavi, `authorized_keys`, passphrase, `ssh-agent`: [Capitolo 19](../libro/19-ssh.md).
+- SSH, chiavi, `authorized_keys`, passphrase, `ssh-agent`: [Capitolo 26](../libro/26-ssh.md).
 - `find`: [Capitolo 03, paragrafo 10](../libro/03-shell-strumenti-essenziali.md).
 
 ## Decisioni prese
@@ -21,7 +21,7 @@ Nessun concetto nuovo: è stato messo nel libro ciò che era già stato visto il
 - Gli argomenti trattati entrano nel libro nella stessa sessione, senza lasciarli come voce aperta nel resoconto.
 
 ## File creati o modificati
-- `docs/libro/05-permessi.md`, `docs/libro/19-ssh.md`: capitoli nuovi, con esempi provati sulla VM il 16/12 in una cartella temporanea.
+- `docs/libro/05-permessi.md`, `docs/libro/26-ssh.md`: capitoli nuovi, con esempi provati sulla VM il 16/12 in una cartella temporanea.
 - `docs/libro/03-shell-strumenti-essenziali.md`: paragrafo 10 su `find`, con tabelle, errori, esercizi, domande e cronologia.
 - `docs/libro/README.md`: capitoli 05 e 19 «in corso», `find` nel titolo del 03.
 - `docs/libro/glossario.md` e PDF: 14 voci nuove; nuovi link in `chmod` e `ssh`.

@@ -1,0 +1,136 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Le macchine del lab di reti. Si lancia sul Mac, da studio/lab/reti:
+#
+#   vagrant up                 accende la VM «reti» (Tappa 1, moduli 01-07)
+#   vagrant up reti-b          accende la seconda macchina (moduli 08-09)
+#   vagrant up reti-docker     la VM con Docker e kind (Tappa 2)
+#   vagrant ssh reti           si entra; il repository è in ~/formazione_sou
+#   vagrant destroy -f reti    se la VM si rompe: poi vagrant up, e si riparte
+#   vagrant provision reti --provision-with cloud   Terraform e la CLI di AWS (modulo 21)
+#
+# Il repository dentro le VM non è una cartella condivisa: il provisioning lo
+# clona da GitHub (ramo RETI_RAMO, «main» se non lo indichi), così i tuoi file
+# della palestra li salvi con git dalla VM, come negli altri lab.
+#
+#   RETI_RAMO=lab-reti vagrant up     finché il lab non è su main
+
+RAMO = ENV.fetch("RETI_RAMO", "main")
+REPO = "https://github.com/dnass0/formazione_sou.git"
+
+PACCHETTI = %w[
+  iproute iproute-tc iputils ipcalc traceroute tcpdump wireshark-cli ethtool
+  nftables conntrack-tools bind-utils dnsmasq dhcp-client
+  nmap-ncat socat curl openssl iperf3 python3 python3-pip
+  nfs-utils autofs chrony firewalld openssh-clients rsync policycoreutils-python-utils
+  man-db man-pages man-pages-overrides kernel-doc vim-enhanced less git tmux bash-completion
+  ShellCheck python3-scapy frr bind bind-dnssec-utils unbound wireguard-tools haproxy suricata
+  ansible-core ansible-collection-ansible-posix bpftrace
+].join(" ")
+
+# Comune a tutte le macchine: pacchetti, repository, registro del terminale.
+PROVISIONING = <<~SHELL
+  set -e
+  dnf -y -q install epel-release
+  # python3-scapy e ShellCheck arrivano da EPEL; con strict=0 un pacchetto mancante non ferma gli altri.
+  dnf -y -q --setopt=strict=0 install #{PACCHETTI} || true
+  # La box è costruita senza documentazione: i pacchetti già presenti (bash, coreutils, chrony,
+  # NetworkManager, tcpdump...) non hanno le pagine di manuale. Si aggiornano (o reinstallano) quelli
+  # a cui mancano: all'esame c'è solo la documentazione locale.
+  mancano() { rpm -qa --qf '[%{=NAME} %{FILENAMES}\\n]' | awk '$2 ~ "^/usr/share/man/"' | while read -r p f; do [ -e "$f" ] || echo "$p"; done | sort -u; }
+  m=$(mancano); [ -z "$m" ] || dnf -y -q upgrade $m >/dev/null 2>&1 || true
+  m=$(mancano); [ -z "$m" ] || dnf -y -q reinstall $m >/dev/null 2>&1 || true
+  mandb -q || true
+  # se l'aggiornamento ha toccato NetworkManager, il demone ancora acceso è il vecchio: nmcli lo segnala
+  systemctl try-restart NetworkManager || true
+  for p in tcpdump dnsmasq nft ncat dhclient chronyc; do
+    command -v $p >/dev/null || echo "ATTENZIONE: manca $p"
+  done
+  python3 -c 'import scapy' 2>/dev/null || echo "Nota: scapy non installato (serve solo nel modulo 23)"
+  # netem (modulo 19) è in kernel-modules-extra, che deve essere quello del kernel acceso
+  dnf -y -q install "kernel-modules-extra-$(uname -r)" 2>/dev/null || dnf -y -q install kernel-modules-extra || true
+  modprobe sch_netem 2>/dev/null || echo "Nota: netem non si carica con questo kernel (serve nel modulo 19): riavvia la VM con  vagrant reload reti"
+  # I demoni di sistema non devono rubare le porte ai namespace del lab:
+  # dnsmasq si lancia a mano dentro i namespace, mai come servizio.
+  systemctl disable --now dnsmasq 2>/dev/null || true
+  # La box spegne remote-fs.target, che RHEL accende: senza, i montaggi NFS di fstab non partono all'avvio.
+  systemctl enable remote-fs.target
+  mandb -q || true
+  if [ ! -d /home/rocky/formazione_sou ]; then
+    sudo -u rocky git clone -q -b #{RAMO} #{REPO} /home/rocky/formazione_sou
+  fi
+  grep -q 'lab.log' /home/rocky/.bashrc || cat >>/home/rocky/.bashrc <<'EOF2'
+# Registro del terminale del lab di reti: lo legge Claude con
+#   vagrant ssh reti -c 'tail -n 100 ~/lab.log'
+alias registra='script -f -q -a ~/lab.log'
+EOF2
+SHELL
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "openlogic/rockylinux-9"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 2048
+    vb.cpus = 2
+  end
+
+  # La macchina di lavoro: namespace di rete, catture, quasi tutta la Tappa 1.
+  config.vm.define "reti", primary: true do |m|
+    m.vm.hostname = "reti"
+    # Rete solo-host fra le VM del lab (moduli 08-09)
+    m.vm.network "private_network", ip: "192.168.56.10"
+    # Scheda senza configurazione per nmcli (modulo 09): non si usa per entrare
+    m.vm.network "private_network", ip: "192.168.57.10", auto_config: false,
+      virtualbox__intnet: "lab-reti-nmcli"
+    m.vm.provision "shell", inline: PROVISIONING
+    # Solo a richiesta, per il modulo 21:  vagrant provision reti --provision-with cloud
+    m.vm.provision "cloud", type: "shell", run: "never", inline: <<~SHELL
+      set -e
+      # Terraform dal repository di HashiCorp, la CLI di AWS (versione 2) dal sito di AWS
+      dnf -y -q install dnf-plugins-core unzip
+      dnf config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+      dnf -y -q install terraform
+      cd /tmp && curl -fsSLo awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+      unzip -q -o awscliv2.zip && ./aws/install --update && rm -rf aws awscliv2.zip
+      terraform version | head -n 1
+      /usr/local/bin/aws --version
+    SHELL
+  end
+
+  # La seconda macchina vera: server NFS, chrony, SSH, zone di firewalld.
+  config.vm.define "reti-b", autostart: false do |m|
+    m.vm.hostname = "reti-b"
+    m.vm.network "private_network", ip: "192.168.56.11"
+    m.vm.network "private_network", ip: "192.168.57.11", auto_config: false,
+      virtualbox__intnet: "lab-reti-nmcli"
+    m.vm.provision "shell", inline: PROVISIONING
+  end
+
+  # Tappa 2: Docker e kind (Kubernetes), per il modulo 20.
+  config.vm.define "reti-docker", autostart: false do |m|
+    m.vm.hostname = "reti-docker"
+    m.vm.network "private_network", ip: "192.168.56.12"
+    m.vm.provider "virtualbox" do |vb|
+      vb.memory = 6144
+      vb.cpus = 2
+    end
+    m.vm.provision "shell", inline: PROVISIONING
+    m.vm.provision "shell", inline: <<~SHELL
+      set -e
+      dnf -y -q install dnf-plugins-core
+      dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+      dnf -y -q install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+      systemctl enable --now docker
+      usermod -aG docker rocky
+      # kind (Kubernetes in Docker) e kubectl, per il modulo 20: versioni fissate qui
+      KIND=v0.33.0 KUBECTL=v1.37.0
+      curl -fsSLo /usr/local/bin/kind "https://kind.sigs.k8s.io/dl/$KIND/kind-linux-amd64" && chmod +x /usr/local/bin/kind || echo "ATTENZIONE: kind non scaricato"
+      curl -fsSLo /usr/local/bin/kubectl "https://dl.k8s.io/release/$KUBECTL/bin/linux/amd64/kubectl" && chmod +x /usr/local/bin/kubectl || echo "ATTENZIONE: kubectl non scaricato"
+      # un cluster kind con più nodi vuole più osservatori di file di quanti ne dà Rocky
+      printf '%s\\n' fs.inotify.max_user_watches=524288 fs.inotify.max_user_instances=512 >/etc/sysctl.d/90-kind.conf
+      sysctl -q --system
+    SHELL
+  end
+end

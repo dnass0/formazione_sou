@@ -21,12 +21,13 @@ Una voce di `AAAA-MM.md` con la data di oggi e il tipo «quotidiano» vuol dire 
 
 ## Le aree
 
-Il registro è diviso in due **aree**, e dentro ogni area per argomento:
+Il registro è diviso in tre **aree**, e dentro ogni area per argomento:
 
 | Area | Cosa contiene |
 |---|---|
 | **Linux** | file system, inode e link, dischi, partizioni e LVM, utenti e permessi, pacchetti, documentazione (`man`, `apropos`, `less`), hardware, servizi, rete: il libro, il lab AdminLinux, le esercitazioni, i test |
 | **Scripting** | variabili, virgolette ed espansioni, processi ed esecuzione degli script, testo e byte (`grep`, `awk`, `od`, `printf`…): il lab di scripting |
+| **Reti** | strati e incapsulamento, Ethernet e ARP, IPv4 e sottoreti, instradamento e ICMP, IPv6, TCP e UDP, DHCP, DNS, NAT, i servizi di rete dell'EX200 (SSH, NFS, autofs, chrony, firewalld, nmcli) e gli argomenti della Tappa 2: il lab di reti, il capitolo 16 e i capitoli di rete del libro |
 
 L'area la decide l'**argomento**, non il lab in cui è nato l'errore.
 
@@ -36,9 +37,10 @@ Oltre ai tre ripassi automatici, posso chiederne uno **a richiesta**:
 |---|---|---|
 | «ripasso Linux» | solo l'area Linux: prima gli argomenti scaduti, poi quelli di livello più basso | 8: 4 a crocette, 1 previsione, 3 aperte |
 | «ripasso Scripting» | solo l'area Scripting, con lo stesso criterio | 8: 4 a crocette, 2 previsioni, 2 aperte |
-| «ripasso generale» | entrambe le aree, metà e metà | 10: 5 a crocette, 2 previsioni, 3 aperte |
+| «ripasso Reti» | solo l'area Reti, con lo stesso criterio; una delle previsioni può essere una Previsione del filo o un calcolo di sottorete su una variante nuova | 8: 4 a crocette, 2 previsioni, 2 aperte |
+| «ripasso generale» | tutte le aree, in parti circa uguali | 10: 5 a crocette, 2 previsioni, 3 aperte |
 
-Un ripasso a richiesta non sostituisce il quotidiano. Le domande aperte (cose mai spiegate) restano nei resoconti delle chat, non nel registro. Il lab AdminLinux, quando si farà, va nell'area Linux. Nel diario del mese ogni ripasso indica tipo e area (es. `2026-12-08 — a richiesta, Linux`).
+Un ripasso a richiesta non sostituisce il quotidiano. Le domande aperte (cose mai spiegate) restano nei resoconti delle chat, non nel registro. Il lab AdminLinux, quando si farà, va nell'area Linux. Gli errori del lab di reti vanno nell'area Reti, anche quelli su servizi come SSH o NFS quando riguardano il protocollo; un errore di permessi o di systemd incontrato lì resta nell'area Linux. Nel diario del mese ogni ripasso indica tipo e area (es. `2026-12-08 — a richiesta, Linux`).
 
 ## I tre ripassi
 

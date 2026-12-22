@@ -43,7 +43,7 @@ totale 4
 16925780 -rw-r--r--. 1 dnasso dnasso 26 17 nov 12.27 hl_prova.txt
 ```
 
-Qui il file contiene 26 byte (colonna della dimensione) ma occupa 4 KiB. Il `.` dopo i permessi indica che il file ha un **contesto SELinux**, un'etichetta di sicurezza aggiuntiva (capitolo 24).
+Qui il file contiene 26 byte (colonna della dimensione) ma occupa 4 KiB. Il `.` dopo i permessi indica che il file ha un **contesto SELinux**, un'etichetta di sicurezza aggiuntiva (capitolo 31).
 
 ### 3. L'inode: la scheda del file
 

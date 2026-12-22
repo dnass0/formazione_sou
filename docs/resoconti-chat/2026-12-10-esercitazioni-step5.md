@@ -39,7 +39,7 @@
 - `docs/README.md`: aggiunto il resoconto all'elenco.
 - `docs/ripasso/argomenti.md`: nuova area «Rete»: `ipconfig`, `No route to host` contro `Connection refused`, `--add-service` contro `--add-forward-port`.
 - `docs/libro/16-fondamenti-networking.md`: nuovo capitolo (ip, maschera, TCP, errori di connessione, HTTP e `curl`).
-- `docs/libro/18-firewalld.md`: nuovo capitolo (`enable`/`start`, zone, servizi, runtime e permanente, rifiuto ICMP).
+- `docs/libro/25-firewalld.md`: nuovo capitolo (`enable`/`start`, zone, servizi, runtime e permanente, rifiuto ICMP).
 - `docs/libro/README.md`, `docs/libro/glossario.md`, `docs/glossario/inglese-tecnico-man.md`, PDF rigenerati.
 
 ## Cose che devo fare io

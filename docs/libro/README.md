@@ -31,17 +31,48 @@ Stato: da scrivere · in corso · completo
 | 14 | [Storage: dischi, partizioni, LVM, swap](14-storage-dischi-partizioni-lvm.md) | in corso | Storage locale |
 | 15 | File system e mount: ext4, xfs, vfat, fstab, UUID | da scrivere | File system |
 | 16 | [Fondamenti di networking: TCP/IP, subnetting, DNS, porte, HTTP e curl](16-fondamenti-networking.md) | in corso | Networking |
-| 17 | Networking su RHEL/Rocky: NetworkManager, nmcli, hostname | da scrivere | Networking |
-| 18 | [Firewall: firewalld](18-firewalld.md) | in corso | Networking, Sicurezza |
-| 19 | [SSH e trasferimento sicuro dei file](19-ssh.md) | in corso | Strumenti essenziali, Sicurezza |
-| 20 | NFS e autofs | da scrivere | File system |
-| 21 | Pianificazione: cron, at, timer systemd | da scrivere | Deploy e manutenzione |
-| 22 | Sincronizzazione dell'ora: chrony | da scrivere | Deploy e manutenzione |
-| 23 | Tuning: tuned | da scrivere | Sistema in esecuzione |
-| 24 | SELinux | da scrivere | Sicurezza |
-| 25 | Container con Podman | da scrivere | Container (da verificare sugli obiettivi attuali) |
-| 26 | Git | da scrivere | — (richiesto dall'Academy) |
-| 27 | [Vagrant e Docker](27-vagrant-docker.md) | in corso | — (DevOps Contest) |
+| 17 | Ethernet e ARP: frame, indirizzi MAC, bridge, cache ARP | da scrivere | Networking |
+| 18 | IPv4: indirizzi, sottoreti, ICMP, TTL, instradamento | da scrivere | Networking |
+| 19 | IPv6: indirizzi, link-local, NDP, SLAAC | da scrivere | Networking |
+| 20 | TCP e UDP: porte, connessioni, stati, socket | da scrivere | Networking |
+| 21 | DHCP | da scrivere | Networking |
+| 22 | DNS e risoluzione dei nomi: `dig`, `/etc/hosts`, `nsswitch.conf`, `resolv.conf` | da scrivere | Networking |
+| 23 | NAT: masquerade e inoltro di porte | da scrivere | Networking |
+| 24 | Networking su RHEL/Rocky: NetworkManager, nmcli, hostname | da scrivere | Networking |
+| 25 | [Firewall: firewalld](25-firewalld.md) | in corso | Networking, Sicurezza |
+| 26 | [SSH e trasferimento sicuro dei file](26-ssh.md) | in corso | Strumenti essenziali, Sicurezza |
+| 27 | NFS e autofs | da scrivere | File system |
+| 28 | Sincronizzazione dell'ora: chrony | da scrivere | Deploy e manutenzione |
+| 29 | Pianificazione: cron, at, timer systemd | da scrivere | Deploy e manutenzione |
+| 30 | Tuning: tuned | da scrivere | Sistema in esecuzione |
+| 31 | SELinux | da scrivere | Sicurezza |
+| 32 | Container con Podman | da scrivere | Container (da verificare sugli obiettivi attuali) |
+| 33 | Git | da scrivere | — (richiesto dall'Academy) |
+| 34 | [Vagrant e Docker](34-vagrant-docker.md) | in corso | — (DevOps Contest) |
+
+I capitoli 17-23 seguono la pila dal basso e accompagnano i moduli 02-07 del [lab di reti](../../studio/lezioni/reti/00-percorso.md); i capitoli 24-28 sono i servizi di rete dell'EX200 (moduli 08-09). La numerazione è stata riorganizzata il 18/12/2026: firewalld era il 18, SSH il 19, Vagrant e Docker il 27.
+
+## Parte II – Le reti in profondità
+
+Gli approfondimenti della Tappa 2 del [lab di reti](../../studio/lezioni/reti/00-percorso.md), scritti dopo averli scoperti nei problemi. La numerazione parte da 50 per lasciare spazio alla Parte I.
+
+| # | Capitolo | Stato | Modulo del lab |
+|---|---|---|---|
+| 50 | VLAN, bonding e STP | da scrivere | 10 |
+| 51 | MTU, frammentazione e tunnel (GRE, VXLAN) | da scrivere | 11 |
+| 52 | OSPF | da scrivere | 12 |
+| 53 | BGP | da scrivere | 13 |
+| 54 | nftables e conntrack | da scrivere | 14 |
+| 55 | DNS a fondo: autoritativo, ricorsione, cache, DNSSEC | da scrivere | 15 |
+| 56 | TLS e PKI | da scrivere | 16 |
+| 57 | VPN: WireGuard e IPsec | da scrivere | 17 |
+| 58 | HTTP/1.1, HTTP/2, HTTP/3, proxy e bilanciatori | da scrivere | 18 |
+| 59 | Prestazioni: congestione TCP, tc, netem, QoS | da scrivere | 19 |
+| 60 | Reti dei container e di Kubernetes | da scrivere | 20 |
+| 61 | Reti cloud | da scrivere | 21 |
+| 62 | Sicurezza di rete (DevSecOps) | da scrivere | 22 |
+| 63 | Automazione di rete | da scrivere | 23 |
+| 64 | Osservabilità della rete | da scrivere | 24 |
 
 ## Appendici
 

@@ -8,81 +8,7 @@ aliases:
 
 Il metodo è in [README](README.md). Esiti: ✅ al primo colpo, ◐ giusta dopo uno o più indizi, ❌ risposta chiesta o lasciata. La fonte `lezione` indica un errore registrato durante una lezione, un problema, un esercizio, un test o un'interrogazione.
 
-Il registro è diviso in **aree** (`## Linux`, `### Git
-
-#### `git branch` crea l'etichetta ma non sposta; le modifiche non committate seguono `git switch`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
-- **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione (modifica fatta «su `test1`» rimasta non committata su `master`; capito da solo con `git status` e il log) · 2026-12-22 ✅ quotidiano
-- **Forme usate:** crocette, commit dopo `git branch prova` senza `switch` (2026-12-22)
-
-#### Fast-forward: senza un commit su entrambi i rami non c'è biforcazione, né merge a tre vie, né conflitto
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`) · 2026-12-22 ❌ quotidiano (scelto «commit di merge con due genitori» con commit solo su `test`)
-- **Forme usate:** crocette, due commit su `test` e nessuno su `master` (2026-12-22)
-
-#### `HEAD` è la posizione attuale (il ramo corrente), non la base; marcatori: sopra il ramo corrente, sotto quello unito
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1, D1
-- **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione»; spiegato su richiesta) · 2026-12-22 ✅ quotidiano
-- **Forme usate:** aperta, metà dei marcatori e perché `HEAD` (2026-12-21); crocette, provenienza di `porta=80` con merge da `devel` (2026-12-22)
-
-#### Annullare un merge a metà: `git merge --abort` (non `git reset` da solo, che lascia i marcatori)
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1 D3
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-21 ◐ lezione («`git reset`», senza `--hard`; il comando era nell'output di `git status`) · 2026-12-22 ◐ quotidiano («un branch», «un `restore`»; con la domanda ridotta: marcatori nel file e nel commit; `--abort` con l'indizio sul nome)
-- **Forme usate:** aperta, cambiare idea durante il conflitto (2026-12-21); aperta, stato di `note.txt` dopo `git reset` senza opzioni (2026-12-22)
-
-#### `push --mirror` manda i riferimenti di chi lo lancia: dal clone porta i `refs/remotes/`; sorgente giusta un `clone --mirror`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-21 ❌ lezione (previsto «`devel` arriva come ramo, niente in più»; visto con `git ls-remote`) · 2026-12-22 ❌ quotidiano (scelto «solo `main`, senza traccia di `devel`»)
-- **Forme usate:** previsione, `git push --mirror backup` da `p2` (2026-12-21); crocette, `push --mirror` da un clone normale (2026-12-22)
-
-#### `fetch` va dal remote verso di me e sposta solo i promemoria `origin/…`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D1 · `man git-remote` (`--mirror=fetch`)
-- **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `p2` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati») · 2026-12-22 ✅ quotidiano
-- **Forme usate:** aperta, direzione di `--mirror=fetch`; aperta, commit nuovo sul server senza `fetch` (2026-12-21); crocette, `git fetch origin` dopo un commit del collega (2026-12-22)
-
-#### Specchio: niente di più e niente di meno (rami cancellati e commit fatti solo sullo specchio spariscono)
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D2, D3
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ◐ lezione (ramo cancellato: «rimane», poi con le righe `[deleted]`: cancellato; commit solo sullo specchio: si perde)
-- **Forme usate:** aperta, ramo cancellato sul primo server; aperta, commit fatto solo sul secondo (2026-12-21)
-
-#### Leggere la `SYNOPSIS`: `[ ]` facoltativo, `< >` segnaposto, `( | )` alternative
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (`git remote add` con tutte le opzioni facoltative copiate)
-- **Forme usate:** —
-
-#### Commit che cambiano un file (`git log -- file`) contro commit che lo contengono (fotografia completa)
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-21 ◐ lezione (prima solo i commit di `git log -- file`; con la domanda su `ca2d374`: cinque) · 2026-12-22 ◐ quotidiano (`git log -- a.txt`: «solo l'ultimo»; `git show HEAD:b.txt`: il messaggio `due`; giuste dopo l'indizio)
-- **Forme usate:** aperta, quali commit contengono `credenziali.env` (2026-12-21); previsione, `git log --format=%s -- a.txt` e `git show HEAD:b.txt` (2026-12-22)
-
-#### Riscrivere la storia: `filter-branch --index-filter … --tag-name-filter cat -- --all`, poi `refs/original`, reflog, `gc --prune=now`
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
-- **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando) · 2026-12-22 ✅ quotidiano (ref vecchie e oggetti in `.git`; reflog aggiunto da Claude)
-- **Forme usate:** aperta, perché `git show` stampa ancora la password dopo `filter-branch` (2026-12-22)
-
-#### Hash a catena: il commit dipende da albero e genitore; riscrittura e push forzato
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3, D1–D3
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ◐ lezione (genitore sì, albero no; `pull` di un clone vecchio; `--force` non trovato)
-- **Forme usate:** aperta, perché cambia `ca2d374`; aperta, `pull` del collega; aperta, sostituire la storia su GitHub (2026-12-21)
-
-#### Strategia (`-s`) contro opzione della strategia (`-X`): `-X theirs` vince solo nei conflitti, `-s ours` butta tutto l'altro ramo
-- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P4
-- **Livello:** 0 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-21 ❌ lezione (`-s ort` pensato per dare priorità; «strategia `theirs`»; ramo da unire dimenticato, poi `--into-name`)
-- **Forme usate:** —
-
-## Scripting`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
+Il registro è diviso in **aree** (`## Linux`, `## Scripting`, `## Reti`) e, dentro ogni area, per **argomento** (`###`). L'area dipende dall'argomento, non dal lab in cui è nato l'errore: `/dev/null` incontrato nel lab di scripting sta in Linux.
 
 Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 07/12. Gli altri argomenti entrano man mano.
 
@@ -488,6 +414,80 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Esiti:** 2026-12-17 ◐ lezione («`suspend` le spegne tutte»; stato `suspended` invece di `saved`) · 2026-12-18 ✅ quotidiano
 - **Forme usate:** previsione dei tre comandi e del `vagrant up` dopo (2026-12-17); crocette, stato dopo `vagrant suspend` (2026-12-18)
 
+### Git
+
+#### `git branch` crea l'etichetta ma non sposta; le modifiche non committate seguono `git switch`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione (modifica fatta «su `test1`» rimasta non committata su `master`; capito da solo con `git status` e il log) · 2026-12-22 ✅ quotidiano
+- **Forme usate:** crocette, commit dopo `git branch prova` senza `switch` (2026-12-22)
+
+#### Fast-forward: senza un commit su entrambi i rami non c'è biforcazione, né merge a tre vie, né conflitto
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`) · 2026-12-22 ❌ quotidiano (scelto «commit di merge con due genitori» con commit solo su `test`)
+- **Forme usate:** crocette, due commit su `test` e nessuno su `master` (2026-12-22)
+
+#### `HEAD` è la posizione attuale (il ramo corrente), non la base; marcatori: sopra il ramo corrente, sotto quello unito
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1, D1
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione»; spiegato su richiesta) · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, metà dei marcatori e perché `HEAD` (2026-12-21); crocette, provenienza di `porta=80` con merge da `devel` (2026-12-22)
+
+#### Annullare un merge a metà: `git merge --abort` (non `git reset` da solo, che lascia i marcatori)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1 D3
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ◐ lezione («`git reset`», senza `--hard`; il comando era nell'output di `git status`) · 2026-12-22 ◐ quotidiano («un branch», «un `restore`»; con la domanda ridotta: marcatori nel file e nel commit; `--abort` con l'indizio sul nome)
+- **Forme usate:** aperta, cambiare idea durante il conflitto (2026-12-21); aperta, stato di `note.txt` dopo `git reset` senza opzioni (2026-12-22)
+
+#### `push --mirror` manda i riferimenti di chi lo lancia: dal clone porta i `refs/remotes/`; sorgente giusta un `clone --mirror`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ❌ lezione (previsto «`devel` arriva come ramo, niente in più»; visto con `git ls-remote`) · 2026-12-22 ❌ quotidiano (scelto «solo `main`, senza traccia di `devel`»)
+- **Forme usate:** previsione, `git push --mirror backup` da `p2` (2026-12-21); crocette, `push --mirror` da un clone normale (2026-12-22)
+
+#### `fetch` va dal remote verso di me e sposta solo i promemoria `origin/…`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D1 · `man git-remote` (`--mirror=fetch`)
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione (`--mirror=fetch` pensato da `p2` verso il server) · 2026-12-21 ◐ lezione (`fetch` «cancellerebbe i nuovi dati») · 2026-12-22 ✅ quotidiano
+- **Forme usate:** aperta, direzione di `--mirror=fetch`; aperta, commit nuovo sul server senza `fetch` (2026-12-21); crocette, `git fetch origin` dopo un commit del collega (2026-12-22)
+
+#### Specchio: niente di più e niente di meno (rami cancellati e commit fatti solo sullo specchio spariscono)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2, D2, D3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ lezione (ramo cancellato: «rimane», poi con le righe `[deleted]`: cancellato; commit solo sullo specchio: si perde)
+- **Forme usate:** aperta, ramo cancellato sul primo server; aperta, commit fatto solo sul secondo (2026-12-21)
+
+#### Leggere la `SYNOPSIS`: `[ ]` facoltativo, `< >` segnaposto, `( | )` alternative
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`git remote add` con tutte le opzioni facoltative copiate)
+- **Forme usate:** —
+
+#### Commit che cambiano un file (`git log -- file`) contro commit che lo contengono (fotografia completa)
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
+- **Livello:** 0 · **Prossima:** 2026-12-29
+- **Esiti:** 2026-12-21 ◐ lezione (prima solo i commit di `git log -- file`; con la domanda su `ca2d374`: cinque) · 2026-12-22 ◐ quotidiano (`git log -- a.txt`: «solo l'ultimo»; `git show HEAD:b.txt`: il messaggio `due`; giuste dopo l'indizio)
+- **Forme usate:** aperta, quali commit contengono `credenziali.env` (2026-12-21); previsione, `git log --format=%s -- a.txt` e `git show HEAD:b.txt` (2026-12-22)
+
+#### Riscrivere la storia: `filter-branch --index-filter … --tag-name-filter cat -- --all`, poi `refs/original`, reflog, `gc --prune=now`
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3
+- **Livello:** 1 · **Prossima:** 2027-01-05
+- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando) · 2026-12-22 ✅ quotidiano (ref vecchie e oggetti in `.git`; reflog aggiunto da Claude)
+- **Forme usate:** aperta, perché `git show` stampa ancora la password dopo `filter-branch` (2026-12-22)
+
+#### Hash a catena: il commit dipende da albero e genitore; riscrittura e push forzato
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P3, D1–D3
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ◐ lezione (genitore sì, albero no; `pull` di un clone vecchio; `--force` non trovato)
+- **Forme usate:** aperta, perché cambia `ca2d374`; aperta, `pull` del collega; aperta, sostituire la storia su GitHub (2026-12-21)
+
+#### Strategia (`-s`) contro opzione della strategia (`-X`): `-X theirs` vince solo nei conflitti, `-s ours` butta tutto l'altro ramo
+- **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P4
+- **Livello:** 0 · **Prossima:** 2026-12-28
+- **Esiti:** 2026-12-21 ❌ lezione (`-s ort` pensato per dare priorità; «strategia `theirs`»; ramo da unire dimenticato, poi `--into-name`)
+- **Forme usate:** —
+
 ## Scripting
 
 ### Variabili, virgolette ed espansioni
@@ -713,3 +713,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-14
 - **Esiti:** 2026-12-07 ❌ lezione
 - **Forme usate:** `printf "%s \n" "host: $host" …` e correttore (2026-12-07)
+
+## Reti
+
+Gli argomenti del [lab di reti](../../studio/lezioni/reti/00-percorso.md) e dei capitoli di rete del libro. Entrano man mano, dagli errori nei Diari delle lezioni e dai ripassi.

@@ -51,7 +51,7 @@ Il primo campo, `-rwxr--r--.`, si legge così:
 | 2–4 | `rwx` | permessi del **proprietario** (*user*, `u`) |
 | 5–7 | `r--` | permessi del **gruppo** (*group*, `g`) |
 | 8–10 | `r--` | permessi degli **altri** (*others*, `o`) |
-| 11 | `.` | il file ha un contesto SELinux (capitolo 24); un `+` indicherebbe una ACL |
+| 11 | `.` | il file ha un contesto SELinux (capitolo 31); un `+` indicherebbe una ACL |
 
 Poi: `1` è il numero di hard link (capitolo 04), `dnasso` il proprietario, `foobar` il gruppo.
 

@@ -122,7 +122,7 @@ Ogni voce ha queste parti:
 - **Nome:** «chiavi autorizzate»: *authorize* dal latino *auctor*, «garante», da *augere*, «accrescere»; *key* è germanica.
 - **Cosa indica:** file nella home dell'utente **sul server**: una chiave pubblica per riga, quelle ammesse a entrare come quell'utente. `ssh-copy-id` ci aggiunge la chiave in fondo. `sshd` lo ignora se la home, `~/.ssh` o il file sono scrivibili da altri (`StrictModes`).
 - **Manuale:** `man ssh` › *AUTHENTICATION*, riga 517 (cerca `authorized_keys lists`)
-- **Incontrato:** 14/12/2026, Step 6 delle esercitazioni · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 14/12/2026, Step 6 delle esercitazioni · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 26](26-ssh.md)
 
 **awk**
 
@@ -205,7 +205,7 @@ Ogni voce ha queste parti:
 - **Nome:** inglese, «scatola», dal latino *buxus*, «bosso», il legno con cui si facevano piccoli contenitori; a sua volta dal greco *pýxos*.
 - **Cosa indica:** il disco di una macchina già installata, impacchettato e scaricato una volta in `~/.vagrant.d/boxes`; è lo stampo da cui Vagrant crea le macchine, ognuna con una copia del disco. Nome `organizzazione/nome`.
 - **Manuale:** non c'è una pagina `man`: `vagrant box -h` e developer.hashicorp.com/vagrant/docs/boxes
-- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **brace expansion** (espansione delle graffe)
 
@@ -276,7 +276,7 @@ Ogni voce ha queste parti:
 
 - **Nome:** *cifra* dall'arabo *ṣifr*, «vuoto, zero», attraverso il latino medievale *cifra*: le cifre erano i segni dei numeri, poi i segni di un codice segreto. *Crittografia* dal greco *kryptós*, «nascosto», + *gráphein*, «scrivere».
 - **Cosa indica:** trasformare i dati in modo che siano **illeggibili** senza una **chiave**, e **reversibile** per chi la possiede. Non riduce la dimensione (la compressione sì, ma non protegge niente) e non è un **hash**, che è a senso unico: `/etc/shadow` contiene hash, non password cifrate. SSH cifra la connessione.
-- **Incontrato:** 16/11/2026, test d'ingresso, domande 7 e 8 · [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) · [resoconto 16/11](../resoconti-chat/2026-11-16-test-ingresso-2.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 08](08-utenti-gruppi-password.md) · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 16/11/2026, test d'ingresso, domande 7 e 8 · [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) · [resoconto 16/11](../resoconti-chat/2026-11-16-test-ingresso-2.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 08](08-utenti-gruppi-password.md) · [Capitolo 26](26-ssh.md)
 
 **codice di uscita** (*exit status*)
 
@@ -583,7 +583,7 @@ Ogni voce ha queste parti:
 - **Nome:** *firewall* (muro tagliafuoco) + *d* di *daemon*. *Fire* è germanica, *wall* dal latino *vallum*, «palizzata»; *daemon* dal greco *daímōn*, «spirito»: al MIT chiamarono così i processi che lavorano da soli in sottofondo.
 - **Cosa indica:** servizio che su Rocky decide quali pacchetti in arrivo lasciar passare, organizzato in zone e servizi, con regole runtime e permanenti. Si comanda con `firewall-cmd`. Per ciò che non è permesso risponde con un ICMP di rifiuto, che il client legge come `No route to host`.
 - **Manuale:** `man firewalld` › *DESCRIPTION*, riga 9
-- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **firmware**
 
@@ -715,7 +715,7 @@ Ogni voce ha queste parti:
 
 - **Nome:** *HTTP daemon*, demone HTTP; *daemon* dal greco *daímōn* (vedi firewalld).
 - **Cosa indica:** nome del pacchetto e del servizio di Apache HTTP Server su Rocky (su Debian `apache2`). Serve i file della *DocumentRoot* `/var/www/html`.
-- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 ## I
 
@@ -724,7 +724,7 @@ Ogni voce ha queste parti:
 - **Nome:** *Internet Control Message Protocol*, protocollo dei messaggi di controllo di Internet. *Control* dal latino medievale *contrarotulus*, il registro di riscontro; *message* dal latino *missus*, «mandato» (*mittere*); *Internet* = latino *inter*, «fra», + *net*, «rete» (germanica).
 - **Cosa indica:** messaggi di servizio della rete: lo usa `ping` (echo) e lo usano router e firewall per dire «destinazione irraggiungibile».
 - **Manuale:** `man 7 icmp` › *DESCRIPTION*, riga 6
-- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 16](16-fondamenti-networking.md) · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **id**
 
@@ -779,7 +779,7 @@ Ogni voce ha queste parti:
 - **Nome:** *forward* = inoltrare, mandare avanti (germanica); *port* dal latino *porta*.
 - **Cosa indica:** regola che gira il traffico arrivato su una porta verso un'altra porta o un altro indirizzo. In VirtualBox porta dal Mac a una VM in Rete con NAT; in `firewalld` è `--add-forward-port`, che non serve per aprire un servizio locale.
 - **Manuale:** `man firewall-cmd` › *OPTIONS* › *Policy Options*, riga 442 (cerca `--add-forward-port=port=portid-portid:proto=protocol:toport=portid`)
-- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 **interattiva** (shell)
 
@@ -806,7 +806,7 @@ Ogni voce ha queste parti:
 
 - **Nome:** dallo standard ISO 9660, il formato dei CD, pubblicato dall'*International Organization for Standardization*. L'organizzazione spiega la sigla con il greco *ísos*, «uguale», per non avere una sigla diversa in ogni lingua. *Immagine* dal latino *imago*.
 - **Cosa indica:** un file che contiene l'immagine completa di un CD o DVD, byte per byte. Rocky ne offre tre: *boot* (solo l'installatore, i pacchetti arrivano dalla rete), *minimal* (installatore + pacchetti per un sistema base), *dvd* (repository BaseOS e AppStream completi). L'integrità si verifica con l'impronta SHA-256 del file `CHECKSUM`.
-- **Incontrato:** 01/12/2026, scelta della ISO per la VM dello Step 5 · [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md) · [Capitolo 27](27-vagrant-docker.md)
+- **Incontrato:** 01/12/2026, scelta della ISO per la VM dello Step 5 · [resoconto 01/12](../resoconti-chat/2026-12-01-esercitazioni-step5-7.md) · [Capitolo 34](34-vagrant-docker.md)
 
 ## J
 
@@ -844,7 +844,7 @@ Ogni voce ha queste parti:
 - **Nome:** «host conosciuti»: *known* è germanica, *host* dal latino *hospes*, «chi ospita».
 - **Cosa indica:** file sul **client** con le chiavi pubbliche dei server già visti. Alla prima connessione `ssh` chiede se fidarsi e salva la chiave; se poi cambia, si rifiuta di proseguire.
 - **Manuale:** `man ssh` › *VERIFYING HOST KEYS*, riga 691
-- **Incontrato:** 16/12/2026 · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 16/12/2026 · [Capitolo 26](26-ssh.md)
 
 ## L
 
@@ -880,7 +880,7 @@ Ogni voce ha queste parti:
 - **Nome:** *simbolico* dal greco *sýmbolon*, «segno di riconoscimento» (*syn*, «insieme», + *bállein*, «gettare»): il link è un segno che rimanda a un'altra cosa. *Link* è germanica.
 - **Cosa indica:** un file a sé, con il **suo** inode (tipo `l`), che contiene **solo un percorso**, esattamente come è stato scritto e senza controllare che esista: la sua dimensione è il numero di caratteri del percorso. Il kernel lo risolve a ogni uso; un percorso relativo si risolve rispetto alla **cartella del link**. Se il file a quel percorso sparisce, il link è **pendente** (*dangling*, rosso in `ls`); se ne nasce uno nuovo con lo stesso nome, lo segue. Funziona anche verso altri file system. Si crea con `ln -s`; `readlink -m` mostra dove porta davvero.
 - **Manuale:** `man 7 symlink` › *DESCRIPTION*, riga 7
-- **Incontrato:** 16/11/2026, test d'ingresso, domanda 5 · [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) · [resoconto 16/11](../resoconti-chat/2026-11-16-test-ingresso-2.md) · 17/11 (esercizi 3–4 del capitolo 04) · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · 18/11 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · 17/12 (percorso relativo) · [resoconto 17/12](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 04](04-file-system-inode-link.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 18](18-firewalld.md) · compare anche in: [Lezione 02 di adminLinux](../../studio/lezioni/adminLinux/02-albero-dei-file.md)
+- **Incontrato:** 16/11/2026, test d'ingresso, domanda 5 · [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) · [resoconto 16/11](../resoconti-chat/2026-11-16-test-ingresso-2.md) · 17/11 (esercizi 3–4 del capitolo 04) · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · 18/11 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · 17/12 (percorso relativo) · [resoconto 17/12](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 04](04-file-system-inode-link.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 25](25-firewalld.md) · compare anche in: [Lezione 02 di adminLinux](../../studio/lezioni/adminLinux/02-albero-dei-file.md)
 
 **locale**
 
@@ -1140,7 +1140,7 @@ Ogni voce ha queste parti:
 - **Nome:** *pass phrase*, «frase d'accesso»: come una password, ma può essere una frase intera. *Pass* dal latino *passus*, «passo»; *phrase* dal greco *phrásis*, «modo di dire».
 - **Cosa indica:** cifra la chiave privata SSH sul disco: senza, chi copia il file non lo può usare. Si chiede ogni volta che la chiave serve, a meno che non sia già decifrata in `ssh-agent`.
 - **Manuale:** `man ssh-keygen` › *DESCRIPTION*, riga 44 (cerca `passphrase`)
-- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 26](26-ssh.md)
 
 **passwd** (file, `/etc/passwd`)
 
@@ -1236,7 +1236,7 @@ Ogni voce ha queste parti:
 - **Nome:** inglese, «fornitore» (latino *providere*, «provvedere»).
 - **Cosa indica:** il programma che fa girare davvero le macchine di Vagrant: qui VirtualBox.
 - **Manuale:** non c'è una pagina `man`: developer.hashicorp.com/vagrant/docs/providers
-- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **ps**
 
@@ -1386,7 +1386,7 @@ Ogni voce ha queste parti:
 **SELinux** (contesto)
 
 - **Nome:** *Security-Enhanced Linux*, «Linux con sicurezza rafforzata», sviluppato dalla NSA (2000). *Security* dal latino *securus*; *enhance* dal francese antico *enhaucier*, latino *altus*, «alto». *Contesto* dal latino *contextus*, «intreccio».
-- **Cosa indica:** un sistema di sicurezza aggiuntivo ai permessi, che assegna a ogni file e processo un'**etichetta** (il contesto). Il `.` dopo i permessi in `ls -l` indica che il file ha un contesto SELinux; `stat` lo mostra alla riga `Contesto`. In XFS l'etichetta è un attributo esteso salvato dentro l'inode. `tar` lo salva solo se richiesto. Si studierà nel capitolo 24.
+- **Cosa indica:** un sistema di sicurezza aggiuntivo ai permessi, che assegna a ogni file e processo un'**etichetta** (il contesto). Il `.` dopo i permessi in `ls -l` indica che il file ha un contesto SELinux; `stat` lo mostra alla riga `Contesto`. In XFS l'etichetta è un attributo esteso salvato dentro l'inode. `tar` lo salva solo se richiesto. Si studierà nel capitolo 31.
 - **Manuale:** `man 8 selinux` › *FILE LABELING*, riga 73 (cerca `security context`)
 - **Incontrato:** 17/11/2026, lettura di `ls -l` · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · 18/11 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [Capitolo 04](04-file-system-inode-link.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 05](05-permessi.md)
 
@@ -1505,28 +1505,28 @@ Ogni voce ha queste parti:
 - **Nome:** *Secure SHell*, «shell sicura» (*secure* dal latino *securus*, *se* + *cura*, «senza preoccupazione»). Creato nel 1995 da Tatu Ylönen per sostituire `rsh` e `telnet`, che facevano viaggiare password e comandi in chiaro.
 - **Cosa indica:** il programma e il protocollo per aprire una shell su un'altra macchina attraverso una connessione cifrata. Lo usiamo per leggere il log del lab dal Mac (VM su `127.0.0.1`, porta `2222`).
 - **Manuale:** `man ssh` › *DESCRIPTION*, riga 16
-- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md).
+- **Incontrato:** 27/11/2026, preparazione del log della sessione · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 26](26-ssh.md).
 
 **ssh-agent** e **ssh-add**
 
 - **Nome:** *agent*, «agente» (latino *agens*, «che agisce»): un processo che lavora per conto tuo.
 - **Cosa indica:** `ssh-agent` tiene in **RAM** le chiavi private già decifrate e firma al posto di `ssh`, che lo trova con la variabile `SSH_AUTH_SOCK`. `ssh-add` gli consegna una chiave chiedendo la passphrase una volta; `ssh-add -l` elenca quelle caricate. Al riavvio la RAM si svuota e la passphrase viene chiesta di nuovo.
 - **Manuale:** `man ssh-agent` › *DESCRIPTION*, riga 13; `man ssh-add` › *DESCRIPTION*, riga 13
-- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 26](26-ssh.md)
 
 **ssh-copy-id**
 
 - **Nome:** «copia l'identità SSH»: *id* sta per *identity*, la coppia di chiavi. *Copy* dal latino *copia*; *identity* dal latino *idem*.
 - **Cosa indica:** script che entra nel server con la password e **aggiunge** la chiave pubblica in `~/.ssh/authorized_keys` dell'utente remoto, creando file e cartella con i permessi giusti. `-i` sceglie la chiave.
 - **Manuale:** `man ssh-copy-id` › *DESCRIPTION*, riga 13
-- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 14/12/2026, Step 6 · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 26](26-ssh.md)
 
 **ssh-keygen**
 
 - **Nome:** *SSH key generator*, «generatore di chiavi SSH»; *generator* dal latino *generare*; *key* è germanica.
 - **Cosa indica:** crea una coppia di chiavi: la privata (`~/.ssh/id_rsa`, permessi 600) e la pubblica (`id_rsa.pub`). `-t` sceglie l'algoritmo (`rsa`, `ed25519`…), `-b` i bit.
 - **Manuale:** `man ssh-keygen` › *DESCRIPTION*, riga 44
-- **Incontrato:** 14/12/2026, Step 6 (RSA a 3072 bit) · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 14/12/2026, Step 6 (RSA a 3072 bit) · [resoconto 14/12](../resoconti-chat/2026-12-14-esercitazioni-step6-7.md) · [Capitolo 26](26-ssh.md)
 
 **staging area** (Git)
 
@@ -1561,7 +1561,7 @@ Ogni voce ha queste parti:
 - **Nome:** *strict*, «rigoroso», dal latino *strictus*, «stretto» (*stringere*); *modes*, i permessi (come in *change mode*), dal latino *modus*, «maniera».
 - **Cosa indica:** opzione di `sshd`, attiva di default: rifiuta `authorized_keys` se la home, `~/.ssh` o il file sono scrivibili da altri.
 - **Manuale:** `man sshd_config` › *DESCRIPTION*, riga 1247
-- **Incontrato:** 16/12/2026 · [Capitolo 19](19-ssh.md)
+- **Incontrato:** 16/12/2026 · [Capitolo 26](26-ssh.md)
 
 **stringa** (*string*)
 
@@ -1616,7 +1616,7 @@ Ogni voce ha queste parti:
 - **Nome:** *system control*; *enable* = abilitare, dal latino *habilis*, «adatto»; *start* = avviare (germanica). *System* dal greco *sýstēma*; *control* dal latino medievale *contrarotulus*.
 - **Cosa indica:** `start` avvia un servizio adesso; `enable` crea un link in `multi-user.target.wants/` perché parta a ogni avvio. Una non implica l'altra.
 - **Manuale:** `man systemctl` › *COMMANDS* › *Unit File Commands*, riga 553 (cerca `enable`)
-- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 18](18-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
 
 ## T
 
@@ -1758,7 +1758,7 @@ Ogni voce ha queste parti:
 - **Nome:** *Universally Unique IDentifier*, «identificatore unico universale». *Universal* dal latino *universus*, «volto verso l'uno» (*unus* + *vertere*); *unique* dal latino *unicus*.
 - **Cosa indica:** codice di 128 bit scritto in esadecimale (`12e2dd07-2202-…`), generato perché due oggetti non abbiano mai lo stesso. VirtualBox identifica così le VM (`VBoxManage list vms`); Vagrant lo salva in `.vagrant/`. Lo stesso tipo di codice identifica i file system (`blkid`).
 - **Manuale:** `man uuidgen` › *DESCRIPTION*, riga 9
-- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 ## V
 
@@ -1767,14 +1767,14 @@ Ogni voce ha queste parti:
 - **Nome:** inglese, «vagabondo». Origine incerta: forse dall'anglo-francese *wacrant*, «che vaga» (di origine germanica), accostato poi al latino *vagari*, «vagare».
 - **Cosa indica:** programma (Mitchell Hashimoto, 2010, HashiCorp) che crea e configura macchine virtuali a partire da un file di testo, comandando un provider come VirtualBox.
 - **Manuale:** non c'è una pagina `man`: `vagrant help`
-- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **Vagrantfile**
 
 - **Nome:** il file (*file*, dal latino *filum*, «filo») di Vagrant.
 - **Cosa indica:** programma Ruby che descrive le macchine che devono esistere (box, nome, rete, provisioner). `vagrant status` lo cerca nella cartella corrente e in quelle sopra; le macchine create davvero stanno invece in `.vagrant/`.
 - **Manuale:** non c'è una pagina `man`: developer.hashicorp.com/vagrant/docs/vagrantfile
-- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 27](27-vagrant-docker.md)
+- **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **variabile**
 
@@ -1956,7 +1956,7 @@ Ogni voce ha queste parti:
 - 2026-12-18: recupero dei termini delle sessioni dal 16/11 al 26/11 (e di quelli mancanti dopo): file system e inode (blocco, frammentazione interna, file system, XFS, ext4, superblocco, bitmap, journal, mkfs, inode, link count, directory, voce di directory, shortform, hard link, link simbolico, EXDEV, unlink(), date di un file, relatime, stat, page cache, file carving, magic number, SELinux, montare e punto di montaggio, smontare, fstab, proc, sysfs, du); dischi e avvio (major e minor, esadecimale, device mapper, lsblk, partizione, partizione primaria/estesa/logica, tabella delle partizioni, settore, settore logico e fisico, controller, firmware, LBA, allineamento, MBR, GPT, LVM, extent, swap, BIOS, UEFI, GRUB, initramfs, kernel, ISO); shell e testo (chiamata di sistema, file descriptor, standard input/output/error, redirezione, EOF, espressione regolare, àncora, grep, sed, tar, compressione, man, whatis); pacchetti (pacchetto RPM, repository, dnf, NEVRA ed epoch, metadati, EPEL, transazione, scriptlet, idempotente, shells e shell di login); utenti e password (passwd file e comandi, shadow, hash crittografico, sale, cifratura, login.defs, chage, sudo); Git (Git, repository Git, working tree, staging area, commit, remote e push); rete (indirizzo IP, maschera di rete, socket, ss, UDP, DNS, modello a strati). Link nuovi in apropos, awk, cartella di lavoro, df, dispositivo a blocchi/caratteri, file aperto, KiB/MiB, O_TRUNC, PID, pipe, pseudo-terminale, readlink, sezioni del manuale. Righe Manuale da verificare sulla VM.
 - 2026-12-18: verificate sulla VM le righe Manuale delle voci recuperate (83 righe: pagina, sezione, sottosezione e riga con `MANWIDTH=80`; per GRUB anche `info grub2`).
 - 2026-12-18: revisione delle etimologie di tutte le voci: aggiunte le radici latine e greche attestate che mancavano (circa 90 voci, soprattutto dal 07/12), segnalate le parole germaniche e le origini incerte; corretto *apropos* (latino, non greco) e *Vagrant* (origine incerta); aggiunta la riga Nome a redirezione ambigua, virgolette doppie e singole, `$`.
-- 2026-12-17: aggiunti box, provider, UUID, Vagrant, Vagrantfile (lab track1Vagrant, capitolo 27).
+- 2026-12-17: aggiunti box, provider, UUID, Vagrant, Vagrantfile (lab track1Vagrant, capitolo 27, oggi 34).
 - 2026-12-16: aggiunti authorized_keys, chgrp, chown, find, known_hosts, passphrase, ssh-agent/ssh-add, ssh-copy-id, ssh-keygen, sticky bit, SUID/SGID, StrictModes, umask, usermod -aG (capitoli 05, 19 e §10 del 03); link nuovi in chmod e ssh.
 - 2026-12-16: aggiunta a ogni voce la riga **Manuale** (pagina, sezione, riga con `MANWIDTH=80`), verificata sulla VM; nuove voci dello Step 8: array associativo, background, chiavi di un array, exit, id, interprete errato, kill, let, segnale, SIGUSR1, sleep, test e `[`, time, trap, UID, wait, `$!`.
 - 2026-12-09: aggiunti bash -x, file (comando), PS4, redirezione ambigua; shellcheck completato.

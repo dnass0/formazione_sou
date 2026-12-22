@@ -97,7 +97,7 @@ Un indirizzo IP identifica una macchina; una **porta** (numero da 1 a 65535) ide
 |---|---|---|
 | connessione aperta | qualcuno ascolta sulla porta | il servizio |
 | `Connection refused`, subito | è tornato un **RST** | il kernel della destinazione: il pacchetto è arrivato, ma sulla porta non ascolta nessuno |
-| `No route to host`, subito | è tornato un messaggio **ICMP** «destinazione irraggiungibile» | spesso un **firewall** che rifiuta (capitolo 18); oppure davvero nessuna strada |
+| `No route to host`, subito | è tornato un messaggio **ICMP** «destinazione irraggiungibile» | spesso un **firewall** che rifiuta (capitolo 25); oppure davvero nessuna strada |
 | timeout, dopo molti secondi | non è tornato niente | nessuno: pacchetto scartato in silenzio o perso |
 
 Due casi reali del 10/12/2026:
@@ -283,8 +283,8 @@ Su Debian `/usr/bin/nc` è un link al sistema delle **alternative** (*alternativ
 
 ## Collegamento con l'esame EX200
 
-- *Configure networking and hostname resolution statically or dynamically*: leggere gli indirizzi con `ip` è il primo passo (la configurazione con `nmcli` sarà nel capitolo 17).
-- *Manage basic networking* e *Restrict network access using firewall-cmd/firewall*: distinguere un servizio spento da un firewall che blocca (capitolo 18).
+- *Configure networking and hostname resolution statically or dynamically*: leggere gli indirizzi con `ip` è il primo passo (la configurazione con `nmcli` sarà nel capitolo 24).
+- *Manage basic networking* e *Restrict network access using firewall-cmd/firewall*: distinguere un servizio spento da un firewall che blocca (capitolo 25).
 - `curl` non è un obiettivo in sé, ma all'esame serve per verificare che un servizio web risponda.
 
 ## Esercizi
@@ -313,5 +313,6 @@ Su Debian `/usr/bin/nc` è un link al sistema delle **alternative** (*alternativ
 
 ## Cronologia
 
+- 2026-12-18: aggiornati i rimandi ai capitoli rinumerati (firewalld ora 25, NetworkManager 24) per la riorganizzazione della Parte I.
 - 2026-12-10: paragrafi 7–12 (strati, porte, socket e indirizzo di ascolto, `ss`, porte aperte/chiuse/filtrate, UDP, nomi, `nc`) come introduzione all'esercizio PORTSCANNER.
 - 2026-12-10: capitolo creato durante lo Step 5 delle esercitazioni: `ip address show` letto riga per riga, maschera `/24`, handshake TCP, i tre esiti di una connessione con due casi reali (`ssh` rifiutato sul Mac, `curl` bloccato da `firewalld`), `curl` spiegato passo per passo.
