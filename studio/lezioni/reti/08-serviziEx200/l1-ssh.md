@@ -49,7 +49,7 @@ sudo ./prepara.sh 08 1 && cd palestra/m08/l1
 ```sh
 sudo ss -tlnp | grep sshd
 sudo sshd -T | grep -E '^(port|passwordauthentication|pubkeyauthentication|permitrootlogin) '
-ls /etc/ssh/sshd_config.d/
+sudo ls /etc/ssh/sshd_config.d/
 sudo semanage port -l | grep ssh
 sudo firewall-cmd --get-active-zones
 sudo firewall-cmd --list-all

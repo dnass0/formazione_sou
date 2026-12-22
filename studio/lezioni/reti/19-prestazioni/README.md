@@ -21,7 +21,7 @@ Perché un trasferimento va piano anche se la banda c'è: latenza, perdite, fine
 | [2 — Congestione](l2-congestione.md) | CUBIC e BBR su una linea che perde, il backup che deve stare nella notte, il backup lento | 0-2 | Previsioni, Costruisci, Guasto multiplo | 2 h | — |
 | [3 — Code e priorità](l3-codeEPriorita.md) | La coda che si allunga, la videochiamata davanti al backup con HTB e DSCP, la QoS del collega | 0-2 | Previsioni, Costruisci, Guasto multiplo | 1,5 h | — |
 
-Si lavora nei namespace della VM «reti», con `tc` (netem e HTB), `iperf3`, `ss`, `ping` e nftables per la marcatura. netem è nel pacchetto `kernel-modules-extra`, installato dal provisioning.
+Si lavora nei namespace della VM «reti», con `tc` (netem, `fq` e HTB), `iperf3`, `ss`, `ping` e nftables per la marcatura. netem è nel pacchetto `kernel-modules-extra`, installato dal provisioning.
 
 ## La teoria
 

@@ -18,8 +18,9 @@ cat dati/variante.txt
 > [!info] Le ipotesi di tutta la lezione
 > - Hai fatto la lezione 1 e il modulo 14 (nftables). La rete è la stessa (`cli` – `r` – `srv`); fra `r` e `cli` c'è un collegamento da 10 Mbit/s, che `r` simula sulla sua interfaccia `cli`.
 > - **HTB** (*Hierarchy Token Bucket*, «secchio di gettoni gerarchico»): una coda di `tc` con un albero di **classi**. Ogni classe ha una banda garantita (`rate`) e un tetto (`ceil`); la banda che una classe non usa viene prestata alle altre, prima a quelle con il numero di priorità più basso. Ogni classe foglia ha la sua coda. Le pagine sono `tc-htb(8)` e `tc-u32(8)` (il filtro che sceglie la classe di un pacchetto guardando i suoi byte).
+> - **Burst** («raffica») e **cburst** (la `c` sta per `ceil`): quanti byte una classe può mandare tutti insieme prima di dover aspettare. HTB riempie il secchio di gettoni di ogni classe alla velocità `rate` (e un secondo secchio alla velocità `ceil`); un pacchetto esce solo se ci sono gettoni per i suoi byte, e i gettoni che non entrano nel secchio sono persi. `burst` e `cburst` sono la grandezza dei due secchi. Quando il secchio è vuoto, HTB si fa svegliare da un timer: in una VM il timer può arrivare in ritardo di 10-20 ms, e con i secchi predefiniti (poco più di un pacchetto) la classe non riesce a dare la sua banda. In 20 ms, a 10 Mbit/s, passano 25 KB: per questo qui tutte le classi hanno `burst 32k cburst 32k`.
 > - **DSCP** (*Differentiated Services Code Point*, «punto di codice dei servizi differenziati», RFC 2474): sei bit dell'intestazione IP, nel byte che una volta si chiamava TOS (*Type of Service*), che dicono come trattare un pacchetto. I sei bit sono i più alti del byte; i due più bassi servono ad altro. **EF** (*Expedited Forwarding*, «inoltro accelerato», RFC 3246) vale 46 ed è il valore della voce e del video.
-> - `dati/prova.sh` è la prova del correttore: il backup (otto connessioni TCP da `srv` a `cli`, per 9 secondi) e, nel mezzo, per 5 secondi, due flussi UDP da 2 Mbit/s verso `cli`: la videochiamata sulla porta 5004, che parte senza marcatura, e un flusso sulla porta 5006 già marcato EF da chi lo manda. Stampa i Mbit/s del backup e, per le due porte, le perdite (in pacchetti per mille) e il ritardo sotto cui arriva il 95% dei pacchetti, in millisecondi.
+> - `dati/prova.sh` è la prova del correttore: il backup (otto connessioni TCP da `srv` a `cli`, per 9 secondi) e, nel mezzo, per 5 secondi, due flussi UDP da 2 Mbit/s verso `cli`: la videochiamata sulla porta 5004, che parte senza marcatura, e un flusso sulla porta 5006 già marcato EF da chi lo manda. Stampa i Mbit/s del backup e, per le due porte, le perdite (in pacchetti per mille) e il ritardo sotto cui arriva il 95% dei pacchetti, in millisecondi. Una prova sola, in una VM, può uscire male per caso: il correttore la ripete fino a tre volte e tiene la migliore.
 
 ## La mappa
 
@@ -77,10 +78,11 @@ sudo bash dati/prova.sh                                    # e con una coda per 
 **Compito.** `p1.sh` costruisce da zero la rete della lezione 1, con il prefisso `10.X` della variante, e:
 
 - in `srv`, marca EF i pacchetti UDP verso la porta 5004;
-- in `r`, sull'interfaccia `cli`, un albero HTB con una classe radice da 10 Mbit/s (garantiti e tetto), e sotto di lei una classe per il traffico EF, con 5 Mbit/s garantiti fino a 10 e la priorità sull'altra, e una classe predefinita per tutto il resto, con 5 Mbit/s garantiti fino a 10;
+- in `r`, sull'interfaccia `cli`, un albero HTB con una classe radice da 10 Mbit/s (garantiti e tetto), e sotto di lei una classe per il traffico EF, con 5 Mbit/s garantiti fino a 10 e la priorità sull'altra, e una classe predefinita per tutto il resto, con 5 Mbit/s garantiti fino a 10; tutte e tre con `burst` e `cburst` di 32 KB;
+- sotto la classe predefinita, una coda `fq_codel` al posto di quella che HTB dà da sé;
 - in `r`, il traffico va nella classe EF se il suo DSCP è EF, qualunque sia la porta.
 
-Il correttore controlla il tetto di 10 Mbit/s fra `r` e `cli` e lancia la prova di `dati/prova.sh`: il backup deve fare almeno 5 Mbit/s, e tutti e due i flussi video al massimo 10 pacchetti persi su mille, con il 95% dei pacchetti sotto i 30 ms.
+Il correttore controlla il tetto di 10 Mbit/s fra `r` e `cli` e i burst delle classi, poi lancia la prova di `dati/prova.sh`, fino a tre volte, tenendo la migliore: il backup deve fare almeno 5 Mbit/s, e tutti e due i flussi video al massimo 10 pacchetti persi su mille, con il 95% dei pacchetti sotto i 30 ms.
 
 **Verifica.** `sudo ../../../verifica.sh 19 3 1`
 
@@ -102,13 +104,13 @@ Il video perde ancora, e `tc -s class show` dice che i suoi pacchetti sono nella
 
 </details>
 
-**Dopo.** Cosa succede se un utente marca EF il suo backup? (Per questo i router di confine riscrivono il DSCP di chi arriva da fuori.) Perché la classe EF ha un tetto, se ha già la priorità?
+**Dopo.** Cosa succede se un utente marca EF il suo backup? (Per questo i router di confine riscrivono il DSCP di chi arriva da fuori.) Perché la classe EF ha un tetto, se ha già la priorità? Togli `fq_codel` dalla classe del backup e rifai la prova: `tc -s class show` dice che il collegamento è ancora pieno, ma quanto fa il backup? Dove finiscono gli altri byte?
 
 ---
 
 ## Problema 2 — La QoS del collega
 
-**Situazione.** Accendi la rete del guasto con il comando di `dati/variante.txt`: la QoS di un collega, che doveva fare come la tua del problema 1 (marcatura in `srv`, l'albero HTB in `r`). Le videochiamate gracchiano ancora. Sono cambiate **due** cose.
+**Situazione.** Accendi la rete del guasto con il comando di `dati/variante.txt`: la QoS di un collega, che doveva fare come la tua del problema 1 (marcatura in `srv`; in `r` l'albero HTB, con `burst` e `cburst` di 32 KB in ogni classe e `fq_codel` sotto quella predefinita). Le videochiamate gracchiano ancora. Sono cambiate **due** cose.
 
 > [!info] Il contesto
 > **Lo scenario.** Una QoS si rompe in silenzio: niente errori, solo una classe che non riceve niente o un filtro che non prende niente. I contatori di `tc` e di nftables dicono dove passano davvero i pacchetti.

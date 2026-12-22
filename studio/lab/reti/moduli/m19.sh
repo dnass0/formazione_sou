@@ -59,6 +59,40 @@ except Exception:
     return 0
 }
 
+# I timer di una VM possono arrivare in ritardo di 10-20 ms, a tratti: una misura sola può
+# uscire bassa anche con la configurazione giusta. Per questo ogni misura si ripete fino a
+# tre volte, e conta la migliore (una configurazione sbagliata resta bassa tutte e tre).
+
+# _backup19 SOGLIA: la migliore di tre misure del backup, in Mbit/s; si ferma alla prima
+# che arriva a SOGLIA
+_backup19() {
+    local i v m=0
+    for i in 1 2 3; do
+        v=$(_iperf19 8)
+        ((v > m)) && m=$v
+        ((m >= $1)) && break
+    done
+    echo "$m"
+}
+
+# _confronto19: il backup come lo ha configurato lo studente e, sulla stessa linea e negli
+# stessi secondi, lo stesso backup con CUBIC (iperf3 -C lo chiede solo per la sua
+# connessione). I primi 3 secondi non contano (-O 3): finché non arriva la prima perdita
+# anche CUBIC sale molto, e con lo 0,5% di perdite falsa la misura. Stampa «BACKUP CUBIC»,
+# la migliore di tre misure per ciascuno; si ferma prima se il backup fa già 20 Mbit/s e il
+# triplo di CUBIC
+_confronto19() {
+    local i v c mv=0 mc=0
+    for i in 1 2 3; do
+        c=$(_iperf19 6 -O 3 -C cubic)
+        v=$(_iperf19 6 -O 3)
+        ((c > mc)) && mc=$c
+        ((v > mv)) && mv=$v
+        ((mv >= 20 && mv >= 3 * mc)) && break
+    done
+    echo "$mv $mc"
+}
+
 # ---- Lezione 1: latenza e finestra ----------------------------------------------------
 
 variante_19_1() {
@@ -178,7 +212,9 @@ _guasto_19_2() {
         case $g in
             scala) in_ns cli sysctl -qw net.ipv4.tcp_window_scaling=0 ;;
             buffer) in_ns cli sysctl -qw net.ipv4.tcp_rmem="4096 65536 131072" ;;
-            invio) in_ns srv sysctl -qw net.ipv4.tcp_wmem="4096 16384 131072" ;;
+            # 32 KB e non 128: il kernel supera di qualche volta il limite, e con 128 KB il backup
+            # arriva comunque a 40 Mbit/s (10 con 32 KB)
+            invio) in_ns srv sysctl -qw net.ipv4.tcp_wmem="4096 16384 32768" ;;
             forma) ip netns exec srv tc qdisc replace dev eth0 root tbf rate 8mbit burst 16kb latency 50ms ;;
         esac
     done
@@ -196,15 +232,19 @@ _senza_offload19() {
 
 p_19_2_1() {
     lancia 1 || return
-    local n q v
+    local n q v c
     for n in cli r srv; do esiste_ns "$n" || { boccia "il namespace $n esiste" "non c'è"; return; }; done
     _senza_offload19
     q=$(ip netns exec r tc qdisc show dev cli 2>/dev/null)
     vero "verso cli r ritarda di $RIT" grep -q "delay ${RIT%ms}ms" <<<"$q"
     vero "verso cli r perde il $PERDITE dei pacchetti" grep -q "loss ${PERDITE}" <<<"$q"
     vero "verso cli r limita a 50 Mbit/s" grep -qE "rate 50Mbit" <<<"$q"
-    v=$(_iperf19 10)
-    vero "il backup da srv a cli supera 20 Mbit/s nonostante le perdite ($v Mbit/s)" test "$v" -ge 20
+    vero "srv distanzia i pacchetti con la coda fq su eth0" \
+        bash -c "ip netns exec srv tc qdisc show dev eth0 | grep -qE '^qdisc fq [0-9a-f]+: root'"
+    read -r v c <<<"$(_confronto19)"
+    vero "nonostante le perdite il backup da srv a cli va almeno il triplo di CUBIC ($v Mbit/s contro $c)" \
+        test "$v" -ge $((3 * c))
+    vero "e fa almeno 10 Mbit/s ($v Mbit/s)" test "$v" -ge 10
 }
 
 p_19_2_2() {
@@ -215,8 +255,8 @@ p_19_2_2() {
     esiste_ns srv || return
     vero "il collegamento è ancora quello del kit (50 ms, 100 Mbit/s verso cli)" \
         bash -c "ip netns exec r tc qdisc show dev cli | grep -q 'delay 50ms.*rate 100Mbit'"
-    v=$(_iperf19 10)
-    vero "il backup da srv a cli supera 40 Mbit/s ($v Mbit/s)" test "$v" -ge 40
+    v=$(_backup19 40)
+    vero "il backup da srv a cli arriva a 40 Mbit/s ($v Mbit/s)" test "$v" -ge 40
 }
 
 # ---- Lezione 3: code e priorità ---------------------------------------------------------
@@ -227,17 +267,26 @@ variante_19_3() {
     caso 6; GUASTI3=${g[$C]}
 }
 
+# Le classi HTB hanno burst e cburst di 32 KB. Con quelli predefiniti (1600 byte) una classe
+# da 10 Mbit/s ha bisogno di un timer ogni 1,3 ms: in una VM i timer arrivano tardi anche di
+# 20 ms, la classe non dà la sua banda e la coda si allunga (video fino a 1 s di ritardo).
+# 10 Mbit/s per 20 ms sono 25 KB.
+BU19="burst 32k cburst 32k"
+
 # Il collegamento da 10 Mbit/s fra r e cli, senza priorità: una classe HTB e una coda
 # lunga quanto quella della scheda (mille pacchetti)
 _collegamento19() {
     ip netns exec r tc qdisc replace dev cli root handle 1: htb default 1
-    ip netns exec r tc class add dev cli parent 1: classid 1:1 htb rate 10mbit ceil 10mbit
+    # shellcheck disable=SC2086
+    ip netns exec r tc class add dev cli parent 1: classid 1:1 htb rate 10mbit ceil 10mbit $BU19
 }
 
 # La QoS documentata (problemi 0 e 2), con i guasti dati: srv marca EF la videochiamata
 # (UDP verso la porta 5004); r mette EF nella classe 1:10 (5 Mbit/s garantiti, priorità
 # 0) e il resto nella 1:20 (5 garantiti, priorità 1), tutte e due fino a 10. La priorità
 # di HTB decide solo chi prende la banda avanzata: la garanzia deve bastare da sola.
+# Sotto la 1:20 c'è fq_codel: con la coda di mille pacchetti il collegamento è pieno, ma gli
+# scarti in fondo alla coda lasciano buchi che TCP riempie dopo secondi (backup a 3-4 Mbit/s).
 _qos19() { # [GUASTI]
     local gu=${1:-} dscp=ef tos=0xb8 rate=5mbit ceil=10mbit def=20
     [[ $gu == *marcatura* ]] && dscp=af41
@@ -253,9 +302,11 @@ table inet qos {
 }
 EOF
     ip netns exec r tc qdisc replace dev cli root handle 1: htb default "$def"
-    ip netns exec r tc class add dev cli parent 1: classid 1:1 htb rate 10mbit ceil 10mbit
-    ip netns exec r tc class add dev cli parent 1:1 classid 1:10 htb rate "$rate" ceil "$ceil" prio 0
-    ip netns exec r tc class add dev cli parent 1:1 classid 1:20 htb rate 5mbit ceil 10mbit prio 1
+    # shellcheck disable=SC2086
+    ip netns exec r tc class add dev cli parent 1: classid 1:1 htb rate 10mbit ceil 10mbit $BU19
+    ip netns exec r tc class add dev cli parent 1:1 classid 1:10 htb rate "$rate" ceil "$ceil" prio 0 $BU19
+    ip netns exec r tc class add dev cli parent 1:1 classid 1:20 htb rate 5mbit ceil 10mbit prio 1 $BU19
+    ip netns exec r tc qdisc add dev cli parent 1:20 handle 20: fq_codel
     ip netns exec r tc filter add dev cli parent 1: protocol ip prio 1 u32 match ip tos "$tos" 0xfc flowid 1:10
 }
 
@@ -366,11 +417,22 @@ EOF
     chmod +x dati/prova.sh
 }
 
-# I controlli della videochiamata (problemi 1 e 2)
+# _voto19 «MBIT PERSI5004 P95_5004 PERSI5006 P95_5006»: quante soglie rispetta una prova,
+# da 0 a 4 (le stesse di _controlli_video19)
+_voto19() {
+    awk '{ print ($1 >= 5) + ($2 <= 10) + ($3 <= 30) + ($4 <= 10 && $5 <= 30) }' <<<"$1"
+}
+
+# I controlli della videochiamata (problemi 1 e 2): fino a tre prove, conta la migliore
 _controlli_video19() {
-    local o m p1 r1 p2 r2
-    o=$(_prova19)
-    read -r m p1 r1 p2 r2 <<<"$o"
+    local i o m p1 r1 p2 r2 voto meglio="" max=-1
+    for i in 1 2 3; do
+        o=$(_prova19)
+        voto=$(_voto19 "$o")
+        ((voto > max)) && { max=$voto; meglio=$o; }
+        ((max == 4)) && break
+    done
+    read -r m p1 r1 p2 r2 <<<"$meglio"
     vero "il backup usa ancora il collegamento ($m Mbit/s, almeno 5)" test "${m:-0}" -ge 5
     vero "la videochiamata non perde pacchetti (${p1:-?} per mille, al massimo 10)" test "${p1:-1000}" -le 10
     vero "la videochiamata arriva in fretta (${r1:-?} ms per il 95 per cento, al massimo 30)" \
@@ -385,6 +447,8 @@ p_19_3_1() {
     for n in cli r srv; do esiste_ns "$n" || { boccia "il namespace $n esiste" "non c'è"; return; }; done
     vero "fra r e cli il collegamento è da 10 Mbit/s" \
         bash -c "ip netns exec r tc class show dev cli | grep -q 'ceil 10Mbit'"
+    uguale "ogni classe ha burst e cburst di 32 KB" "" \
+        "$(ip netns exec r tc class show dev cli | grep '^class htb' | grep -v 'burst 32Kb cburst 32Kb' | awk '{ print $3 }' | paste -sd' ' -)"
     _controlli_video19
 }
 

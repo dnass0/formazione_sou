@@ -49,6 +49,7 @@ cat dati/variante.txt
 
 ```sh
 sudo ip netns add v1; sudo ip netns add v2
+for n in v1 v2; do sudo ip netns exec $n sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1; done   # niente IPv6: cattura senza rumore
 sudo ip link add x1 netns v1 type veth peer name x2 netns v2
 sudo ip -n v1 link add link x1 name x1.42 type vlan id 42
 sudo ip -n v1 -d link show x1.42
