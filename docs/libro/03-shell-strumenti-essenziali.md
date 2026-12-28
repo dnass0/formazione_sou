@@ -102,6 +102,16 @@ comando >> file     # equivale a: comando 1>> file
 
 **Importante:** la shell apre (e con `>` svuota) il file **prima** di eseguire il comando. Tienilo a mente per l'esercizio 3.
 
+**Dove può stare la redirezione.** In un comando semplice può stare prima, in mezzo o dopo gli argomenti: la shell toglie dalla riga `>` e **una sola parola** dopo, il nome del file. Tutto il resto è il comando con i suoi argomenti. Queste tre righe sono identiche:
+
+```bash
+echo ciao mondo > f
+echo ciao > f mondo
+> f echo ciao mondo
+```
+
+Il nome del file non chiude il comando: per avviarne un altro serve un separatore (a capo, `;`, `&&`, `||`, `|`, `&`). Perciò `echo ciao > sudo /tmp/pagina.html` non avvia nulla di nuovo: crea nella cartella corrente un file chiamato `sudo`, che contiene `ciao /tmp/pagina.html`.
+
 #### 3.2 Errori su file: `2>`
 
 ```bash
@@ -678,6 +688,7 @@ Obiettivo ufficiale *"Understand and use essential tools"*, in particolare:
 
 ## Cronologia
 
+- 2026-12-24: §3.1, la redirezione può stare ovunque nel comando e prende una sola parola (ripasso quotidiano).
 - 2026-12-17: §8.1, `RS` contro `FS`, `$n` campo e non riga, esempio con `NR`, `NF` e `$2 { print $1 }` (ripasso quotidiano).
 - 2026-12-16: nuovo paragrafo 10, `find` (punti di partenza ed espressione, valutazione da sinistra a destra, `-print` implicita, jolly fra apici, `-a`/`-o` e precedenza, `-size` con unità e arrotondamento, `-ls`/`-delete`/`-exec`, `Permesso negato`, `-xdev` e `/proc`), dagli esercizi 11–15 di `15-soluzioni.pdf` (15/12), con le prove sulla VM.
 - 2026-11-19: nuovo paragrafo 9, `sed` (ciclo su una riga alla volta, stampa automatica e `-n`, sintassi `[indirizzo]comando[argomenti]`, indirizzi per numero e per contenuto, `p`/`d`/`q`/`s`, separatore di `s`, `-i`), con gli errori reali degli esercizi.

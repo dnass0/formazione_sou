@@ -8,6 +8,7 @@ Tutto il materiale prodotto durante lo studio.
 |---|---|
 | [`libro/`](libro/README.md) | Libro di testo: lezioni teoriche per argomento |
 | [`libro/glossario.md`](libro/glossario.md) | Glossario dei termini incontrati, aggiornato a ogni sessione ([PDF](libro/pdf/glossario.pdf)) |
+| [`libro/comandi.md`](libro/comandi.md) | Manuale dei comandi usati finora: a cosa servono, opzioni, esempi, errori da non rifare ([PDF](libro/pdf/comandi.pdf)) |
 | [`resoconti-chat/`](resoconti-chat/) | Resoconto di ogni chat con Claude, in ordine di data (elenco qui sotto): cosa abbiamo fatto, concetti, decisioni, domande aperte |
 | [`resoconti/`](resoconti/) | I miei report settimanali per l'Academy (scritti da me: Claude li rilegge soltanto) |
 | [`ripasso/`](ripasso/README.md) | Ripasso a intervalli: metodo, registro degli argomenti ([argomenti.md](ripasso/argomenti.md)) e diario del mese |
@@ -57,3 +58,6 @@ Fuori da `docs/`:
 | 21/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-21-ripasso.md) |
 | 22/12/2026 | [Collaudi del lab di reti, moduli 19-25: collaudo chiuso](resoconti-chat/2026-12-22-collaudi-lab-reti.md) |
 | 22/12/2026 | [Ripasso quotidiano e settimanale, lab track1Vagrant](resoconti-chat/2026-12-22-ripasso.md) |
+| 24/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-24-ripasso.md) |
+| 28/12/2026 | [Ripasso quotidiano, lab track1Vagrant](resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) |
+| 28/12/2026 | [Creazione del manuale dei comandi](resoconti-chat/2026-12-28-manuale-comandi.md) |

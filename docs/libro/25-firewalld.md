@@ -51,6 +51,8 @@ curl: (7) Failed to connect to 10.0.2.15 port 80 after 2 ms: Could not connect t
 
 La previsione era `Connection refused`: sbagliata, perché il RST lo manda il kernel quando il pacchetto **arriva** a una porta senza nessuno in ascolto. Qui il pacchetto si è fermato al firewall, e in ogni caso Apache era in ascolto.
 
+**Lo stesso rifiuto visto da macOS** (28/12/2026, lab track1Vagrant): il `curl` del Mac stampa `Connection refused`. Da un Mac quel messaggio ha quindi due cause possibili, porta senza nessuno in ascolto o firewall che rifiuta; si distinguono provando da dentro la macchina.
+
 ### 4. Aprire un servizio o inoltrare una porta
 
 Nella sezione *Zone Options* di `man firewall-cmd` ci sono opzioni dal nome simile ma dallo scopo diverso:
@@ -107,5 +109,6 @@ Nella sezione *Zone Options* di `man firewall-cmd` ci sono opzioni dal nome simi
 
 ## Cronologia
 
+- 2026-12-28: §3, il rifiuto visto da macOS.
 - 2026-12-18: rinumerato da capitolo 18 a capitolo 25 (file `18-…md` → `25-…md`) con la riorganizzazione della Parte I per il lab di reti: dopo il 16 vengono i capitoli base della pila, poi i servizi EX200, poi gli altri.
 - 2026-12-10: capitolo creato durante lo Step 5: `enable` contro `start`, zone, servizi, runtime e permanente, rifiuto con ICMP visto da `curl -v`, `--add-service` contro `--add-forward-port`.

@@ -16,8 +16,8 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 | Schema | Area | Volte | Dove |
 |---|---|---|---|
-| Confondere il lavoro della shell con quello del comando (virgolette, espansioni, redirezioni; e al contrario, file argomento «aperti da bash») | Scripting | 6 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`); quotidiano 14/12 (`cat a.txt manca.txt`) |
-| Spazi e caratteri invisibili che cambiano un confronto | Scripting | 2 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`) |
+| Confondere il lavoro della shell con quello del comando (virgolette, espansioni, redirezioni; e al contrario, file argomento «aperti da bash») | Scripting | 7 | test 16/11 D1 (`sort f > f`); 01 P0 D2, D6, D13; quotidiano 10/12 (`tr … < f > f`); quotidiano 14/12 (`cat a.txt manca.txt`); quotidiano 24/12 (`echo ciao > sudo /tmp/pagina.html`) |
+| Spazi e caratteri invisibili che cambiano un confronto | Scripting | 3 | 01 P1 (spazi in testa di `df`, spazio in coda di `printf`); quotidiano 24/12 (di nuovo lo spazio in coda di `printf`) |
 | Simboli o nomi simili confusi (apice/backtick, `b`/`c`, maiuscole, partizione logica/volume logico, ctime/creazione, mtime/creazione, bit/byte, `r`=4/`x`=1, campo/riga in `awk`, `IFS`/`FS`) | Entrambe | 12 | 01 P0 D12, D14; 01 P1 `grep mem`; 01/12 logiche; 16/11 e 03/12 ctime; quotidiano 17/12 (byte, ottale, `$2` come riga); quotidiano 18/12 (`$1` della shell per i campi di `awk`, `IFS` per `FS`) |
 | Collocare un dato nel posto sbagliato (nome nell'inode, percorso del link nella directory, tabella delle partizioni in `fstab` o in `sda1`) | Linux | 5 | 18/11 (due volte); 25/11; 01/12; 03/12 D1 |
 | Hard link tra file system diversi | Linux | 2 | 18/11; 03/12 D2 |
@@ -31,6 +31,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 - **Livello:** 0 · **Prossima:** 2026-12-17
 - **Esiti:** 2026-11-16 ❌ lezione · 2026-12-10 ◐ quotidiano (previsto «tutto in maiuscolo», `tr` che sovrascrive)
 - **Forme usate:** aperta, `sort elenco.txt > elenco.txt` (2026-11-16); previsione, `tr a-z A-Z < nomi.txt > nomi.txt` (2026-12-10)
+
+#### La redirezione prende una sola parola dopo `>`; le altre restano argomenti del comando, ovunque siano
+- **Fonte:** [ripasso 24/12](2026-12.md) D6
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-24 ❌ quotidiano (`echo ciao > sudo /tmp/pagina.html`: `ls` «vuoto», poi `sudo` ✅; contenuto «ciao», `/tmp/pagina.html` pensato come programma da avviare; `echo ciao /etc/hosts` previsto giusto; risposta chiesta) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** previsione, `echo ciao > sudo /tmp/pagina.html`, codice, `ls` e contenuto (2026-12-24); crocette, `echo uno > a.txt due` (2026-12-28)
 
 #### Cosa fa la pipe e cosa conta `cat /etc/passwd | grep bash | wc -l`
 - **Fonte:** [test d'ingresso](../test/2026-11-16-test-ingresso-settimana-6.md) D3
@@ -184,9 +190,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `apropos`: cerca nelle descrizioni, non vede i builtin, con più parole ne basta una
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D7 e P1 · [resoconto 27/11](../resoconti-chat/2026-11-27-lab-scripting-01.md) · [resoconto 07/12](../resoconti-chat/2026-12-07-lab-scripting-01.md)
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-07 ❌ lezione
-- **Forme usate:** ricerca di `export` (2026-11-27), `apropos cpu core | grep cpu` (2026-12-07)
+- **Livello:** 2 · **Prossima:** 2027-01-27
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-07 ❌ lezione · 2026-12-24 ✅ quotidiano · 2026-12-28 ✅ quotidiano
+- **Forme usate:** ricerca di `export` (2026-11-27), `apropos cpu core | grep cpu` (2026-12-07); aperta, risultati di `apropos partition table` e parola presente solo nel testo della pagina (2026-12-24); crocette, pagine con entrambe le parole (`-a`) (2026-12-28)
 
 #### Ricerca in `less` (`/` in avanti, `?` all'indietro, `n`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D24
@@ -328,9 +334,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Firewall che rifiuta: `No route to host`, non `Connection refused`
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 1 · **Prossima:** 2026-12-28
-- **Esiti:** 2026-12-10 ❌ lezione (previsto `Connection refused` con `httpd` in ascolto e `firewalld` di default; vero: `Nessun instradamento per l'host`) · 2026-12-14 ✅ quotidiano
-- **Forme usate:** previsione, `curl http://10.0.2.15` dalla Debian prima di aprire la porta 80 (2026-12-10); crocette, porta 8080 senza processo né regola: il firewall decide prima del socket (2026-12-14)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-10 ❌ lezione (previsto `Connection refused` con `httpd` in ascolto e `firewalld` di default; vero: `Nessun instradamento per l'host`) · 2026-12-14 ✅ quotidiano · 2026-12-28 ❌ lezione (pagina irraggiungibile dal Mac con `httpd` attivo: «`index.html` nella posizione sbagliata?»; dal Mac il rifiuto appare come `Connection refused`)
+- **Forme usate:** previsione, `curl http://10.0.2.15` dalla Debian prima di aprire la porta 80 (2026-12-10); crocette, porta 8080 senza processo né regola: il firewall decide prima del socket (2026-12-14); diagnosi, `curl` dal Mac e da dentro la VM (2026-12-28)
 
 #### VirtualBox: NAT (un router per VM) contro Rete con NAT (router condiviso); inoltro di porta = voce fissa nella tabella NAT
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
@@ -358,9 +364,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `firewalld`: aprire un servizio (`--add-service`) contro inoltrare una porta (`--add-forward-port`)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-10 ❌ lezione (scelto `--add-forward-port` per aprire l'HTTP) · 2026-12-17 ◐ quotidiano (cosa aggiungere giusto; il perché dopo l'indizio sulla 2222 → 22)
-- **Forme usate:** aperta «quale servizio aggiungi e come lo rendi permanente» (2026-12-10); aperta a distanza, perché non `--add-forward-port=port=80…:toport=80` (2026-12-17)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-10 ❌ lezione (scelto `--add-forward-port` per aprire l'HTTP) · 2026-12-17 ◐ quotidiano (cosa aggiungere giusto; il perché dopo l'indizio sulla 2222 → 22) · 2026-12-28 ❌ lezione (`--permanent httpd`, poi `--newservice=httpd`; giusta dopo gli indizi; effetto del solo `--permanent` ✅)
+- **Forme usate:** aperta «quale servizio aggiungi e come lo rendi permanente» (2026-12-10); aperta a distanza, perché non `--add-forward-port=port=80…:toport=80` (2026-12-17); pratica, aprire il web nel provisioner (2026-12-28)
 
 #### `firewall-cmd --list-services` non mostra le porte aperte con `--add-port`
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
@@ -372,47 +378,95 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `systemctl enable` non avvia il servizio (abilitare ≠ avviare)
 - **Fonte:** [resoconto 10/12](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
-- **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-10 ✅ lezione (previsto «inactive») · 2026-12-14 ❌ quotidiano (scelto `active`, `enabled` dopo il solo `enable`) · 2026-12-18 ◐ quotidiano («cambia la porta 80»; boot «controlla i servizi abilitati»; previsti file di configurazione in `.wants/`, sono link simbolici; poi verso invertito: `enable` «crea l'unit file e aggiunge `WantedBy`», invece lo legge e crea il link)
-- **Forme usate:** previsione di `systemctl status` dopo `enable` (2026-12-10); crocette, `is-active` e `is-enabled` dopo il solo `enable` (2026-12-14); aperta, cosa cambia sul disco con `enable` ed esperimento `ls -l multi-user.target.wants/` con `sshd` (2026-12-18)
+- **Livello:** 1 · **Prossima:** 2027-01-07
+- **Esiti:** 2026-12-10 ✅ lezione (previsto «inactive») · 2026-12-14 ❌ quotidiano (scelto `active`, `enabled` dopo il solo `enable`) · 2026-12-18 ◐ quotidiano («cambia la porta 80»; boot «controlla i servizi abilitati»; previsti file di configurazione in `.wants/`, sono link simbolici; poi verso invertito: `enable` «crea l'unit file e aggiunge `WantedBy`», invece lo legge e crea il link) · 2026-12-24 ✅ quotidiano (segnata d per errore di lettura, intendeva b: contata giusta su richiesta)
+- **Forme usate:** previsione di `systemctl status` dopo `enable` (2026-12-10); crocette, `is-active` e `is-enabled` dopo il solo `enable` (2026-12-14); aperta, cosa cambia sul disco con `enable` ed esperimento `ls -l multi-user.target.wants/` con `sshd` (2026-12-18); crocette, `curl` prima e dopo un riavvio con il solo `enable` (2026-12-24)
 
 ### Vagrant
 
+#### `docker run` crea sempre un container nuovo; un container fermo resta e occupa il suo nome (`docker start` per riaccenderlo)
+- **Fonte:** [track1Vagrant 03](../../studio/lezioni/track1Vagrant/03-docker.md), P0
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione (previsti 0 o 1 container invece di 2; con `--name` uguale «riparte il container fermo»)
+- **Forme usate:** previsione, `docker ps -a` dopo `run` e `run --rm`; previsione, `run --name eco` due volte (2026-12-28)
+
+#### `$USER` in uno script lanciato da `root` è `root`, non l'utente della macchina
+- **Fonte:** [track1Vagrant 03](../../studio/lezioni/track1Vagrant/03-docker.md), P1
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione (`usermod -aG docker $USER` nel provisioner, anche dopo la domanda)
+- **Forme usate:** pratica, aggiungere l'utente al gruppo `docker` (2026-12-28)
+
+#### NAT (collegamento), HTTP (protocollo), `httpd` (programma): tre piani diversi
+- **Fonte:** [track1Vagrant 02](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), P1
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione («non avevamo detto che bastava il NAT?» davanti a `localhost:8080/git/`; poi distinto da solo «la scheda di rete» da «il protocollo»)
+- **Forme usate:** discussione sull'indirizzo della pagina (2026-12-28)
+
+#### Il provisioner parte alla creazione della macchina (o su richiesta), non a ogni riavvio
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P3 D7
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione (`reload`: inoltro sì, script no ✅; «magari solo al restart totale della macchina»)
+- **Forme usate:** previsione, `vagrant reload` con inoltro e provisioner nuovi (2026-12-28)
+
+#### Vagrant si ferma al primo passo che fallisce: il rimedio va prima (box), non nel provisioner
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P4 D1–D2
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione (passo del guasto ✅; «installare le Guest Additions in `provision.sh` funzionerebbe»; «lo script non parte perché manca la cartella condivisa»)
+- **Forme usate:** previsione, `destroy` e `up` senza Guest Additions; aperta, dove mettere il rimedio (2026-12-28)
+
+#### Una prova vale solo se dà un risultato diverso quando lo script non funziona (un `echo` finale non basta)
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P3 D9
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ lezione (proposto un `echo` in fondo allo script; previsto che esce anche se la scrittura fallisce ✅; pagina diversa prima e dopo con gli indizi)
+- **Forme usate:** aperta, dimostrare chi ha scritto la pagina; previsione, `echo` dopo una redirezione fallita (2026-12-28)
+
+#### `sudo comando > file`: la redirezione la apre la shell, non `sudo`
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P3
+- **Livello:** 1 · **Prossima:** 2027-01-07
+- **Esiti:** 2026-12-22 ❌ lezione (`sudo echo … >`: permesso negato; poi `> sudo /var/…`, file chiamato `sudo`; previsto giusto che nel provisioner funziona) · 2026-12-24 ✅ quotidiano
+- **Forme usate:** pratica, creare `/var/www/html/index.html` (2026-12-22); crocette, perché `sudo echo … >` dà `Permission denied` (2026-12-24)
+
+#### Servizio acceso senza pagina: `403` da `httpd`, non `Connection refused`
+- **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P3
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-22 ❌ lezione («non risponde, non c'è nessun servizio»; smentito da `curl -I`) · 2026-12-24 ❌ quotidiano (scelto «`httpd` è fermo, risponde il kernel») · 2026-12-28 ❌ quotidiano (servizio fermo: scelto `403`; giusta: `Connection refused`) · 2026-12-28 ❌ lezione (`httpd` non installato per mancanza di rete: previsto `403`)
+- **Forme usate:** previsione, `curl -I` con `httpd` attivo e cartella vuota (2026-12-22); crocette, cosa si conclude da un `403` (2026-12-24); crocette, `curl` dal Mac dopo `systemctl stop httpd` con la pagina sul disco (2026-12-28); aperta, `vagrant up` senza internet: cosa risponde la prova (2026-12-28)
+
 #### Una VM nuova ha solo ciò che sta nella box o nel `Vagrantfile` (il lavoro a mano si perde con `destroy`)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2 D7
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ lezione («non funziona niente, manca la box»; poi anche il ping «no»; giusto dopo lo schema)
-- **Forme usate:** aperta, cosa funziona dopo `destroy` e `up` o sul Mac di un collega (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-22 ❌ lezione («non funziona niente, manca la box»; poi anche il ping «no»; giusto dopo lo schema) · 2026-12-24 ✅ quotidiano · 2026-12-28 ◐ lezione (elenco del lavoro a mano incompleto, completato con la cronologia; al collega con una box impacchettata in casa «non mancherebbe niente»)
+- **Forme usate:** aperta, cosa funziona dopo `destroy` e `up` o sul Mac di un collega (2026-12-22); crocette, indirizzo e `httpd` dopo `destroy` e `up` (2026-12-24); pratica, elencare ciò che il progetto non descrive (2026-12-28)
 
 #### `/vagrant`: il modulo `vboxsf` nel kernel della VM (Guest Additions) e il `mount` fatto da Vagrant sono due passi
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2 D3, D5
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ lezione («andavano avviate, c'entrano kernel e RAM»: i moduli erano già caricati, mancava il `mount`)
-- **Forme usate:** aperta, perché è servito il `reload` (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-07
+- **Esiti:** 2026-12-22 ❌ lezione («andavano avviate, c'entrano kernel e RAM»: i moduli erano già caricati, mancava il `mount`) · 2026-12-24 ✅ quotidiano
+- **Forme usate:** aperta, perché è servito il `reload` (2026-12-22); crocette, `lsmod` mostra `vboxsf` e `findmnt` è vuoto (2026-12-24)
 
 #### `kernel-devel` deve combaciare con `uname -r`: versioni a confronto, si aggiorna il kernel e si riavvia
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2, D4
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ lezione («abbassare la versione del kernel»; poi giusto, e previsto che serve il riavvio)
-- **Forme usate:** confronto fra `uname -r` e `dnf list --showduplicates` (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-07
+- **Esiti:** 2026-12-22 ❌ lezione («abbassare la versione del kernel»; poi giusto, e previsto che serve il riavvio) · 2026-12-24 ✅ quotidiano (riavvio non detto nella prima risposta, domanda letta di fretta; detto dopo l'indizio su `uname -r`: contata giusta su richiesta)
+- **Forme usate:** confronto fra `uname -r` e `dnf list --showduplicates` (2026-12-22); aperta, perché non bastava `kernel-devel` 741 con il kernel 687 in esecuzione e quali passi prima di compilare (2026-12-24)
 
 #### `Vagrantfile`: `=` per assegnare (`box`), niente `=` per un'azione (`network`, `synced_folder`)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ❌ lezione (`config.vm.network = …`: `unexpected label`; corretto da solo)
-- **Forme usate:** pratica (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-22 ❌ lezione (`config.vm.network = …`: `unexpected label`; corretto da solo) · 2026-12-28 ✅ quotidiano (imprecisione: «perché ci sono più argomenti»; conta che è un'azione, non il numero)
+- **Forme usate:** pratica (2026-12-22); trova l'errore, `synced_folder =` (2026-12-28)
 
 #### Architettura: `x86_64`/`amd64` contro `aarch64`/`arm64` (entrambe a 64 bit)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ◐ lezione (scelto l'installatore `arm64`; poi giusto, ma motivato con «64 bit»)
-- **Forme usate:** scelta fra i due installatori delle Guest Additions (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-22 ◐ lezione (scelto l'installatore `arm64`; poi giusto, ma motivato con «64 bit») · 2026-12-24 ◐ quotidiano (serve il chip giusto, il nome è il tipo ✅; 64 bit = «potenza»; con il paragone parole/lingua: 64 bit è la lunghezza, il nome la lingua ✅) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** scelta fra i due installatori delle Guest Additions (2026-12-22); aperta, perché l'installatore `arm64` non va su `x86_64` e cosa dicono «64 bit» e il nome (2026-12-24); crocette, programma `x86_64` in una VM `aarch64` (2026-12-28)
 
 #### La `x` fa partire un programma; ciò che può scrivere dipende dall'utente (`sudo`)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P2
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-22 ◐ lezione («i permessi ci sono, c'è la `x`»; l'installatore si è fermato senza root)
-- **Forme usate:** pratica, `VBoxLinuxAdditions.run` (2026-12-22)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-22 ◐ lezione («i permessi ci sono, c'è la `x`»; l'installatore si è fermato senza root) · 2026-12-28 ✅ quotidiano (anche il codice di uscita diverso da 0)
+- **Forme usate:** pratica, `VBoxLinuxAdditions.run` (2026-12-22); aperta, `installa.sh` lanciato da `rocky` che scrive in `/usr/local` (2026-12-28)
 
 #### `vagrant status` legge il `Vagrantfile` (e `.vagrant/`); `global-status` l'indice in `~/.vagrant.d`
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P0 D2–D3
@@ -440,9 +494,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `vagrant ssh` per entrare (non `login`/`powershell`); il correttore usa `vagrant ssh -c`
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D4–D5
-- **Livello:** 0 · **Prossima:** 2026-12-24
-- **Esiti:** 2026-12-17 ❌ lezione (`vagrant login`, `vagrant powershell`; hostname letto «dai metadati»)
-- **Forme usate:** quale comando; esperimento mentale con `hostnamectl` (2026-12-17)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-17 ❌ lezione (`vagrant login`, `vagrant powershell`; hostname letto «dai metadati») · 2026-12-24 ◐ quotidiano (utente `rocky`, `127.0.0.1`, inoltro 2222 → 22 ✅; chiave SSH ✅ ma «criptata, impostata da noi»; pubblica nella VM e privata sul Mac ✅ dopo gli indizi, perché non detto) · 2026-12-28 ❌ quotidiano (`authorized_keys` creduto cifrato; giusta: contiene chiavi pubbliche, servono solo a verificare)
+- **Forme usate:** quale comando; esperimento mentale con `hostnamectl` (2026-12-17); aperta, utente, indirizzo, porta e chiave usati da `vagrant ssh` (2026-12-24); crocette, un collega copia solo `authorized_keys` (2026-12-28)
 
 #### `halt` (poweroff) / `suspend` (`saved`, RAM su disco, solo questo progetto) / `destroy` (resta la box)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D7
@@ -452,6 +506,12 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 ### Git
 
+#### `git clone` in una directory già piena dà errore: va eseguito solo se manca
+- **Fonte:** [track1Vagrant 02](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), P1
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione («non succede niente», «crea una nuova cartella»; rimedio con il controllo ✅)
+- **Forme usate:** previsione, secondo `vagrant provision` (2026-12-28)
+
 #### `git branch` crea l'etichetta ma non sposta; le modifiche non committate seguono `git switch`
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
 - **Livello:** 1 · **Prossima:** 2027-01-05
@@ -460,9 +520,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Fast-forward: senza un commit su entrambi i rami non c'è biforcazione, né merge a tre vie, né conflitto
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1
-- **Livello:** 0 · **Prossima:** 2026-12-29
-- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`) · 2026-12-22 ❌ quotidiano (scelto «commit di merge con due genitori» con commit solo su `test`)
-- **Forme usate:** crocette, due commit su `test` e nessuno su `master` (2026-12-22)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-21 ❌ lezione (due volte: commit solo su `test1`; poi `git commit` senza modifiche su `master`) · 2026-12-22 ❌ quotidiano (scelto «commit di merge con due genitori» con commit solo su `test`) · 2026-12-28 ◐ quotidiano (caso lineare: nessun conflitto ✅, `master` su `C` ✅; commit di merge nel caso biforcato ✅, ma solo dopo gli indizi sul conflitto)
+- **Forme usate:** crocette, due commit su `test` e nessuno su `master` (2026-12-22); aperta, due grafi a confronto, lineare e biforcato (2026-12-28)
+
+#### Merge a tre vie: riga per riga rispetto alla base; conflitto solo se entrambi i rami cambiano la stessa riga in modo diverso
+- **Fonte:** [ripasso 28/12](2026-12.md) D9
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ◐ quotidiano (rami biforcati = conflitto, anche con file diversi; poi `a.txt` «uno», come se vincesse `test`; `UNO` dopo la tabella, ma «perché è l'ultima modifica»: le date non contano)
+- **Forme usate:** aperta, `D` e `C` su file diversi e tabella base/`master`/`test` (2026-12-28)
 
 #### `HEAD` è la posizione attuale (il ramo corrente), non la base; marcatori: sopra il ramo corrente, sotto quello unito
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1, D1
@@ -530,9 +596,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Chi toglie le virgolette (*quote removal*)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D2
-- **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione
-- **Forme usate:** previsione, `echo \"ciao      mondo\"` (2026-11-27)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-28 ◐ quotidiano (le toglie bash ✅, due argomenti ✅; virgolette con `\` pensate tolte anche loro, giusto dopo l'indizio)
+- **Forme usate:** previsione, `echo \"ciao      mondo\"` (2026-11-27); previsione, `printf '[%s]\n' "ciao   mondo" \"ciao   mondo\"` (2026-12-28)
 
 #### Espansione delle graffe: si combina solo dentro una parola; `{x..y..incr}` con il passo
 - **Fonte:** [Lezione 13](../../studio/lezioni/scripting/13-espansioni.md), P0 D2
@@ -554,15 +620,15 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Assegnazione davanti a un comando (`x=5 cmd`)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D6
-- **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione
-- **Forme usate:** previsione, `x=5 echo "[$x]"`, `x=5 printenv x` (2026-11-27)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-11-27 ❌ lezione · 2026-12-28 ◐ quotidiano (previsto `ciao ` e `[ ]`; poi `[mario]` anche nel terminale; giusto dopo lo schema dell'ambiente e `printenv`)
+- **Forme usate:** previsione, `x=5 echo "[$x]"`, `x=5 printenv x` (2026-11-27); previsione, `nome=mario ./saluta.sh` e poi `echo "[$nome]"`, con `printenv nome` (2026-12-28)
 
 #### Parametri speciali `$0`, `$$`, `$#`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D9
-- **Livello:** 0 · **Prossima:** 2026-12-04
-- **Esiti:** 2026-11-27 ❌ lezione; 2026-12-07 ◐ lezione (P2 D29: `$#` chiamato «parametro posizionale»)
-- **Forme usate:** previsione, `echo $0 $$ $#` (2026-11-27); scomposizione dell'output di `argomenti.sh` (2026-12-07)
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-11-27 ❌ lezione; 2026-12-07 ◐ lezione (P2 D29: `$#` chiamato «parametro posizionale») · 2026-12-28 ◐ quotidiano (`$#` e `$1` ✅; `$0` «info.sh», poi `./info.sh` ✅; `$$` della shell che esegue lo script ✅, ma previsto uguale nei due lanci: due PID diversi visti con `bash -c 'echo $$'`)
+- **Forme usate:** previsione, `echo $0 $$ $#` (2026-11-27); scomposizione dell'output di `argomenti.sh` (2026-12-07); previsione, `./info.sh "mele rosse" pere` lanciato due volte (2026-12-28)
 
 #### Sostituzione di comando `$( )`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D13
@@ -572,9 +638,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Backtick contro apice singolo
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D14
-- **Livello:** 0 · **Prossima:** 2026-12-10
-- **Esiti:** 2026-12-03 ❌ lezione
-- **Forme usate:** previsione, ``echo "$(date +%Y)" e `date +%Y` `` (2026-12-03)
+- **Livello:** 1 · **Prossima:** 2027-01-07
+- **Esiti:** 2026-12-03 ❌ lezione · 2026-12-24 ✅ quotidiano (corretto subito con `"$(date +%Y)"`; stampa e perché detti alla richiesta di completare, senza indizi)
+- **Forme usate:** previsione, ``echo "$(date +%Y)" e `date +%Y` `` (2026-12-03); trova l'errore, `anno='date +%Y'` (2026-12-24)
 
 #### `"$*"` contro `"$@"`
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P2 Dopo D34
@@ -626,6 +692,24 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 ### Comandi, processi ed esecuzione
 
+#### Un'opzione che vuole un valore prende la parola successiva (`--restart`, `-c`, `-h`)
+- **Fonte:** [track1Vagrant 04](../../studio/lezioni/track1Vagrant/04-due-nodi.md), P2 · lezione 03, P3
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione (`--restart ealen/echo-server`; `vagrant ssh -c node2 '…'`; `-h ealen/echo-server`; `-c docker stop eco` senza virgolette)
+- **Forme usate:** pratica (2026-12-28)
+
+#### `if` guarda il codice di uscita di un comando: `if ! grep -q TESTO FILE`, non `[[ $(grep -q …) ]]`
+- **Fonte:** [track1Vagrant 04](../../studio/lezioni/track1Vagrant/04-due-nodi.md), P1
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione (`[[ $(grep -Eq '…') -nq 0 ]]`, senza file; giusto dopo la forma generale)
+- **Forme usate:** pratica, righe in `/etc/hosts` senza doppioni (2026-12-28)
+
+#### Forma dell'`if`: spazi attorno a `[ ]`, `; then`, `fi`; `[ ! -a F ]` è sempre vero, si usa `-d` o `-e`
+- **Fonte:** [track1Vagrant 02](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), P1
+- **Livello:** 0 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-28 ❌ lezione (`if [! -a …] git clone …`; giusto dopo la forma generale)
+- **Forme usate:** pratica, clone solo se la directory manca (2026-12-28)
+
 #### `type`: alias, builtin, programma
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P0 D10
 - **Livello:** 0 · **Prossima:** 2026-12-04
@@ -640,8 +724,8 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### Shebang ed `env`: chi diventa chi (`execve` senza nuovo processo)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D27
-- **Livello:** 2 · **Prossima:** 2027-01-16
-- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ✅ quotidiano · 2026-12-10 ◐ lezione (scritto `#!usr/bin/env bash` nello scanner; capito con la previsione) · 2026-12-17 ✅ quotidiano (`#!/bin/bash4`: `./` errore, `bash s.sh` funziona)
+- **Livello:** 2 · **Prossima:** 2027-01-04
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-10 ✅ quotidiano · 2026-12-10 ◐ lezione (scritto `#!usr/bin/env bash` nello scanner; capito con la previsione) · 2026-12-17 ✅ quotidiano (`#!/bin/bash4`: `./` errore, `bash s.sh` funziona) · 2026-12-28 ◐ lezione (scritto `!#` in `provision.sh`; corretto dopo l'indizio sui primi due byte)
 - **Forme usate:** previsione con `ps -o pid,ppid,args` in `/tmp/p.sh`, con `./` e con `bash` (2026-12-07); crocette, quanti processi con `#!/usr/bin/env bash` (2026-12-10); previsione su `./scanner.sh` con shebang senza `/` (2026-12-10); crocette, shebang con interprete inesistente (2026-12-17)
 
 #### Script senza shebang: `ENOEXEC`, Bash ripiega nel figlio (sottoshell, `$$` del padre); `bash prova` è un processo nuovo
@@ -746,9 +830,9 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 
 #### `printf`: il formato si copia tale e quale (spazio in coda)
 - **Fonte:** [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), P1 D25
-- **Livello:** 0 · **Prossima:** 2026-12-14
-- **Esiti:** 2026-12-07 ❌ lezione
-- **Forme usate:** `printf "%s \n" "host: $host" …` e correttore (2026-12-07)
+- **Livello:** 1 · **Prossima:** 2027-01-11
+- **Esiti:** 2026-12-07 ❌ lezione · 2026-12-24 ◐ quotidiano («diversi» ✅, ma «c'è un a capo»; lo spazio in coda dopo l'indizio) · 2026-12-28 ✅ quotidiano
+- **Forme usate:** `printf "%s \n" "host: $host" …` e correttore (2026-12-07); previsione, `x=$(printf '%s \n' ciao)` e confronto con `ciao` (2026-12-24); previsione, valore fra parentesi quadre e `$?` del confronto con `rocky` (2026-12-28)
 
 ## Reti
 

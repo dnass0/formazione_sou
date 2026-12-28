@@ -103,7 +103,7 @@ Repo GitHub con gli script, versionati con Git; per ogni script un file con la s
 ### DevOps Contest
 Si preparano con il mini lab [track1Vagrant](studio/lezioni/track1Vagrant/00-percorso.md) (lezioni 02 e 05).
 
-- [ ] `devops_everywhere` (semplice): progetto Vagrant con un provisioner a scelta che configura una macchina Linux, portabile con `vagrant up`
+- [x] `devops_everywhere` (semplice, fatto 28/12/2026, da consegnare): progetto Vagrant con un provisioner a scelta che configura una macchina Linux, portabile con `vagrant up`
 - [ ] `ping_pong` (difficile): progetto Vagrant a due nodi con Docker; il container `ealen/echo-server` gira su un nodo alla volta e ogni 60 secondi migra sull'altro
 
 ### Track Extra – Esercizi
@@ -167,7 +167,7 @@ Hypervisor: VirtualBox (già installato sul Mac: Intel x86_64, 16 GB di RAM).
 - [~] **Lab di scripting** ([percorso](studio/lezioni/scripting/00-percorso.md)): lezione 01 ✅, lezione 13 (espansioni e virgolette) in corso
 - [ ] **Lab AdminLinux** ([percorso](studio/lezioni/adminLinux/00-percorso.md)): 15 lezioni di comandi sulla *Admin Guide*, non iniziato
 - [ ] **Lab di reti** ([percorso](studio/lezioni/reti/00-percorso.md)): 25 moduli in due tappe nella VM «reti»; Tappa 1 (moduli 01-09, la pila fino a DNS e NAT e la rete dell'EX200) stimata in 4 giornate prima dell'esame, Tappa 2 dopo l'esame
-- [x] Libro di testo ([`docs/libro/`](docs/libro/README.md)) e glossario, aggiornati a ogni sessione
+- [x] Libro di testo ([`docs/libro/`](docs/libro/README.md)), glossario e [manuale dei comandi](docs/libro/comandi.md) (28/12), aggiornati a ogni sessione
 - [x] Ripasso a intervalli ([`docs/ripasso/`](docs/ripasso/README.md)), attivo dall'08/12
 - [x] Installazione manuale di Arch Linux in VM, BIOS + MBR, in gruppo (30/10 – 02/11)
 - [x] `vimtutor` (04/11)

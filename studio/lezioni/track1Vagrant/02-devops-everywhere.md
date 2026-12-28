@@ -23,8 +23,8 @@ Se preferisci tenere il progetto in un repository tuo (per consegnarlo con un li
 
 | # | Problema | Tipo | Stato |
 |---|---|---|---|
-| 1 | Il progetto | Progetto | — |
-| 2 | Il collaudo | Progetto (lungo) | — |
+| 1 | Il progetto | Progetto | ✅ |
+| 2 | Il collaudo | Progetto (lungo) | ✅ |
 
 ---
 
@@ -82,6 +82,36 @@ Cosa far fare alla macchina lo decidi tu. Una web radio, un gioco nel terminale,
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problemi 1 e 2 — 28/12/2026
+
+Idea: una pagina web per sfogliare il repository `formazione_sou`, con gitweb e `httpd`. Correttore passato per entrambi i problemi, collaudo da zero compreso. Il `README.md` l'ha scritto Claude su richiesta; la riga `Prova:` l'ha fatta semplificare lui («serve per forza il `grep`?»: no, basta `curl -f`). La teoria è nel [Capitolo 34, §13](../../../docs/libro/34-vagrant-docker.md#13-pagine-create-al-momento-cgi-e-gitweb).
+
+Errori e cosa me li ha fatti capire:
+
+- `validate` fallito: la riga del provisioner c'era, il file no.
+- «Non avevamo detto che bastava il NAT?»: confusi collegamento di rete, protocollo e programma; chiarito con il paragone della telefonata.
+- `if` scritto senza spazi attorno alle parentesi, senza `then` e `fi`, con `! -a` (sempre vero): riscritto giusto dopo la forma generale.
+- `404 - No projects found`: errore di Claude, che aveva dato per predefinito il valore commentato in `/etc/gitweb.conf`; quello vero sta nel programma.
+- Pagina ancora vuota con la configurazione giusta: etichetta SELinux sbagliata sul clone, trovata nei registri. Le righe con `sed`, `git clone` e `restorecon` le ha date Claude, le prime due su richiesta.
+
+> **D1.** Come arriva il repository nella VM del revisore?
+> **R.** Prima «nella box», scartata da solo perché andrebbe distribuita ✅; poi durante il provisioner, «dato che non serve prima» ✅.
+
+> **D2.** Quale indirizzo per il clone, SSH o HTTPS?
+> **R.** HTTPS. ✅ Precisato: SSH chiede una chiave anche per un repository pubblico.
+
+> **D3.** Quali impostazioni della lezione 01 si possono togliere?
+> **R.** La cartella condivisa ✅ (va spenta, non solo tolta) e la rete privata ✅.
+
+> **D4.** Dopo l'installazione di gitweb, `/git/` risponde `404`: cosa fare?
+> **R.** `reload` ✅; nello script, gitweb va installato prima di avviare `httpd` ✅.
+
+> **D5.** Cosa succede al secondo `git clone` nella stessa directory?
+> **R.** «Niente, o crea una nuova cartella» ❌: dà errore. Il rimedio, controllare se c'è già, era giusto ✅.
+
+> **D6.** Senza internet, `vagrant up` segnala il guasto? E la prova?
+> **R.** `vagrant up` no ✅, la prova non passa ✅; «dovrebbe dare 403» ❌: manca anche `httpd`, quindi non arriva nessun numero HTTP.
 
 
 ---

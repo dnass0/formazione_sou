@@ -20,9 +20,9 @@ Prima di cominciare spegni le macchine delle lezioni precedenti (`vagrant halt` 
 
 | # | Problema | Tipo | Stato |
 |---|---|---|---|
-| 1 | Due nodi che si vedono | Progetto | — |
-| 2 | `p2.sh` — accendere l'eco sul nodo 2 | Riga | — |
-| 3 | `p3.sh` — spostarlo sul nodo 1 | Riga | — |
+| 1 | Due nodi che si vedono | Progetto | ✅ |
+| 2 | `p2.sh` — accendere l'eco sul nodo 2 | Riga | ✅ |
+| 3 | `p3.sh` — spostarlo sul nodo 1 | Riga | ✅ |
 
 ---
 
@@ -108,6 +108,34 @@ Tutto dal provisioner.
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 1 — 28/12/2026
+
+Struttura a due blocchi `define` trovata da solo. La teoria è nel [Capitolo 34, §16](../../../docs/libro/34-vagrant-docker.md#16-più-macchine-in-un-vagrantfile).
+
+Errori e cosa me li ha fatti capire:
+
+- Un `end` mancante: riconosciuto dal messaggio, come il `fi` dimenticato.
+- `config.vm` dentro i blocchi dei nodi: vale per tutte le macchine; dentro va usato il nome fra le barre.
+- `echo` con `\t` e `\n`: Bash li scrive così come sono.
+- Controllo «solo se manca» scritto con `[[ $(grep -q …) ]]`, senza file e con uno spazio unificatore (Option + spazio): bastava `if ! grep -q`.
+
+> **D1.** Come si entra in `node2`?
+> **R.** `vagrant ssh node2`. ✅
+
+### Problema 2 — 28/12/2026
+
+- `-c` messo prima del nome del nodo, `-h` al posto di `-d`: un'opzione con valore prende la parola dopo.
+- «Non devo scrivere che va avviato `p2.sh`?»: chiarito dove gira (sul Mac) e chi lo lancia.
+
+### Problema 3 — 28/12/2026
+
+Ordine giusto al primo colpo: prima togliere, poi accendere, così non ci sono mai due `eco` insieme.
+
+- `docker stop node2 eco` lanciato sul Mac: Docker sta nelle VM, e `node2` verrebbe letto come nome di un container.
+- Comando dopo `-c` senza virgolette: arriva solo la prima parola.
+
+Restano le domande del «Dopo» dei tre problemi.
 
 
 ---

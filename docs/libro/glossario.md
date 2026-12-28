@@ -230,6 +230,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man bash` › *PARAMETERS* › *Shell Variables*, riga 1035 (cerca `PWD`)
 - **Incontrato:** 27/11/2026, [Lezione 01](../../studio/lezioni/scripting/01-primo-script.md), problema 0 · [resoconto](../resoconti-chat/2026-11-27-lab-scripting-01.md) · 17/11/2026, `/proc/$$/cwd` · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · [Capitolo 03](03-shell-strumenti-essenziali.md)
 
+**CGI** (*Common Gateway Interface*)
+
+- **Nome:** «interfaccia comune di passaggio». *Common* dal latino *communis*; *interface* da *inter* + *facies*, «faccia»; *gateway* è germanica.
+- **Cosa indica:** il modo in cui un server web esegue un programma a ogni richiesta e spedisce al browser ciò che stampa.
+- **Manuale:** non c'è una pagina `man` dedicata; un esempio è `man gitweb`
+- **Incontrato:** 28/12/2026, [Lezione 02 di track1Vagrant](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), problema 1 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
+
 **chage**
 
 - **Nome:** *change age*, «cambia l'età» (della password). *Change* dal latino tardo *cambiare*; *age* dal francese antico *aage*, dal latino *aetas*, «età».
@@ -641,6 +648,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man git` › *DESCRIPTION*, riga 15 (cerca `distributed`)
 - **Incontrato:** 19/11/2026, creazione del repository `formazione_sou` · [resoconto 19/11](../resoconti-chat/2026-11-19-lezione-file-system.md) · 17/12 (permessi conservati da Git) · [resoconto 17/12](../resoconti-chat/2026-12-17-ripasso.md) · [resoconto 17/12, gitPractice](../resoconti-chat/2026-12-17-lab-gitpractice.md) · compare anche in: [Lezione 01 di gitPractice](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md)
 
+**gitweb**
+
+- **Nome:** *Git* + *web*.
+- **Cosa indica:** programma CGI del progetto Git che mostra i repository in pagine web. Cerca i repository nella directory indicata da `$projectroot` in `/etc/gitweb.conf`.
+- **Manuale:** `man gitweb`, `man gitweb.conf`
+- **Incontrato:** 28/12/2026, [Lezione 02 di track1Vagrant](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), problema 1 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
+
 **GPT**
 
 - **Nome:** sigla di *GUID Partition Table*, «tabella delle partizioni a GUID»; GUID = *Globally Unique IDentifier*, «identificatore unico globale» (*globus*, «sfera»; *unicus*; *idem*).
@@ -758,7 +772,7 @@ Ogni voce ha queste parti:
 
 - **Nome:** dal latino *idem*, «lo stesso», + *potens*, «che ha potere»: «che ha lo stesso effetto». Termine coniato dal matematico Benjamin Peirce (1870).
 - **Cosa indica:** un'operazione che, ripetuta più volte, lascia il sistema nello stesso stato di una volta sola. Esempio: lo scriptlet di `dash` aggiunge `/bin/dash` a `/etc/shells` **solo se manca** (`grep -q … || echo … >>`), quindi rilanciarlo non crea righe doppie. È una proprietà chiave degli script di amministrazione e degli strumenti di automazione.
-- **Incontrato:** 26/11/2026, scriptlet di `dash` · [resoconto 26/11, scripting](../resoconti-chat/2026-11-26-lezioni-scripting.md) · [Capitolo 07](07-gestione-pacchetti.md) · compare anche in: [Lezione 07 di scripting](../../studio/lezioni/scripting/07-utenti-permessi.md) · [Lezione 24 di scripting](../../studio/lezioni/scripting/24-progetto-finale-2.md)
+- **Incontrato:** 26/11/2026, scriptlet di `dash` · [resoconto 26/11, scripting](../resoconti-chat/2026-11-26-lezioni-scripting.md) · [Capitolo 07](07-gestione-pacchetti.md) · compare anche in: [Lezione 07 di scripting](../../studio/lezioni/scripting/07-utenti-permessi.md) · [Lezione 24 di scripting](../../studio/lezioni/scripting/24-progetto-finale-2.md) · 28/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 3 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **identificatore** (*identifier*, nel manuale anche *name*)
 
@@ -800,7 +814,7 @@ Ogni voce ha queste parti:
 - **Nome:** *forward* = inoltrare, mandare avanti (germanica); *port* dal latino *porta*.
 - **Cosa indica:** regola che gira il traffico arrivato su una porta verso un'altra porta o un altro indirizzo. In VirtualBox porta dal Mac a una VM in Rete con NAT; in `firewalld` è `--add-forward-port`, che non serve per aprire un servizio locale.
 - **Manuale:** `man firewall-cmd` › *OPTIONS* › *Policy Options*, riga 442 (cerca `--add-forward-port=port=portid-portid:proto=protocol:toport=portid`)
-- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md)
+- **Incontrato:** 10/12/2026, Step 5 delle esercitazioni · [Capitolo 25](25-firewalld.md) · [resoconto](../resoconti-chat/2026-12-10-esercitazioni-step5.md) · 28/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 3 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **interattiva** (shell)
 
@@ -1280,6 +1294,13 @@ Ogni voce ha queste parti:
 - **Manuale:** non c'è una pagina `man`: developer.hashicorp.com/vagrant/docs/providers
 - **Incontrato:** 17/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 0 · [resoconto](../resoconti-chat/2026-12-17-ripasso.md) · [Capitolo 34](34-vagrant-docker.md)
 
+**provisioner** (Vagrant)
+
+- **Nome:** da *to provision*, «rifornire», dal latino *providere*, «provvedere» (*pro*, «avanti» + *videre*, «vedere»).
+- **Cosa indica:** ciò che configura la macchina dopo l'avvio. Quello `shell` copia uno script nella VM e lo lancia come `root`; parte alla creazione della macchina o con `vagrant provision`.
+- **Manuale:** non c'è una pagina `man`: `vagrant provision -h`
+- **Incontrato:** 28/12/2026, [Lezione 01 di track1Vagrant](../../studio/lezioni/track1Vagrant/01-vagrant.md), problema 3 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
+
 **ps**
 
 - **Nome:** *process status*, «stato dei processi»: *processus*, «avanzamento», e *status*, «condizione».
@@ -1382,6 +1403,13 @@ Ogni voce ha queste parti:
 - **Manuale:** `man 7 gitglossary` › *DESCRIPTION*, riga 564 (cerca `A collection of refs`)
 - **Incontrato:** 16/11/2026, nome della cartella del repo · [resoconto 16/11, piano](../resoconti-chat/2026-11-16-organizzazione-piano.md) · 19/11 (`git init`) · [resoconto 19/11](../resoconti-chat/2026-11-19-lezione-file-system.md) · compare anche in: [Lezione 01 di gitPractice](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md)
 
+**restorecon**
+
+- **Nome:** *restore context*, «ripristina il contesto». *Restore* dal latino *restaurare*; *context* da *contextus*, «intreccio».
+- **Cosa indica:** rimette sui file l'etichetta SELinux prevista dalle regole per quel percorso. `-R` vale anche per il contenuto.
+- **Manuale:** `man restorecon`
+- **Incontrato:** 28/12/2026, [Lezione 02 di track1Vagrant](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), problema 1 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
+
 ## S
 
 **sale** (*salt*)
@@ -1430,7 +1458,7 @@ Ogni voce ha queste parti:
 - **Nome:** *Security-Enhanced Linux*, «Linux con sicurezza rafforzata», sviluppato dalla NSA (2000). *Security* dal latino *securus*; *enhance* dal francese antico *enhaucier*, latino *altus*, «alto». *Contesto* dal latino *contextus*, «intreccio».
 - **Cosa indica:** un sistema di sicurezza aggiuntivo ai permessi, che assegna a ogni file e processo un'**etichetta** (il contesto). Il `.` dopo i permessi in `ls -l` indica che il file ha un contesto SELinux; `stat` lo mostra alla riga `Contesto`. In XFS l'etichetta è un attributo esteso salvato dentro l'inode. `tar` lo salva solo se richiesto. Si studierà nel capitolo 31.
 - **Manuale:** `man 8 selinux` › *FILE LABELING*, riga 73 (cerca `security context`)
-- **Incontrato:** 17/11/2026, lettura di `ls -l` · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · 18/11 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [Capitolo 04](04-file-system-inode-link.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 05](05-permessi.md)
+- **Incontrato:** 17/11/2026, lettura di `ls -l` · [resoconto 17/11](../resoconti-chat/2026-11-17-esercizi-cap04.md) · 18/11 · [resoconto 18/11](../resoconti-chat/2026-11-18-file-system-directory.md) · [Capitolo 04](04-file-system-inode-link.md) · [Capitolo 03](03-shell-strumenti-essenziali.md) · [Capitolo 05](05-permessi.md) · 28/12/2026, [Lezione 02 di track1Vagrant](../../studio/lezioni/track1Vagrant/02-devops-everywhere.md), problema 1 · [resoconto](../resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) · [Capitolo 34](34-vagrant-docker.md)
 
 **set** (builtin)
 
@@ -1994,6 +2022,7 @@ Ogni voce ha queste parti:
 
 ## Cronologia
 
+- 2026-12-28: aggiunti CGI, gitweb, provisioner, restorecon (lab track1Vagrant); link nuovi in idempotente e inoltro di porta.
 - 2026-12-18: ordine alfabetico sistemato in tutte le lettere (accenti, maiuscole e simboli ignorati); spostate nella lettera giusta *file* (da E a F) e *od*, *offset*, *ottale* (da P a O).
 - 2026-12-18: recupero dei termini delle sessioni dal 16/11 al 26/11 (e di quelli mancanti dopo): file system e inode (blocco, frammentazione interna, file system, XFS, ext4, superblocco, bitmap, journal, mkfs, inode, link count, directory, voce di directory, shortform, hard link, link simbolico, EXDEV, unlink(), date di un file, relatime, stat, page cache, file carving, magic number, SELinux, montare e punto di montaggio, smontare, fstab, proc, sysfs, du); dischi e avvio (major e minor, esadecimale, device mapper, lsblk, partizione, partizione primaria/estesa/logica, tabella delle partizioni, settore, settore logico e fisico, controller, firmware, LBA, allineamento, MBR, GPT, LVM, extent, swap, BIOS, UEFI, GRUB, initramfs, kernel, ISO); shell e testo (chiamata di sistema, file descriptor, standard input/output/error, redirezione, EOF, espressione regolare, àncora, grep, sed, tar, compressione, man, whatis); pacchetti (pacchetto RPM, repository, dnf, NEVRA ed epoch, metadati, EPEL, transazione, scriptlet, idempotente, shells e shell di login); utenti e password (passwd file e comandi, shadow, hash crittografico, sale, cifratura, login.defs, chage, sudo); Git (Git, repository Git, working tree, staging area, commit, remote e push); rete (indirizzo IP, maschera di rete, socket, ss, UDP, DNS, modello a strati). Link nuovi in apropos, awk, cartella di lavoro, df, dispositivo a blocchi/caratteri, file aperto, KiB/MiB, O_TRUNC, PID, pipe, pseudo-terminale, readlink, sezioni del manuale. Righe Manuale da verificare sulla VM.
 - 2026-12-18: verificate sulla VM le righe Manuale delle voci recuperate (83 righe: pagina, sezione, sottosezione e riga con `MANWIDTH=80`; per GRUB anche `info grub2`).

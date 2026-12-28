@@ -18,7 +18,8 @@ formazione_sou/
 │   ├── README.md          ← indice della documentazione
 │   ├── libro/             ← libro di testo, un capitolo per argomento
 │   │   ├── glossario.md   ← tutti i termini incontrati, aggiornato a ogni sessione
-│   │   └── pdf/           ← PDF del libro e del glossario, con lo script che li genera
+│   │   ├── comandi.md     ← manuale dei comandi usati, con opzioni, esempi ed errori
+│   │   └── pdf/           ← PDF del libro, del glossario e del manuale, con lo script che li genera
 │   ├── ripasso/           ← ripasso a intervalli: metodo, registro degli argomenti, diario del mese
 │   ├── resoconti/         ← i miei report settimanali per l'Academy
 │   ├── resoconti-chat/    ← resoconto di ogni sessione di studio con Claude
@@ -55,6 +56,7 @@ formazione_sou/
 | [`docs/README.md`](docs/README.md) | Indice di tutta la documentazione e cronologia delle sessioni |
 | [`docs/libro/`](docs/libro/README.md) | Lezioni teoriche in stile libro di testo, dal basso livello (kernel, file system, processi) fino ai comandi |
 | [`docs/libro/glossario.md`](docs/libro/glossario.md) | Glossario di tutti i termini incontrati: origine del nome, cosa indica, dove l'ho incontrato ([PDF](docs/libro/pdf/glossario.pdf)) |
+| [`docs/libro/comandi.md`](docs/libro/comandi.md) | Manuale dei comandi usati finora: opzioni in ordine di utilità, esempi eseguiti, errori da non rifare ([PDF](docs/libro/pdf/comandi.pdf)) |
 | [`docs/ripasso/`](docs/ripasso/README.md) | Ripasso a intervalli: registro degli errori per area (Linux, Scripting) e per argomento, con livelli e scadenze |
 | [`docs/resoconti/`](docs/resoconti/) | Report settimanali inviati all'Academy |
 | [`docs/resoconti-chat/`](docs/resoconti-chat/) | Cosa è stato fatto in ogni sessione: concetti, esercizi, errori, cose in sospeso |
@@ -99,7 +101,7 @@ Capitoli già iniziati (l'elenco completo, con lo stato, è in [`docs/libro/READ
 ## Come è prodotto il materiale
 
 - **Scritti da me:** i report settimanali (`docs/resoconti/`), le soluzioni degli esercizi (`esercizi/`), le risposte ai test e la checklist del piano di studio.
-- **Scritti con Claude (Anthropic), usato come professore:** il libro di testo (`docs/libro/`), i resoconti delle sessioni (`docs/resoconti-chat/`), le domande dei test e il glossario.
+- **Scritti con Claude (Anthropic), usato come professore:** il libro di testo (`docs/libro/`), i resoconti delle sessioni (`docs/resoconti-chat/`), le domande dei test, il glossario e il manuale dei comandi.
 
 Claude segue le regole di [`CLAUDE.md`](CLAUDE.md): non risolve gli esercizi al posto mio, dà aiuti graduali (prima il *cosa*, poi un indizio, solo alla fine la spiegazione completa), fa domande per verificare che ho capito e non scrive i report settimanali.
 

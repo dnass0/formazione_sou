@@ -16,10 +16,10 @@ La differenza: qui si lavora **sul Mac**. Vagrant è un programma che gira sul M
 
 | # | Lezione | Il caso pratico | Tipo | Durata | Stato |
 |---|---|---|---|---|---|
-| 01 | [Vagrant](01-vagrant.md) | Una macchina usa e getta, uguale ogni volta | Progetto | 90' | ⏳ |
-| 02 | [`devops_everywhere`](02-devops-everywhere.md) | **Esercizio del contest** | Progetto | libera | — |
-| 03 | [Docker](03-docker.md) | Un'applicazione in una scatola | Progetto, Sulla VM | 60' | — |
-| 04 | [Due nodi](04-due-nodi.md) | Due macchine che si vedono, un container spostato a mano | Progetto, Riga | 60' | — |
+| 01 | [Vagrant](01-vagrant.md) | Una macchina usa e getta, uguale ogni volta | Progetto | 90' | ✅ |
+| 02 | [`devops_everywhere`](02-devops-everywhere.md) | **Esercizio del contest** | Progetto | libera | ✅ |
+| 03 | [Docker](03-docker.md) | Un'applicazione in una scatola | Progetto, Sulla VM | 60' | ✅ |
+| 04 | [Due nodi](04-due-nodi.md) | Due macchine che si vedono, un container spostato a mano | Progetto, Riga | 60' | ✅ |
 | 05 | [`ping_pong`](05-ping-pong.md) | **Esercizio del contest** | Progetto | libera | — |
 
 Stati: ✅ fatto · ⏳ in corso · — da fare. Le lezioni 01, 03 e 04 servono solo ad arrivare preparati alla 02 e alla 05: se una cosa la sai già, passa oltre.

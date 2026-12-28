@@ -9,6 +9,8 @@ Il libro raccoglie **tutto** quello che abbiamo trattato: le lezioni, le spiegaz
 
 **Glossario:** [`glossario.md`](glossario.md) ([PDF](pdf/glossario.pdf)), tutti i termini incontrati nelle sessioni, con il nome, cosa indicano e dove li abbiamo visti. Si aggiorna a ogni sessione e il PDF si rigenera con lo stesso script. Per l'inglese delle pagine `man` c'è anche il [glossario dell'inglese tecnico](../glossario/inglese-tecnico-man.md).
 
+**Manuale dei comandi:** [`comandi.md`](comandi.md) ([PDF](pdf/comandi.pdf)), tutti i comandi usati finora: forma, opzioni in ordine di utilità, esempi eseguiti, errori da non rifare e riga del `man`. Si consulta per obiettivo («Cosa voglio fare») o per nome (indice alfabetico). Si aggiorna a ogni sessione; per rigenerare solo questo PDF: `sh docs/libro/pdf/genera-pdf.sh comandi`.
+
 Stato: da scrivere · in corso · completo
 
 ## Parte I – Track 1: Linux System Administration & Networking

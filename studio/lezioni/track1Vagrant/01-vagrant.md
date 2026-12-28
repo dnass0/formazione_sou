@@ -22,8 +22,8 @@ Lezione **Progetto**: tutto si fa sul Mac, nella cartella `palestra/l01`.
 | 0 | Previsioni — cosa fa `vagrant up` | Previsioni | ✅ |
 | 1 | La prima macchina | Progetto | ✅ |
 | 2 | Un indirizzo e una cartella in comune | Progetto | ✅ |
-| 3 | Il provisioner | Progetto | — |
-| 4 | Da zero | Progetto (lungo) | — |
+| 3 | Il provisioner | Progetto | ✅ |
+| 4 | Da zero | Progetto (lungo) | ✅ |
 
 ---
 
@@ -155,7 +155,7 @@ Poi entraci, guardati intorno ed esci.
 > Che cosa serve, dentro una macchina Linux, perché una porta 80 risponda con una pagina? Quali pacchetti conosci che lo fanno, e dove tengono la pagina?
 
 > [!question]- Indizio 2
-> Nel `Vagrantfile` di partenza cerca `provision` e `forwarded_port`. Lo script del provisioner gira senza terminale: un comando che chiede «Sei sicuro? [y/N]» resta lì ad aspettare. Come rispondi di sì in anticipo al gestore di pacchetti?
+> Nel `Vagrantfile` di partenza cerca `provision` e `forwarded_port`. Lo script del provisioner gira senza terminale: un comando che chiede «Sei sicuro? [y/N]» non riceve nessuna risposta e rinuncia. Come rispondi di sì in anticipo al gestore di pacchetti?
 
 > [!question]- Indizio 3
 > La pagina risponde da dentro la VM (`curl localhost`) ma non dal Mac? Fra la VM e il Mac c'è qualcosa che filtra le porte in ingresso: su Rocky è attivo, su Debian e Ubuntu di solito no.
@@ -269,6 +269,76 @@ Errori e cosa me li ha fatti capire:
 
 > **D7.** Cosa resta dopo `vagrant destroy` e `vagrant up`, o sul Mac di un collega?
 > **R.** «Niente, manca la box» ❌; con lo schema box + `Vagrantfile`: kernel, strumenti e `/vagrant` no ✅, ping «no», poi sì. ◐ Il difetto della soluzione: le Guest Additions non sono descritte da nessuna parte.
+
+### Problema 3 — 22 e 28/12/2026
+
+Passi provati a mano nella VM, prima di scrivere lo script: `httpd` installato, avviato e abilitato; pagina creata con `sudo vim`; risponde dalla VM e dal Mac. In questa box `firewalld` non è installato. Il 28/12: script in un file a parte, provisioner e inoltro nel `Vagrantfile`; correttore 9/9. La teoria è nel [Capitolo 34](../../../docs/libro/34-vagrant-docker.md#11-il-provisioner-e-linoltro-di-porta).
+
+Errori e cosa me li ha fatti capire:
+
+- «http» per il server web: HTTP è il protocollo, `httpd` il programma.
+- `active` proposto come comando: è lo stato; `start` trovato in `systemctl --help`.
+- `sudo echo … > /var/www/html/index.html`: permesso negato, perché il file lo apre la shell. Poi `> sudo /var/…`, che ha creato nella home un file chiamato `sudo`.
+- Prima riga dello script scritta `!#` invece di `#!` (28/12): corretta dopo aver ragionato sui primi due byte che legge il kernel. Lo script sarebbe andato avanti lo stesso, con un errore in mezzo.
+- `path` del provisioner con un nome di file diverso da quello vero: trovato confrontando l'errore di `vagrant validate` con `ls`.
+
+> **D1.** Con `httpd` acceso e nessuna pagina, `curl` riceve una risposta?
+> **R.** «No, non c'è nessun servizio». ❌ Provando: `403 Forbidden`, che è una risposta di `httpd`.
+
+> **D2.** Nel provisioner `echo … > /var/www/html/index.html` funziona?
+> **R.** Sì, «perché siamo root». ✅
+
+> **D3.** Su una macchina appena creata, cosa succede quando il provisioner arriva a `dnf install httpd`?
+> **R.** «Si blocca, perché chiede la `y` per confermare». ✅ Precisato (28/12): non resta in attesa; l'input è vuoto, `dnf` lo prende per un no e annulla l'installazione.
+
+> **D4.** Cosa cambia se lo script viene lanciato una seconda volta?
+> **R.** Il sistema resta uguale, a meno che non ci sia una versione nuova di `httpd`: in quel caso `dnf` aggiorna. ✅ Verificato nella VM con `--assumeno`.
+
+> **D5.** Un `if` che salta lo script quando `httpd` è attivo e la pagina esiste: se domani cambi il testo della pagina nello script, cosa si vede?
+> **R.** Il testo vecchio, perché lo script non parte. ✅ L'`if` era una sua proposta: qui i comandi sono già idempotenti e non serve.
+
+> **D6.** Che strada fa una richiesta a `http://localhost:8080/`?
+> **R.** Dalla 8080 del Mac alla 80 della VM ✅, attraverso la scheda NAT ✅ (detta in un secondo momento).
+
+> **D7.** Con il solo `vagrant reload`, quali novità vengono applicate?
+> **R.** L'inoltro sì, lo script no ✅; «magari solo al restart totale della macchina»: precisato, conta la creazione, `reload` è già un riavvio totale. ◐
+
+> **D8.** Dopo il `reload`, chi ha scritto la pagina che risponde?
+> **R.** «Io a mano, non lo script»: lo dice la riga `Machine already provisioned`. ✅
+
+> **D9.** Nella VM la pagina c'è già: come dimostri che la scrive lo script?
+> **R.** «Un `echo` alla fine con scritto che il file è creato» ❌: su un esempio con il percorso sbagliato ha previsto che il messaggio esce lo stesso ✅, e ha proposto un `if` sul codice di uscita ✅. La prova dall'esterno (pagina diversa prima e dopo) è arrivata con gli indizi. ◐
+
+> **D10.** Con `>>` al posto di `>` e tre `vagrant provision`, cosa contiene la pagina, e il correttore se ne accorge?
+> **R.** Il correttore no, perché `palestra` c'è sempre ✅; tre righe: sono quattro, una c'era già. ◐
+
+### Problema 4 — 28/12/2026
+
+Box cambiata in `bento/rockylinux-9`, script completato; correttore 16/16 con distruzione, ricreazione e riavvio. La teoria è nel [Capitolo 34, §12](../../../docs/libro/34-vagrant-docker.md#12-rendere-portabile-una-macchina).
+
+Errori e cosa me li ha fatti capire:
+
+- Elenco del lavoro fatto a mano: prima solo i quattro pacchetti; ricostruiti con la cronologia della VM e del Mac il `mount` della ISO, l'installatore e `vagrant upload`.
+- «Senza cartella condivisa non può lanciare lo script, a meno di scriverlo nel `Vagrantfile`»: lo script arriva via SSH, non da `/vagrant`; non parte perché Vagrant si ferma al passo prima.
+- Box impacchettata dalla propria VM: «al collega non mancherebbe niente». Con l'esempio di `mia-rocky` ha visto che gli mancherebbe la box.
+- «Funziona tutto» dopo `vagrant up` senza errori: `/vagrant` sì, la pagina dal Mac no. La box nuova ha `firewalld` attivo.
+- «`index.html` nella posizione sbagliata?»: escluso con `curl` da dentro la VM, che riceveva la pagina.
+- Regola del firewall: prima senza azione e con il nome del programma (`httpd`), poi con un'azione che crea un servizio nuovo; giusta dopo l'aiuto di `firewall-cmd`.
+
+> **D1.** Con il progetto del problema 3, a che passo si ferma `vagrant up` su una macchina nuova?
+> **R.** Al montaggio delle cartelle condivise. ✅
+
+> **D2.** Installare le Guest Additions in `provision.sh` funzionerebbe?
+> **R.** «Sì» ❌: il provisioner parte dopo il passo che fallisce. La proposta di agire sulla box, invece, era giusta ✅.
+
+> **D3.** Cambiata la box nel `Vagrantfile`, basta `vagrant reload`?
+> **R.** «Sì», poi si è corretto da solo: serve `destroy`. ✅
+
+> **D4.** Una regola solo `--permanent` rende subito raggiungibile la pagina?
+> **R.** No, serve una riga che la renda effettiva senza aspettare il riavvio. ✅
+
+> **D5.** Perché il secondo `vagrant up` da zero è più veloce?
+> **R.** È rimasta la box, nella cartella generale delle box. ✅ (`~/.vagrant.d/boxes`, una per utente)
 
 
 ---

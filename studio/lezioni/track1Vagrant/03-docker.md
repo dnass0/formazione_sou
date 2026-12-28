@@ -19,10 +19,10 @@ Docker non gira sul Mac in questo lab: lo installi **dentro** una macchina di Va
 
 | # | Problema | Tipo | Stato |
 |---|---|---|---|
-| 1 | Docker nella macchina | Progetto | — |
-| 0 | Previsioni — cosa fa `docker run` | Previsioni, Sulla VM | — |
-| 2 | L'eco | Progetto | — |
-| 3 | Chi lo riaccende? | Progetto | — |
+| 1 | Docker nella macchina | Progetto | ✅ |
+| 0 | Previsioni — cosa fa `docker run` | Previsioni, Sulla VM | ✅ |
+| 2 | L'eco | Progetto | ✅ |
+| 3 | Chi lo riaccende? | Progetto | ✅ |
 
 Il problema 0 viene dopo l'1: servono una macchina con Docker per lanciare le righe.
 
@@ -154,6 +154,59 @@ docker ps -a
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 1 — 28/12/2026
+
+Docker Engine installato dal provisioner con il repository di Docker per Rocky; correttore 7/7. La teoria è nel [Capitolo 34, §14](../../../docs/libro/34-vagrant-docker.md#14-docker-engine).
+
+Errori e cosa me li ha fatti capire:
+
+- Claude aveva detto che Rocky non è nell'elenco della documentazione: corretto dall'utente, la pagina c'è.
+- Installazione dei pacchetti senza la risposta automatica: vista confrontandola con la prima riga.
+- `$USER` nello script: lì è l'utente che lancia, cioè `root`, non `vagrant`.
+- Regola del firewall per `docker`: tolta, il comando parla con il servizio attraverso un socket locale, non dalla rete.
+- `NO la macchina default è accesa` letto come «la macchina è accesa»: interrotto `vagrant up` e spenta la macchina. Il testo dice ciò che il correttore vuole trovare, il `NO` che non è così.
+
+### Problema 0 — 28/12/2026
+
+> **D1.** Dopo un `docker run hello-world`, cosa mostrano `docker ps` e `docker ps -a`?
+> **R.** Il primo niente, il secondo il container `Exited`. ✅
+
+> **D2.** Altri due lanci, uno con `--rm`: quanti container in `docker ps -a`?
+> **R.** «0 se riutilizza quello di prima, 1 se non lo riusa» ❌: sono 2, `run` ne crea sempre uno nuovo e `--rm` cancella solo il proprio.
+
+> **D3.** Due volte `docker run --name eco`, con il primo container fermo?
+> **R.** «Riparte il container fermo» ❌: errore, il nome è occupato.
+
+### Problema 2 — 28/12/2026
+
+Correttore 4/4. Errori e cosa me li ha fatti capire:
+
+- Porta del server cercata in `docker run --help`: lì ci sono le opzioni, la porta la dice la pagina dell'immagine.
+- `-h` per il nome del container: è l'hostname visto da dentro.
+- Nome dell'immagine usato come nome del container; poi forma giusta, con nome e porta diversi da quelli del compito.
+
+> **D1.** Quale `hostname` mostra la pagina?
+> **R.** `192.168.56.20` ✅: è l'indirizzo chiesto dal browser. Il nome del container sta sotto `environment`.
+
+> **D2.** Che cos'è il codice sotto `environment`?
+> **R.** L'ID del container. ✅
+
+### Problema 3 — 28/12/2026
+
+Correttore 5/5. Regola scelta: `always`.
+
+- Valore `yes` per la regola di riavvio: non esiste, scelto dopo la tabella dei quattro valori.
+- `--restart` senza valore: Docker ha preso il nome dell'immagine come valore e ha detto che mancava l'immagine.
+
+> **D1.** Dopo `vagrant reload` il container risponde ancora?
+> **R.** No ✅, «perché è un comando e va riavviato» ❌: il container esiste ancora, ma la sua regola è `no`.
+
+> **D2.** Un valore scritto male nella regola viene salvato? (domanda sua)
+> **R.** No: `dockerd` lo rifiuta ed elenca i quattro validi. Provato con `alwais`.
+
+> **D3.** Quale regola per il ping pong?
+> **R.** Non `always`: al riavvio partirebbero tutti e due, e il momento lo vogliamo decidere noi. ✅
 
 
 ---
