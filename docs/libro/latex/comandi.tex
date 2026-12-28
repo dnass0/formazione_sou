@@ -346,7 +346,7 @@ Righe pronte da adattare: cambia nomi, percorsi e numeri. La terza colonna porta
 \textbf{Shell e script}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2486}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4698}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2493}}|}
+\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3592}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3592}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2493}}|}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \rule{0pt}{2.9ex}\mbox{\textbf{Voglio\ldots{}}}\rule[-1.1ex]{0pt}{0pt}
@@ -365,6 +365,7 @@ Righe pronte da adattare: cambia nomi, percorsi e numeri. La terza colonna porta
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax eseguire B solo se A riesce & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\mbox{\texttt{A\ \&\&\ B}}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[collegare-i-comandi]{Collegare i comandi} (p.~\pageref{collegare-i-comandi}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax mettere l\textquotesingle output di un comando in una variabile & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{righe=\$(wc\ -l\ \textless{}\ file)}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[variabili]{Variabili} (p.~\pageref{variabili}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax ripetere qualcosa dieci volte & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{for\ i\ in\ \$(seq\ 1\ 10);\ do\ echo\ "\$i";\ done} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[for]{for} (p.~\pageref{for}) \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax aggiungere una riga a un file solo se manca & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{if\ !\ grep\ -q\ \textquotesingle{}testo\textquotesingle{}\ file;\ then\ echo\ \textquotesingle{}riga\textquotesingle{}\ \textgreater{}\textgreater{}\ file;\ fi} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[if]{if} (p.~\pageref{if}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax fermare lo script al primo errore & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\mbox{\texttt{set\ -e}}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[set]{set} (p.~\pageref{set}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax vedere cosa esegue uno script, passo per passo & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{bash\ -x\ script.sh}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[bash]{bash} (p.~\pageref{bash}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax trovare gli errori di uno script senza lanciarlo & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{shellcheck\ script.sh}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[shellcheck]{shellcheck} (p.~\pageref{shellcheck}) \\ \hline
@@ -486,7 +487,7 @@ Righe pronte da adattare: cambia nomi, percorsi e numeri. La terza colonna porta
 \textbf{Git, Vagrant e Docker}
 
 {\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3081}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3433}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3164}}|}
+\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1700}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4813}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3164}}|}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \rule{0pt}{2.9ex}\mbox{\textbf{Voglio\ldots{}}}\rule[-1.1ex]{0pt}{0pt}
@@ -508,6 +509,7 @@ Righe pronte da adattare: cambia nomi, percorsi e numeri. La terza colonna porta
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax smettere di seguire un file, tenendolo sul disco & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{git\ rm\ -\/-cached\ file}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[git-rm]{git rm} (p.~\pageref{git-rm}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax applicare una modifica al \mbox{\texttt{Vagrantfile}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\mbox{\texttt{vagrant\ reload}}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[vagrant]{vagrant} (p.~\pageref{vagrant}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax rilanciare lo script di configurazione & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ provision}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[vagrant]{vagrant} (p.~\pageref{vagrant}) \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax lanciare un comando in una macchina senza entrarci & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ ssh\ web\ -c\ \textquotesingle{}docker\ ps\textquotesingle{}}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[vagrant]{vagrant} (p.~\pageref{vagrant}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax vedere le macchine di tutte le cartelle & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{vagrant\ global-status\ -\/-prune}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[vagrant]{vagrant} (p.~\pageref{vagrant}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax tenere acceso un servizio in un container & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{docker\ run\ -d\ -\/-name\ web\ -p\ 8081:80\ httpd} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[docker-run]{docker run} (p.~\pageref{docker-run}) \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax aprire una shell in un container usa e getta & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \texttt{docker\ run\ -\/-rm\ -it\ ubuntu\ bash} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[docker-run]{docker run} (p.~\pageref{docker-run}) \\ \hline
@@ -570,8 +572,6 @@ Il segno ° indica i comandi visti in una spiegazione ma mai lanciati.
 
 \section{I file degli esempi}\label{i-file-degli-esempi}
 
-\Needspace{6\baselineskip}
-
 Quasi tutti gli esempi usano una cartella di prova. Per rifarli, creala sulla VM incollando queste righe (\texttt{\textgreater{}} crea il file, \texttt{\textgreater{}\textgreater{}} aggiunge in fondo):
 
 \begin{verbatim}
@@ -600,8 +600,6 @@ touch -t 202601011200 vecchio.txt
 \end{itemize}
 
 \section{Leggere una riga di comando}\label{leggere-una-riga-di-comando}
-
-\Needspace{6\baselineskip}
 
 Quando premi Invio lavorano due programmi, uno dopo l\textquotesingle altro:
 
@@ -687,6 +685,8 @@ Conosci il nome del comando?
         help -d '*' | grep parola    cerca fra i comandi interni
 \end{verbatim}
 
+\Needspace{8\baselineskip}
+
 \subsection{man}\label{man}
 
 \emph{Manual}: apre la pagina di manuale di un comando, di un file di configurazione o di una funzione.
@@ -768,6 +768,8 @@ Tasti dentro la pagina (sono quelli di \hyperref[less]{less} (p.~\pageref{less})
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{apropos}\label{apropos}
 
 Dal francese \emph{à propos}, «a proposito di»: cerca una parola nei nomi e nelle descrizioni brevi delle pagine di manuale. È \mbox{\texttt{man\ -k}}.
@@ -815,6 +817,8 @@ chage (1)            - change user password expiry information
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{whatis}\label{whatis}
 
 \emph{What is}, «che cos\textquotesingle è»: la descrizione di una riga e le sezioni in cui esiste una pagina con quel nome. È \mbox{\texttt{man\ -f}}.
@@ -832,6 +836,8 @@ Il numero fra parentesi è la sezione da scrivere dopo \texttt{man}: \mbox{\text
 \textbf{Manuale:} \mbox{\texttt{man\ whatis}} › \emph{DESCRIZIONE}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{help}\label{help}
 
@@ -872,6 +878,8 @@ trap - Trap signals and other events.
 \textbf{Manuale:} \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 4976
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{type}\label{type}
 
@@ -921,6 +929,8 @@ Comando interno o parola chiave: \mbox{\texttt{help\ nome}}. Percorso di un file
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{less}\label{less}
 
 Mostra un testo una schermata alla volta. È il programma con cui \texttt{man} fa vedere le pagine: i tasti sono gli stessi (\hyperref[man]{man} (p.~\pageref{man})).
@@ -936,6 +946,8 @@ docker run --help | less
 \textbf{Manuale:} \mbox{\texttt{man\ less}} › \emph{COMMANDS}, riga 197 (cerca \texttt{/pattern})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{info}\label{info}
 
@@ -957,6 +969,8 @@ La seconda riga ° apre un nodo preciso (\emph{test invocation}) del manuale di 
 \section{File e cartelle}\label{file-e-cartelle}
 
 \textbf{EX200:} \emph{Create, delete, copy, and move files and directories}; \emph{Create hard and soft links}.
+
+\Needspace{8\baselineskip}
 
 \subsection{ls}\label{ls}
 
@@ -1044,6 +1058,8 @@ diario.log
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{cd}\label{cd}
 
 \emph{Change directory}: cambia la cartella corrente della shell. È un comando interno.
@@ -1073,6 +1089,8 @@ diario.log
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{pwd}\label{pwd}
 
 \emph{Print working directory}: stampa il percorso completo della cartella corrente.
@@ -1082,6 +1100,8 @@ diario.log
 \textbf{Manuale:} \mbox{\texttt{help\ pwd}}; \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 5239
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{find}\label{find}
 
@@ -1218,6 +1238,8 @@ $ find / -type f -size +100M 2> /dev/null
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{cp}\label{cp}
 
 \emph{Copy}: copia file e cartelle.
@@ -1289,6 +1311,8 @@ $ rm -r copia.txt altro gemello.txt progetto/servizi.txt
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{mv}\label{mv}
 
 \emph{Move}: sposta o rinomina. È lo stesso lavoro: cambia il nome con cui si raggiunge il file.
@@ -1314,6 +1338,8 @@ La prima riga rinomina (\texttt{b.txt} non esiste), la seconda sposta (\texttt{p
 \textbf{Manuale:} \mbox{\texttt{man\ mv}} › \emph{DESCRIPTION}, riga 11
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{rm}\label{rm}
 
@@ -1374,6 +1400,8 @@ rm: impossibile rimuovere 'progetto': È una directory
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{mkdir}\label{mkdir}
 
 \emph{Make directory}: crea cartelle.
@@ -1414,6 +1442,8 @@ $ rm -r a
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{touch}\label{touch}
 
 «Toccare»: porta ad adesso le date di un file; se il file non c\textquotesingle è, lo crea vuoto.
@@ -1452,6 +1482,8 @@ $ rm nullo
 \textbf{Manuale:} \mbox{\texttt{man\ touch}} › \emph{DESCRIPTION}, riga 41 (cerca \mbox{\texttt{-t\ STAMP}})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{ln}\label{ln}
 
@@ -1517,6 +1549,8 @@ Stesso inode e conteggio \texttt{2} nell\textquotesingle hard link; il link simb
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{stat}\label{stat}
 
 Dal latino \emph{status}: stampa tutta la scheda (inode) di un file.
@@ -1571,6 +1605,8 @@ Le quattro date: ultima lettura, ultima modifica del \textbf{contenuto}, ultima 
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{readlink}\label{readlink}
 
 \emph{Read link}: legge dove porta un link simbolico.
@@ -1607,6 +1643,8 @@ $ readlink -m nessuno/x
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{basename}\label{basename}
 
 \emph{Base name}: toglie da un percorso tutto ciò che precede l\textquotesingle ultimo nome. Lavora sul testo: il file può anche non esistere.
@@ -1629,6 +1667,8 @@ Try 'basename --help' for more information.
 \textbf{Manuale:} \mbox{\texttt{man\ basename}} › \emph{EXAMPLES}, riga 31
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{df}\label{df}
 
@@ -1675,6 +1715,8 @@ Nella seconda riga \texttt{tail} toglie l\textquotesingle intestazione e \hyperr
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{du}\label{du}
 
 ° \emph{Disk usage}: quanto spazio occupano i file dentro una cartella, contandoli uno per uno.
@@ -1717,6 +1759,8 @@ $ sudo du -h -d 1 /var/log | sort -h
 \textbf{Manuale:} \mbox{\texttt{man\ du}} › \emph{DESCRIPTION}, riga 41 (cerca \texttt{-\/-max-depth})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{lsof}\label{lsof}
 
@@ -1766,6 +1810,8 @@ Questi programmi lavorano tutti allo stesso modo: leggono righe da un file (o da
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \textbf{contare} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \hyperref[wc]{wc} (p.~\pageref{wc}), \mbox{\mbox{\texttt{grep\ -c}}} \\
 \end{longtable}
 }
+
+\Needspace{8\baselineskip}
 
 \subsection{grep}\label{grep}
 
@@ -1884,6 +1930,8 @@ qualcosa è fermo
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{cat}\label{cat}
 
 \emph{Concatenate}: stampa uno o più file, uno di seguito all\textquotesingle altro.
@@ -1905,6 +1953,8 @@ $ cat servizi.txt diario.log | wc -l
 \textbf{Manuale:} \mbox{\texttt{man\ cat}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{sed}\label{sed}
 
@@ -2039,6 +2089,8 @@ Nella parte «metti», \texttt{\&} è il testo trovato e \texttt{\textbackslash{
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{awk}\label{awk}
 
 Dalle iniziali degli autori (Aho, Weinberger, Kernighan): lavora sulle colonne di un testo.
@@ -2127,6 +2179,8 @@ $ free -m | awk 'NR == 2 { print $2 }'
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{cut}\label{cut}
 
 «Tagliare»: ritaglia colonne quando il separatore è \textbf{un} carattere preciso.
@@ -2182,6 +2236,8 @@ $ cut -d : -f 2- servizi.txt | head -n 1
 \textbf{Manuale:} \mbox{\texttt{man\ cut}} › \emph{DESCRIPTION}, riga 23 (cerca \texttt{-\/-delimiter})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{sort}\label{sort}
 
@@ -2244,6 +2300,8 @@ $ printf '%s\n' 5.14.0-9 5.14.0-70 5.14.0-611 | sort -V | tail -n 1
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{head}\label{head}
 
 «Testa»: le prime righe.
@@ -2278,6 +2336,8 @@ db:5432:attivo:2048
 \textbf{Manuale:} \mbox{\texttt{man\ head}} › \emph{DESCRIPTION}, riga 22 (cerca \texttt{-\/-lines})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{tail}\label{tail}
 
@@ -2316,6 +2376,8 @@ Insieme prendono un pezzo in mezzo: le prime 3 righe, e di quelle le ultime 2.
 \textbf{Manuale:} \mbox{\texttt{man\ tail}} › \emph{DESCRIPTION}, riga 29 (cerca \texttt{-\/-lines})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{wc}\label{wc}
 
@@ -2361,6 +2423,8 @@ Con \texttt{\textless{}} il nome del file non compare: \texttt{wc} riceve solo i
 \textbf{Manuale:} \mbox{\texttt{man\ wc}} › \emph{DESCRIPTION}, riga 27 (cerca \texttt{-\/-lines})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{xargs}\label{xargs}
 
@@ -2409,6 +2473,8 @@ L\textquotesingle ultima riga toglie gli spazi in più: \texttt{xargs} divide in
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{od}\label{od}
 
 \emph{Octal dump}: mostra i byte di un file uno per uno. Serve quando due testi sembrano uguali ma non lo sono.
@@ -2453,6 +2519,8 @@ La prima mostra uno spazio nascosto prima dell\textquotesingle a capo.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{tac}\label{tac}
 
 \texttt{cat} al contrario: stampa le righe dall\textquotesingle ultima alla prima.
@@ -2467,6 +2535,8 @@ posta:25:attivo:128
 \textbf{Manuale:} \mbox{\texttt{man\ tac}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{seq}\label{seq}
 
@@ -2490,6 +2560,8 @@ Si usa soprattutto nei cicli: \texttt{for\ i\ in\ \$(seq\ 1\ 5)} (\hyperref[for]
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{tr}\label{tr}
 
 ° \emph{Translate}: sostituisce un carattere con un altro. Legge solo dall\textquotesingle input, non accetta un file come argomento.
@@ -2509,9 +2581,9 @@ WEB:80:ATTIVO:512
 
 \textbf{EX200:} \emph{Use input-output redirection (\textgreater, \textgreater\textgreater, \textbar, 2\textgreater, etc.)}; \emph{Create simple shell scripts}.
 
-\subsection{Redirezioni}\label{redirezioni}
+\Needspace{8\baselineskip}
 
-\Needspace{6\baselineskip}
+\subsection{Redirezioni}\label{redirezioni}
 
 Ogni programma parte con tre canali già aperti:
 
@@ -2588,6 +2660,8 @@ $ rm esito.txt
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{Collegare i comandi}\label{collegare-i-comandi}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -2644,6 +2718,8 @@ $ rm elenco.txt
 \textbf{Teoria:} la pipe (cap.~3), collegare i comandi (cap.~9)
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{Variabili}\label{variabili}
 
@@ -2724,6 +2800,8 @@ Gli apici singoli bloccano tutto; i doppi lasciano passare \texttt{\$}.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{echo}\label{echo}
 
 «Eco»: stampa i suoi argomenti separati da uno spazio, e va a capo.
@@ -2751,11 +2829,15 @@ $ echo "uno    due"
 uno    due
 \end{verbatim}
 
+\textbf{Attenzione:} in bash \mbox{\texttt{echo\ \textquotesingle{}a\textbackslash{}nb\textquotesingle{}}} stampa \texttt{\textbackslash{}n} così com\textquotesingle è (in zsh, sul Mac, va a capo). Per andare a capo usa \hyperref[printf]{printf} (p.~\pageref{printf}).
+
 {\raggedright
 
 \textbf{Manuale:} \mbox{\texttt{help\ echo}}; \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 4769
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{printf}\label{printf}
 
@@ -2796,6 +2878,8 @@ porta: 80
 \textbf{Teoria:} \texttt{echo} e \texttt{printf} (cap.~9)
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{test}\label{test}
 
@@ -2848,6 +2932,8 @@ bash: [: servizi.txt: attesa espressione intera
 \item
   Gli spazi dopo \texttt{{[}} e prima di \texttt{{]}} sono obbligatori: \mbox{\texttt{{[}-f\ x\ {]}}} dà \texttt{comando\ non\ trovato}.
 \item
+  Stesso errore anche se lo spazio sembra esserci: è uno spazio \emph{unificatore}, che sul Mac scappa con Option + spazio. Cancellalo e riscrivilo.
+\item
   \texttt{=} confronta testo, \texttt{-eq} numeri.
 \item
   A destra di \texttt{=\textasciitilde{}} la regex va \textbf{senza} virgolette: fra virgolette è testo normale.
@@ -2861,9 +2947,11 @@ bash: [: servizi.txt: attesa espressione intera
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{if}\label{if}
 
-Esegue un blocco di comandi solo se la condizione è vera. Le condizioni sono quelle di \hyperref[test]{test} (p.~\pageref{test}).
+Esegue un blocco di comandi solo se la condizione è vera. La condizione è un comando: è vera se il comando riesce, cioè esce con \texttt{0}. Di solito è \hyperref[test]{test} (p.~\pageref{test}).
 
 \begin{verbatim}
 if [[ $# -eq 3 ]]; then
@@ -2874,7 +2962,15 @@ else
 fi
 \end{verbatim}
 
-La parte \texttt{else} è facoltativa.
+\Needspace{6\baselineskip}
+
+La parte \texttt{else} è facoltativa. Al posto di \mbox{\texttt{{[}{[}\ {]}{]}}} va bene qualunque comando; \texttt{!} ne rovescia l\textquotesingle esito. Qui la riga si aggiunge solo se manca, così lo script si può rilanciare senza doppioni:
+
+\begin{verbatim}
+if ! grep -q 'testo' file; then
+    echo 'riga' >> file
+fi
+\end{verbatim}
 
 \textbf{Attenzione:} \texttt{then} va su una riga nuova o dopo un \texttt{;}. Il blocco si chiude con \texttt{fi} (\texttt{if} al contrario).
 
@@ -2883,6 +2979,8 @@ La parte \texttt{else} è facoltativa.
 \textbf{Manuale:} \mbox{\texttt{help\ if}}; \mbox{\texttt{man\ bash}} › \emph{SHELL GRAMMAR} › \emph{Compound Commands}, riga 336 (cerca \texttt{Compound\ Commands})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{for}\label{for}
 
@@ -2904,6 +3002,8 @@ giro 3
 \textbf{Manuale:} \mbox{\texttt{help\ for}}; \mbox{\texttt{man\ bash}} › \emph{SHELL GRAMMAR} › \emph{Compound Commands}, riga 336 (cerca \texttt{Compound\ Commands})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{read}\label{read}
 
@@ -2936,6 +3036,8 @@ read -p 'Indirizzo del server: ' ip
 \textbf{Manuale:} \mbox{\texttt{help\ read}}; \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 5248
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{bash}\label{bash}
 
@@ -3014,6 +3116,8 @@ $ rm saluta.sh
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{shellcheck}\label{shellcheck}
 
 Legge uno script \textbf{senza eseguirlo} e segnala errori e punti deboli, con un codice (\texttt{SC…}) da cercare e spesso la correzione.
@@ -3037,6 +3141,8 @@ $ rm saluta.sh
 \textbf{Manuale:} \mbox{\texttt{man\ shellcheck}} › \emph{SYNOPSIS}, riga 6
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{export}\label{export}
 
@@ -3081,6 +3187,8 @@ $ export -n citta
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{printenv}\label{printenv}
 
 \emph{Print environment}: stampa l\textquotesingle ambiente, o una sola variabile. Chiede il nome \textbf{senza} \texttt{\$}.
@@ -3098,6 +3206,8 @@ $ printenv HOME
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{env}\label{env}
 
 \emph{Environment}: da solo stampa l\textquotesingle ambiente; con un comando, lo lancia cercandolo nel \texttt{PATH}. Per questo gli script cominciano con \texttt{\#!/usr/bin/env\ bash}: funziona ovunque sia installato bash.
@@ -3108,6 +3218,8 @@ $ printenv HOME
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{unset}\label{unset}
 
 Cancella una variabile: \mbox{\texttt{unset\ nome}} (senza \texttt{\$}).
@@ -3117,6 +3229,8 @@ Cancella una variabile: \mbox{\texttt{unset\ nome}} (senza \texttt{\$}).
 \textbf{Manuale:} \mbox{\texttt{help\ unset}}; \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 6108
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{set}\label{set}
 
@@ -3155,6 +3269,8 @@ $ echo $#
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{exit}\label{exit}
 
 Termina la shell o lo script con il codice indicato: \mbox{\texttt{exit\ 0}} riuscito, \mbox{\texttt{exit\ 1}} (o altro) fallito. Senza numero usa il codice dell\textquotesingle ultimo comando.
@@ -3164,6 +3280,8 @@ Termina la shell o lo script con il codice indicato: \mbox{\texttt{exit\ 0}} riu
 \textbf{Manuale:} \mbox{\texttt{help\ exit}}; \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 4845
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{trap}\label{trap}
 
@@ -3201,6 +3319,8 @@ pulizia
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{wait}\label{wait}
 
 Aspetta la fine di un comando lanciato con \texttt{\&} e ne restituisce il codice di uscita. Senza argomenti li aspetta tutti.
@@ -3222,6 +3342,8 @@ $ echo $?
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{sleep}\label{sleep}
 
 «Dormire»: aspetta il numero di secondi indicato. \mbox{\texttt{sleep\ 5}}.
@@ -3231,6 +3353,8 @@ $ echo $?
 \textbf{Manuale:} \mbox{\texttt{man\ sleep}} › \emph{DESCRIPTION}, riga 10
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{exec}\label{exec}
 
@@ -3255,6 +3379,8 @@ servizi.txt
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{let}\label{let}
 
 Fa un calcolo con numeri interi. Senza \texttt{let}, \texttt{=} assegna testo.
@@ -3271,6 +3397,8 @@ $ let somma=16+5; echo "$somma"
 \textbf{Manuale:} \mbox{\texttt{help\ let}}; \mbox{\texttt{man\ bash}} › \emph{SHELL BUILTIN COMMANDS}, riga 5083
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{declare}\label{declare}
 
@@ -3289,6 +3417,8 @@ $ echo "${porta[db]}"
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{clear}\label{clear}
 
 Pulisce lo schermo del terminale. Ctrl+L fa la stessa cosa.
@@ -3299,9 +3429,13 @@ Pulisce lo schermo del terminale. Ctrl+L fa la stessa cosa.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{true, false}\label{true-false}
 
 Non fanno niente: escono con \texttt{0} e con \texttt{1}. Servono per provare \texttt{\&\&}, \texttt{\textbar{}\textbar{}} e \texttt{if}.
+
+\Needspace{8\baselineskip}
 
 \subsection{source}\label{source}
 
@@ -3319,6 +3453,8 @@ Rocky Linux 9.8 (Blue Onyx)
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{alias}\label{alias}
 
 ° Un nome breve per un comando più lungo: \texttt{alias\ ll=\textquotesingle{}ls\ -l\textquotesingle{}}. Da solo elenca quelli attivi.
@@ -3328,6 +3464,8 @@ Rocky Linux 9.8 (Blue Onyx)
 \textbf{Manuale:} \mbox{\texttt{help\ alias}}; \mbox{\texttt{man\ bash}} › \emph{ALIASES}, riga 2332
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{hash}\label{hash}
 
@@ -3342,6 +3480,8 @@ Rocky Linux 9.8 (Blue Onyx)
 \section{Permessi e utenti}\label{permessi-e-utenti}
 
 \textbf{EX200:} \emph{List, set, and change standard ugo/rwx permissions}; \emph{Create, delete, and modify local user accounts}; \emph{Change passwords and adjust password aging for local user accounts}.
+
+\Needspace{8\baselineskip}
 
 \subsection{chmod}\label{chmod}
 
@@ -3430,6 +3570,8 @@ $ rm prova.sh
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{umask}\label{umask}
 
 \emph{User file-creation mode mask}, la maschera dei file nuovi: i permessi da \textbf{togliere} quando un file nasce. Un file parte da \texttt{666}, una cartella da \texttt{777}.
@@ -3473,6 +3615,8 @@ Con \texttt{0022} un file nuovo nasce \texttt{644} e una cartella \texttt{755}.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{sudo}\label{sudo}
 
 \emph{Substitute user do}: esegue \textbf{un} comando come root. Chiede la \textbf{tua} password e funziona se le regole di \texttt{/etc/sudoers} te lo permettono: su Rocky, se sei nel gruppo \texttt{wheel}.
@@ -3504,6 +3648,8 @@ root
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{su}\label{su}
 
 \emph{Substitute user}: apre una shell come un altro utente. Chiede la password \textbf{dell\textquotesingle altro} (a root non la chiede).
@@ -3533,6 +3679,8 @@ root
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{useradd}\label{useradd}
 
 Crea un utente. Serve \texttt{sudo}.
@@ -3556,6 +3704,8 @@ Su Rocky crea anche la home e un gruppo con lo stesso nome. L\textquotesingle ut
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ useradd}} › \emph{DESCRIZIONE}, riga 14
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{usermod}\label{usermod}
 
@@ -3610,6 +3760,8 @@ uid=1002(anna) gid=1002(anna) gruppi=1002(anna),1003(docenti)
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{groupadd}\label{groupadd}
 
 Crea un gruppo: \texttt{sudo\ groupadd\ docenti}. L\textquotesingle elenco dei gruppi è in \texttt{/etc/group}.
@@ -3619,6 +3771,8 @@ Crea un gruppo: \texttt{sudo\ groupadd\ docenti}. L\textquotesingle elenco dei g
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ groupadd}} › \emph{DESCRIZIONE}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{id}\label{id}
 
@@ -3660,6 +3814,8 @@ UID 0 è root: è il modo con cui uno script controlla di essere stato lanciato 
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{whoami}\label{whoami}
 
 \emph{Who am I}: stampa il nome dell\textquotesingle utente corrente. È \mbox{\texttt{id\ -un}}.
@@ -3669,6 +3825,8 @@ UID 0 è root: è il modo con cui uno script controlla di essere stato lanciato 
 \textbf{Manuale:} \mbox{\texttt{man\ whoami}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{passwd}\label{passwd}
 
@@ -3688,6 +3846,8 @@ UID 0 è root: è il modo con cui uno script controlla di essere stato lanciato 
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{chpasswd}\label{chpasswd}
 
 \emph{Change password}: come \texttt{passwd}, ma legge righe \texttt{utente:password} dall\textquotesingle input. Serve negli script, dove nessuno può rispondere alle domande.
@@ -3703,6 +3863,8 @@ $ echo 'anna:Prova-2026' | sudo chpasswd
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ chpasswd}} › \emph{DESCRIZIONE}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{chage}\label{chage}
 
@@ -3769,6 +3931,8 @@ Giorni di preavviso prima della scadenza della password : 5
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{chgrp}\label{chgrp}
 
 \emph{Change group}: cambia il gruppo di un file: \texttt{chgrp\ docenti\ servizi.txt}.
@@ -3790,6 +3954,8 @@ Senza \texttt{sudo} il proprietario può dare al file solo un gruppo di cui fa p
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{chown}\label{chown}
 
 ° \emph{Change owner}: cambia il proprietario di un file, e volendo il gruppo: \texttt{sudo\ chown\ anna:docenti\ file}. Può farlo solo root.
@@ -3800,6 +3966,8 @@ Senza \texttt{sudo} il proprietario può dare al file solo un gruppo di cui fa p
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{visudo}\label{visudo}
 
 ° Apre \texttt{/etc/sudoers} nell\textquotesingle editor e, prima di salvarlo, controlla che la sintassi sia giusta: un errore in quel file può lasciarti senza \texttt{sudo}.
@@ -3809,6 +3977,8 @@ Senza \texttt{sudo} il proprietario può dare al file solo un gruppo di cui fa p
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ visudo}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{vipw}\label{vipw}
 
@@ -3843,6 +4013,8 @@ Senza \texttt{sudo} il proprietario può dare al file solo un gruppo di cui fa p
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax cosa c\textquotesingle è dentro un pacchetto installato? & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\mbox{\texttt{rpm\ -ql}}} \\
 \end{longtable}
 }
+
+\Needspace{8\baselineskip}
 
 \subsection{dnf}\label{dnf}
 
@@ -3938,6 +4110,8 @@ Installati:
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{rpm}\label{rpm}
 
 \emph{RPM Package Manager}: interroga i pacchetti installati.
@@ -4000,6 +4174,8 @@ $ rpm -qc sudo
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{dpkg}\label{dpkg}
 
 \emph{Debian package}: il corrispondente di \texttt{rpm} su Debian. \texttt{dpkg\ -S\ /usr/bin/ssh} (\emph{search}) dice di quale pacchetto è un file, come \mbox{\texttt{rpm\ -qf}}.
@@ -4011,6 +4187,8 @@ $ rpm -qc sudo
 \textbf{Manuale:} sulla Debian, \mbox{\texttt{man\ dpkg}}; su Rocky non c\textquotesingle è
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{update-alternatives}\label{update-alternatives}
 
@@ -4025,6 +4203,8 @@ $ rpm -qc sudo
 \section{Servizi e processi}\label{servizi-e-processi}
 
 \textbf{EX200:} \emph{Start, stop, and check the status of network services}; \emph{Configure systems to boot into a specific target automatically}.
+
+\Needspace{8\baselineskip}
 
 \subsection{systemctl}\label{systemctl}
 
@@ -4124,6 +4304,8 @@ In \texttt{status} contano due righe: \texttt{Loaded} (la parola dopo il percors
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ps}\label{ps}
 
 \emph{Process status}: fotografa i processi in esecuzione.
@@ -4171,6 +4353,8 @@ dnasso     55910   55879  0 16:18 ?        00:00:00 grep crond
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{kill}\label{kill}
 
 Manda un \textbf{segnale} a un processo. Nonostante il nome non lo uccide per forza: dipende dal segnale e da come il processo reagisce.
@@ -4211,6 +4395,8 @@ fine
 \textbf{Manuale:} \mbox{\texttt{help\ kill}}; \mbox{\texttt{man\ kill}} › \emph{OPTIONS}, riga 61 (cerca \texttt{-\/-signal})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{crontab}\label{crontab}
 
@@ -4259,6 +4445,8 @@ Ogni riga ha cinque campi per il quando, poi il comando:
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{journalctl}\label{journalctl}
 
 ° \emph{Journal control}: legge il log di systemd. \texttt{sudo\ journalctl\ -u\ httpd} mostra solo le righe di un servizio (\texttt{-u}, \emph{unit}).
@@ -4304,6 +4492,8 @@ Senza LVM i tre strati in mezzo non ci sono: il file system sta direttamente sul
 
 I comandi di partizioni e LVM li hai usati il 09/11 e installando Arch (30/10 -- 02/11), ma di quei giorni non è rimasta la traccia delle opzioni: qui ci sono quelle del capitolo 14.
 
+\Needspace{8\baselineskip}
+
 \subsection{lsblk}\label{lsblk}
 
 \emph{List block devices}: dischi, partizioni e volumi logici, ad albero. È il primo comando da lanciare: legge soltanto.
@@ -4335,6 +4525,8 @@ sdc            8:32   0    1G  0 disk
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{findmnt}\label{findmnt}
 
 \emph{Find mount}: i file system montati, con tipo e opzioni. Con un percorso dice se quel percorso \textbf{è} un punto di montaggio.
@@ -4355,6 +4547,8 @@ $ echo $?
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ findmnt}} › \emph{DESCRIPTION}, riga 14
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{mount}\label{mount}
 
@@ -4393,6 +4587,8 @@ sudo mount /dev/vg0/dati /mnt/dati
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{umount}\label{umount}
 
 \emph{Unmount} (senza la prima \texttt{n}): stacca un file system dalla sua cartella: \texttt{sudo\ umount\ /mnt/dati}.
@@ -4404,6 +4600,8 @@ sudo mount /dev/vg0/dati /mnt/dati
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ umount}} › \emph{DESCRIPTION}, riga 13
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{fdisk}\label{fdisk}
 
@@ -4444,6 +4642,8 @@ sudo mount /dev/vg0/dati /mnt/dati
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{parted}\label{parted}
 
 \emph{Partition editor}: come \texttt{fdisk}, ma scrive \textbf{subito} ogni modifica, senza una conferma finale.
@@ -4453,6 +4653,8 @@ sudo mount /dev/vg0/dati /mnt/dati
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ parted}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{mkfs}\label{mkfs}
 
@@ -4470,6 +4672,8 @@ sudo mkfs.xfs /dev/vg0/dati
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{mkswap}\label{mkswap}
 
 \emph{Make swap}: prepara una partizione o un volume come area di \emph{swap}, la memoria di riserva su disco.
@@ -4479,6 +4683,8 @@ sudo mkfs.xfs /dev/vg0/dati
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ mkswap}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{Ingrandire un volume con LVM}\label{ingrandire-un-volume-con-lvm}
 
@@ -4523,6 +4729,8 @@ $ df -h --output=size /mnt/dati | tail -n 1
 
 Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume è cresciuto finché non lo ingrandisci.
 
+\Needspace{8\baselineskip}
+
 \subsection{pvcreate}\label{pvcreate}
 
 \emph{Physical volume create}: prepara un disco o una partizione per LVM: \texttt{sudo\ pvcreate\ /dev/sdc}.
@@ -4533,6 +4741,8 @@ Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{vgextend}\label{vgextend}
 
 \emph{Volume group extend}: aggiunge un PV a un gruppo che esiste: \texttt{sudo\ vgextend\ vg0\ /dev/sdc}.
@@ -4542,6 +4752,8 @@ Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ vgextend}} › \emph{DESCRIPTION}, riga 10
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{lvextend}\label{lvextend}
 
@@ -4580,6 +4792,8 @@ Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{xfs\_growfs}\label{xfs_growfs}
 
 \emph{XFS grow file system}: fa occupare a un XFS tutto lo spazio del suo volume. Vuole la \textbf{cartella} su cui è montato: \texttt{sudo\ xfs\_growfs\ /mnt/dati}.
@@ -4589,6 +4803,8 @@ Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume
 \textbf{Manuale:} \texttt{man\ 8\ xfs\_growfs} › \emph{DESCRIPTION}, riga 13
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{resize2fs}\label{resize2fs}
 
@@ -4600,6 +4816,8 @@ Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{modinfo}\label{modinfo}
 
 \emph{Module information}: descrive un modulo del kernel che sta sul disco, caricato o no. Se risponde \texttt{Module\ …\ not\ found}, il modulo non è installato.
@@ -4609,6 +4827,8 @@ Dopo il passo 3 \texttt{df} non si è mosso: il file system non sa che il volume
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ modinfo}} › \emph{DESCRIPTION}, riga 13
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{lsmod}\label{lsmod}
 
@@ -4681,6 +4901,8 @@ Il messaggio d\textquotesingle errore dice già a che punto ti sei fermato:
 \end{longtable}
 }
 
+\Needspace{8\baselineskip}
+
 \subsection{curl}\label{curl}
 
 \emph{Client URL}: chiede una pagina a un server e la stampa. È il modo più rapido per provare un servizio web.
@@ -4749,6 +4971,8 @@ curl: (7) Failed to connect to 127.0.0.1 port 81: Connessione rifiutata
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ip}\label{ip}
 
 Mostra e configura interfacce, indirizzi e percorsi. Ha preso il posto di \texttt{ifconfig}.
@@ -4801,6 +5025,8 @@ $ ip address show eth0
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ss}\label{ss}
 
 \emph{Socket statistics}: quali porte sono in ascolto e quali connessioni sono aperte.
@@ -4848,6 +5074,8 @@ La colonna che conta è \texttt{Local\ Address:Port}. \texttt{0.0.0.0} e \texttt
 \textbf{Teoria:} socket e ascolto (cap.~16)
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{firewall-cmd}\label{firewall-cmd}
 
@@ -4925,6 +5153,8 @@ cockpit dhcpv6-client http ssh
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ping}\label{ping}
 
 Chiede a una macchina «ci sei?» e misura quanto ci mette a rispondere. Si ferma con Ctrl+C, o da solo con \mbox{\texttt{-c\ 2}} (\emph{count}).
@@ -4949,6 +5179,8 @@ rtt min/avg/max/mdev = 0.241/0.423/0.605/0.182 ms
 \textbf{Manuale:} \mbox{\texttt{man\ 8\ ping}} › \emph{OPTIONS}, riga 50 (cerca \mbox{\texttt{\^{}\ *-c\ count}})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{nc}\label{nc}
 
@@ -4993,6 +5225,8 @@ Ncat: Connection refused.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{getent}\label{getent}
 
 ° \emph{Get entries}: chiede un nome al sistema nello stesso modo in cui lo chiedono i programmi, quindi anche a \texttt{/etc/hosts} e al DNS.
@@ -5011,9 +5245,9 @@ Ncat: Connection refused.
 
 \par}
 
-\subsection{ifconfig, route (Mac)}\label{ifconfig-route-mac}
+\Needspace{8\baselineskip}
 
-\Needspace{6\baselineskip}
+\subsection{ifconfig, route (Mac)}\label{ifconfig-route-mac}
 
 Sul Mac \texttt{ip} non c\textquotesingle è:
 
@@ -5039,6 +5273,8 @@ Sul Mac \texttt{ip} non c\textquotesingle è:
 \section{SSH e SELinux}\label{ssh-e-selinux}
 
 \textbf{EX200:} \emph{Access remote systems using SSH}; \emph{Configure key-based authentication for SSH}; \emph{Securely transfer files between systems}.
+
+\Needspace{8\baselineskip}
 
 \subsection{ssh}\label{ssh}
 
@@ -5107,6 +5343,8 @@ Nel racconto di \texttt{-v} si cercano tre righe: la chiave offerta, la chiave a
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ssh-keygen}\label{ssh-keygen}
 
 \emph{SSH key generator}: crea una coppia di chiavi. La \textbf{privata} resta tua; la \textbf{pubblica} (\texttt{.pub}) si copia sui server.
@@ -5164,6 +5402,8 @@ La \emph{passphrase} che chiede protegge il file della chiave privata: non è la
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ssh-copy-id}\label{ssh-copy-id}
 
 Installa la tua chiave \textbf{pubblica} su un server: la aggiunge a \texttt{\textasciitilde{}/.ssh/authorized\_keys} dell\textquotesingle utente, con i permessi giusti. Per l\textquotesingle ultima volta chiede la password.
@@ -5209,6 +5449,8 @@ Number of key(s) added: 1
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ssh-agent}\label{ssh-agent}
 
 «Agente»: un programma che tiene in memoria le chiavi già sbloccate, così la passphrase si scrive una volta sola.
@@ -5232,6 +5474,8 @@ Agent pid 57380
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{ssh-add}\label{ssh-add}
 
 Consegna una chiave all\textquotesingle agente. Con \texttt{-l} (\emph{list}) mostra quelle che ha già.
@@ -5250,6 +5494,8 @@ $ ssh-add -l
 \textbf{Manuale:} \mbox{\texttt{man\ ssh-add}} › \emph{DESCRIPTION}, riga 119 (cerca \texttt{-l})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{scp}\label{scp}
 
@@ -5272,6 +5518,8 @@ scp anna@127.0.0.1:/etc/hostname .      # dal server alla cartella corrente
 \textbf{Manuale:} \mbox{\texttt{man\ scp}} › \emph{DESCRIPTION}, riga 11
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{restorecon}\label{restorecon}
 
@@ -5319,6 +5567,8 @@ Il file arrivato da \texttt{/tmp} si era portato dietro la sua etichetta (\textt
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{matchpathcon}\label{matchpathcon}
 
 \emph{Match path context}: dice quale etichetta \textbf{dovrebbe} avere un percorso, senza cambiare niente. \mbox{\texttt{ls\ -Z}} dice quella che ha: se sono diverse, serve \texttt{restorecon}.
@@ -5336,6 +5586,8 @@ $ matchpathcon /var/www/html/pagina.html
 
 \section{Informazioni sul sistema}\label{informazioni-sul-sistema}
 
+\Needspace{8\baselineskip}
+
 \subsection{hostname}\label{hostname}
 
 Stampa il nome della macchina. È il controllo più rapido per sapere \textbf{dove} sei quando hai più terminali aperti.
@@ -5346,6 +5598,8 @@ Stampa il nome della macchina. È il controllo più rapido per sapere \textbf{do
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{hostnamectl}\label{hostnamectl}
 
 ° \emph{Hostname control}: mostra il nome e i dati della macchina (sistema, kernel, virtualizzazione). Con \texttt{sudo} può anche cambiare il nome, in modo permanente.
@@ -5355,6 +5609,8 @@ Stampa il nome della macchina. È il controllo più rapido per sapere \textbf{do
 \textbf{Manuale:} \texttt{man\ hostnamectl} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{uname}\label{uname}
 
@@ -5395,6 +5651,8 @@ Linux x86_64
 \textbf{Manuale:} \mbox{\texttt{man\ uname}} › \emph{DESCRIPTION}, riga 22 (cerca \texttt{-\/-kernel-release})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{date}\label{date}
 
@@ -5445,6 +5703,8 @@ $ date '+%Y%m%d %H%M%S'
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{free}\label{free}
 
 Memoria totale, usata e libera. \texttt{-m} (\emph{mebi}) in MiB.
@@ -5464,6 +5724,8 @@ La colonna che conta è \texttt{available}: quanta memoria può ancora ricevere 
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{lscpu}\label{lscpu}
 
 \emph{List CPU}: modello, numero e caratteristiche dei processori.
@@ -5474,6 +5736,8 @@ La colonna che conta è \texttt{available}: quanta memoria può ancora ricevere 
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{nproc}\label{nproc}
 
 \emph{Number of processing units}: quanti processori può usare un programma, in un numero solo. Comodo negli script.
@@ -5483,6 +5747,8 @@ La colonna che conta è \texttt{available}: quanta memoria può ancora ricevere 
 \textbf{Manuale:} \mbox{\texttt{man\ nproc}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{script}\label{script}
 
@@ -5538,8 +5804,6 @@ script -f -q -a ~/lab.log
 
 \section{Git}\label{git}
 
-\Needspace{6\baselineskip}
-
 Git tiene la storia di una cartella come una serie di fotografie, i \emph{commit}. Il lavoro passa per quattro posti, e ogni comando lo porta da uno all\textquotesingle altro:
 
 \begin{verbatim}
@@ -5563,6 +5827,8 @@ git push                   # lo mando al remoto
 L\textquotesingle aiuto: \mbox{\texttt{git\ help\ add}} apre il manuale di \mbox{\texttt{git\ add}} (è \mbox{\texttt{man\ git-add}}), \mbox{\texttt{git\ help\ -a}} elenca tutti i sottocomandi.
 
 Negli esempi i messaggi sono in inglese, come sul Mac; su Rocky in italiano sono tradotti (\mbox{\texttt{On\ branch\ main}} diventa \texttt{Sul\ branch\ main}).
+
+\Needspace{8\baselineskip}
 
 \subsection{git status}\label{git-status}
 
@@ -5602,6 +5868,8 @@ Untracked files:
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git add}\label{git-add}
 
 Mette le modifiche nella \emph{staging area}: contiene ciò che entrerà nel prossimo commit.
@@ -5630,6 +5898,8 @@ Mette le modifiche nella \emph{staging area}: contiene ciò che entrerà nel pro
 \textbf{Manuale:} \mbox{\texttt{man\ git-add}} › \emph{DESCRIPTION}, riga 13
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git commit}\label{git-commit}
 
@@ -5668,6 +5938,8 @@ $ git commit -m 'Prima ricetta'
 \textbf{Manuale:} \mbox{\texttt{man\ git-commit}} › \emph{OPTIONS}, riga 172 (cerca \texttt{-m\ \textless{}msg\textgreater{},\ -\/-message})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git push}\label{git-push}
 
@@ -5719,6 +5991,8 @@ branch 'main' set up to track 'origin/main'.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git pull}\label{git-pull}
 
 Prende i commit nuovi dal remoto e li unisce al tuo ramo: è \mbox{\texttt{git\ fetch}} seguito da \mbox{\texttt{git\ merge}}.
@@ -5728,6 +6002,8 @@ Prende i commit nuovi dal remoto e li unisce al tuo ramo: è \mbox{\texttt{git\ 
 \textbf{Manuale:} \mbox{\texttt{man\ git-pull}} › \emph{DESCRIPTION}, riga 10
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git fetch}\label{git-fetch}
 
@@ -5748,6 +6024,8 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 \textbf{Manuale:} \mbox{\texttt{man\ git-fetch}} › \emph{DESCRIPTION}, riga 12
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git clone}\label{git-clone}
 
@@ -5775,6 +6053,8 @@ Copia un repository, con tutta la storia, in una cartella nuova: \texttt{git\ cl
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git init}\label{git-init}
 
 Trasforma la cartella corrente in un repository vuoto. Con \texttt{-\/-bare} («nudo») crea solo l\textquotesingle archivio, senza file da modificare: è la forma dei repository remoti.
@@ -5784,6 +6064,8 @@ Trasforma la cartella corrente in un repository vuoto. Con \texttt{-\/-bare} («
 \textbf{Manuale:} \mbox{\texttt{man\ git-init}} › \emph{OPTIONS}, riga 38 (cerca \mbox{\texttt{\^{}\ *-\/-bare}})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git config}\label{git-config}
 
@@ -5801,6 +6083,8 @@ Nome ed email finiscono in ogni commit: vanno impostati prima del primo.
 \textbf{Manuale:} \mbox{\texttt{man\ git-config}} › \emph{DESCRIPTION}, riga 16
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git log}\label{git-log}
 
@@ -5845,6 +6129,8 @@ Ogni \texttt{*} è un commit; dove le linee si dividono è nato un ramo, dove si
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git diff}\label{git-diff}
 
 Mostra le differenze, riga per riga.
@@ -5885,6 +6171,8 @@ index 46aac3f..d27e0b5 100644
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git show}\label{git-show}
 
 Mostra un commit. Con \texttt{COMMIT:FILE} stampa il file com\textquotesingle era in quel commit: \texttt{git\ show\ HEAD\textasciitilde{}1:pane.txt}.
@@ -5896,6 +6184,8 @@ Mostra un commit. Con \texttt{COMMIT:FILE} stampa il file com\textquotesingle er
 \textbf{Manuale:} \mbox{\texttt{man\ git-show}} › \emph{DESCRIPTION}, riga 9
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git branch}\label{git-branch}
 
@@ -5928,6 +6218,8 @@ Elenca, crea e cancella rami.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git switch}\label{git-switch}
 
 «Cambiare»: passa a un altro ramo. I file della cartella diventano quelli di quel ramo.
@@ -5942,6 +6234,8 @@ Switched to branch 'pizza'
 \textbf{Manuale:} \mbox{\texttt{man\ git-switch}} › \emph{DESCRIPTION}, riga 12
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git merge}\label{git-merge}
 
@@ -5996,6 +6290,8 @@ farina 250 g
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git reset}\label{git-reset}
 
 Sposta il ramo corrente su un altro commit. Con \texttt{-\/-hard} riporta a quel commit anche i file.
@@ -6012,6 +6308,8 @@ HEAD is now at ae9b022 Aggiunge sale
 \textbf{Manuale:} \mbox{\texttt{man\ git-reset}} › \emph{DESCRIPTION}, riga 66 (cerca \mbox{\texttt{\^{}\ *-\/-hard}})
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git rm}\label{git-rm}
 
@@ -6042,6 +6340,8 @@ Toglie un file dal repository e dalla cartella.
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git remote}\label{git-remote}
 
 Gestisce gli indirizzi dei repository remoti. \texttt{origin} è il nome che si dà per abitudine al principale.
@@ -6070,6 +6370,8 @@ Gestisce gli indirizzi dei repository remoti. \texttt{origin} è il nome che si 
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{git ls-remote}\label{git-ls-remote}
 
 \emph{List remote}: elenca rami e tag di un remoto \textbf{senza} scaricare niente. Prova anche che l\textquotesingle indirizzo sia giusto e che tu possa accedere.
@@ -6085,6 +6387,8 @@ $ git ls-remote origin
 \textbf{Manuale:} \texttt{man\ git-ls-remote} › \emph{DESCRIPTION}, riga 11
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git reflog}\label{git-reflog}
 
@@ -6104,6 +6408,8 @@ acaf5f4 HEAD@{1}: commit: Carica per errore il segreto
 \textbf{Manuale:} \mbox{\texttt{man\ git-reflog}} › \emph{DESCRIPTION}, riga 18
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{git filter-branch}\label{git-filter-branch}
 
@@ -6174,6 +6480,8 @@ Dopo, il file esiste ancora in tre posti locali, da pulire in ordine:
 
 \par}
 
+\Needspace{8\baselineskip}
+
 \subsection{Riferimenti, per gli script}\label{riferimenti-per-gli-script}
 
 Un \emph{riferimento} (\emph{ref}) è un nome che indica un commit: \texttt{refs/heads/main} è il ramo \texttt{main}, \texttt{refs/tags/…} un tag.
@@ -6205,6 +6513,8 @@ Un \emph{riferimento} (\emph{ref}) è un nome che indica un commit: \texttt{refs
 
 \section{Macchine virtuali e container}\label{macchine-virtuali-e-container}
 
+\Needspace{8\baselineskip}
+
 \subsection{vagrant}\label{vagrant}
 
 Crea e governa macchine virtuali a partire da un file di testo, il \texttt{Vagrantfile}. Si lancia sul \textbf{Mac}, dalla cartella che lo contiene.
@@ -6224,7 +6534,7 @@ Crea e governa macchine virtuali a partire da un file di testo, il \texttt{Vagra
 \bottomrule\noalign{}
 \endlastfoot
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{up}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax crea la macchina se non c\textquotesingle è, la accende se è spenta \\ \hline
-\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{ssh}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax apre una shell dentro la macchina \\ \hline
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{ssh}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax apre una shell dentro la macchina; \mbox{\texttt{ssh\ MACCHINA\ -c\ \textquotesingle{}comando\textquotesingle{}}} (\emph{command}) esegue solo quel comando \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{status}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax lo stato della macchina di \textbf{questa} cartella \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{halt}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax la spegne \\ \hline
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax \mbox{\texttt{reload}} & \hyphenpenalty=10000 \exhyphenpenalty=10000 \rightskip=0pt plus 3em\parfillskip=0pt plus 0.6\linewidth\relax la riavvia rileggendo il \mbox{\texttt{Vagrantfile}} \\ \hline
@@ -6295,15 +6605,21 @@ Cosa rilanciare dopo una modifica:
   Per fermarti usa \texttt{halt}, non \texttt{suspend}: sul Mac del lab la ripresa da uno stato salvato può fallire.
 \item
   Modifiche fatte a mano dentro la macchina spariscono con \texttt{destroy}: ciò che deve restare va nel \texttt{Vagrantfile} o nello script.
+\item
+  Con più macchine nel \texttt{Vagrantfile}, \texttt{up} e \texttt{halt} senza nome valgono per tutte; con il nome per una sola: \texttt{vagrant\ halt\ web}.
+\item
+  \texttt{-c} prende una parola sola: il comando va subito dopo, tutto fra virgolette. In \texttt{vagrant\ ssh\ web\ -c\ docker\ ps} la parola \texttt{ps} viene presa per il nome di una macchina.
 \end{itemize}
 
 \textbf{Aiuto:} non ha pagine \texttt{man}: \mbox{\texttt{vagrant\ help}}, \mbox{\texttt{vagrant\ up\ -h}}
 
 {\raggedright
 
-\textbf{Teoria:} Vagrant (cap.~34)
+\textbf{Teoria:} Vagrant (cap.~34), più macchine in un \texttt{Vagrantfile} (cap.~34)
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{VBoxManage}\label{vboxmanage}
 
@@ -6335,6 +6651,8 @@ Il comando di VirtualBox: vede le macchine per quello che sono, senza passare da
 \textbf{Teoria:} due difetti incontrati (cap.~34)
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{docker}\label{docker}
 
@@ -6405,6 +6723,8 @@ nifty_rubin
 \textbf{Teoria:} Docker Engine (cap.~34), immagini e container (cap.~34)
 
 \par}
+
+\Needspace{8\baselineskip}
 
 \subsection{docker run}\label{docker-run}
 
@@ -6509,6 +6829,8 @@ PRETTY_NAME="Ubuntu 26.04.1 LTS"
 \par}
 
 \section{Editor di testo}\label{editor-di-testo}
+
+\Needspace{8\baselineskip}
 
 \subsection{vim}\label{vim}
 

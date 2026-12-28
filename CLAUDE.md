@@ -109,6 +109,7 @@ Il libro raccoglie **tutto** quello che abbiamo trattato, comprese le spiegazion
 - Un file per capitolo: `docs/libro/NN-titolo.md` (es. `03-shell-strumenti-essenziali.md`).
 - Quando affrontiamo un approfondimento, aggiungilo al capitolo giusto (o crea un nuovo capitolo) e annotalo nella sezione "Cronologia" del capitolo, con la data.
 - Scrivi in modo chiaro, progressivo e dal basso livello, come per uno studente che parte da zero ma vuole arrivare in profondità.
+- **Manuale dei comandi** (`docs/libro/comandi.md`): aggiornalo a ogni sessione, come il glossario, senza che te lo chieda. Comandi e opzioni usati per la prima volta vanno al posto giusto per utilità, con un esempio eseguito davvero e la riga del `man` verificata sulla VM; i miei errori vanno in **Attenzione**. Le risposte di esercizi ancora aperti restano fuori finché non li concludo.
 
 ### Struttura di ogni capitolo
 

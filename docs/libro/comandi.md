@@ -84,6 +84,7 @@ Righe pronte da adattare: cambia nomi, percorsi e numeri. La terza colonna porta
 | eseguire B solo se A riesce | `A && B` | [Collegare i comandi](#collegare-i-comandi) |
 | mettere l'output di un comando in una variabile | `righe=$(wc -l < file)` | [Variabili](#variabili) |
 | ripetere qualcosa dieci volte | `for i in $(seq 1 10); do echo "$i"; done` | [for](#for) |
+| aggiungere una riga a un file solo se manca | `if ! grep -q 'testo' file; then echo 'riga' >> file; fi` | [if](#if) |
 | fermare lo script al primo errore | `set -e` | [set](#set) |
 | vedere cosa esegue uno script, passo per passo | `bash -x script.sh` | [bash](#bash) |
 | trovare gli errori di uno script senza lanciarlo | `shellcheck script.sh` | [shellcheck](#shellcheck) |
@@ -147,6 +148,7 @@ Righe pronte da adattare: cambia nomi, percorsi e numeri. La terza colonna porta
 | smettere di seguire un file, tenendolo sul disco | `git rm --cached file` | [git rm](#git-rm) |
 | applicare una modifica al `Vagrantfile` | `vagrant reload` | [vagrant](#vagrant) |
 | rilanciare lo script di configurazione | `vagrant provision` | [vagrant](#vagrant) |
+| lanciare un comando in una macchina senza entrarci | `vagrant ssh web -c 'docker ps'` | [vagrant](#vagrant) |
 | vedere le macchine di tutte le cartelle | `vagrant global-status --prune` | [vagrant](#vagrant) |
 | tenere acceso un servizio in un container | `docker run -d --name web -p 8081:80 httpd` | [docker run](#docker-run) |
 | aprire una shell in un container usa e getta | `docker run --rm -it ubuntu bash` | [docker run](#docker-run) |
@@ -1465,6 +1467,8 @@ $ echo "uno    due"
 uno    due
 ```
 
+**Attenzione:** in bash `echo 'a\nb'` stampa `\n` così com'è (in zsh, sul Mac, va a capo). Per andare a capo usa [printf](#printf).
+
 **Manuale:** `help echo`; `man bash` › *SHELL BUILTIN COMMANDS*, riga 4769
 
 ### printf
@@ -1523,6 +1527,7 @@ bash: [: servizi.txt: attesa espressione intera
 
 **Attenzione**
 - Gli spazi dopo `[` e prima di `]` sono obbligatori: `[-f x ]` dà `comando non trovato`.
+- Stesso errore anche se lo spazio sembra esserci: è uno spazio *unificatore*, che sul Mac scappa con Option + spazio. Cancellalo e riscrivilo.
 - `=` confronta testo, `-eq` numeri.
 - A destra di `=~` la regex va **senza** virgolette: fra virgolette è testo normale.
 - Per negare c'è `!`: `-a` non vuol dire «non».
@@ -1531,7 +1536,7 @@ bash: [: servizi.txt: attesa espressione intera
 
 ### if
 
-Esegue un blocco di comandi solo se la condizione è vera. Le condizioni sono quelle di [test](#test).
+Esegue un blocco di comandi solo se la condizione è vera. La condizione è un comando: è vera se il comando riesce, cioè esce con `0`. Di solito è [test](#test).
 
 ```
 if [[ $# -eq 3 ]]; then
@@ -1542,7 +1547,13 @@ else
 fi
 ```
 
-La parte `else` è facoltativa.
+La parte `else` è facoltativa. Al posto di `[[ ]]` va bene qualunque comando; `!` ne rovescia l'esito. Qui la riga si aggiunge solo se manca, così lo script si può rilanciare senza doppioni:
+
+```
+if ! grep -q 'testo' file; then
+    echo 'riga' >> file
+fi
+```
 
 **Attenzione:** `then` va su una riga nuova o dopo un `;`. Il blocco si chiude con `fi` (`if` al contrario).
 
@@ -3492,7 +3503,7 @@ Crea e governa macchine virtuali a partire da un file di testo, il `Vagrantfile`
 | Sottocomando | Cosa fa |
 |---|---|
 | `up` | crea la macchina se non c'è, la accende se è spenta |
-| `ssh` | apre una shell dentro la macchina |
+| `ssh` | apre una shell dentro la macchina; `ssh MACCHINA -c 'comando'` (*command*) esegue solo quel comando |
 | `status` | lo stato della macchina di **questa** cartella |
 | `halt` | la spegne |
 | `reload` | la riavvia rileggendo il `Vagrantfile` |
@@ -3525,10 +3536,12 @@ Cosa rilanciare dopo una modifica:
 - Lo script di configurazione parte da solo solo alla **creazione**: né `up` su una macchina esistente né `reload` lo ripetono.
 - Per fermarti usa `halt`, non `suspend`: sul Mac del lab la ripresa da uno stato salvato può fallire.
 - Modifiche fatte a mano dentro la macchina spariscono con `destroy`: ciò che deve restare va nel `Vagrantfile` o nello script.
+- Con più macchine nel `Vagrantfile`, `up` e `halt` senza nome valgono per tutte; con il nome per una sola: `vagrant halt web`.
+- `-c` prende una parola sola: il comando va subito dopo, tutto fra virgolette. In `vagrant ssh web -c docker ps` la parola `ps` viene presa per il nome di una macchina.
 
 **Aiuto:** non ha pagine `man`: `vagrant help`, `vagrant up -h`
 
-**Teoria:** [Vagrant](34-vagrant-docker.md)
+**Teoria:** [Vagrant](34-vagrant-docker.md), [più macchine in un `Vagrantfile`](34-vagrant-docker.md#16-più-macchine-in-un-vagrantfile)
 
 ### VBoxManage
 

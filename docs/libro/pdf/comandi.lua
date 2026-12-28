@@ -78,17 +78,22 @@ local function rimando(b)   -- «Manuale: …» o «Teoria: …»
 end
 
 -- Che cosa mettere prima e dopo un blocco: il codice typst o LaTeX che lo tiene insieme.
-local function cornice(b, prossimo)
+local function cornice(b, precedente, prossimo)
+  -- LaTeX: il posto si chiede prima del titolo, non fra il titolo e il suo primo paragrafo.
+  local dopo_titolo = precedente and precedente.t == 'Header'
+  if not typst and b.t == 'Header' and b.level == 3 then
+    return '\\Needspace{8\\baselineskip}'
+  end
   if titoletto(b) then
     if typst then return '#block(above: 1.5em, sticky: true)[', ']' end
-    return '\\Needspace{6\\baselineskip}'
+    return not dopo_titolo and '\\Needspace{6\\baselineskip}' or nil
   elseif rimando(b) then   -- pochi spazi e molto codice: giustificati avrebbero buchi larghi
     local insieme = rimando(prossimo) and 'true' or 'false'
     if typst then return '#block(sticky: ' .. insieme .. ')[#set par(justify: false)', ']' end
     return '{\\raggedright', '\\par}'
   elseif introduce(b) then
     if typst then return '#block(sticky: true)[', ']' end
-    return '\\Needspace{6\\baselineskip}'
+    return not dopo_titolo and '\\Needspace{6\\baselineskip}' or nil
   elseif typst and corto(b) then
     return '#block(breakable: false)[', ']'
   end
@@ -111,7 +116,7 @@ function Pandoc(doc)
       nell_indice = b.identifier == 'indice-alfabetico'
     end
     if not (b.t == 'Header' and b.level == 1) then
-      local prima, dopo = cornice(b, doc.blocks[i + 1])
+      local prima, dopo = cornice(b, doc.blocks[i - 1], doc.blocks[i + 1])
       b = b:walk{Link = link, Table = tabella, Code = codice}
       if b.t == 'Table' then b = tabella(b) or b end
       if prima then fuori:insert(pandoc.RawBlock(formato, prima)) end
