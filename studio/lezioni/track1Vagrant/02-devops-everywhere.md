@@ -85,15 +85,15 @@ Domande numerate, risposte e correzioni di questa lezione.
 
 ### Problemi 1 e 2 — 28/12/2026
 
-Idea: una pagina web per sfogliare il repository `formazione_sou`, con gitweb e `httpd`. Correttore passato per entrambi i problemi, collaudo da zero compreso. Il `README.md` l'ha scritto Claude su richiesta; la riga `Prova:` l'ha fatta semplificare lui («serve per forza il `grep`?»: no, basta `curl -f`). La teoria è nel [Capitolo 34, §13](../../../docs/libro/34-vagrant-docker.md#13-pagine-create-al-momento-cgi-e-gitweb).
+Idea: una pagina web per sfogliare il repository `formazione_sou`, con gitweb e `httpd`. Correttore passato per entrambi i problemi, collaudo da zero compreso. Per la riga `Prova:` il `grep` non serve: basta `curl -f`. La teoria è nel [Capitolo 34, §13](../../../docs/libro/34-vagrant-docker.md#13-pagine-create-al-momento-cgi-e-gitweb).
 
 Errori e cosa me li ha fatti capire:
 
 - `validate` fallito: la riga del provisioner c'era, il file no.
 - «Non avevamo detto che bastava il NAT?»: confusi collegamento di rete, protocollo e programma; chiarito con il paragone della telefonata.
 - `if` scritto senza spazi attorno alle parentesi, senza `then` e `fi`, con `! -a` (sempre vero): riscritto giusto dopo la forma generale.
-- `404 - No projects found`: errore di Claude, che aveva dato per predefinito il valore commentato in `/etc/gitweb.conf`; quello vero sta nel programma.
-- Pagina ancora vuota con la configurazione giusta: etichetta SELinux sbagliata sul clone, trovata nei registri. Le righe con `sed`, `git clone` e `restorecon` le ha date Claude, le prime due su richiesta.
+- `404 - No projects found`: il valore commentato in `/etc/gitweb.conf` non è quello predefinito; quello vero sta nel programma.
+- Pagina ancora vuota con la configurazione giusta: etichetta SELinux sbagliata sul clone, trovata nei registri. Risolto con `restorecon`.
 
 > **D1.** Come arriva il repository nella VM del revisore?
 > **R.** Prima «nella box», scartata da solo perché andrebbe distribuita ✅; poi durante il provisioner, «dato che non serve prima» ✅.

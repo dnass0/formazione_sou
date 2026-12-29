@@ -387,7 +387,19 @@ Senza `Type=` systemd considera partito il servizio appena lancia il programma. 
 
 **L'etichetta dopo `mv`.** `mv` conserva l'etichetta SELinux di partenza (`user_home_t`), e systemd non può leggere il file: `Unit file … does not exist`, anche se c'è. `restorecon FILE` rimette quella prevista per la nuova posizione.
 
-**Due nodi d'accordo senza parlarsi.** Un timer per nodo si sfasa, perché i nodi partono in momenti diversi. L'orologio invece è comune: minuto pari a uno, dispari all'altro. Richiede orologi sincronizzati (`chronyd`), e non copre il caso di un nodo spento.
+**Due nodi d'accordo senza parlarsi.** Un timer per nodo si sfasa, perché i nodi partono in momenti diversi. L'orologio invece è comune: minuto pari a uno, dispari all'altro. Richiede orologi sincronizzati (`chronyd`), e non copre il caso di un nodo spento. Per decidere da quando si conta, qualcuno che vede tutti i nodi scrive su ognuno lo stesso istante (`date +%s`, secondi dal 1970): i minuti passati sono `(adesso - via) / 60`.
+
+**La gara al momento del cambio.** Allo scoccare del turno un nodo accende e l'altro spegne, ognuno per conto suo: se il primo è più veloce, per un attimo i container sono due. Chi accende deve prima verificare che l'altro abbia smesso di rispondere (`if ! curl -f -m 1 http://ALTRO:8080/`). Il prezzo è un buco di qualche secondo.
+
+**Aggiornare un servizio già acceso.** `systemctl enable --now` lo avvia solo se è fermo: dopo aver cambiato lo script serve `systemctl restart`.
+
+**La RAM.** Se il `Vagrantfile` non dice niente, vale quella scritta nella box. Per cambiarla:
+
+```ruby
+config.vm.provider "virtualbox" do |vb|
+  vb.memory = 1024      # MiB
+end
+```
 
 **Numeri con lo zero davanti.** In `$(( ))` Bash legge `08` in base 8 e dà errore. Con `date +%-M` lo zero non c'è.
 

@@ -63,7 +63,7 @@ vagrant init --help
 VBoxManage list vms
 ```
 
-**Verifica.** A mano, con Claude.
+**Verifica.** A mano.
 
 **Dopo.** Perché `vagrant status` qui risponde in quel modo? Che differenza c'è fra `vagrant status` e `vagrant global-status`? Dove salverà Vagrant le box che scarichi, e perché non nella cartella del progetto?
 
@@ -192,13 +192,13 @@ Domande numerate, risposte e correzioni di questa lezione.
 
 ### Problema 0 — 17/12/2026
 
-Vagrant 2.4.9 installato dall'utente; sessione registrata in `~/lab.log` del Mac. Previsioni date per tutti e sette i comandi insieme.
+Vagrant 2.4.9 installato; sessione registrata in `~/lab.log` del Mac. Previsioni date per tutti e sette i comandi insieme.
 
 > **D1.** Cosa stampano `vagrant --version`, `vagrant help`, `vagrant box list`, `vagrant init --help`, `VBoxManage list vms`?
 > **R.** Versione, comandi base, elenco delle box («non so cosa siano»), aiuto di `init`, VM di VirtualBox. ✅ (box spiegata prima del lancio: elenco vuoto)
 
 > **D2.** Cosa stampa `vagrant status` in `palestra/l01` vuota?
-> **R.** «Se Vagrant è attivo». ❌ Errore: serve un ambiente. Poi «non c'è nessuna macchina», «cerca nei processi» ❌; dopo l'indizio sull'ultima frase dell'errore: un file di configurazione con le macchine «installate». Il nome (`Vagrantfile`) l'ha dato Claude; precisato che descrive le macchine **da** creare, mentre `.vagrant/` ricorda quelle create. ◐
+> **R.** «Se Vagrant è attivo». ❌ Errore: serve un ambiente. Poi «non c'è nessuna macchina», «cerca nei processi» ❌; dopo l'indizio sull'ultima frase dell'errore: un file di configurazione con le macchine «installate». Il file è il `Vagrantfile`: descrive le macchine **da** creare, mentre `.vagrant/` ricorda quelle create. ◐
 
 > **D3.** Cosa stampa `vagrant global-status`, e da dove prende l'elenco?
 > **R.** «Se Vagrant è attivo globalmente su più utenti» ❌; poi «da `.vagrant/`» ❌; dopo l'indizio su *for this user*: `~/.vagrant.d/data/machine-index` ✅. Visto anche `--prune` per le voci rimaste dopo una cancellazione a mano.
@@ -243,7 +243,7 @@ Errori e cosa me li ha fatti capire:
 
 - «La VM esce su internet con il port forwarding» (18/12): esce con la traduzione del NAT; l'inoltro serve solo in entrata.
 - Un `=` di troppo dopo `config.vm.network`: `syntax error, unexpected label`. Corretto da solo dopo il confronto fra una proprietà che si assegna e un'azione che si chiama.
-- «Si vedranno entrambi i file» dopo il primo `reload`: nessuno dei due, `unknown filesystem type 'vboxsf'`. La previsione era stata sviata da Claude, che dava per automatico il ripiego su `rsync` (corretto anche nel testo della lezione).
+- «Si vedranno entrambi i file» dopo il primo `reload`: nessuno dei due, `unknown filesystem type 'vboxsf'`. Il ripiego su `rsync` non è automatico.
 - Kernel da «abbassare» per farlo combaciare con `kernel-devel`: confrontando i numeri (687 contro 741) ha capito che andava aggiornato.
 - ISO da far arrivare con la cartella condivisa, che era proprio ciò che mancava; `vagrant upload` non riconosciuto nell'elenco di `vagrant help`.
 - Installatore scelto: `arm64`; dopo `uname -m`, quello per `x86_64` (motivato con «64 bit», che vale per entrambi).

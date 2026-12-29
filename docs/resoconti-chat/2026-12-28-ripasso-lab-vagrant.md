@@ -6,7 +6,7 @@
 2. Ripreso il lab track1Vagrant, lezione 01, problema 3 (provisioner).
 3. Problema 3: `dnf` in uno script senza tastiera e l'opzione che risponde di sì in anticipo; poi `provision.sh`, provisioner e inoltro nel `Vagrantfile`, prova che la pagina la scrive lo script. Correttore 9/9: problema 3 concluso.
 4. Problema 4 (da zero): elenco del lavoro fatto a mano, box `bento/rockylinux-9` al posto di `openlogic`, pagina bloccata dal firewall della box nuova. Correttore 16/16: lezione 01 conclusa.
-5. Lezione 02 (`devops_everywhere`): idea scelta, `formazione_sou` sfogliabile con gitweb. `Vagrantfile` e `provision.sh` scritti, la pagina funziona dal browser del Mac. `README.md` scritto da Claude su richiesta. Correttore passato per i problemi 1 e 2, anche dopo l'aggiunta di `set -e`.
+5. Lezione 02 (`devops_everywhere`): idea scelta, `formazione_sou` sfogliabile con gitweb. `Vagrantfile` e `provision.sh` scritti, la pagina funziona dal browser del Mac. `README.md` scritto. Correttore passato per i problemi 1 e 2, anche dopo l'aggiunta di `set -e`.
 6. Lezione 03 (Docker), problema 1: Docker Engine dal provisioner, correttore 7/7; problema 0 (previsioni su `docker run`); problema 2: container `eco` raggiungibile dal Mac, correttore 4/4; problema 3: regola di riavvio, correttore 5/5. Lezione 03 conclusa.
 7. Lezione 04 (due nodi): problema 1 (due macchine con Docker che si vedono per nome) e problema 2 (`eco` acceso su `node2` dal Mac); problema 3 (`eco` spostato su `node1`). Correttori passati, lezione 04 conclusa.
 

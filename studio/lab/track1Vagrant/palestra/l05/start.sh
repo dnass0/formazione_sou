@@ -2,6 +2,10 @@
 
 vagrant up
 
+via=$(date +%s)
+vagrant ssh node2 -c "echo $via > /home/vagrant/via"
+vagrant ssh node1 -c "echo $via > /home/vagrant/via"
+
 prima=""
 
 while true; do

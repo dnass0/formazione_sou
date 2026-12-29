@@ -26,7 +26,7 @@ Dal 22/12/2026 i numeri dei problemi sono quelli degli esercizi dell'Academy (1-
 | **Repository** | Un repository in `palestra/l01/pN/` nello stato richiesto: commit, genitori, file | `../../verifica.sh 01 N` lo guarda dall'esterno, senza modificarlo |
 | **Sessione** | Il terminale registrato in `palestra/l01/sessione-pN.txt`: è la prova che chiede l'Academy | `verifica.sh` cerca il conflitto e la sua risoluzione |
 | **Script** (facoltativo) | `palestra/l01/allinea.sh` | `verifica.sh` lo prova su server usa e getta |
-| **Risposte a parole** | Un file `.md` scritto da te | A mano, con Claude |
+| **Risposte a parole** | Un file `.md` scritto da te | A mano |
 
 ```sh
 cd ~/formazione_sou && git pull
@@ -55,14 +55,12 @@ Git sulla VM è già installato, ma prima di un commit vuole sapere **chi sei**:
 4. **Indizi:** riquadri chiusi, uno alla volta.
 5. **Verifica** e **Dopo**.
 
-Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../../../CLAUDE.md), sezioni «Lezioni di scripting a problemi» e «Lab AdminLinux».
-
 ## Le fonti
 
 | Fonte | Cosa ho preso |
 |---|---|
 | Esercizi Git dell'Academy (17/12/2026) | I quattro compiti, nell'ordine e con il `foo.yaml` del testo (problemi 1-4) |
-| Richiesta dell'utente (17/12/2026) | Il problema Bonus: due remote, specchio, automazione |
+| Aggiunta del 17/12/2026 | Il problema Bonus: due remote, specchio, automazione |
 | *Pro Git*, cap. 3 (branching e merge) | Le parole del riquadro «Il contesto» |
 | `man git-merge`, `man git-filter-branch`, `man git-push`, `man git-clone`, `man git-remote` (git 2.52, sulla VM) | Le sezioni citate negli indizi |
 

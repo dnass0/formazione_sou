@@ -18,4 +18,5 @@ fi
 sudo mv /home/vagrant/pingpong.service /etc/systemd/system/pingpong.service
 restorecon /etc/systemd/system/pingpong.service
 systemctl daemon-reload
-systemctl enable pingpong --now
+systemctl enable pingpong
+systemctl restart pingpong

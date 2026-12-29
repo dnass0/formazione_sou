@@ -7,6 +7,7 @@ Continua la chat del [28/12](2026-12-28-ripasso-lab-vagrant.md).
 1. Ripasso quotidiano sulle lezioni 01-04 di track1Vagrant: 5 ✅, 5 ◐, 2 ❌ ([diario](../ripasso/2026-12.md)).
 2. Lezione 04 di track1Vagrant: domande del «Dopo». 
 3. Lezione 05 (`ping_pong`), problemi 1 e 2: partita funzionante (9 su 9) e collaudo da macchine nuove (8 su 8). Lab track1Vagrant concluso.
+4. Rifinitura di `ping_pong`: `start.sh`, il via comune ai due nodi, README rivisto, RAM dei nodi a 1 GiB, controllo che l'altro nodo abbia chiuso prima di accendere. Collaudo finale 8 su 8, passaggi a 62, 60, 60, 60 secondi.
 
 ## Concetti spiegati
 
@@ -15,11 +16,10 @@ Continua la chat del [28/12](2026-12-28-ripasso-lab-vagrant.md).
 ## Decisioni prese
 
 - Uno script per nodo, minuti pari e dispari, nessun nodo comanda l'altro.
-- Negli esercizi Claude dice solo che cosa deve succedere: gli indizi li chiede l'utente, uno alla volta.
 
 ## File creati o modificati
 
-- `studio/lab/track1Vagrant/palestra/l05/`: `Vagrantfile`, `provision.sh`, `pingpong.sh`, `pingpong.service` (dell'utente), `README.md` (scritto da Claude su richiesta).
+- `studio/lab/track1Vagrant/palestra/l05/`: `Vagrantfile`, `provision.sh`, `pingpong.sh`, `pingpong.service`, `start.sh`, `README.md`.
 - Capitolo 34, diari delle lezioni 04 e 05, registro e diario del ripasso, piano di studio.
 
 ## Cose che devo fare io

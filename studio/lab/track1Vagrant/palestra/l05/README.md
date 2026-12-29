@@ -3,14 +3,6 @@
 Due macchine Rocky Linux con Docker. Il container `ealen/echo-server` gira su una sola alla volta.
 Ogni 60 secondi si spegne su una e si accende sull'altra.
 
-## Cosa serve
-
-- Vagrant e VirtualBox
-- un computer con processore Intel o AMD
-- 6 GB di RAM liberi, 3 per macchina
-- internet
-- gli indirizzi 192.168.56.11 e 192.168.56.12 liberi
-
 ## Come si usa
 
 Dalla cartella del progetto:
@@ -19,42 +11,54 @@ Dalla cartella del progetto:
 vagrant up
 ```
 
-La prima volta ci mette qualche minuto. Quando ha finito, la partita è già iniziata. Apri:
+Tutto il processo necessita di qualche minuto per essere avviato. Quando ha finito, il container sta già passando da un nodo all'altro. Non serve fare altro, è tutto automatizzato grazie all'utilizzo di pingpong.service.
+
+Per controllare, è possibile aprire:
 
 - http://192.168.56.11:8080/ (node1)
 - http://192.168.56.12:8080/ (node2)
 
-Risponde una pagina sola. L'altra dà errore, ed è giusto così. Aspetta un minuto e ricarica: si scambiano.
+Risponde una pagina sola, quella che sta attualmente funzionando, l'altra invece dà errore.
 
-Mentre `vagrant up` lavora ancora su node2, node1 gioca da solo: in quel momento nei minuti dispari non risponde nessuno.
+### Vederlo nel terminale
+
+Per vedere tutto il processo da terminale, al posto di `vagrant up` si può lanciare:
+
+```sh
+bash start.sh
+```
+
+Accende le macchine, fa ripartire il conto da node1 e mostra dove gira il container, con un puntino a ogni controllo, circa uno al secondo:
+
+```
+NODO 1.....................................................
+NODO 2..................................
+```
+
+Ctrl+C per smettere di guardare. Il container continua a spostarsi in ogni caso.
 
 ## Come funziona
 
-Su tutti e due i nodi gira lo stesso script, `pingpong.sh`. Ogni secondo guarda l'ora:
+Su tutti e due i nodi gira lo stesso script, `pingpong.sh`. Ogni secondo conta quanti minuti sono passati dal via:
 
-- minuto pari: tocca a node1
-- minuto dispari: tocca a node2
+- minuti pari: tocca a node1
+- minuti dispari: tocca a node2
 
-Se tocca a lui accende il container, se no lo spegne. I due nodi non si parlano: guardano solo l'orologio.
+Se tocca a lui accende il container, se no lo spegne. Il turno si decide solo con l'orologio, ma prima di accendere ogni nodo controlla che l'altro abbia smesso di rispondere: in questo modo non ci sono mai due container insieme.
+
+Il via lo dà `start.sh`, che scrive la stessa ora su tutti e due. Se non viene utilizzato, contano i minuti dell'orologio normale (via equivale a 0).
 
 I file:
 
 - `Vagrantfile`: crea le due macchine e ci copia dentro i file
 - `provision.sh`: installa Docker, crea il container spento e installa il servizio
-- `pingpong.sh`: decide di chi è il turno
+- `pingpong.sh`: decide su quale nodo deve girare il container
 - `pingpong.service`: tiene acceso lo script e lo fa ripartire a ogni avvio
+- `start.sh`: gira sul computer, dà il via e mostra dove si trova il container
 
 ## Limiti
 
 - Se un nodo si spegne, l'altro non prende il suo posto. Continua a fare solo i suoi minuti, e negli altri non risponde nessuno.
-- Gli orologi devono essere d'accordo. Se si sfasano, per un po' i container sono due oppure nessuno.
-- Il primo turno può durare meno di 60 secondi, perché il cambio segue l'orologio e non il momento in cui si parte.
-- Nel passaggio può esserci un attimo in cui non risponde nessuno.
-- La regola pari e dispari va bene per due nodi. Con tre va cambiata.
-
-## Come si spegne
-
-```sh
-vagrant halt       # le spegne
-vagrant destroy    # le cancella
-```
+- Gli orologi devono essere d'accordo. Se si sfasano, potrebbero nascere problemi con la simultaneità dei servizi: fino ad ora non c'è mai stato nessun problema durante i test.
+- Senza `start.sh` il primo turno può durare meno di 60 secondi, motivo per il quale ho creato il sistema con `start.sh`: in questo modo si perde solo qualche secondo, il tempo di avvisare i nodi.
+- Nel passaggio può esserci un attimo in cui non risponde nessuno, nel visualizzatore comparirà comunque un punto.

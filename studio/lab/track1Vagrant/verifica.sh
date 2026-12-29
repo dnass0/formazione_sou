@@ -629,7 +629,7 @@ L=$(cd "$L" && pwd)
 PROVE=$(declare -F | awk '{print $3}' | grep "^p_${n}_" | sort -t_ -k3,3n)
 if [[ -n ${2:-} ]]; then
     if ! declare -F "p_${n}_$2" >/dev/null; then
-        echo "Il problema $2 della lezione $n si controlla a mano, con Claude: vedi la lezione." >&2
+        echo "Il problema $2 della lezione $n si controlla a mano: vedi la lezione." >&2
         exit 2
     fi
     PROVE=p_${n}_$2

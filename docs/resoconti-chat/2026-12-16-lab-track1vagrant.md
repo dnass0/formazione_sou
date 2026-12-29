@@ -27,5 +27,5 @@ Nessuno ancora: il lab è pronto, lo studio non è cominciato. I concetti di bas
 - [ ] Ripasso quotidiano del 16/12
 
 ## Domande aperte / da riprendere
-- Al primo uso del correttore con Vagrant vero, segnalare a Claude ogni controllo che boccia una cosa giusta.
+- Al primo uso del correttore con Vagrant vero, segnalare ogni controllo che boccia una cosa giusta.
 - Restano dal resoconto dello Step 8: ripasso settimanale, mensile e recupero. Le parti del libro su `find`, SSH/agente e permessi sono state scritte il 16/12.

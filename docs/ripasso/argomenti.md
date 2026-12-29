@@ -399,7 +399,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 #### Etichetta SELinux dopo `mv` dalla home: il servizio non legge il file, `restorecon` la ripristina
 - **Fonte:** [track1Vagrant 05](../../studio/lezioni/track1Vagrant/05-ping-pong.md), P1
 - **Livello:** 0 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-29 ❌ lezione (`Unit file does not exist` attribuito alla mancanza del file; «dimmi tu»)
+- **Esiti:** 2026-12-29 ❌ lezione (`Unit file does not exist` attribuito alla mancanza del file)
 - **Forme usate:** diagnosi di `systemctl enable` (2026-12-29)
 
 #### `docker run` crea sempre un container nuovo; un container fermo resta e occupa il suo nome (`docker start` per riaccenderlo)
@@ -495,7 +495,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 #### `.vagrant/` collega il progetto alla VM con l'UUID (file `id`); senza, `not created` e `vagrant up` crea una VM nuova (la vecchia resta orfana)
 - **Fonte:** [track1Vagrant 01](../../studio/lezioni/track1Vagrant/01-vagrant.md), P1 D6 · [ripasso 18/12](2026-12.md) D7
 - **Livello:** 0 · **Prossima:** 2026-12-25
-- **Esiti:** 2026-12-18 ◐ quotidiano (`status` «errore», poi «spento»; `up` «ricrea i metadati»; 2 VM ✅; in `.vagrant/` solo «la chiave ssh»; con gli indizi: ambiente sì, VM no, `up` ne crea un'altra; file `id` e UUID spiegati su richiesta; esperimento con l'UUID modificato non lanciato: previsto `not created` ✅, e dal codice di Vagrant 2.4.9 un UUID scaduto fa cancellare `id`, la voce dell'indice e tutta `.vagrant/machines/default/virtualbox/`, chiave privata compresa)
+- **Esiti:** 2026-12-18 ◐ quotidiano (`status` «errore», poi «spento»; `up` «ricrea i metadati»; 2 VM ✅; in `.vagrant/` solo «la chiave ssh»; con gli indizi: ambiente sì, VM no, `up` ne crea un'altra; file `id` e UUID; esperimento con l'UUID modificato non lanciato: previsto `not created` ✅, e dal codice di Vagrant 2.4.9 un UUID scaduto fa cancellare `id`, la voce dell'indice e tutta `.vagrant/machines/default/virtualbox/`, chiave privata compresa)
 - **Forme usate:** aperta, `.vagrant/` cancellata con la VM spenta: `status`, `up`, `VBoxManage list vms` (2026-12-18)
 
 #### Box: disco già installato, stampo da copiare (non configurazione); salvata in `~/.vagrant.d/boxes`
@@ -551,7 +551,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 #### `HEAD` è la posizione attuale (il ramo corrente), non la base; marcatori: sopra il ramo corrente, sotto quello unito
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P1, D1
 - **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione»; spiegato su richiesta) · 2026-12-22 ✅ quotidiano
+- **Esiti:** 2026-12-21 ❌ lezione («`HEAD` è dove si trovava prima della biforcazione») · 2026-12-22 ✅ quotidiano
 - **Forme usate:** aperta, metà dei marcatori e perché `HEAD` (2026-12-21); crocette, provenienza di `porta=80` con merge da `devel` (2026-12-22)
 
 #### Annullare un merge a metà: `git merge --abort` (non `git reset` da solo, che lascia i marcatori)
@@ -593,7 +593,7 @@ Popolato il 2026-12-07 dagli errori di tutti i resoconti e i test dal 16/11 al 0
 #### Riscrivere la storia: `filter-branch --index-filter … --tag-name-filter cat -- --all`, poi `refs/original`, reflog, `gc --prune=now`
 - **Fonte:** [Lezione gitPractice 01](../../studio/lezioni/gitPractice/01-merge-conflitti-storia.md), P2
 - **Livello:** 1 · **Prossima:** 2027-01-05
-- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia data su richiesta; `--tag-name-filter` senza comando) · 2026-12-22 ✅ quotidiano (ref vecchie e oggetti in `.git`; reflog aggiunto da Claude)
+- **Esiti:** 2026-12-21 ❌ lezione (`refs/original` letti come nuovi; pulizia; `--tag-name-filter` senza comando) · 2026-12-22 ✅ quotidiano (ref vecchie e oggetti in `.git`; reflog)
 - **Forme usate:** aperta, perché `git show` stampa ancora la password dopo `filter-branch` (2026-12-22)
 
 #### Hash a catena: il commit dipende da albero e genitore; riscrittura e push forzato

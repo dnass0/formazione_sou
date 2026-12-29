@@ -28,10 +28,10 @@ Stati: ✅ fatto · ⏳ in corso · — da fare. Le lezioni 01, 03 e 04 servono 
 
 | Tipo | Cosa consegni | Come si controlla |
 |---|---|---|
-| **Previsioni** (problema 0) | Prima di lanciare ogni riga scrivi cosa farà | A mano, con Claude |
+| **Previsioni** (problema 0) | Prima di lanciare ogni riga scrivi cosa farà | A mano |
 | **Progetto** | Un `Vagrantfile` (e i file che gli servono) nella cartella della lezione; le macchine accese | `../../verifica.sh NN P` guarda le macchine dal Mac: stato, rete, pagine, servizi |
 | **Riga** | Un file `pN.sh` con **una sola riga di comando**, lanciata dal Mac | `verifica.sh` la lancia e guarda cosa è cambiato sulle macchine |
-| **Sulla VM** | Osservi qualcosa che un correttore non può giudicare | A mano, con Claude |
+| **Sulla VM** | Osservi qualcosa che un correttore non può giudicare | A mano |
 
 ```sh
 cd ~/Git/sourcesense/formazione_sou/studio/lab/track1Vagrant
@@ -53,10 +53,10 @@ Alcune prove sono lunghe e lo dicono prima: il collaudo da zero distrugge e ricr
 2. **Compito:** cosa deve risultare, con nomi, indirizzi e porte esatti.
 3. **Il tuo tentativo:** la documentazione locale prima di tutto: `vagrant help`, `vagrant <comando> --help`, `docker <comando> --help`, `man docker-run` (se installato) sulle macchine. Per Vagrant la documentazione vera è il sito (`developer.hashicorp.com/vagrant/docs`): qui internet è ammesso, Vagrant non è materia d'esame.
 4. **Indizi:** domande chiuse nei riquadri, da aprire una alla volta. Nessuna contiene la soluzione.
-5. **Verifica:** il correttore, oppure Claude.
+5. **Verifica:** il correttore, oppure a mano.
 6. **Dopo:** le domande finali, a cui rispondi spiegando ciò che hai fatto.
 
-Le regole per lavorarci con Claude sono in [`CLAUDE.md`](../../../CLAUDE.md): le stesse del lab AdminLinux, con i comandi lanciati sul Mac invece che sulla VM.
+I comandi si lanciano sul Mac invece che sulla VM.
 
 ## Preparare il Mac
 
@@ -74,7 +74,7 @@ Ogni versione di Vagrant sa comandare solo le versioni di VirtualBox uscite prim
 
 **3. La rete.** Le lezioni usano indirizzi della rete `192.168.56.0/24`, la rete privata fra Mac e VM che VirtualBox accetta senza configurazioni speciali. Le macchine `lab-rocky` e le altre VM tue non devono usare gli stessi indirizzi.
 
-**4. Registrare la sessione.** Come sulla VM, Claude legge il registro invece di aspettare che tu incolli l'output. Sul Mac il comando `script` ha opzioni diverse da Linux (`-F` invece di `-f`):
+**4. Registrare la sessione.** Come sulla VM, l'output resta nel registro. Sul Mac il comando `script` ha opzioni diverse da Linux (`-F` invece di `-f`):
 
 ```sh
 script -q -a -F ~/lab.log

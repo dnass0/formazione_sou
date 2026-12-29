@@ -3,7 +3,7 @@
 ## Di cosa abbiamo parlato
 
 1. Ripresa del lab track1Vagrant dal problema 2 della lezione 01 (rete privata e cartella condivisa). Macchina `default` spenta, `Vagrantfile` con box `openlogic/rockylinux-9` e hostname `palestra`.
-2. Scomposizione proposta da te: controllare la configurazione, installare le Guest Additions, verificare, ping. Domanda di Claude: la seconda scheda si dichiara dentro la VM o altrove? (in sospeso)
+2. Scomposizione: controllare la configurazione, installare le Guest Additions, verificare, ping. Domanda: la seconda scheda si dichiara dentro la VM o altrove? (in sospeso)
 3. Tua domanda: perché serve una seconda scheda di rete? Spiegati NAT di VirtualBox e rete host-only, con disegni.
 4. Tuo riassunto: NAT ◐ (c'è una rete privata, dal Mac si vede solo l'inoltro), host-only come un cavo ✅, «la VM esce su internet con il port forwarding» ❌ (esce con la traduzione del NAT; l'inoltro serve solo in entrata).
 5. Tua domanda: se il NAT è il router di casa, perché bisogna inoltrare una porta? Approfondimento sulla tabella del NAT.

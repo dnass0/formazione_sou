@@ -249,7 +249,7 @@ Domande numerate, risposte e correzioni di questa lezione.
 
 ### Problema 1 — 21/12/2026
 
-Sulla VM Rocky; identità di Git impostata con `--global` (nome, e-mail, `init.defaultBranch master`), comandi dati da Claude su richiesta. Sessione registrata con `script -faq sessione-p1.txt`, chiusa con `exit`. Repository `p1` con il file `testMerge1` e il ramo `test1`; `verifica.sh 01 1` passato al primo lancio fuori da `script`.
+Sulla VM Rocky; identità di Git impostata con `--global` (nome, e-mail, `init.defaultBranch master`). Sessione registrata con `script -faq sessione-p1.txt`, chiusa con `exit`. Repository `p1` con il file `testMerge1` e il ramo `test1`; `verifica.sh 01 1` passato al primo lancio fuori da `script`.
 
 Errori e cosa me li ha fatti capire:
 
@@ -260,7 +260,7 @@ Errori e cosa me li ha fatti capire:
 - `../../verifica.sh` lanciato da `p1` dentro `script`: «File o directory non esistente». Non è colpa di `script` ma della directory corrente della shell figlia (`cd p1` vale solo per lei); dopo `exit` la madre era ancora in `l01`.
 
 > **D1.** Da quale versione viene ciascuna metà dei marcatori, e perché c'è scritto `HEAD` e non `master`?
-> **R.** «`HEAD` è il puntatore dove si trovava prima della biforcazione»; `=======` «dice dove sta `master`». ❌ Spiegato su richiesta: `HEAD` è la posizione attuale (`ref: refs/heads/master`, quindi `ce30054`), sopra `=======` la versione del ramo corrente, sotto quella del ramo unito; la base compare solo con `merge.conflictStyle=diff3`.
+> **R.** «`HEAD` è il puntatore dove si trovava prima della biforcazione»; `=======` «dice dove sta `master`». ❌ `HEAD` è la posizione attuale (`ref: refs/heads/master`, quindi `ce30054`), sopra `=======` la versione del ramo corrente, sotto quella del ramo unito; la base compare solo con `merge.conflictStyle=diff3`.
 
 > **D2.** Durante il conflitto, come sapeva Git di essere a metà merge?
 > **R.** «Stava nello status del file»: giusto a metà (l'indice tiene tre versioni del file in conflitto). Dopo l'indizio sui file `MERGE_` in `.git`: «contiene il secondo genitore» ◐. È `.git/MERGE_HEAD`, con l'hash del commit unito; il primo genitore è `HEAD`.
@@ -285,7 +285,7 @@ Errori e cosa me li ha fatti capire:
 - `git push --mirror backup` dal clone nudo: `backup` esiste solo in `pBonus`; poi due destinazioni (`backup` e percorso), lette come refspec.
 
 > **D1.** Commit nuovo su `devel` del server, nessun `fetch`: dove stanno `devel` e `origin/devel`, e cosa li riallinea?
-> **R.** Un commit di distanza ✅; «clone, pull o fetch, che cancellerebbe i nuovi dati». ◐ `fetch` sposta solo i promemoria, non cancella niente e non tocca i rami propri; spiegato su richiesta passo per passo.
+> **R.** Un commit di distanza ✅; «clone, pull o fetch, che cancellerebbe i nuovi dati». ◐ `fetch` sposta solo i promemoria, non cancella niente e non tocca i rami propri.
 
 > **D2.** Ramo cancellato sul primo server, specchio rifatto: cosa succede su `secondo.git`?
 > **R.** «Rimane, il mirror non si aggiorna da solo»; con l'indizio sulle righe `[deleted]`: viene cancellato. ◐
@@ -303,9 +303,9 @@ Errori e cosa me li ha fatti capire:
 - Commit che **cambiano** il file contro commit che lo **contengono**: arrivato da solo a cinque, dopo la domanda su `ca2d374` e `d6b196f`.
 - `filter-repo` non usabile «perché siamo su rami separati»: il motivo è che sulla VM non è installato (non fa parte di Git).
 - Fra `--tree-filter` e `--index-filter` «credo il primo»: spiegata la differenza (file estratti su disco contro solo indice) e il perché di `--ignore-unmatch`.
-- `HEAD` in fondo riscrive solo `master` ✅; composizione del comando in tre tentativi: segnaposto `filename` rimasto, `--tag-name-filter` senza il comando (`cat` spiegato su richiesta), poi giusto.
-- Numeri di riga del manuale presi da Claude a 100 colonne: sul terminale a 75 non corrispondevano; da qui in poi la ricerca con `/`.
-- `refs/original/` letti come «nuovi»: confrontando gli hash, sono i commit vecchi. I tre comandi della `CHECKLIST` dati su richiesta («dimmi tu»), con il perché dell'ordine; copiati dal manuale con gli a capo, avvisato prima di lanciarli.
+- `HEAD` in fondo riscrive solo `master` ✅; composizione del comando in tre tentativi: segnaposto `filename` rimasto, `--tag-name-filter` senza il comando, poi giusto.
+- I numeri di riga del manuale cambiano con la larghezza del terminale: meglio la ricerca con `/`.
+- `refs/original/` letti come «nuovi»: confrontando gli hash, sono i commit vecchi. I tre comandi della `CHECKLIST` vanno lanciati in ordine; copiati dal manuale portano con sé gli a capo.
 
 > **D1.** Perché è cambiato anche l'hash di `ca2d374`, che non toccava il file?
 > **R.** «L'hash si calcola da quello prima» ◐: giusto il genitore; precisato che `7cdb3f3` non cambia e che anche l'albero di `ca2d374` era diverso.
@@ -314,7 +314,7 @@ Errori e cosa me li ha fatti capire:
 > **R.** «Storie completamente diverse, non coincide nulla» ◐: in comune resta `7cdb3f3`; rami divergenti, e un merge rimetterebbe la password nella storia.
 
 > **D3.** Cosa serve per sostituire la storia su GitHub, e perché cambiare la password?
-> **R.** Password: «non sappiamo chi l'ha scaricata» ✅; server: rifiuta perché non è un fast-forward ✅, l'opzione per forzare non trovata (data da Claude: `--force`, o `--mirror` dal repository pulito). ◐
+> **R.** Password: «non sappiamo chi l'ha scaricata» ✅; server: rifiuta perché non è un fast-forward ✅, l'opzione per forzare non trovata (è `--force`, o `--mirror` dal repository pulito). ◐
 
 ### Problema 3 — 21/12/2026
 

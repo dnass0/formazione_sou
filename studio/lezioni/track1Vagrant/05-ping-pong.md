@@ -121,7 +121,7 @@ Errori e cosa me li ha fatti capire:
 - `ExecStart=$(bash …)`: `$( )` la interpreta una shell, e quel file lo legge systemd.
 - `file` dopo `shell`: i provisioner girano nell'ordine in cui sono scritti.
 - `~` dentro `provision.sh` è `/root`.
-- «Unit file does not exist» con il file al suo posto: etichetta SELinux `user_home_t` rimasta dopo `mv`. Spiegato da Claude, riga con `restorecon` compresa.
+- «Unit file does not exist» con il file al suo posto: etichetta SELinux `user_home_t` rimasta dopo `mv`. Risolto con `restorecon`.
 
 > **D5.** Come avrei capito da solo che serviva un servizio? (domanda sua)
 > **R.** Dal bisogno: resta acceso, riparte, si avvia con la macchina. È quello che fanno già `httpd`, `sshd` e `docker`.
@@ -136,7 +136,20 @@ Errori e cosa me li ha fatti capire:
 
 Passato al primo colpo, da macchine nuove: `vagrant up` in 204 s, partita già iniziata alla fine, 4 passaggi (59, 60, 61 s), mai due container insieme.
 
-Il README l'ha scritto Claude, su richiesta. La teoria è nel [Capitolo 34, §17](../../../docs/libro/34-vagrant-docker.md#17-un-proprio-script-come-servizio).
+### Rifinitura — 29/12/2026
+
+- **`start.sh`** sul Mac: accende i nodi, dà il via e mostra dove gira il container con i puntini. Non serve per far funzionare il progetto.
+- Il contatore non bastava per accorgersi del cambio: serve ricordare **chi** girava al giro prima.
+- La riga vuota ogni tanto: per un istante non risponde nessuno, e il nome vuoto sembrava un cambio.
+- **Il via:** `start.sh` scrive la stessa ora (`date +%s`) su tutti e due i nodi, e `pingpong.sh` conta i minuti da lì. Senza il file vale `0`, cioè l'orologio normale.
+- `contatore+=1` attacca un testo (`0111`), non somma. Previsto giusto.
+- `vagrant up` su macchine che esistono già non porta i file nuovi: serve `vagrant provision`, e il servizio va riavviato (`restart`).
+
+- **Due container insieme**, in un controllo del collaudo con 1 GiB di RAM: al cambio un nodo accende mentre l'altro sta ancora spegnendo. Rimedio: prima di accendere, il nodo controlla con `curl` che l'altro non risponda più. Se l'altro è spento, `curl -m 1` rinuncia dopo un secondo e si accende lo stesso.
+
+Collaudo finale da macchine nuove, 1 GiB per nodo, 320 secondi di osservazione: 8 su 8. Passaggi a 62, 60, 60, 60 secondi, mai due insieme, buco più lungo 4 secondi.
+
+La teoria è nel [Capitolo 34, §17](../../../docs/libro/34-vagrant-docker.md#17-un-proprio-script-come-servizio).
 
 
 ---

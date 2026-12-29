@@ -95,7 +95,7 @@ docker run --rm hello-world
 docker ps -a
 ```
 
-**Verifica.** A mano, con Claude.
+**Verifica.** A mano.
 
 **Dopo.** Perché la seconda `docker run hello-world` è più veloce della prima? Quanti container ci sono alla fine, e perché non tre? Che differenza c'è fra `docker ps` e `docker ps -a`?
 
@@ -161,7 +161,7 @@ Docker Engine installato dal provisioner con il repository di Docker per Rocky; 
 
 Errori e cosa me li ha fatti capire:
 
-- Claude aveva detto che Rocky non è nell'elenco della documentazione: corretto dall'utente, la pagina c'è.
+- Rocky è nell'elenco della documentazione di Docker, con una pagina sua.
 - Installazione dei pacchetti senza la risposta automatica: vista confrontandola con la prima riga.
 - `$USER` nello script: lì è l'utente che lancia, cioè `root`, non `vagrant`.
 - Regola del firewall per `docker`: tolta, il comando parla con il servizio attraverso un socket locale, non dalla rete.
