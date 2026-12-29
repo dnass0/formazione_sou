@@ -24,8 +24,8 @@ Come per la lezione 02, il progetto può stare in un repository tuo: `PROGETTO=~
 
 | # | Problema | Tipo | Stato |
 |---|---|---|---|
-| 1 | La partita | Progetto (lungo) | — |
-| 2 | Il collaudo | Progetto (lungo) | — |
+| 1 | La partita | Progetto (lungo) | ✅ |
+| 2 | Il collaudo | Progetto (lungo) | ✅ |
 
 ---
 
@@ -93,6 +93,50 @@ Come per la lezione 02, il progetto può stare in un repository tuo: `PROGETTO=~
 ## Diario
 
 Domande numerate, risposte e correzioni di questa lezione.
+
+### Problema 1 — 29/12/2026
+
+**La mia idea:** uno script per nodo. Tutti e due guardano l'ora: minuto pari a `node1`, dispari a `node2`. Non si parlano.
+
+> **D1.** Chi sposta il container, se il ciclo sta nel provisioner?
+> **R.** Non può: `vagrant up` aspetterebbe per sempre su `node1`, e dopo un riavvio non ripartirebbe. Il provisioner prepara, un servizio gioca.
+
+> **D2.** Come fanno i due script a sapere di chi è il turno?
+> **R.** Prima «un timer», che si sfasa perché i nodi nascono in momenti diversi; poi l'ora, con i minuti pari e dispari. ✅
+
+> **D3.** Non sarebbe meglio usare i `ping`? (domanda sua)
+> **R.** Il `ping` dice se la macchina è accesa, non se `eco` è acceso. Come controllo in più servirebbe `curl` sulla porta 8080.
+
+> **D4.** `run` e `rm`, oppure `start` e `stop`?
+> **R.** `start` e `stop`: si possono ripetere senza errori. `eco` lo crea il provisioner. ✅
+
+Errori e cosa me li ha fatti capire:
+
+- `08` e `09` in `$(( ))`: Bash li legge in base 8. Rimedio mio: togliere lo zero.
+- `if $(( … ))` e `[ $(( … )) ]`: il primo esegue il numero come comando, il secondo è sempre vero.
+- `$HOST` esiste in zsh, non in Bash.
+- `if docker inspect` senza `!`: capito con il caso del primo `vagrant up`.
+- `2>&1 /dev/null` senza `>`: `/dev/null` diventa un argomento di `inspect`. Capito stampando gli argomenti con `echo`.
+- Provisioner `"file"` con destinazione `~`: vuole il percorso completo, nome compreso.
+- `ExecStart=$(bash …)`: `$( )` la interpreta una shell, e quel file lo legge systemd.
+- `file` dopo `shell`: i provisioner girano nell'ordine in cui sono scritti.
+- `~` dentro `provision.sh` è `/root`.
+- «Unit file does not exist» con il file al suo posto: etichetta SELinux `user_home_t` rimasta dopo `mv`. Spiegato da Claude, riga con `restorecon` compresa.
+
+> **D5.** Come avrei capito da solo che serviva un servizio? (domanda sua)
+> **R.** Dal bisogno: resta acceso, riparte, si avvia con la macchina. È quello che fanno già `httpd`, `sshd` e `docker`.
+
+> **D6.** Che cosa succede se `node1` si spegne?
+> **R.** `node2` fa solo i suoi minuti dispari; nei pari non risponde nessuno. Scritto nei limiti del README.
+
+> **D7.** Il primo turno può essere corto: e se ogni nodo cambiasse al secondo in cui è partito?
+> **R.** Si sovrapporrebbero, perché partono in secondi diversi. ✅ Resta l'orologio, con una riga nei limiti del README. Dopo il collaudo, una seconda versione con le attese.
+
+### Problema 2 — 29/12/2026
+
+Passato al primo colpo, da macchine nuove: `vagrant up` in 204 s, partita già iniziata alla fine, 4 passaggi (59, 60, 61 s), mai due container insieme.
+
+Il README l'ha scritto Claude, su richiesta. La teoria è nel [Capitolo 34, §17](../../../docs/libro/34-vagrant-docker.md#17-un-proprio-script-come-servizio).
 
 
 ---

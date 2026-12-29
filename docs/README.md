@@ -61,3 +61,4 @@ Fuori da `docs/`:
 | 24/12/2026 | [Ripasso quotidiano](resoconti-chat/2026-12-24-ripasso.md) |
 | 28/12/2026 | [Ripasso quotidiano, lab track1Vagrant](resoconti-chat/2026-12-28-ripasso-lab-vagrant.md) |
 | 28/12/2026 | [Creazione del manuale dei comandi](resoconti-chat/2026-12-28-manuale-comandi.md) |
+| 29/12/2026 | [Ripasso quotidiano, lab track1Vagrant](resoconti-chat/2026-12-29-ripasso-lab-vagrant.md) |

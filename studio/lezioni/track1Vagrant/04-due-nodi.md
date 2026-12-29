@@ -135,7 +135,22 @@ Ordine giusto al primo colpo: prima togliere, poi accendere, così non ci sono m
 - `docker stop node2 eco` lanciato sul Mac: Docker sta nelle VM, e `node2` verrebbe letto come nome di un container.
 - Comando dopo `-c` senza virgolette: arriva solo la prima parola.
 
-Restano le domande del «Dopo» dei tre problemi.
+### Dopo — 29/12/2026
+
+> **D1.** Chi ha deciso i 3072 MiB di RAM di ogni nodo?
+> **R.** La box: è scritto nel suo file `.ovf`. ✅
+
+> **D2.** `$(hostname)` dentro il comando: che nome esce con le virgolette doppie, e con gli apici?
+> **R.** Doppie: il nome del Mac. Apici: quello della VM. ✅
+
+> **D3.** Due container con lo stesso nome su due VM diverse? (domanda sua)
+> **R.** Sì: ogni VM ha il suo `dockerd`. Il nome è unico solo dentro lo stesso Docker.
+
+> **D4.** `p3.sh` lanciato due volte di fila?
+> **R.** Prima «errore, stesso nome»; poi: errore su `docker stop`, su `node2` `eco` non esiste più, e `&&` ferma la riga. `eco` resta su `node1`. ✅
+
+> **D5.** E se `node2` è spento?
+> **R.** `eco` non parte su `node1`. ✅ Il motivo non è `eco`: è `vagrant ssh` che non riesce a entrare in una macchina spenta.
 
 
 ---

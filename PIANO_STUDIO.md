@@ -104,7 +104,7 @@ Repo GitHub con gli script, versionati con Git; per ogni script un file con la s
 Si preparano con il mini lab [track1Vagrant](studio/lezioni/track1Vagrant/00-percorso.md) (lezioni 02 e 05).
 
 - [x] `devops_everywhere` (semplice, fatto 28/12/2026, da consegnare): progetto Vagrant con un provisioner a scelta che configura una macchina Linux, portabile con `vagrant up`
-- [ ] `ping_pong` (difficile): progetto Vagrant a due nodi con Docker; il container `ealen/echo-server` gira su un nodo alla volta e ogni 60 secondi migra sull'altro
+- [x] `ping_pong` (difficile, fatto 29/12/2026, da consegnare): progetto Vagrant a due nodi con Docker; il container `ealen/echo-server` gira su un nodo alla volta e ogni 60 secondi migra sull'altro
 
 ### Track Extra – Esercizi
 - [x] Esercizi 1–4 (Bash), con correzione dell'esercizio 3

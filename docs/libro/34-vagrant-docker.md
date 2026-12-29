@@ -351,6 +351,46 @@ fi
 
 ---
 
+### 17. Un proprio script come servizio
+
+Il provisioner **prepara** e finisce. Un programma che deve restare acceso, ripartire se cade e avviarsi con la macchina è un **servizio**: lo gestisce systemd. Un ciclo infinito dentro il provisioner bloccherebbe `vagrant up` per sempre.
+
+Un servizio è descritto da un file di testo, detto **unit**, con il nome che finisce in `.service`:
+
+```ini
+[Unit]
+Description=Esempio
+Requires=docker.service
+After=docker.service
+
+[Service]
+ExecStart=bash /percorso/script.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+| Riga | Significato |
+|---|---|
+| `Requires=` | se parte questo, parte anche l'altro; se l'altro viene fermato, si ferma anche questo. Non dà l'ordine |
+| `After=` | se partono tutti e due, questo aspetta l'altro |
+| `ExecStart=` | il programma da lanciare. Non lo legge una shell: niente `$( )`, `&&`, `>` |
+| `Restart=always` | rilancialo ogni volta che finisce |
+| `WantedBy=multi-user.target` | dove lo aggancia `systemctl enable`: l'avvio normale della macchina |
+
+Senza `Type=` systemd considera partito il servizio appena lancia il programma. `Type=notify` aspetta un messaggio «sono pronto», che uno script normale non manda.
+
+**Dove va.** `/usr/lib/systemd/system/` è dei pacchetti, `/etc/systemd/system/` dell'amministratore. Dopo una modifica: `systemctl daemon-reload`, poi `systemctl enable --now NOME`. Per imparare da un esempio vero: `systemctl cat docker --no-pager`. Per controllare un file prima di installarlo: `systemd-analyze verify FILE`.
+
+**Portare un file nella VM.** Il provisioner `"file"` copia senza eseguire. `destination` è il percorso completo, nome compreso. Copia come utente SSH (`vagrant`), quindi non può scrivere in `/etc`: si copia nella home e poi lo script di root lo sposta. I provisioner girano nell'ordine in cui sono scritti.
+
+**L'etichetta dopo `mv`.** `mv` conserva l'etichetta SELinux di partenza (`user_home_t`), e systemd non può leggere il file: `Unit file … does not exist`, anche se c'è. `restorecon FILE` rimette quella prevista per la nuova posizione.
+
+**Due nodi d'accordo senza parlarsi.** Un timer per nodo si sfasa, perché i nodi partono in momenti diversi. L'orologio invece è comune: minuto pari a uno, dispari all'altro. Richiede orologi sincronizzati (`chronyd`), e non copre il caso di un nodo spento.
+
+**Numeri con lo zero davanti.** In `$(( ))` Bash legge `08` in base 8 e dà errore. Con `date +%-M` lo zero non c'è.
+
 ## Comandi e file di riferimento
 
 | Comando / file | A cosa serve | Documentazione |
@@ -393,6 +433,8 @@ fi
 - **gitweb: `404 - No projects found`**: `$projectroot` sbagliato o etichetta SELinux che impedisce la lettura (§13).
 - **`git clone` al secondo provisioning**: errore, la directory esiste già. Va eseguito solo se manca.
 - **Chiamare il `Vagrantfile` «registro delle macchine installate»**: quelle create stanno in `.vagrant/`.
+- **`Unit file … does not exist` ma il file c'è**: etichetta SELinux sbagliata dopo un `mv` dalla home (§17).
+- **`vagrant up` che non finisce mai**: un comando del provisioner non termina, per esempio un ciclo infinito (§17).
 
 ## Collegamento con l'esame EX200
 
@@ -437,6 +479,7 @@ Nessun obiettivo diretto. Utile per ricreare in pochi minuti le macchine di prov
 
 - 2026-12-28: §14 dalla lezione 03, problema 1: Docker Engine, socket, gruppo `docker`; §15 dai problemi 0, 2 e 3: immagini, container, nomi, porte, regola di riavvio; §16 dalla lezione 04: più macchine, `/etc/hosts`, spazio unificatore.
 - 2026-12-28: §13 dalla lezione 02: CGI, gitweb, `Alias`, `$projectroot`, etichetta SELinux e `restorecon`.
+- 2026-12-29: §17 dalla lezione 05: unit di systemd, provisioner `file`, etichetta dopo `mv`, turni con l'orologio.
 - 2026-12-28: §12 dal problema 4: ordine dei passi, box pronte contro `vagrant package`, cambio di box, differenze fra box.
 - 2026-12-28: §11 dal problema 3: provisioner, quando parte, `dnf -y`, idempotenza, strada dell'inoltro, come dimostrare che lo script funziona.
 - 2026-12-22: §9–10 dal problema 2: rete privata, i due `Vagrantfile`, `vboxsf` e Guest Additions, cosa resta in una macchina nuova.
