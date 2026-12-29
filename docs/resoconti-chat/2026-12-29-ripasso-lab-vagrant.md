@@ -20,6 +20,8 @@ Continua la chat del [28/12](2026-12-28-ripasso-lab-vagrant.md).
 ## File creati o modificati
 
 - `studio/lab/track1Vagrant/palestra/l05/`: `Vagrantfile`, `provision.sh`, `pingpong.sh`, `pingpong.service`, `start.sh`, `README.md`.
+- `esercizi/devOpsContest/`: copie di `devops_everywhere` (l02) e `ping_pong` (l05) per i tutor.
+- `README.md` del repo: sezione «DevOps Contest», cartella nuova nell'albero, elenco dei capitoli aggiornato.
 - Capitolo 34, diari delle lezioni 04 e 05, registro e diario del ripasso, piano di studio.
 
 ## Cose che devo fare io

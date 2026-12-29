@@ -45,6 +45,9 @@ formazione_sou/
     │   ├── esercizio_bonus_Paolo.md   ← awk, grep e sed in pipe su un CSV
     │   ├── rubrica.csv                ← dati di prova dell'esercizio bonus
     │   └── step7-pdf.md               ← soluzioni dei due PDF dello Step 7
+    ├── devOpsContest/                 ← i due progetti Vagrant del DevOps Contest
+    │   ├── devops_everywhere/         ← una macchina che mostra questo repository in una pagina web
+    │   └── ping_pong/                 ← due macchine e un container che passa dall'una all'altra
     └── extras/
         ├── bash/                      ← esercizi extra e corretti, regex, port scanner, script e immagini
         └── git/                       ← i cinque esercizi Git (p1, p2, p3, pBonus; p4 da fare)
@@ -57,13 +60,26 @@ formazione_sou/
 | [`docs/libro/`](docs/libro/README.md) | Lezioni teoriche in stile libro di testo, dal basso livello (kernel, file system, processi) fino ai comandi |
 | [`docs/libro/glossario.md`](docs/libro/glossario.md) | Glossario di tutti i termini incontrati: origine del nome, cosa indica, dove l'ho incontrato ([PDF](docs/libro/pdf/glossario.pdf)) |
 | [`docs/libro/comandi.md`](docs/libro/comandi.md) | Manuale dei comandi usati finora: opzioni in ordine di utilità, esempi eseguiti, errori da non rifare ([PDF](docs/libro/pdf/comandi.pdf)) |
-| [`docs/ripasso/`](docs/ripasso/README.md) | Ripasso a intervalli: registro degli errori per area (Linux, Scripting) e per argomento, con livelli e scadenze |
+| [`docs/ripasso/`](docs/ripasso/README.md) | Ripasso a intervalli: registro degli errori per area (Linux, Scripting, Reti) e per argomento, con livelli e scadenze |
 | [`docs/resoconti/`](docs/resoconti/) | Report settimanali inviati all'Academy |
 | [`docs/resoconti-chat/`](docs/resoconti-chat/) | Cosa è stato fatto in ogni sessione: concetti, esercizi, errori, cose in sospeso |
 | [`docs/test/`](docs/test/) | Test con le mie risposte e la valutazione di ciascuna |
 | [`docs/glossario/`](docs/glossario/inglese-tecnico-man.md) | Parole inglesi frequenti nelle pagine `man` e metodo per leggerle |
 | [`studio/`](studio/README.md) | I cinque lab a problemi ([scripting](studio/lezioni/scripting/00-percorso.md), [AdminLinux](studio/lezioni/adminLinux/00-percorso.md), [gitPractice](studio/lezioni/gitPractice/00-percorso.md), [reti](studio/lezioni/reti/00-percorso.md), [track1Vagrant](studio/lezioni/track1Vagrant/00-percorso.md)): lezioni, kit e palestra |
-| [`esercizi/`](esercizi/) | Esercizi svolti: extra di [Bash](esercizi/extras/bash/) e di [Git](esercizi/extras/git/), [altro](esercizi/altro/) (esercizio bonus, Step 7) |
+| [`esercizi/`](esercizi/) | Esercizi svolti: extra di [Bash](esercizi/extras/bash/) e di [Git](esercizi/extras/git/), [altro](esercizi/altro/) (esercizio bonus, Step 7), [DevOps Contest](esercizi/devOpsContest/) (`devops_everywhere`, `ping_pong`) |
+
+---
+
+## DevOps Contest
+
+I due progetti sono in [`esercizi/devOpsContest/`](esercizi/devOpsContest/). Ogni cartella è completa: contiene il `Vagrantfile`, gli script e un README con le istruzioni.
+
+| Progetto | Cosa fa | Come si avvia |
+|---|---|---|
+| [`devops_everywhere`](esercizi/devOpsContest/devops_everywhere/README.md) | Una macchina Rocky Linux mostra i commit e i file di questo repository in una pagina web, con gitweb | `vagrant up` |
+| [`ping_pong`](esercizi/devOpsContest/ping_pong/README.md) | Due macchine Rocky Linux con Docker: il container `ealen/echo-server` gira su una sola alla volta e cambia macchina ogni 60 secondi | `bash start.sh` |
+
+Servono Vagrant e VirtualBox. I comandi si lanciano dalla cartella del progetto.
 
 ---
 
@@ -84,9 +100,15 @@ Capitoli già iniziati (l'elenco completo, con lo stato, è in [`docs/libro/READ
 |---|---|---|
 | 03 | [La shell e gli strumenti essenziali](docs/libro/03-shell-strumenti-essenziali.md) | file descriptor, `/proc`, redirezioni, pipe, `grep` e regex, archivi e compressione, documentazione locale, `awk`, `sed` |
 | 04 | [Il file system: inode e link](docs/libro/04-file-system-inode-link.md) | blocchi, inode, directory e voci di directory, hard link e link simbolici, cancellazione e recupero, date e `relatime`, dettagli di XFS |
+| 05 | [I permessi](docs/libro/05-permessi.md) | `rwx`, `chmod`, `umask`, proprietario e gruppo, bit speciali |
 | 07 | [Gestione dei pacchetti](docs/libro/07-gestione-pacchetti.md) | pacchetti e repository, nome completo (NEVRA), metadati, `dnf provides` |
 | 08 | [Utenti, gruppi e password](docs/libro/08-utenti-gruppi-password.md) | `passwd` e `chpasswd`, `/etc/shadow`, hash e cifratura |
+| 09 | [Scripting Bash](docs/libro/09-scripting-bash.md) | come Bash legge una riga, virgolette, variabili, parametri, sostituzione di comando, test |
 | 14 | [Storage: dischi, partizioni, LVM](docs/libro/14-storage-dischi-partizioni-lvm.md) | dispositivi a blocchi, numeri major e minor, `lsblk` |
+| 16 | [Fondamenti di networking](docs/libro/16-fondamenti-networking.md) | indirizzi e maschera, porte, connessione TCP, HTTP e `curl`, `nc` |
+| 25 | [Firewall: firewalld](docs/libro/25-firewalld.md) | rifiutare e scartare, aprire un servizio, inoltrare una porta |
+| 26 | [SSH](docs/libro/26-ssh.md) | coppia di chiavi, `ssh-agent`, `known_hosts` |
+| 34 | [Vagrant e Docker](docs/libro/34-vagrant-docker.md) | box, `Vagrantfile`, provisioner, immagini e container, più macchine, servizio systemd |
 
 ---
 

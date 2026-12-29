@@ -1,0 +1,12 @@
+[Unit]
+Description=Ping-Pong Service
+Requires=docker.service
+After=docker.service
+
+[Service]
+ExecStart=bash /home/vagrant/pingpong.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
